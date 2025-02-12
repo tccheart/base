@@ -47,7 +47,7 @@ export class BaseDataManager {
     public isTurboEnable = false;
 
     /**目前狀態 */
-    public curState: s5g.game.proto.ESTATEID = s5g.game.proto.ESTATEID.K_IDLE;
+    public curState: s5g.game.proto.ESTATEID;
 
     /**目前場景 */
     public curScene: SCENE_ID = SCENE_ID.BASE;
