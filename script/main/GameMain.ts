@@ -18,9 +18,6 @@ export class GameMain extends Component {
      * 
      */
     onLoad() {
-        //在一開始就帶入
-        BaseDataManager.getInstance().init(window['GlobalConfig']);
-
         //不明的全域設定
         this.globalSetting();
 
