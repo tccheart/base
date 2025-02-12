@@ -1,0 +1,163 @@
+import { _decorator, Button, Color, Component, Label, Node, Rect, Sprite, SpriteFrame } from 'cc';
+import { BaseEvent } from 'db://assets/base/script/main/BaseEvent';
+import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
+import { BaseDataManager } from '../../script/main/BaseDataManager';
+import { TextAdjust } from '../TextAdjust';
+const { ccclass, property } = _decorator;
+
+/**
+ * 餘額、下注、獲得資料列
+ */
+@ccclass('InfoBar')
+export class InfoBar extends Component {
+
+    /**移到上方 */
+    public static moveToTop: XEvent = new XEvent();
+    /**移到下方 */
+    public static moveToDown: XEvent = new XEvent();
+    /**禁用 */
+    public static spin: XEvent = new XEvent();
+    /**啟用 */
+    public static wait: XEvent = new XEvent();
+
+    public static clickBet: XEvent = new XEvent();
+    public static clickWin: XEvent = new XEvent();
+
+    public static updateCurrency: XEvent1<SpriteFrame[]> = new XEvent1();
+
+    /**餘額 */
+    private Credit: Node = null;
+    private CreditCCy: Node = null;
+    /**下注 */
+    private Bet: Node = null;
+    /**獲得 */
+    private Win: Node = null;
+
+    /**啟用顏色 */
+    private enableColor: Color = new Color(176, 224, 230, 255);
+
+    onLoad() {
+        //移到上方
+        InfoBar.moveToTop.on(() => {
+            this.node.setPosition(360, 225);
+        }, this);
+        //移到下方
+        InfoBar.moveToDown.on(() => {
+            this.node.setPosition(360, 32);
+        }, this);
+
+        this.Credit = this.node.getChildByPath("Credit");
+        this.CreditCCy = this.node.getChildByPath("CreditCurrency");
+
+        this.Bet = this.node.getChildByPath("BtnBet");
+        this.Win = this.node.getChildByPath("WinBtn");
+
+        //刷新餘額
+        BaseEvent.refreshCredit.on((value: number) => {
+            this.Credit.getComponent(Label).string = BaseDataManager.getInstance().NumberToCentString(value);
+        }, this);
+
+        //刷新下注
+        BaseEvent.refreshBet.on((value: number) => {
+            this.Bet.getChildByName("Bet").getComponent(Label).string = BaseDataManager.getInstance().NumberToCentString(value);
+        }, this);
+
+        //刷新獲得
+        BaseEvent.refreshWin.on((value: number) => {
+            this.Win.getChildByName("Win").getComponent(Label).string = BaseDataManager.getInstance().NumberToCentString(value);
+        }, this);
+
+        //刷新幣別
+        InfoBar.updateCurrency.on((value: SpriteFrame[]) => {
+            if (value.length == 1) {
+                let Img = value[0];
+                //TODO:未開放屬性,先這樣處理避免紅字, 可考慮用Img.width?
+                let rect: Rect = Img['_rect'];
+                this.Credit.getComponent(TextAdjust).setContentWidth(rect.width);
+                this.Credit.setPosition((-210 + rect.width / 2), -1);
+                this.CreditCCy.getComponent(Sprite).spriteFrame = Img;
+                this.Bet.getChildByName("Bet").getComponent(TextAdjust).setContentWidth(rect.width);
+                this.Bet.getChildByName("Bet").setPosition((33 + rect.width / 2), -1);
+                this.Win.getChildByName("Win").getComponent(TextAdjust).setContentWidth(rect.width);
+                this.Win.getChildByName("Win").setPosition((31 + rect.width / 2), -1);
+
+                this.Bet.getChildByName("BetCurrency").getComponent(Sprite).spriteFrame = Img;
+                this.Win.getChildByName("WinCurrency").getComponent(Sprite).spriteFrame = Img;
+            }
+            else {
+                this.CreditCCy.active = false;
+                this.Bet.getChildByName("BetCurrency").active = false;
+                this.Win.getChildByName("WinCurrency").active = false;
+            }
+        }, this);
+
+        this.Bet.getComponent(Button).node.on("touch-start", this.onTouchBet, this);
+        this.Bet.getComponent(Button).node.on("touch-end", this.onTouchBet, this);
+        this.Bet.getComponent(Button).node.on("touch-cancel", this.onTouchBet, this);
+
+        this.Win.getComponent(Button).node.on("touch-start", this.onTouchWin, this);
+        this.Win.getComponent(Button).node.on("touch-end", this.onTouchWin, this);
+        this.Win.getComponent(Button).node.on("touch-cancel", this.onTouchWin, this);
+
+        InfoBar.spin.on(() => {
+            this.Credit.getComponent(Label).color = Color.WHITE;
+            this.CreditCCy.getComponent(Sprite).color = Color.WHITE;
+
+            this.Bet.getChildByName("Bet").getComponent(Label).color = Color.WHITE;
+            this.Win.getChildByName("Win").getComponent(Label).color = Color.WHITE;
+
+            this.Bet.getChildByName("BetCurrency").getComponent(Sprite).color = Color.WHITE;
+            this.Win.getChildByName("WinCurrency").getComponent(Sprite).color = Color.WHITE;
+        }, this);
+
+        InfoBar.wait.on(() => {
+            this.Credit.getComponent(Label).color = this.enableColor;
+            this.CreditCCy.getComponent(Sprite).color = this.enableColor;
+
+            this.Bet.getChildByName("Bet").getComponent(Label).color = this.enableColor;
+            this.Win.getChildByName("Win").getComponent(Label).color = this.enableColor;
+
+            this.Bet.getChildByName("BetCurrency").getComponent(Sprite).color = this.enableColor;
+            this.Win.getChildByName("WinCurrency").getComponent(Sprite).color = this.enableColor;
+        }, this);
+
+        this.Win.on(Button.EventType.CLICK, () => {
+            InfoBar.clickWin.emit();
+        }, this);
+        this.Bet.on(Button.EventType.CLICK, () => {
+            InfoBar.clickBet.emit();
+        }, this);
+    }
+
+    start() {
+
+    }
+
+    update(deltaTime: number) {
+
+    }
+
+    // INFO
+    private onTouchBet(event) {
+        if (event.type == "touch-start") {
+            this.Bet.getChildByName("BetBg_On").active = false;
+            this.Bet.getChildByName("BetBg_Off").active = true;
+        }
+        else {
+            this.Bet.getChildByName("BetBg_On").active = true;
+            this.Bet.getChildByName("BetBg_Off").active = false;
+        }
+    }
+
+    private onTouchWin(event) {
+        if (event.type == "touch-start") {
+            this.Win.getChildByName("WinBg_On").active = false;
+            this.Win.getChildByName("WinBg_Off").active = true;
+        }
+        else {
+            this.Win.getChildByName("WinBg_On").active = true;
+            this.Win.getChildByName("WinBg_Off").active = false;
+        }
+    }
+}
+

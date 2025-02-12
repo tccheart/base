@@ -1,0 +1,125 @@
+import { _decorator, Animation, Button, Component, Label, Sprite } from 'cc';
+import { BaseEvent } from 'db://assets/base/script/main/BaseEvent';
+import { XEvent, XEvent1, XEvent2 } from 'db://assets/base/script/utils/XEvent';
+import { BaseDataManager } from '../../script/main/BaseDataManager';
+import { TurboMode } from '../../script/types/BaseType';
+const { ccclass, property } = _decorator;
+
+/**
+ * 畫面提示
+ */
+@ccclass('Notice')
+export class Notice extends Component {
+
+    /**顯示餘額不足提示 */
+    public static showNoBalance: XEvent = new XEvent();
+
+    /**顯示錯誤提示 */
+    public static showError: XEvent1<string> = new XEvent1();
+
+    /**點擊錯誤提示OK */
+    public static clickError: XEvent = new XEvent();
+
+    public static showMode: XEvent1<TurboMode> = new XEvent1();
+
+    /**下注不足提示 */
+    private spinMinText: string = "ANDA BISA BELI SPIN GRATIS MULAI DARI RP #1 DAN LEBIH ATAU NAIKKAN TARUHAN ANDA KE RP #2 UNTUK SPIN";
+    public static showSpinMin: XEvent2<number, number> = new XEvent2();
+
+    onLoad() {
+        Notice.showNoBalance.on(() => {
+            this.node.getChildByPath("BlackBg").active = true;
+            this.node.getChildByPath("InfoNoBalance").active = true;
+        }, this);
+
+        Notice.showError.on((str: string) => {
+            this.node.getChildByPath("BlackBg").active = true;
+            this.node.getChildByPath("InfoBg").active = true;
+            this.node.getChildByPath("InfoBg/state").getComponent(Label).string = str;
+        }, this);
+
+        //餘額不足提示
+        this.node.getChildByPath("InfoNoBalance/check").on(Button.EventType.CLICK, () => {
+            this.node.getChildByPath("InfoNoBalance").active = false;
+            this.node.getChildByPath("BlackBg").active = false;
+        }, this);
+
+        //錯誤提示
+        this.node.getChildByPath("InfoBg/check").on(Button.EventType.CLICK, () => {
+            this.node.getChildByPath("BlackBg").active = false;
+            this.node.getChildByPath("InfoBg").active = false;
+            Notice.clickError.emit();
+        }, this);
+
+        //下注不足提示
+        this.node.getChildByPath("BetBlock/Back").on(Button.EventType.CLICK, () => {
+            this.node.getChildByPath("BetBlock").active = false;
+        }, this);
+        Notice.showSpinMin.on((v1: number, v2: number) => {
+            this.node.getChildByPath("BlackBg").active = false;
+            this.node.getChildByPath("InfoBg").active = false;
+            this.node.getChildByPath("InfoNoBalance").active = false;
+            this.node.getChildByPath("BetBlock").active = true;
+            this.node.getChildByPath("BetBlock/Label").getComponent(Label).string = this.spinMinText.replace("#1", BaseDataManager.getInstance().NumberToCentString(v1)).replace("#2", BaseDataManager.getInstance().NumberToCentString(v2));
+        }, this);
+
+        //切換模式
+        Notice.showMode.on((mode: TurboMode) => {
+            //一般模式
+            if (mode === TurboMode.Normal) {
+                this.node.getChildByPath("speedOn").getComponent(Animation).stop();
+                this.node.getChildByPath("speedOn").active = false;
+
+                this.node.getChildByPath("turboOn").getComponent(Animation).stop();
+                this.node.getChildByPath("turboOn").active = false;
+
+                this.node.getChildByPath("turboOff").active = true;
+                this.node.getChildByPath("turboOff").getComponent(Animation).play("fadeIn&Out");
+            }
+            //閃電模式
+            else if (mode === TurboMode.Speed) {
+                this.node.getChildByPath("speedOn").active = true;
+                this.node.getChildByPath("speedOn").getComponent(Animation).play("fadeIn&Out");
+
+                this.node.getChildByPath("turboOn").getComponent(Animation).stop();
+                this.node.getChildByPath("turboOn").active = false;
+
+                this.node.getChildByPath("turboOff").getComponent(Animation).stop();
+                this.node.getChildByPath("turboOff").active = false;
+            }
+            //Turbo模式
+            else if (mode === TurboMode.Turbo) {
+                this.node.getChildByPath("speedOn").getComponent(Animation).stop();
+                this.node.getChildByPath("speedOn").active = false;
+
+                this.node.getChildByPath("turboOn").active = true;
+                this.node.getChildByPath("turboOn").getComponent(Animation).play("fadeIn&Out");
+
+                this.node.getChildByPath("turboOff").getComponent(Animation).stop();
+                this.node.getChildByPath("turboOff").active = false;
+            }
+        }, this);
+
+        BaseEvent.langResComplete.on(this.refreshRes, this);
+    }
+
+    /**
+     * 多語系
+     * @param LngRes 
+     */
+    private refreshRes(LngRes: any): void {
+        //ui3.0/common
+        {
+            this.node.getChildByPath("InfoBg/text").getComponent(Sprite).spriteFrame = LngRes["Msg_popui_txt_01"];
+            this.node.getChildByPath("InfoNoBalance/text").getComponent(Sprite).spriteFrame = LngRes["Msg_popui_txt_00"];
+        }
+
+        //ui3.0
+        {
+            this.node.getChildByPath("speedOn").getComponent(Sprite).spriteFrame = LngRes["UI3_hint_speed_on"];
+            this.node.getChildByPath("turboOn").getComponent(Sprite).spriteFrame = LngRes["UI3_hint_turbo_on"];
+            this.node.getChildByPath("turboOff").getComponent(Sprite).spriteFrame = LngRes["UI3_hint_turbo_off"];
+        }
+    }
+}
+
