@@ -61,10 +61,13 @@
       },
       {
         "__id__": 330
+      },
+      {
+        "__id__": 332
       }
     ],
     "_prefab": {
-      "__id__": 332
+      "__id__": 334
     },
     "_lpos": {
       "__type__": "cc.Vec3",
@@ -7450,6 +7453,23 @@
     "fileId": "c2UGRawpRHCYBOGlm7DD7X"
   },
   {
+    "__type__": "cc.BlockInputEvents",
+    "_name": "",
+    "_objFlags": 0,
+    "node": {
+      "__id__": 1
+    },
+    "_enabled": true,
+    "__prefab": {
+      "__id__": 333
+    },
+    "_id": ""
+  },
+  {
+    "__type__": "cc.CompPrefabInfo",
+    "fileId": "2dU+AgdSJFPYCzCqnYw5ND"
+  },
+  {
     "__type__": "cc.PrefabInfo",
     "root": {
       "__id__": 1
@@ -7458,6 +7478,7 @@
       "__id__": 0
     },
     "fileId": "2cpoqQSd5E37OlcCrdPFTi",
+    "instance": null,
     "targetOverrides": null
   }
 ]

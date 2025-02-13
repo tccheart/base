@@ -107,9 +107,8 @@ export class BaseDataManager {
     /**是否有loading畫面 */
     public hasLoading: boolean = false;
 
-
-    //TODO:後續瓦解
-    public winTotalCredit: number = 0;
+    /**遊戲總贏分(BS表示一轉總得分, FS表示N轉總得分) */
+    public winTotal: number = 0;
 
     //遊戲資料 (如果沒有呼叫setData就用預設)
     private data: BaseData = new BaseData();
@@ -529,10 +528,10 @@ export class BaseDataManager {
                 maximumFractionDigits: 2  // 最大小數位數
             });
         }
-        return this.fmtCent.format(this.numberToCent(value));
+        return this.fmtCent.format(this.numberToFloor(value));
     }
 
-    public numberToCent(value: number): number {
+    public numberToFloor(value: number): number {
         return Math.floor(value * 100) / 10000;
     }
 
@@ -547,6 +546,9 @@ export class BaseDataManager {
         }
     }
 
+    public isBS(): boolean {
+        return this.curModuleID === SceneID.BS;
+    }
     //MathConsole===========================================================================
     //MathConsole===========================================================================
     //MathConsole===========================================================================
