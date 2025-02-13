@@ -42,14 +42,14 @@
     "_active": true,
     "_components": [
       {
-        "__id__": 113
+        "__id__": 112
       },
       {
-        "__id__": 115
+        "__id__": 114
       }
     ],
     "_prefab": {
-      "__id__": 117
+      "__id__": 116
     },
     "_lpos": {
       "__type__": "cc.Vec3",
@@ -1864,17 +1864,17 @@
         "__id__": 95
       },
       {
-        "__id__": 104
+        "__id__": 103
       }
     ],
     "_active": false,
     "_components": [
       {
-        "__id__": 110
+        "__id__": 109
       }
     ],
     "_prefab": {
-      "__id__": 112
+      "__id__": 111
     },
     "_lpos": {
       "__type__": "cc.Vec3",
@@ -2253,7 +2253,7 @@
       }
     ],
     "_prefab": {
-      "__id__": 103
+      "__id__": 102
     },
     "_lpos": {
       "__type__": "cc.Vec3",
@@ -2366,11 +2366,7 @@
     "__prefab": {
       "__id__": 101
     },
-    "clickEvents": [
-      {
-        "__id__": 102
-      }
-    ],
+    "clickEvents": [],
     "_interactable": true,
     "_transition": 2,
     "_normalColor": {
@@ -2427,16 +2423,6 @@
     "fileId": "b7d3lg/B9MDLQ7y6tX4GAZ"
   },
   {
-    "__type__": "cc.ClickEvent",
-    "target": {
-      "__id__": 80
-    },
-    "component": "",
-    "_componentId": "b8c5fez2K5D56hQs2gkL1DK",
-    "handler": "setTargetDisable",
-    "customEventData": ""
-  },
-  {
     "__type__": "cc.PrefabInfo",
     "root": {
       "__id__": 1
@@ -2460,14 +2446,14 @@
     "_active": true,
     "_components": [
       {
-        "__id__": 105
+        "__id__": 104
       },
       {
-        "__id__": 107
+        "__id__": 106
       }
     ],
     "_prefab": {
-      "__id__": 109
+      "__id__": 108
     },
     "_lpos": {
       "__type__": "cc.Vec3",
@@ -2503,11 +2489,11 @@
     "_name": "",
     "_objFlags": 0,
     "node": {
-      "__id__": 104
+      "__id__": 103
     },
     "_enabled": true,
     "__prefab": {
-      "__id__": 106
+      "__id__": 105
     },
     "_contentSize": {
       "__type__": "cc.Size",
@@ -2530,11 +2516,11 @@
     "_name": "",
     "_objFlags": 0,
     "node": {
-      "__id__": 104
+      "__id__": 103
     },
     "_enabled": true,
     "__prefab": {
-      "__id__": 108
+      "__id__": 107
     },
     "_customMaterial": null,
     "_srcBlendFactor": 2,
@@ -2591,7 +2577,7 @@
     },
     "_enabled": true,
     "__prefab": {
-      "__id__": 111
+      "__id__": 110
     },
     "_contentSize": {
       "__type__": "cc.Size",
@@ -2631,7 +2617,7 @@
     },
     "_enabled": true,
     "__prefab": {
-      "__id__": 114
+      "__id__": 113
     },
     "_contentSize": {
       "__type__": "cc.Size",
@@ -2658,7 +2644,7 @@
     },
     "_enabled": true,
     "__prefab": {
-      "__id__": 116
+      "__id__": 115
     },
     "_id": ""
   },
