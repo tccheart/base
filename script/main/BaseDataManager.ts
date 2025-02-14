@@ -1,7 +1,7 @@
 import { assetManager } from "cc";
 import { BaseConst } from "../constant/BaseConst";
 import { SocketManager } from "../socket/SocketManager";
-import { BigWinType, CreditMode, DigitMode, FeatureBuyType, FSInfo, LoadingLogoEnableEnum, LogoEnum, PAYTYPE, playAction, SCENE_ID, SceneID, StripTable, TurboMode } from "../types/BaseType";
+import { BigWinType, CreditMode, DigitMode, FeatureBuyType, playAction, SCENE_ID, SceneID, StripTable, TurboMode } from "../types/BaseType";
 import { APIManager } from "../utils/APIManager";
 import { ErrorCode, ErrorManager } from "../utils/ErrorManager";
 import { Utils } from "../utils/Utils";
@@ -33,18 +33,11 @@ export class BaseDataManager {
     /**下注相關資料 */
     public bet: Bet = new Bet();
 
-    /**是否為低規手機 */
-    public lowMobile = false;
+    /**加速模式(幸運一擊會強制設為Normal) */
+    private turboMode: TurboMode = TurboMode.Normal;
 
-    /**
-     * 非Normal都是加速
-     * @returns 
-     */
-    public isTurboOn(): boolean {
-        return this.turboMode !== TurboMode.Normal;
-    }
-    /**加速是否可用 */
-    public isTurboEnable = false;
+    /**轉動過程設定的新模式,待機時帶入 */
+    public tempTurboMode: TurboMode = TurboMode.Normal;
 
     /**目前狀態 */
     public curState: s5g.game.proto.ESTATEID;
@@ -52,15 +45,8 @@ export class BaseDataManager {
     /**目前場景 */
     public curScene: SCENE_ID = SCENE_ID.BASE;
 
-    /**最低FPS */
-    //TODO:先寫死, 後續要再優化計算方式
-    public minFPS: number = 60;
-
-    /**結算單位 */
-    public accountingUnit: number = 0;
-
     /**玩家金額(真實數字要再除100) */
-    public PlayerCent: number = 0;
+    public playerCent: number = 0;
 
     /**剩餘額度顯示模式 */
     public creditMode: CreditMode = CreditMode.Cent;
@@ -77,17 +63,8 @@ export class BaseDataManager {
     /**預設socket網址(但API優先) */
     public defaultSocketUrl: string;
 
-    /**FS資訊 */
-    public FSInfo: FSInfo = {
-        play_times: 0,
-        total_times: 0,
-    };
-
     /**購買功能限制倍率(超過倍率不允許使用) */
     public luckyStrikeBlockRate: number = 0;
-
-    /**支援語系 */
-    private LanguageArray = ["eng", "esp", "ind", "jp", "kor", "mys", "por", "ru", "sch", "tai", "tch", "vie", "in", "bd", "tur"];
 
     /**語系資源 */
     private langRes = [];
@@ -125,9 +102,6 @@ export class BaseDataManager {
     /**盤面圖示賠率 */
     public payOfPos = [];
 
-    /**幸運一擊最小倍率 */
-    public minLuckyStrikeNum: number = 0;
-
     /**幸運一擊購買倍率清單(幸運一擊允許N個Bet) */
     public featureBuyMultipleList: number[] = [];
 
@@ -140,81 +114,16 @@ export class BaseDataManager {
     /**數字格式化物件 */
     private fmtCent: Intl.NumberFormat;
 
-    //TODO:待整理----------------------------------------------------------
-    //TODO:不明
-    public LastStripIndex = 0;
-    //TODO:不明
-    public LastRng = [20, 20, 20, 20, 20, 20];
-    //TODO:不明
-    public LastSymMap = [13, 13, 13, 0, 10, 0, 9, 3, 4, 5, 0, 10, 5, 10, 0, 6, 7, 8, 9, 10, 0, 5, 10, 0, 10, 15, 15, 15, 15, 15];
-    //TODO:不明
-    public isFreeGame = false;
     //TODO:不明
     public isMenuOn = false;
     //TODO:不明
     public isPayTable = false;
-
-    //TODO:不明
-    public isAutoPlay = false;
-    //TODO:不明
-    public AutoMode = 0;
-    //TODO:不明
-    public AutoModeNum = 0;
-    //TODO:不明
-    public ScatterMap = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-
-    //TODO:不明
-    public FeatureTotalWin = 0;
-
-    //TODO:不明
-    public FeatureMaxTimes = 200;
-    //TODO:不明
-    public FeatureTriggerTimes = 0;
-    //TODO:不明
-    public FeatureGameCurSpins = 0;
-    //TODO:不明
-    public FeatureGameCurTotalspins = 0;
 
     /**幸運一擊購買類型(一般狀況為0) */
     public featureBuyType = 0;
 
     /**是否收到結果才轉動 */
     public SPIN_LATE: boolean = false;
-
-    /**軸參數 */
-    public REEL_CONFIG = {
-        /**欄數 */
-        REEL_COL: 7,
-        /**列數 */
-        REEL_ROW: 7,
-        /**保留列數 */
-        KEEP_ROW: 0,
-        /**實際物件列數 */
-        REAL_REEL_ROW: 7 + 0,
-        /**圖示寬度 */
-        REEL_SYMBOL_W: 102,
-        /**圖示高度 */
-        REEL_SYMBOL_H: 120,
-        /**回彈高度 */
-        SWINGHEIGHT: 0,
-        /**軸X中心 */
-        REEL_CENTER_X: 360,
-        /**軸Y中心 */
-        REEL_CENTER_Y: 816,
-        /**軸寬 */
-        REEL_WIDTH: 714,
-        /**軸高 */
-        REEL_HEIGHT: 700,
-        /**軸X間隔 */
-        REEL_GAP_X: 0,
-        /**軸Y間隔 */
-        REEL_GAP_Y: -20,
-
-        REEL_COL_FAKE: 6,
-        REEL_ROW_FAKE: 6,
-
-        REEL_ROW_LENGTH: 7,
-    };
 
     /** TODO:不明 */
     public yieldLoad = false;
@@ -444,11 +353,11 @@ export class BaseDataManager {
             actionIndex = playAction.LuckyStrick80;
         } else if (this.featureBuyType === FeatureBuyType.LuckyStrick60) {
             actionIndex = playAction.LuckyStrick60;
-        } else if (this.isAutoPlay && this.isTurboOn() === true) {
+        } else if (this.auto.isAutoPlay() && this.isTurboOn() === true) {
             actionIndex = playAction.NormalAutoSpeed;
-        } else if (this.isAutoPlay && this.isTurboOn() === false) {
+        } else if (this.auto.isAutoPlay() && this.isTurboOn() === false) {
             actionIndex = playAction.NormalAutoNSpeed;
-        } else if (this.isAutoPlay === false && this.isTurboOn() === true) {
+        } else if (this.auto.isAutoPlay() === false && this.isTurboOn() === true) {
             actionIndex = playAction.NormalNAutoSpeed;
         } else {
             actionIndex = playAction.NormalNAutoNSpeed;
@@ -465,7 +374,7 @@ export class BaseDataManager {
     }
 
     public getMapIndex(idx: number): number {
-        return Utils.getMapIndex(idx, BaseDataManager.getInstance().REEL_CONFIG.REEL_ROW);
+        return Utils.getMapIndex(idx, BaseDataManager.getInstance().getData().REEL_ROW);
     }
 
     /**
@@ -549,213 +458,19 @@ export class BaseDataManager {
     public isBS(): boolean {
         return this.curModuleID === SceneID.BS;
     }
-    //MathConsole===========================================================================
-    //MathConsole===========================================================================
-    //MathConsole===========================================================================
 
-    public isBonusTrigger(): boolean {
-        let cur_windata = BaseDataManager.getInstance().getWinData();
-        if (cur_windata._wintype == PAYTYPE.K_xTOTALBET_BONUSTIMES) {
-            /*
-            邏輯不要放查詢內
-            if (this.isAutoPlay == true && this.AutoMode == AUTOPLAYMODE.AUTOPLAY_TILLBONUS) {
-                UIController.instance.AutoStop();
-            }
-            */
-            return true;
-        }
-        return false;
-    }
-
-    public swapWinData() {
-        this.WinData_Bonus1._wintotalcredit = this.WinData1._wintotalcredit;
-    }
-
-    public getWinData() {
-        if (BaseDataManager.getInstance().curScene == SCENE_ID.BASE) {
-            return this.WinData1;
-        } else {
-            return this.WinData_Bonus1;
-        }
-    }
-
-    public ResetWinData() {
-        this.WinData1._wintype = -1;
-        this.WinData1._triggerTimes = 0;
-        this.WinData_Bonus1._wintype = -1;
-        this.WinData_Bonus1._triggerTimes = 0;
-    }
-
-    public checkBonusData() {
-        let WinData = this.getWinData();
-        this.nextModuleID = WinData._nextmodule as SceneID;
-        let triggerrounds = WinData._triggerTimes;
-        if (triggerrounds && triggerrounds > 0) {
-            WinData._wintype = PAYTYPE.K_xTOTALBET_BONUSTIMES;
-            if (BaseDataManager.getInstance().FeatureGameCurTotalspins == BaseDataManager.getInstance().FeatureMaxTimes) {
-                BaseDataManager.getInstance().FeatureTriggerTimes = 0;
-                return;
-            }
-            if ((BaseDataManager.getInstance().FeatureGameCurTotalspins + triggerrounds) > BaseDataManager.getInstance().FeatureMaxTimes) {
-                triggerrounds = BaseDataManager.getInstance().FeatureMaxTimes - BaseDataManager.getInstance().FeatureGameCurTotalspins;
-            }
-            BaseDataManager.getInstance().FeatureGameCurTotalspins += triggerrounds;
-            BaseDataManager.getInstance().FeatureTriggerTimes = triggerrounds;
-        }
-    }
-
-    public WinData1 = new WinData();
-    public WinData_Bonus1 = new WinData();
-    public LastBsResult = {
-        Reel: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-        Type: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-        TotalWin: 0
-    }
-
-    /**
-     * 贏分倍數
-     * @returns 
-     */
-    public getWinMultiple(): number {
-        return this.getWinData()._wintotalcredit / this.bet.getCurLineXCurBet();
-    }
-
-
-
-    //GameVariable===========================================================================
-    //GameVariable===========================================================================
-    //GameVariable===========================================================================
-
-    public DropSymbolMap = {
-        WinPos: [[3, 4, 5, 12, 13, 14, 15], [2, 3, 11, 12, 13, 14, 23, 24, 25, 32]],
-        SymMap: [[2, 2, 2, 0, 0, 3, 4, 5, 6, 0, 0, 0, 7, 8, 9, 0, 5, 0, 0, 1, 0, 2, 0, 0, 0, 0, 3, 0, 0, 0], [0, 0, 0, 0, 0, 2, 2, 4, 5, 6, 0, 8, 0, 0, 9, 0, 2, 0, 2, 0, 3, 0, 0, 0, 5, 2, 0, 8, 0, 4]],
-        WinCredit: [0, 375, 900],
-        DragonTrigger: [-1, -1],
-        DropSlmotion: [],
-        Multiplier: [],
-        CurrIndex: 0,
-        isDrop: function () {
-            if (this.SymMap.length > this.CurrIndex) {
-                return true;
-            }
-            else {
-                return false;
-            }
-        },
-        setWinTotal: function () {
-            if (this.SymMap.length > this.CurrIndex) {
-                if (this.CurrIndex == 0) {
-                    let WinMap = this.WinPos[0];
-                    this.WinCredit[0] = BaseDataManager.getInstance().getWinData()._wintotalcredit;
-                    for (let i = 0; i < BaseDataManager.getInstance().getWinData()._winpos.length; i++) {
-                        BaseDataManager.getInstance().getWinData()._winpos[i].forEach(function (e) {
-                            if (WinMap.includes(e) == false) {
-                                WinMap.push(e);
-                            }
-                        });
-                    }
-                }
-                else {
-                    let totalCredit = 0;
-                    for (let i = 0; i <= this.CurrIndex; i++) {
-                        totalCredit = totalCredit + this.WinCredit[i];
-                    }
-                    BaseDataManager.getInstance().getWinData()._wintotalcredit = totalCredit;
-                }
-
-                if (BaseDataManager.getInstance().curScene == SCENE_ID.FEATURE0) {
-                    BaseDataManager.getInstance().FeatureTotalWin += this.WinCredit[this.CurrIndex];
-                }
-            }
-        }
-    };
-
-    //StateConsole===========================================================================
-    //StateConsole===========================================================================
-    //StateConsole===========================================================================
-    public ServerRecoverData = null;
-
-    /**加速模式(幸運一擊會強制設為Normal) */
-    private turboMode: TurboMode = TurboMode.Normal;
     public setTurboMode(mode: TurboMode) {
         this.turboMode = mode;
     }
     public getTurboMode(): TurboMode {
         return this.turboMode;
     }
-    /**轉動過程設定的新模式,待機時帶入 */
-    public tempTurboMode: TurboMode = TurboMode.Normal;
 
-    /**免費遊戲 */
-    public FreeGameInfo = {
-        played_times: 0,
-        total_times: 0,
-        total_win: 0,
-        ini_cent: 0
-    };
-
-
-    //Library===========================================================================
-    //Library===========================================================================
-    //Library===========================================================================
-
-    public static SPIN_PASS_CHECK: boolean = false;
-    public static CREDITMODE: CreditMode = CreditMode.Cent;
-    public static DIGIMODE: DigitMode = DigitMode.DOT;
-    public static FIVE_LEVEL_WIN_MULTIPLE = [15, 30, 50, 100, 200];
-    public static LuckyStrikeMaxBetting: number = 5;
-    public static loading_logo_enable: LoadingLogoEnableEnum = LoadingLogoEnableEnum.loading_bg_5g;
-    public static logo: LogoEnum = LogoEnum._5gLabel;
-
-    public static NEW_SCORING_WIN = {
-        FPS: 50,
-        DelaTime: 0.025,
-        Range: [0, 15, 30, 50, 100, 200],
-        Time: [0, 4, 4, 7, 4, 4, 3]
-    };
-    public static yieldLoad = false;
-    public static yieldCount: number = 0;
-    public static yieldAdd = function (num: number) {
-        this.yieldCount += num ? num : 1;
+    /**
+     * 非Normal都是加速
+     * @returns 
+     */
+    public isTurboOn(): boolean {
+        return this.getTurboMode() !== TurboMode.Normal;
     }
-    public static yieldLess = function (num: number) {
-        this.yieldCount -= num ? num : 1;
-    }
-    public static MultTrigger = {
-        StartMult: 1,
-        EveryMult: [],
-    }
-
-
-    //AnimationController===========================================================================
-    //AnimationController===========================================================================
-    //AnimationController===========================================================================
-
-    public LocalCent = 0;
-    public _fsBack = false;
-    public _preTrigger = false;
-}
-
-export class WinData {
-    _rng = [];
-    _winpos = [];
-    _winlinenolist = [];
-    _winlinesyblist = []
-    _winlinecreditlist = []
-    _winlinetypelist = []
-    _winlinemulitplierlist = []
-    _winTriggerRounds = []
-    _symbolmap = []
-    _wintype = 0
-    _nextmodule = "non"
-    _scatterWin = 0
-    _wintotalcredit = 0
-    _mulitplier = 1
-    _scatter_sound = [-1, -1, -1, -1, -1, -1]
-    _slowmotion_flag = [0, 0, 0, 0, 0, 0, 0]
-    _dropslowmotionflag = false
-    _reSpinTimes = []
-    _symbolmapPattern = []
-    _triggerTimes = 0
-    strip_index = 0;
 }

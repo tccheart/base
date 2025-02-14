@@ -4,7 +4,37 @@ import { AUTOPLAYMODE, CreditMode } from "../types/BaseType";
  * 預設遊戲基本資料(遊戲需要擴充再繼承)
  */
 export class BaseData {
+    /**欄數 */
+    REEL_COL = 7;
+    /**列數 */
+    REEL_ROW = 7;
+    /**保留列數 */
+    KEEP_ROW = 0;
+    /**實際物件列數 */
+    REAL_REEL_ROW = 7 + 0;
+    /**圖示寬度 */
+    REEL_SYMBOL_W = 102;
+    /**圖示高度 */
+    REEL_SYMBOL_H = 120;
+    /**回彈高度 */
+    SWINGHEIGHT = 0;
+    /**軸X中心 */
+    REEL_CENTER_X = 360;
+    /**軸Y中心 */
+    REEL_CENTER_Y = 816;
+    /**軸寬 */
+    REEL_WIDTH = 714;
+    /**軸高 */
+    REEL_HEIGHT = 700;
+    /**軸X間隔 */
+    REEL_GAP_X = 0;
+    /**軸Y間隔 */
+    REEL_GAP_Y = -20;
 
+    REEL_COL_FAKE = 6;
+    REEL_ROW_FAKE = 6;
+
+    REEL_ROW_LENGTH = 7;
 }
 
 
