@@ -146,7 +146,6 @@ export class BaseDataManager {
      */
     public init(config: any): void {
 
-        //因為有可能是loadingScene或mainScene呼叫,所以只做一次
         if (this.initialize) {
             return;
         }
@@ -316,7 +315,7 @@ export class BaseDataManager {
     }
 
     /**
-     * 讀取語系資源
+     * 遊戲指定讀取語系資源
      * @param dir 語系以下路徑 ex:assets/eng/a/b, 填a/b
      * @param prefix 資源下載完成前綴
      * @param type 資源class

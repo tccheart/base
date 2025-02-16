@@ -5,7 +5,6 @@ import { SocketEvent } from "../socket/SocketEvent";
 import { SocketManager } from "../socket/SocketManager";
 import { TaskManager } from "../tasks/TaskManager";
 import { ErrorCode, ErrorManager } from '../utils/ErrorManager';
-import { logger } from "../utils/Utils";
 import { BaseDataManager } from "./BaseDataManager";
 const { ccclass, property } = _decorator;
 /**

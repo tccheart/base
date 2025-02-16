@@ -32,11 +32,9 @@ export class ErrorManager {
         }
         this.dead = true;
 
-        //有loading版本要掛到loading層
+        //錯誤提示開啟底圖
         if (BaseDataManager.getInstance().hasLoading) {
-            let apiCanvas = find("APIConsole/ApiCanvas");
-            apiCanvas.addChild(find("Canvas/Notice"));
-            apiCanvas.active = true;
+            find("LoadingCanvas/WidthBg").active = true;
         }
 
         Notice.showError.emit(code.toString());
