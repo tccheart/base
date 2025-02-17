@@ -157,6 +157,17 @@ export class BaseDataManager {
         this.SPIN_LATE = APIManager.getInstance().getSpinLate();
 
         this.parseUrlParams();
+
+        if (!this.fmtCent) {
+            let currency = this.creditMode == CreditMode.Dollar ? "USD" : "EUR";
+            let locale = this.digitMode == DigitMode.COMMA ? "vi-VN" : "en-US";
+            this.fmtCent = new Intl.NumberFormat(locale, {
+                style: "decimal", // 可選：currency（貨幣）、percent（百分比）或單純數字
+                currency: currency,   // 貨幣類型，如 "USD", "EUR"
+                minimumFractionDigits: 2, // 最小小數位數
+                maximumFractionDigits: 2  // 最大小數位數
+            });
+        }
     }
 
     /**
@@ -225,18 +236,26 @@ export class BaseDataManager {
     }
 
     /**
+     * 取得贏錢倍數
+     * @param value 
+     * @returns 
+     */
+    public getWinMultipleByValue(value: number): number {
+        return value / this.bet.getCurBetXCurLine();
+    }
+    /**
      * 取得value對應BigWin類型
      * @param value 
      */
     public getBigWinTypeByValue(value: number): BigWinType {
         let bigWinLevel: BigWinType = BigWinType.non;
-        let multiple: number = value / this.bet.getCurLineXCurBet();
+        let multiple: number = this.getWinMultipleByValue(value);
         for (let i = 0; i < BaseConst.FIVE_LEVEL_WIN_MULTIPLE.length; i++) {
             if (multiple > BaseConst.FIVE_LEVEL_WIN_MULTIPLE[i]) {
                 bigWinLevel = i;
             }
         }
-        return BigWinType.non;
+        return bigWinLevel;
     }
 
     /**
@@ -247,7 +266,8 @@ export class BaseDataManager {
     public getBigWinTypeRollingSpeed(type: BigWinType): number {
         let end = BaseConst.NEW_SCORING_WIN.Range[type];
         let begin = BaseConst.NEW_SCORING_WIN.Range[type - 1] ?? 0;
-        let result = ((end - begin) * this.bet.getCurLineXCurBet()) / BaseConst.NEW_SCORING_WIN.Time[type];
+        //X倍分數在Y秒內平均跑完
+        let result = ((end - begin) * this.bet.getCurBetXCurLine()) / BaseConst.NEW_SCORING_WIN.Time[type];
         return result;
     }
 
@@ -426,16 +446,6 @@ export class BaseDataManager {
      * @returns 帶入資料會以除100後格式化顯示 ex:123456 = 1,234.56
      */
     public NumberToCentString(value: number): string {
-        if (!this.fmtCent) {
-            let currency = this.creditMode == CreditMode.Dollar ? "USD" : "EUR";
-            let locale = this.digitMode == DigitMode.COMMA ? "vi-VN" : "en-US";
-            this.fmtCent = new Intl.NumberFormat(locale, {
-                style: "decimal", // 可選：currency（貨幣）、percent（百分比）或單純數字
-                currency: currency,   // 貨幣類型，如 "USD", "EUR"
-                minimumFractionDigits: 2, // 最小小數位數
-                maximumFractionDigits: 2  // 最大小數位數
-            });
-        }
         return this.fmtCent.format(this.numberToFloor(value));
     }
 

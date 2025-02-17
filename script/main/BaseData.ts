@@ -205,7 +205,7 @@ export class Bet {
      * SR回傳贏分不包含Rate, 所以計算倍數要以Bet x Line為基準, 最後顯示再乘上Rate
      * @returns 
      */
-    public getCurLineXCurBet(): number {
+    public getCurBetXCurLine(): number {
         return this.getCurLine() * this.getCurBet();
     }
 
