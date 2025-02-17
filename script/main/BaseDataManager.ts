@@ -156,6 +156,11 @@ export class BaseDataManager {
 
         this.parseUrlParams();
 
+        //測試用token
+        if (this.useAPI === false && config.token) {
+            this.urlParam.accessToken = config.token;
+        }
+
         if (!this.fmtCent) {
             let currency = this.creditMode == CreditMode.Dollar ? "USD" : "EUR";
             let locale = this.digitMode == DigitMode.COMMA ? "vi-VN" : "en-US";
