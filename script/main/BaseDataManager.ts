@@ -1,12 +1,13 @@
 import { assetManager } from "cc";
 import { BaseConst } from "../constant/BaseConst";
 import { SocketManager } from "../socket/SocketManager";
-import { BigWinType, CreditMode, DigitMode, FeatureBuyType, playAction, ModuleID, StripTable, TurboMode } from "../types/BaseType";
+import { Auto, BigWinType, CreditMode, DigitMode, FeatureBuyType, ModuleID, playAction, StripTable, TurboMode, UrlParam } from "../types/BaseType";
 import { APIManager } from "../utils/APIManager";
 import { ErrorCode, ErrorManager } from "../utils/ErrorManager";
 import { Utils } from "../utils/Utils";
-import { Auto, BaseData, Bet, UrlParam } from "./BaseData";
+import { BaseData } from "./BaseData";
 import { BaseEvent } from "./BaseEvent";
+import { BetData } from "./BetData";
 
 /**
  * 遊戲資料控制器
@@ -31,7 +32,7 @@ export class BaseDataManager {
     public urlParam: UrlParam = new UrlParam();
 
     /**下注相關資料 */
-    public bet: Bet = new Bet();
+    public bet: BetData = new BetData();
 
     /**加速模式(幸運一擊會強制設為Normal) */
     private turboMode: TurboMode = TurboMode.Normal;

@@ -1,6 +1,6 @@
 import { _decorator, Button, Color, instantiate, Label, Node, Prefab, sp, Sprite, SpriteFrame } from 'cc';
 import { BaseDataManager } from 'db://assets/base/script/main/BaseDataManager';
-import { AUTOPLAYMODE, SpinButtonState, TurboMode } from 'db://assets/base/script/types/BaseType';
+import { AutoPlayMode, SpinButtonState, TurboMode } from 'db://assets/base/script/types/BaseType';
 import { Utils } from 'db://assets/base/script/utils/Utils';
 import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
 import { BaseSettingsPage } from './BaseSettingsPage';
@@ -262,10 +262,10 @@ export class SettingsPage1 extends BaseSettingsPage {
                 this.node.getChildByPath("SpinBtn/SpinAnmAuto").active = true;
                 this.node.getChildByPath("SpinBtn/SpinAnmAuto").getComponent(sp.Skeleton).clearTracks();
                 this.node.getChildByPath("SpinBtn/SpinAnmAuto").getComponent(sp.Skeleton).setToSetupPose();
-                if (BaseDataManager.getInstance().auto.mode == AUTOPLAYMODE.AUTOPLAY_ALWAYS || BaseDataManager.getInstance().auto.mode == AUTOPLAYMODE.AUTOPLAY_TILLBONUS) {
+                if (BaseDataManager.getInstance().auto.mode == AutoPlayMode.always || BaseDataManager.getInstance().auto.mode == AutoPlayMode.tillBonus) {
                     this.node.getChildByPath("SpinBtn/SpinAnmAuto").getComponent(sp.Skeleton).addAnimation(0, 'always', true);
                 }
-                else if (BaseDataManager.getInstance().auto.mode == AUTOPLAYMODE.AUTOPLAY_Num) {
+                else if (BaseDataManager.getInstance().auto.mode == AutoPlayMode.num) {
                     this.node.getChildByPath("SpinBtn/SpinAnmAuto").getComponent(sp.Skeleton).addAnimation(0, 'auto', true);
                     this.node.getChildByPath("SpinBtn/SpinNum").getComponent(Label).string = Utils.SpriteNumberInNumber(BaseDataManager.getInstance().auto.num);
                     this.node.getChildByPath("SpinBtn/SpinNum").active = true;

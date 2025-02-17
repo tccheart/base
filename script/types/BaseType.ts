@@ -1,13 +1,5 @@
 import { Vec2 } from "cc";
 
-
-export type FSInfo = {
-    /**已玩次數 */
-    play_times: number,
-    /**總次數 */
-    total_times: number,
-}
-
 /**
  * 大獎類型
  */
@@ -167,40 +159,24 @@ export enum EVENTTYPE {
 /**
  * 自動轉狀態
  */
-export enum AUTOPLAYMODE {
+export enum AutoPlayMode {
     /**禁用 */
-    AUTOPLAY_DISABLE = 0,
+    disable = 0,
     /**連續轉 */
-    AUTOPLAY_ALWAYS = 1,
+    always = 1,
     /**直到免費轉 */
-    AUTOPLAY_TILLBONUS = 2,
+    tillBonus = 2,
     /**轉N次 */
-    AUTOPLAY_Num = 3,
+    num = 3,
 };
 
-export enum PAYTYPE {
-    K_xFORTEST = -1,
-    K_xBET_NORMAL = 0,
-    K_xTOTALBET = 1,
-    K_xTOTALBET_BONUSTIMES = 2,
-    K_xTOTALBETxRANDOM = 3
-};
-
+/**
+ * 快速模式
+ */
 export enum TurboMode {
     Normal = 0,
     Speed = 1,
     Turbo = 2
-};
-
-export enum LoadingLogoEnableEnum {
-    loading_bg_customer = 0,
-    loading_bg_5g = 1,
-    loading_bg_5g_tw = 2
-};
-
-export enum LogoEnum {
-    _5gLabel = 0,
-    _5G_Mark = 1
 };
 
 /**
@@ -221,4 +197,42 @@ export class SpreadObject {
 export type Grid = {
     col: number,
     row: number
+}
+
+
+/**
+ * URL參數
+ */
+export class UrlParam {
+    /** */
+    public accessToken: string;
+    /** */
+    public subID: number;
+    /**金額模式 */
+    public creditMode: CreditMode;
+    /**幣別 */
+    public currency: string;
+    /**語系 */
+    public lang: string;
+    /** */
+    public return_url: string;
+    /** */
+    public return_target: string;
+    /**遊戲模式 */
+    public playMode: string;
+}
+
+/**
+ * 自動轉資料
+ */
+export class Auto {
+    /**自動轉模式 */
+    public mode: AutoPlayMode = AutoPlayMode.disable;
+    /**自動轉次數 */
+    public num: number = -1;
+
+    /**是否正在自動轉 */
+    public isAutoPlay(): boolean {
+        return this.mode != AutoPlayMode.disable;
+    }
 }
