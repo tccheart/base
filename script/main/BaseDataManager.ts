@@ -1,7 +1,7 @@
 import { assetManager } from "cc";
 import { BaseConst } from "../constant/BaseConst";
 import { SocketManager } from "../socket/SocketManager";
-import { BigWinType, CreditMode, DigitMode, FeatureBuyType, playAction, SCENE_ID, SceneID, StripTable, TurboMode } from "../types/BaseType";
+import { BigWinType, CreditMode, DigitMode, FeatureBuyType, playAction, ModuleID, StripTable, TurboMode } from "../types/BaseType";
 import { APIManager } from "../utils/APIManager";
 import { ErrorCode, ErrorManager } from "../utils/ErrorManager";
 import { Utils } from "../utils/Utils";
@@ -41,9 +41,6 @@ export class BaseDataManager {
 
     /**目前狀態 */
     public curState: s5g.game.proto.ESTATEID;
-
-    /**目前場景 */
-    public curScene: SCENE_ID = SCENE_ID.BASE;
 
     /**玩家金額(真實數字要再除100) */
     public playerCent: number = 0;
@@ -91,10 +88,10 @@ export class BaseDataManager {
     private data: BaseData = new BaseData();
 
     /**當前模式 */
-    public curModuleID: SceneID = SceneID.BS;
+    public curModuleID: ModuleID = ModuleID.BS;
 
     /**下一模式 */
-    public nextModuleID: SceneID = SceneID.BS;
+    public nextModuleID: ModuleID = ModuleID.BS;
 
     /**輪帶資料 */
     public stripTables: StripTable[] = [];
@@ -250,8 +247,8 @@ export class BaseDataManager {
     public getBigWinTypeByValue(value: number): BigWinType {
         let bigWinLevel: BigWinType = BigWinType.non;
         let multiple: number = this.getWinMultipleByValue(value);
-        for (let i = 0; i < BaseConst.FIVE_LEVEL_WIN_MULTIPLE.length; i++) {
-            if (multiple > BaseConst.FIVE_LEVEL_WIN_MULTIPLE[i]) {
+        for (let i = 0; i < BaseConst.BIG_WIN_CONFIG.Range.length; i++) {
+            if (multiple > BaseConst.BIG_WIN_CONFIG.Range[i]) {
                 bigWinLevel = i;
             }
         }
@@ -264,10 +261,10 @@ export class BaseDataManager {
      * @returns 
      */
     public getBigWinTypeRollingSpeed(type: BigWinType): number {
-        let end = BaseConst.NEW_SCORING_WIN.Range[type];
-        let begin = BaseConst.NEW_SCORING_WIN.Range[type - 1] ?? 0;
+        let end = BaseConst.BIG_WIN_CONFIG.Range[type];
+        let begin = BaseConst.BIG_WIN_CONFIG.Range[type - 1] ?? 0;
         //X倍分數在Y秒內平均跑完
-        let result = ((end - begin) * this.bet.getCurBetXCurLine()) / BaseConst.NEW_SCORING_WIN.Time[type];
+        let result = ((end - begin) * this.bet.getCurBetXCurLine()) / BaseConst.BIG_WIN_CONFIG.Time[type];
         return result;
     }
 
@@ -280,13 +277,6 @@ export class BaseDataManager {
     public setState(state: s5g.game.proto.ESTATEID): void {
         this.curState = state;
         SocketManager.getInstance().sendMessage(s5g.game.proto.EMSGID.eStateCall);
-    }
-
-    public isBaseScene(): boolean {
-        return this.curScene === SCENE_ID.BASE;
-    }
-    public isFeatureScene(): boolean {
-        return this.curScene === SCENE_ID.FEATURE0;
     }
 
     /**
@@ -325,7 +315,7 @@ export class BaseDataManager {
      * @param id 
      * @returns 
      */
-    public getStripTable(id: SceneID) {
+    public getStripTable(id: ModuleID) {
         for (let i = 0; i < this.stripTables.length; i++) {
             if (this.stripTables[i]._id == id) {
                 return this.stripTables[i];
@@ -465,7 +455,7 @@ export class BaseDataManager {
     }
 
     public isBS(): boolean {
-        return this.curModuleID === SceneID.BS;
+        return this.curModuleID === ModuleID.BS;
     }
 
     public setTurboMode(mode: TurboMode) {

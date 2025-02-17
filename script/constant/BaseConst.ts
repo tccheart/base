@@ -2,11 +2,8 @@ export class BaseConst {
     /**後端最大盤面欄數 */
     public static MAP_MAX_COLUMN = 8;
 
-    /**五層大獎倍數 */
-    public static FIVE_LEVEL_WIN_MULTIPLE: number[] = [15, 30, 50, 100, 200];
-
     /**五層大獎表演定義 */
-    public static NEW_SCORING_WIN = {
+    public static BIG_WIN_CONFIG = {
         FPS: 50,
         DelaTime: 0.025,
         Range: [15, 30, 50, 100, 200],

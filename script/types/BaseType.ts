@@ -22,15 +22,13 @@ export enum BigWinType {
 
 
 /**場景類型 */
-export enum SceneID {
+export enum ModuleID {
     /**一般遊戲 */
     BS = 'BS',
     /**免費遊戲 */
     FS = 'FS',
     /**購買免費遊戲 */
     BFS = 'BFS',
-    /**全部 */
-    All = 'All'
 }
 
 /**
@@ -81,7 +79,7 @@ export enum ScrollEventType {
  */
 export class StripTable {
     /**場景ID */
-    _id: SceneID;
+    _id: ModuleID;
 
     /**各軸輪帶資料 */
     _strips: number[][] = [];
@@ -89,7 +87,7 @@ export class StripTable {
     /**各軸輪帶長度 */
     _strips_length: number[] = [];
 
-    constructor(id: SceneID) {
+    constructor(id: ModuleID) {
         this._id = id;
     }
     public setStrips(strips: number[][]) {
@@ -164,14 +162,6 @@ export enum EVENTTYPE {
     STATE = 3,
     ACTIONS = 4,
     OTHER = 5
-};
-
-/**
- * 場景
- */
-export enum SCENE_ID {
-    BASE = 0,
-    FEATURE0 = 1
 };
 
 /**

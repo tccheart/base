@@ -1,5 +1,5 @@
 import { KeyCode } from "cc";
-import { SceneID } from "../types/BaseType";
+import { ModuleID } from "../types/BaseType";
 import { XEvent, XEvent1 } from "../utils/XEvent";
 
 /**
@@ -25,7 +25,7 @@ export class BaseEvent {
     public static refreshBet: XEvent1<number> = new XEvent1<number>();
 
     /**切換場景 */
-    public static changeScene: XEvent1<SceneID> = new XEvent1();
+    public static changeScene: XEvent1<ModuleID> = new XEvent1();
 
     /**按下鍵盤 */
     public static keyDown: XEvent1<KeyCode> = new XEvent1<KeyCode>();
