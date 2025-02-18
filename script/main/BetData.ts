@@ -31,7 +31,7 @@ export class BetData {
 
     public setTotalIndexByRateAndBet(rateIdx: number, betIdx: number): void {
         let value = this.betList[betIdx] * this.rateList[rateIdx] * this.lineList[0];
-        this.TotalIndex = this.TotalArray.indexOf(value);
+        this.setTotalIndex(this.TotalArray.indexOf(value));
     }
 
     public getTotalIndex(): number {

@@ -15,15 +15,13 @@ export class InfoBar extends Component {
     public static moveToTop: XEvent = new XEvent();
     /**移到下方 */
     public static moveToDown: XEvent = new XEvent();
-    /**禁用 */
-    public static spin: XEvent = new XEvent();
-    /**啟用 */
-    public static wait: XEvent = new XEvent();
 
     public static clickBet: XEvent = new XEvent();
     public static clickWin: XEvent = new XEvent();
 
     public static updateCurrency: XEvent1<SpriteFrame[]> = new XEvent1();
+
+    public static setEnabled: XEvent1<boolean> = new XEvent1();
 
     /**餘額 */
     private Credit: Node = null;
@@ -99,26 +97,34 @@ export class InfoBar extends Component {
         this.Win.getComponent(Button).node.on("touch-end", this.onTouchWin, this);
         this.Win.getComponent(Button).node.on("touch-cancel", this.onTouchWin, this);
 
-        InfoBar.spin.on(() => {
-            this.Credit.getComponent(Label).color = Color.WHITE;
-            this.CreditCCy.getComponent(Sprite).color = Color.WHITE;
+        //設定是否可用
+        InfoBar.setEnabled.on((enabled) => {
+            if (enabled) {
 
-            this.Bet.getChildByName("Bet").getComponent(Label).color = Color.WHITE;
-            this.Win.getChildByName("Win").getComponent(Label).color = Color.WHITE;
+                this.Credit.getComponent(Label).color = this.enableColor;
+                this.CreditCCy.getComponent(Sprite).color = this.enableColor;
 
-            this.Bet.getChildByName("BetCurrency").getComponent(Sprite).color = Color.WHITE;
-            this.Win.getChildByName("WinCurrency").getComponent(Sprite).color = Color.WHITE;
-        }, this);
+                this.Bet.getChildByName("Bet").getComponent(Label).color = this.enableColor;
+                this.Win.getChildByName("Win").getComponent(Label).color = this.enableColor;
 
-        InfoBar.wait.on(() => {
-            this.Credit.getComponent(Label).color = this.enableColor;
-            this.CreditCCy.getComponent(Sprite).color = this.enableColor;
+                this.Bet.getChildByName("BetCurrency").getComponent(Sprite).color = this.enableColor;
+                this.Win.getChildByName("WinCurrency").getComponent(Sprite).color = this.enableColor;
 
-            this.Bet.getChildByName("Bet").getComponent(Label).color = this.enableColor;
-            this.Win.getChildByName("Win").getComponent(Label).color = this.enableColor;
+            }
+            else {
 
-            this.Bet.getChildByName("BetCurrency").getComponent(Sprite).color = this.enableColor;
-            this.Win.getChildByName("WinCurrency").getComponent(Sprite).color = this.enableColor;
+                this.Credit.getComponent(Label).color = Color.WHITE;
+                this.CreditCCy.getComponent(Sprite).color = Color.WHITE;
+
+                this.Bet.getChildByName("Bet").getComponent(Label).color = Color.WHITE;
+                this.Win.getChildByName("Win").getComponent(Label).color = Color.WHITE;
+
+                this.Bet.getChildByName("BetCurrency").getComponent(Sprite).color = Color.WHITE;
+                this.Win.getChildByName("WinCurrency").getComponent(Sprite).color = Color.WHITE;
+            }
+
+            this.Bet.getComponent(Button).interactable = enabled;
+            this.Win.getComponent(Button).interactable = enabled;
         }, this);
 
         this.Win.on(Button.EventType.CLICK, () => {

@@ -138,6 +138,9 @@ export class BaseDataManager {
         }
     }
 
+    /**狀態回復資料 */
+    public recoverData: s5g.game.proto.IRecoverData;
+
     /**
      * 
      * @param config 
