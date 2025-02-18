@@ -32,11 +32,6 @@ export class ErrorManager {
         }
         this.dead = true;
 
-        //錯誤提示開啟底圖
-        if (BaseDataManager.getInstance().hasLoading) {
-            find("LoadingCanvas/WidthBg").active = true;
-        }
-
         Notice.showError.emit(code.toString());
         SocketManager.getInstance().disconnect();
         AudioManager.getInstance().setMute(true);
