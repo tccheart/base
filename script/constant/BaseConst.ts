@@ -1,3 +1,8 @@
+import { Timeout } from "../types/BaseType";
+
+/**
+ * 全域常數(絕對不會改的資料放這, 若放BaseDataManager容易出現循環引用問題)
+ */
 export class BaseConst {
     /**後端最大盤面欄數 */
     public static MAP_MAX_COLUMN = 8;
@@ -18,4 +23,7 @@ export class BaseConst {
 
     /**自動轉間隔秒數(中獎) */
     public static DEF_AUTOPLAY_IDLE_TIME_WIN: number = 1;
+
+    /**讀取畫面逾時設定 */
+    public static LOADING_TIMEOUT: Timeout = { key: "Loading", seconds: 300 };
 }

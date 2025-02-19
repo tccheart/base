@@ -56,7 +56,8 @@ export enum ErrorCode {
     HostError = 14,
     GetMedalResultError = 15,
     OutOfDate = 16,
-    ErrorTime = 17
+    ErrorTime = 17,
+    Timeout = 18
 }
 
 export enum ErrorType {

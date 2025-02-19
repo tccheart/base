@@ -1,8 +1,11 @@
 import { _decorator, assetManager, AudioClip, AudioSource, Button, Component, director, EventKeyboard, find, game, input, Input, JavaScript, KeyCode, Label, log, macro, Mask, Node, screen, sp, Sprite, SpriteFrame, sys, UITransform, View } from 'cc';
+import { BaseConst } from '../../script/constant/BaseConst';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
-import { APIManager } from '../../script/utils/APIManager';
-import { Notice } from '../notice/Notice';
 import { BaseEvent } from '../../script/main/BaseEvent';
+import { APIManager } from '../../script/utils/APIManager';
+import { ErrorCode, ErrorManager } from '../../script/utils/ErrorManager';
+import { TimeoutManager } from '../../script/utils/TimeoutManager';
+import { Notice } from '../notice/Notice';
 
 const { ccclass, property } = _decorator;
 @ccclass('LoadingScene')
@@ -159,6 +162,11 @@ export class LoadingScene extends Component {
         director.addPersistRootNode(this.node);
 
         assetManager.loadBundle('load', this.onLoadBundle.bind(this));
+
+        //逾時跳錯
+        TimeoutManager.getInstance().register(BaseConst.LOADING_TIMEOUT.key, BaseConst.LOADING_TIMEOUT.seconds, () => {
+            ErrorManager.getInstance().showError(ErrorCode.Timeout);
+        });
     }
 
 
@@ -377,6 +385,8 @@ export class LoadingScene extends Component {
         if (this.isInitMessageComplete === false) {
             return;
         }
+
+        TimeoutManager.getInstance().remove(BaseConst.LOADING_TIMEOUT.key);
 
         this.widthBg.active = false;
 

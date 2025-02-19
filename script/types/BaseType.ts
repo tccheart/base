@@ -236,3 +236,13 @@ export class Auto {
         return this.mode != AutoPlayMode.disable;
     }
 }
+
+/**
+ * 逾時定義
+ */
+export type Timeout = {
+    /**逾時key */
+    key: string;
+    /**逾時秒數 */
+    seconds: number;
+}
