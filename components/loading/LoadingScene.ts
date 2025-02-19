@@ -164,7 +164,7 @@ export class LoadingScene extends Component {
         assetManager.loadBundle('load', this.onLoadBundle.bind(this));
 
         //逾時跳錯
-        TimeoutManager.getInstance().register(BaseConst.LOADING_TIMEOUT.key, BaseConst.LOADING_TIMEOUT.seconds, () => {
+        TimeoutManager.getInstance().register(BaseConst.TIMEOUT_LOADING.key, BaseConst.TIMEOUT_LOADING.seconds, () => {
             ErrorManager.getInstance().showError(ErrorCode.Timeout);
         });
     }
@@ -386,7 +386,7 @@ export class LoadingScene extends Component {
             return;
         }
 
-        TimeoutManager.getInstance().remove(BaseConst.LOADING_TIMEOUT.key);
+        TimeoutManager.getInstance().remove(BaseConst.TIMEOUT_LOADING.key);
 
         this.widthBg.active = false;
 
