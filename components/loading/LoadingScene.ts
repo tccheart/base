@@ -61,7 +61,6 @@ export class LoadingScene extends Component {
             View.instance.setOrientation(macro.ORIENTATION_PORTRAIT);
         }
         this.GameVersion = this.node.getChildByPath("Version");
-        this.GameVersion.getComponent(Label).string = "AAAA";
         
         this.Loader = this.node.getChildByPath("Loader");
         this.loadMaskDown = this.node.getChildByPath("Loader/StartBefore/LoadingBar/MaskDown");
