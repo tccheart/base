@@ -26,7 +26,13 @@ export class Notice extends Component {
     private spinMinText: string = "ANDA BISA BELI SPIN GRATIS MULAI DARI RP #1 DAN LEBIH ATAU NAIKKAN TARUHAN ANDA KE RP #2 UNTUK SPIN";
     public static showSpinMin: XEvent2<number, number> = new XEvent2();
 
+    /**錯誤提示系統字(多語系資源讀取完成前使用) */
+    private label: Label;
+
     onLoad() {
+        this.label = this.node.getChildByPath("InfoBg/Label").getComponent(Label);
+        this.label.string = "PLEASE RECONNECT OR\nTRY AGAIN LATER.";
+
         Notice.showNoBalance.on(() => {
             this.node.getChildByPath("BlackBg").active = true;
             this.node.getChildByPath("InfoNoBalance").active = true;
@@ -108,6 +114,10 @@ export class Notice extends Component {
      * @param LngRes 
      */
     private refreshRes(LngRes: any): void {
+
+        //多語系資源讀取完成後, 就不再使用系統字
+        this.label.node.active = false;
+
         //ui3.0/common
         {
             this.node.getChildByPath("InfoBg/text").getComponent(Sprite).spriteFrame = LngRes["Msg_popui_txt_01"];
