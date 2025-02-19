@@ -24,8 +24,8 @@ export class BaseConst {
     /**自動轉間隔秒數(中獎) */
     public static DEF_AUTOPLAY_IDLE_TIME_WIN: number = 1;
 
-    /**讀取畫面逾時設定 */
-    public static TIMEOUT_LOADING: Timeout = { key: "Loading", seconds: 300 };
+    /**讀取畫面逾時設定(2分鐘) */
+    public static TIMEOUT_LOADING: Timeout = { key: "Loading", seconds: 120 };
     /**待機5秒後靜音 */
     public static TIMEOUT_IDLE_MUTE: Timeout = { key: "IdleMute", seconds: 5 };
     /**FS10秒自動進入 */
