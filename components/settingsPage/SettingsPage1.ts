@@ -1,4 +1,4 @@
-import { _decorator, Button, Color, instantiate, Label, Node, Prefab, sp, Sprite, SpriteFrame } from 'cc';
+import { _decorator, Button, Color, Input, instantiate, Label, Node, Prefab, sp, Sprite, SpriteFrame } from 'cc';
 import { BaseDataManager } from 'db://assets/base/script/main/BaseDataManager';
 import { AutoPlayMode, SpinButtonState, TurboMode } from 'db://assets/base/script/types/BaseType';
 import { Utils } from 'db://assets/base/script/utils/Utils';
@@ -64,6 +64,60 @@ export class SettingsPage1 extends BaseSettingsPage {
     public spinBtnPrefab = null;
     private spinBtn: Node;
 
+    //長壓參數
+    private betDelay: number = 0.3;
+    private isButtonPressed: boolean = false;
+    private buttonDirection: number = 0;
+    private pressTimer: number = 0;
+    private pressThreshold: number = 0.2;
+    private minPressThreshold: number = 0.1;
+
+    private onTouchPlus(): void {
+        this.buttonDirection = 1;
+        SettingsPage1.clickPlus.emit();
+        this.scheduleOnce(this.startPress, this.betDelay);
+    }
+    private onTouchLess(): void {
+        this.buttonDirection = -1;
+        SettingsPage1.clickLess.emit();
+        this.scheduleOnce(this.startPress, this.betDelay);
+    }
+
+    private startPress(): void {
+        this.isButtonPressed = true;
+        this.pressTimer = 0;
+        this.pressThreshold = 0.2;
+        document.addEventListener('mouseup', this.stopPress.bind(this), false);
+    }
+
+    private stopPress(): void {
+        this.isButtonPressed = false;
+        document.removeEventListener('mouseup', this.stopPress, false);
+        this.unschedule(this.startPress);
+
+    }
+
+    update(deltaTime: number) {
+        if (!this.isButtonPressed) return;
+
+        // 增加計時器（與時間同步，而非幀數）
+        this.pressTimer += deltaTime;
+
+        // 若未達到觸發門檻，則直接返回
+        if (this.pressTimer < this.pressThreshold) return;
+
+        // 重置計時器並降低門檻（最小不低於 0.1）
+        this.pressTimer = 0;
+        this.pressThreshold = Math.max(this.minPressThreshold, this.pressThreshold - 0.05);
+
+        // 依據按鍵方向觸發事件
+        if (this.buttonDirection === 1) {
+            SettingsPage1.clickPlus.emit();
+        } else {
+            SettingsPage1.clickLess.emit();
+        }
+    }
+
     onLoad() {
         this.spinBtn = instantiate(this.spinBtnPrefab);
         this.node.addChild(this.spinBtn);
@@ -72,14 +126,8 @@ export class SettingsPage1 extends BaseSettingsPage {
         this.node.getChildByPath("TurboBtn").on(Button.EventType.CLICK, () => {
             SettingsPage1.clickTurbo.emit();
         }, this);
-        this.node.getChildByPath("BetLessBtn").on(Button.EventType.CLICK, () => {
-            SettingsPage1.clickLess.emit();
-        }, this);
         this.node.getChildByPath("SpinBtn").on(Button.EventType.CLICK, () => {
             SettingsPage1.clickSpin.emit();
-        }, this);
-        this.node.getChildByPath("BetPlusBtn").on(Button.EventType.CLICK, () => {
-            SettingsPage1.clickPlus.emit();
         }, this);
 
         this.AutoBtn = this.node.getChildByPath("AutoButton");
@@ -137,14 +185,47 @@ export class SettingsPage1 extends BaseSettingsPage {
 
         //加號是否可用
         SettingsPage1.plusEnabled.on((enabled) => {
-            this.node.getChildByName("BetPlusBtn").getComponent(Sprite).spriteFrame = enabled ? this.BetAdd_act : this.BetAdd_off;
-            this.node.getChildByName("BetPlusBtn").getComponent(Button).enabled = enabled;
+            let plusBtn = this.node.getChildByPath("BetPlusBtn");
+            plusBtn.getComponent(Sprite).spriteFrame = enabled ? this.BetAdd_act : this.BetAdd_off;
+            plusBtn.getComponent(Button).enabled = enabled;
+            if (enabled) {
+                plusBtn.on(Input.EventType.TOUCH_START, this.onTouchPlus, this);
+                plusBtn.on(Input.EventType.TOUCH_END, this.stopPress, this);
+                plusBtn.on(Input.EventType.TOUCH_CANCEL, this.stopPress, this);
+            }
+            else {
+                plusBtn.off(Input.EventType.TOUCH_START, this.onTouchPlus, this);
+                plusBtn.off(Input.EventType.TOUCH_END, this.stopPress, this);
+                plusBtn.off(Input.EventType.TOUCH_CANCEL, this.stopPress, this);
+
+                if (this.isButtonPressed && this.buttonDirection === 1) {
+                    this.stopPress();
+                }
+            }
+
+
         }, this);
 
         //減號是否可用
         SettingsPage1.lessEnabled.on((enabled) => {
-            this.node.getChildByName("BetLessBtn").getComponent(Sprite).spriteFrame = enabled ? this.BetLess_act : this.BetLess_off;
-            this.node.getChildByName("BetLessBtn").getComponent(Button).enabled = enabled;
+            let lessBtn = this.node.getChildByPath("BetLessBtn");
+            lessBtn.getComponent(Sprite).spriteFrame = enabled ? this.BetLess_act : this.BetLess_off;
+            lessBtn.getComponent(Button).enabled = enabled;
+
+            if (enabled) {
+                lessBtn.on(Input.EventType.TOUCH_START, this.onTouchLess, this);
+                lessBtn.on(Input.EventType.TOUCH_END, this.stopPress, this);
+                lessBtn.on(Input.EventType.TOUCH_CANCEL, this.stopPress, this);
+            }
+            else {
+                lessBtn.off(Input.EventType.TOUCH_START, this.onTouchLess, this);
+                lessBtn.off(Input.EventType.TOUCH_END, this.stopPress, this);
+                lessBtn.off(Input.EventType.TOUCH_CANCEL, this.stopPress, this);
+
+                if (this.isButtonPressed && this.buttonDirection === -1) {
+                    this.stopPress();
+                }
+            }
         }, this);
 
         //快速模式

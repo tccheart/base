@@ -1,4 +1,4 @@
-import { _decorator, Button, Color, Component, Label, Node, Rect, Sprite, SpriteFrame } from 'cc';
+import { _decorator, Button, Color, Component, Label, Node, Rect, Sprite, SpriteFrame, tween, Tween, Vec3 } from 'cc';
 import { BaseEvent } from 'db://assets/base/script/main/BaseEvent';
 import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
@@ -60,6 +60,12 @@ export class InfoBar extends Component {
 
         //刷新下注
         BaseEvent.refreshBet.on((value: number) => {
+            Tween.stopAllByTarget(this.Bet.getChildByName("Bet"));
+            tween(this.Bet.getChildByName("Bet"))
+                .to(0.15, { scale: new Vec3(1.2, 1.2, 1) })
+                .to(0.15, { scale: new Vec3(1, 1, 1) })
+                .start();
+
             this.Bet.getChildByName("Bet").getComponent(Label).string = BaseDataManager.getInstance().NumberToCentString(value);
         }, this);
 
