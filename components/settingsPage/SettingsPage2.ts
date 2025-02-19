@@ -53,9 +53,11 @@ export class SettingsPage2 extends BaseSettingsPage {
         }, this);
 
         SettingsPage2.show.on(() => {
+            this.node.setPosition(0, 0);
             this.node.active = true;
         }, this);
         SettingsPage2.hide.on(() => {
+            this.node.setPosition(0, -160);
             this.node.active = false;
         }, this);
 

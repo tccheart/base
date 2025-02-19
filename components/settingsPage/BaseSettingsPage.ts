@@ -13,8 +13,8 @@ export class BaseSettingsPage extends Component {
 
         tween()
             .target(this.node)
-            .by(0.25, {
-                position: new Vec3(0, 160, 0)
+            .to(0.25, {
+                position: new Vec3(0, 0, 0)
             })
             .call(() => {
                 this.setButtonEnabled(true);
@@ -27,7 +27,7 @@ export class BaseSettingsPage extends Component {
 
         tween()
             .target(this.node)
-            .by(0.25, { position: new Vec3(0, -160, 0) })
+            .to(0.25, { position: new Vec3(0, -160, 0) })
             .call(() => {
                 this.node.active = false;
             })

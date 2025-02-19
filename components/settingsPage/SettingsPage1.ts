@@ -251,6 +251,7 @@ export class SettingsPage1 extends BaseSettingsPage {
 
         //隱藏
         SettingsPage1.hide.on(() => {
+            this.node.setPosition(0, -160);
             this.node.active = false;
         }, this);
 
