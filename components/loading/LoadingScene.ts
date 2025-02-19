@@ -61,6 +61,8 @@ export class LoadingScene extends Component {
             View.instance.setOrientation(macro.ORIENTATION_PORTRAIT);
         }
         this.GameVersion = this.node.getChildByPath("Version");
+        this.GameVersion.getComponent(Label).string = "AAAA";
+        
         this.Loader = this.node.getChildByPath("Loader");
         this.loadMaskDown = this.node.getChildByPath("Loader/StartBefore/LoadingBar/MaskDown");
         this.loadMaskUp = this.node.getChildByPath("Loader/StartBefore/LoadingBar/MaskUp");
@@ -277,22 +279,7 @@ export class LoadingScene extends Component {
      */
     private onLoadSceneComplete(err, scene): void {
         BaseDataManager.getInstance().yieldLess(1);
-
         log("enter OnFinish")
-
-        if (sys.isMobile == true) {
-            find("Canvas/shake/BaseGame/Page/HelpPage").addChild(this.GameVersion);
-            let rect = game.canvas.getBoundingClientRect();
-            if ((rect.width / rect.height) > 720 / 1280) {
-                this.GameVersion.setPosition((rect.width * (1280 / rect.height) / 2) - 20, -(rect.height * (1280 / rect.height) / 2 + 100));
-            }
-            else {
-                this.GameVersion.setPosition((rect.width * (720 / rect.width) / 2) - 20, -(rect.height * (720 / rect.width) / 2 + 100));
-            }
-        }
-        else {
-            find("Canvas").addChild(this.GameVersion);
-        }
     }
 
     /**
@@ -370,6 +357,21 @@ export class LoadingScene extends Component {
         if (sys.isMobile == true && sys.os != sys.OS.IOS && screen.fullScreen() == false) {
             screen.requestFullScreen();
             screen.autoFullScreen(null, null);
+        }
+
+        //關閉第一層再把版本文字放到Help內
+        if (sys.isMobile == true) {
+            find("Canvas/shake/BaseGame/Page/HelpPage").addChild(this.GameVersion);
+            let rect = game.canvas.getBoundingClientRect();
+            if ((rect.width / rect.height) > 720 / 1280) {
+                this.GameVersion.setPosition((rect.width * (1280 / rect.height) / 2) - 20, -(rect.height * (1280 / rect.height) / 2 + 100));
+            }
+            else {
+                this.GameVersion.setPosition((rect.width * (720 / rect.width) / 2) - 20, -(rect.height * (720 / rect.width) / 2 + 100));
+            }
+        }
+        else {
+            find("Canvas").addChild(this.GameVersion);
         }
 
         this.tryHideLoading();
