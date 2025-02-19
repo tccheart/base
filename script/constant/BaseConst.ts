@@ -32,4 +32,6 @@ export class BaseConst {
     public static TIMEOUT_FEATURE_WAIT_START: Timeout = { key: "FeatureWaitStart", seconds: 10 };
     /**spin30秒內需回應 */
     public static TIMEOUT_RESULT_RECALL: Timeout = { key: "ResultRecall", seconds: 30 };
+
+    public static BUNDLE_LANGUAGE: string = "language";
 }

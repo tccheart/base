@@ -344,11 +344,7 @@ export class BaseDataManager {
     }
 
     public startLoadLanguage(): void {
-        assetManager.loadBundle('language', this.onLoadLanguageBundle2.bind(this));
-    }
-
-    private onLoadLanguageBundle2(err, bundle) {
-
+        let bundle = assetManager.getBundle(BaseConst.BUNDLE_LANGUAGE);
         //跑所有task
         this.loadLangList.forEach((task) => {
             this.yieldAdd(1);

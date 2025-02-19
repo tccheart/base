@@ -167,7 +167,7 @@ export class LoadingScene extends Component {
         //加入常駐節點
         director.addPersistRootNode(this.node);
 
-        assetManager.loadBundle('load', this.onLoadBundle.bind(this));
+        assetManager.loadBundle(BaseConst.BUNDLE_LANGUAGE, this.onLoadBundle.bind(this));
 
         //逾時跳錯
         TimeoutManager.getInstance().register(BaseConst.TIMEOUT_LOADING.key, BaseConst.TIMEOUT_LOADING.seconds, () => {
@@ -182,7 +182,7 @@ export class LoadingScene extends Component {
      * @param bundle 
      */
     private onLoadBundle(err, bundle): void {
-        bundle.loadDir(BaseDataManager.getInstance().urlParam.lang + '/loading', SpriteFrame, (err, spriteFrame) => {
+        bundle.loadDir(`${BaseDataManager.getInstance().urlParam.lang}/loading`, SpriteFrame, (err, spriteFrame) => {
             let banner = Math.floor(Math.random() * 5);
             spriteFrame.forEach((item) => {
                 if (item.name === "loading_bg_01") {
