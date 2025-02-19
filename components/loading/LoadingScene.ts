@@ -48,6 +48,10 @@ export class LoadingScene extends Component {
 
     /**初始化封包是否完成 */
     private isInitMessageComplete: boolean = false;
+
+    /**loading是否已關閉 */
+    private isHideLoading: boolean = false;
+
     /**
      * 
      */
@@ -87,7 +91,8 @@ export class LoadingScene extends Component {
         //監聽強制關閉loading
         BaseEvent.initMessageComplete.on(() => {
             this.isInitMessageComplete = true;
-            this.tryHideLoading();
+            //如果是狀態回復要強制關閉loading, 直接設定對應flag
+            this.tryHideLoading(BaseDataManager.getInstance().recoverData !== null);
         }, this);
 
         //跳錯時顯示底圖, 遮蔽遊戲畫面
@@ -378,27 +383,40 @@ export class LoadingScene extends Component {
 
     /**
      * 嘗試關閉第二層讀取畫面(資源完成 & 封包完成)
+     * 狀態回復要強制關閉loading
      */
-    private tryHideLoading(): void {
+    private tryHideLoading(forceHide: boolean = false): void {
 
-        //第一層都沒關, 就不處理, 等玩家自行關閉
-        //但如果是狀態回復, 不需等待使用者點擊會自動開啟
-        if (this.Loader.active && BaseDataManager.getInstance().recoverData === null) {
-            return;
+        //非強制關閉裁判斷其他flag
+        if (forceHide === false) {
+            //第一層都沒關, 就不處理, 等玩家自行關閉
+            if (this.Loader.active) {
+                return;
+            }
+
+            //資源尚未下載完畢
+            if (this.isResourceLoadComplete() === false) {
+                return;
+            }
+
+            //初始化封包尚未完成
+            if (this.isInitMessageComplete === false) {
+                return;
+            }
         }
 
-        //資源尚未下載完畢
-        if (this.isResourceLoadComplete() === false) {
+
+        //避免2次關閉
+        if (this.isHideLoading) {
             return;
         }
-        //初始化封包尚未完成
-        if (this.isInitMessageComplete === false) {
-            return;
-        }
+        this.isHideLoading = true;
 
         TimeoutManager.getInstance().remove(BaseConst.TIMEOUT_LOADING.key);
 
         this.widthBg.active = false;
+
+        this.Loader.active = false;
 
         this.FakeLoad.active = false;
 
