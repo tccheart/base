@@ -61,7 +61,7 @@ export class LoadingScene extends Component {
             View.instance.setOrientation(macro.ORIENTATION_PORTRAIT);
         }
         this.GameVersion = this.node.getChildByPath("Version");
-        
+
         this.Loader = this.node.getChildByPath("Loader");
         this.loadMaskDown = this.node.getChildByPath("Loader/StartBefore/LoadingBar/MaskDown");
         this.loadMaskUp = this.node.getChildByPath("Loader/StartBefore/LoadingBar/MaskUp");
@@ -380,9 +380,18 @@ export class LoadingScene extends Component {
      * 嘗試關閉第二層讀取畫面(資源完成 & 封包完成)
      */
     private tryHideLoading(): void {
+
+        //第一層都沒關, 就不處理, 等玩家自行關閉
+        //但如果是狀態回復, 不需等待使用者點擊會自動開啟
+        if (this.Loader.active && BaseDataManager.getInstance().recoverData !== null) {
+            return;
+        }
+
+        //資源尚未下載完畢
         if (this.isResourceLoadComplete() === false) {
             return;
         }
+        //初始化封包尚未完成
         if (this.isInitMessageComplete === false) {
             return;
         }
@@ -394,7 +403,6 @@ export class LoadingScene extends Component {
         this.FakeLoad.active = false;
 
         this.scheduleOnce(() => {
-            this.Loader.active = false;
             if (sys.localStorage.getItem('teach') != "true") {
                 // find("Canvas/Teacher").active = true;
                 // find("Canvas/Teacher/VideoPlayer").getComponent(VideoPlayer).play();
