@@ -9,6 +9,8 @@ export class BaseEvent {
 
     public static langResComplete: XEvent1<any> = new XEvent1();
 
+    /**初始化封包完成 */
+    public static initMessageComplete: XEvent = new XEvent();
 
     /**點擊SPIN */
     public static clickSpin: XEvent1<boolean> = new XEvent1();
