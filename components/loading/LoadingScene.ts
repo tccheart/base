@@ -1,21 +1,25 @@
-import { _decorator, assetManager, AudioClip, AudioSource, Button, Component, director, EventKeyboard, find, game, input, Input, JavaScript, KeyCode, Label, log, macro, Mask, Node, screen, sp, Sprite, SpriteFrame, sys, UITransform, View } from 'cc';
+import { _decorator, assetManager, Button, Component, director, EventKeyboard, find, game, input, Input, instantiate, JavaScript, KeyCode, Label, log, macro, Mask, Node, Prefab, screen, Sprite, SpriteFrame, sys, UITransform, View } from 'cc';
 import { BaseConst } from '../../script/constant/BaseConst';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
 import { BaseEvent } from '../../script/main/BaseEvent';
 import { APIManager } from '../../script/utils/APIManager';
 import { ErrorCode, ErrorManager } from '../../script/utils/ErrorManager';
 import { TimeoutManager } from '../../script/utils/TimeoutManager';
+import { logger } from '../../script/utils/Utils';
 import { Notice } from '../notice/Notice';
 
 const { ccclass, property } = _decorator;
 @ccclass('LoadingScene')
 export class LoadingScene extends Component {
 
-    @property({ type: SpriteFrame })
+    @property({ type: SpriteFrame, tooltip: "遊戲滿版背景" })
     public bgDesktop: SpriteFrame = null;
 
-    @property({ type: AudioClip })
-    public btnSound: AudioClip = null;
+    @property({ type: SpriteFrame, tooltip: "遊戲模糊底圖" })
+    public blurBg: SpriteFrame = null;
+
+    @property({ type: Prefab, tooltip: "開始按鈕Prefab" })
+    public btnPrefab: Prefab = null;
 
     private loadMaskDown: Node = null;
     private loadMaskUp: Node = null;
@@ -29,7 +33,6 @@ export class LoadingScene extends Component {
     private startBtnNode: Node = null;
     private BtnMask: Node = null;
     private BtnMask_r: Node = null;
-    private BtnWake: Node = null;
     private BtnMaskWake: boolean = false;
 
     /**版本號 */
@@ -70,20 +73,20 @@ export class LoadingScene extends Component {
         this.loadMaskDown = this.node.getChildByPath("Loader/StartBefore/LoadingBar/MaskDown");
         this.loadMaskUp = this.node.getChildByPath("Loader/StartBefore/LoadingBar/MaskUp");
 
-        this.startBtnNode = this.node.getChildByPath("Loader/StartGame/StartGame_r/Btn");
-        this.startBtnNode.on(Button.EventType.CLICK, this.onClickStartGame, this);
-        this.startBtnNode.getComponent(Button).enabled = false;
-        this.startBtnNode.getComponent(AudioSource).clip = this.btnSound;
-
         this.BtnMask = this.node.getChildByPath("Loader/StartGame");
         this.BtnMask_r = this.node.getChildByPath("Loader/StartGame/StartGame_r/");
-        this.BtnWake = this.node.getChildByPath("Loader/StartGame/StartGame_r/Btn/WakeAnm");
+
+        this.startBtnNode = instantiate(this.btnPrefab);
+        this.startBtnNode.on(Button.EventType.CLICK, this.onClickStartGame, this);
+        this.startBtnNode.getComponent(Button).enabled = false;
+        this.BtnMask_r.addChild(this.startBtnNode);
 
         this.loadNum = this.node.getChildByPath("Loader/StartBefore/BarNum");
         this.loadNum.getComponent(Label).string = "1%";
 
         this.loadText = this.node.getChildByPath("Loader/StartBefore/LoadingText");
         this.FakeLoad = this.node.getChildByPath("FakeLoad");
+        this.FakeLoad.getComponent(Sprite).spriteFrame = this.blurBg;
 
         this.widthBg = this.node.getChildByPath("WidthBg");
         this.widthBg.getComponent(Sprite).spriteFrame = this.bgDesktop;
@@ -167,7 +170,8 @@ export class LoadingScene extends Component {
         //加入常駐節點
         director.addPersistRootNode(this.node);
 
-        assetManager.loadBundle(BaseConst.BUNDLE_LANGUAGE, this.onLoadBundle.bind(this));
+        //在這讀取語系bundle,再依照流程讀取bundle內各資料夾
+        assetManager.loadBundle(BaseConst.BUNDLE_LANGUAGE, this.onLoadLanguageBundle.bind(this));
 
         //逾時跳錯
         TimeoutManager.getInstance().register(BaseConst.TIMEOUT_LOADING.key, BaseConst.TIMEOUT_LOADING.seconds, () => {
@@ -181,44 +185,51 @@ export class LoadingScene extends Component {
      * @param err 
      * @param bundle 
      */
-    private onLoadBundle(err, bundle): void {
-        bundle.loadDir(`${BaseDataManager.getInstance().urlParam.lang}/loading`, SpriteFrame, (err, spriteFrame) => {
-            let banner = Math.floor(Math.random() * 5);
-            spriteFrame.forEach((item) => {
-                if (item.name === "loading_bg_01") {
-                    this.node.getChildByPath("Loader/LoadBg").getComponent(Sprite).spriteFrame = item;
-                }
-                else if (item.name === "loading_banner_0" + banner) {
-                    this.node.getChildByPath("Loader/StartBefore/Banner").getComponent(Sprite).spriteFrame = item;
-                }
-                else if (item.name === "transitionStartN") {
-                    this.node.getChildByPath("Loader/StartGame/StartGame_r/Btn").getComponent(Sprite).spriteFrame = item;
-                }
-                else if (item.name === "loading_text") {
-                    this.node.getChildByPath("Loader/StartBefore/LoadingText").getComponent(Sprite).spriteFrame = item;
-                    this.node.getChildByPath("Loader/StartBefore/LoadingText").getComponent(UITransform).setAnchorPoint(1, 0.5);
-                    this.node.getChildByPath("Loader/StartBefore/LoadingText").setPosition(10, -433);
-                }
-            });
+    private onLoadLanguageBundle(err, bundle): void {
 
-            //不走API版本
-            if (BaseDataManager.getInstance().useAPI === false) {
-                this.loadGame();
+        logger("[LoadingScene] Language bundle 讀取完成!");
+
+        BaseEvent.loadBundleDirComplete.on(this.refreshLangRes, this);
+
+        BaseDataManager.getInstance().loadLanguageDir(BaseConst.DIR_LOADING, SpriteFrame);
+    }
+
+
+    /**
+     * 
+     */
+    private refreshLangRes(dir: string, langRes: [key: string, value: any]): void {
+        if (dir !== BaseConst.DIR_LOADING) {
+            return;
+        }
+        this.node.getChildByPath("Loader/LoadBg").getComponent(Sprite).spriteFrame = langRes["loading_bg_01"];
+
+        let bannerIdx = Math.floor(Math.random() * 5);
+        this.node.getChildByPath("Loader/StartBefore/Banner").getComponent(Sprite).spriteFrame = langRes[`loading_banner_0${bannerIdx}`]
+
+        this.node.getChildByPath("Loader/StartBefore/LoadingText").getComponent(Sprite).spriteFrame = langRes["loading_text"];
+        this.node.getChildByPath("Loader/StartBefore/LoadingText").getComponent(UITransform).setAnchorPoint(1, 0.5);
+        this.node.getChildByPath("Loader/StartBefore/LoadingText").setPosition(10, -433);
+
+
+        //不走API版本
+        if (BaseDataManager.getInstance().useAPI === false) {
+            this.loadGame();
+            return;
+        }
+
+        //API版本
+        assetManager.loadRemote<JavaScript>("./bootstrap.min.js", (err) => {
+            if (err) {
+                alert('Error : ' + err);
                 return;
             }
 
-            //API版本
-            assetManager.loadRemote<JavaScript>("./bootstrap.min.js", (err) => {
-                if (err) {
-                    alert('Error : ' + err);
-                    return;
-                }
-
-                //不斷嘗試, 直到window.hostInitialize被掛上
-                this.tryLoadAPI();
-            });
+            //不斷嘗試, 直到window.hostInitialize被掛上
+            this.tryLoadAPI();
         });
     }
+
     private tryLoadAPI() {
         if (APIManager.getInstance().isReady() === true) {
             APIManager.getInstance().setup();
@@ -327,8 +338,10 @@ export class LoadingScene extends Component {
 
         this.loadMaskDown.getComponent(Mask).enabled = false;
         this.loadMaskUp.getComponent(Mask).enabled = false;
-        this.BtnWake.getComponent(sp.Skeleton).addAnimation(0, 'btn', false);
-        this.BtnWake.getComponent(sp.Skeleton).timeScale = 1;
+
+        //通知開始遊戲
+        BaseEvent.showStartBtn.emit();
+
         this.BtnMaskWake = true;
     }
 
@@ -353,7 +366,6 @@ export class LoadingScene extends Component {
      * 點擊開始遊戲(若資源尚未讀取完成只能先開第一層讀取畫面)
      */
     private onClickStartGame() {
-        this.startBtnNode.getComponent(AudioSource).play();
         //關閉第一層讀取畫面
         this.Loader.active = false;
 

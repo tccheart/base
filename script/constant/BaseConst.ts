@@ -34,4 +34,5 @@ export class BaseConst {
     public static TIMEOUT_RESULT_RECALL: Timeout = { key: "ResultRecall", seconds: 30 };
 
     public static BUNDLE_LANGUAGE: string = "language";
+    public static DIR_LOADING: string = "loading";
 }

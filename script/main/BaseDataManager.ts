@@ -348,7 +348,7 @@ export class BaseDataManager {
         //跑所有task
         this.loadLangList.forEach((task) => {
             this.yieldAdd(1);
-            bundle.loadDir(this.urlParam.lang + task.dir, task.type, (err, resource) => {
+            bundle.loadDir(this.urlParam.lang + '/' + task.dir, task.type, (err, resource) => {
                 resource.forEach((item) => {
                     this.langRes[task.prefix + item.name] = item;
                 });
@@ -357,6 +357,16 @@ export class BaseDataManager {
         });
 
         this.yieldLoad = true;
+    }
+
+    public loadLanguageDir(dir: string, type: any): void {
+        let bundle = assetManager.getBundle(BaseConst.BUNDLE_LANGUAGE);
+        bundle.loadDir(this.urlParam.lang + '/' + dir, (err, resource) => {
+            resource.forEach((item) => {
+                this.langRes[item.name] = item;
+            });
+            BaseEvent.loadBundleDirComplete.emit(dir, this.langRes);
+        });
     }
 
     public getPlayerAction(): playAction {

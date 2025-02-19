@@ -1,13 +1,18 @@
 import { KeyCode } from "cc";
 import { ModuleID } from "../types/BaseType";
-import { XEvent, XEvent1 } from "../utils/XEvent";
+import { XEvent, XEvent1, XEvent2 } from "../utils/XEvent";
 
 /**
  * 共用遊戲事件
  */
 export class BaseEvent {
 
+    /**開啟"開始遊戲"按鈕 */
+    public static showStartBtn: XEvent = new XEvent();
+
     public static langResComplete: XEvent1<any> = new XEvent1();
+
+    public static loadBundleDirComplete: XEvent2<string, any> = new XEvent2();
 
     /**初始化封包完成 */
     public static initMessageComplete: XEvent = new XEvent();
