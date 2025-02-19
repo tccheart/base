@@ -383,7 +383,7 @@ export class LoadingScene extends Component {
 
         //第一層都沒關, 就不處理, 等玩家自行關閉
         //但如果是狀態回復, 不需等待使用者點擊會自動開啟
-        if (this.Loader.active && BaseDataManager.getInstance().recoverData !== null) {
+        if (this.Loader.active && BaseDataManager.getInstance().recoverData === null) {
             return;
         }
 
