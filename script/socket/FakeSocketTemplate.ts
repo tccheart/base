@@ -5,6 +5,7 @@ import { SocketManager } from "db://assets/base/script/socket/SocketManager";
 /**
  * 假Server範本
  * 遊戲自行複製FakeSocketTemplate.ts到script目錄使用(不要複製.meta避免uuid衝突)
+ * 然後在Game.ts內寫上 SocketManager.getInstance().fakeSocket = new FakeSocketTemplate(); 指定FakeSocket
  */
 export class FakeSocketTemplate implements ISocket {
 
