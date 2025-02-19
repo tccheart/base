@@ -38,10 +38,13 @@ export class InfoBar extends Component {
         //移到上方
         InfoBar.moveToTop.on(() => {
             this.node.setPosition(360, 225);
+            InfoBar.setEnabled.emit(true);
+
         }, this);
-        //移到下方
+        //移到下方(禁止按鈕點擊)
         InfoBar.moveToDown.on(() => {
             this.node.setPosition(360, 32);
+            InfoBar.setEnabled.emit(false);
         }, this);
 
         this.Credit = this.node.getChildByPath("Credit");
@@ -89,14 +92,6 @@ export class InfoBar extends Component {
             }
         }, this);
 
-        this.Bet.getComponent(Button).node.on("touch-start", this.onTouchBet, this);
-        this.Bet.getComponent(Button).node.on("touch-end", this.onTouchBet, this);
-        this.Bet.getComponent(Button).node.on("touch-cancel", this.onTouchBet, this);
-
-        this.Win.getComponent(Button).node.on("touch-start", this.onTouchWin, this);
-        this.Win.getComponent(Button).node.on("touch-end", this.onTouchWin, this);
-        this.Win.getComponent(Button).node.on("touch-cancel", this.onTouchWin, this);
-
         //設定是否可用
         InfoBar.setEnabled.on((enabled) => {
             if (enabled) {
@@ -110,6 +105,15 @@ export class InfoBar extends Component {
                 this.Bet.getChildByName("BetCurrency").getComponent(Sprite).color = this.enableColor;
                 this.Win.getChildByName("WinCurrency").getComponent(Sprite).color = this.enableColor;
 
+
+                this.Bet.getComponent(Button).node.on("touch-start", this.onTouchBet, this);
+                this.Bet.getComponent(Button).node.on("touch-end", this.onTouchBet, this);
+                this.Bet.getComponent(Button).node.on("touch-cancel", this.onTouchBet, this);
+
+                this.Win.getComponent(Button).node.on("touch-start", this.onTouchWin, this);
+                this.Win.getComponent(Button).node.on("touch-end", this.onTouchWin, this);
+                this.Win.getComponent(Button).node.on("touch-cancel", this.onTouchWin, this);
+
             }
             else {
 
@@ -121,10 +125,19 @@ export class InfoBar extends Component {
 
                 this.Bet.getChildByName("BetCurrency").getComponent(Sprite).color = Color.WHITE;
                 this.Win.getChildByName("WinCurrency").getComponent(Sprite).color = Color.WHITE;
+
+                this.Bet.getComponent(Button).node.off("touch-start", this.onTouchBet, this);
+                this.Bet.getComponent(Button).node.off("touch-end", this.onTouchBet, this);
+                this.Bet.getComponent(Button).node.off("touch-cancel", this.onTouchBet, this);
+
+                this.Win.getComponent(Button).node.off("touch-start", this.onTouchWin, this);
+                this.Win.getComponent(Button).node.off("touch-end", this.onTouchWin, this);
+                this.Win.getComponent(Button).node.off("touch-cancel", this.onTouchWin, this);
             }
 
             this.Bet.getComponent(Button).interactable = enabled;
             this.Win.getComponent(Button).interactable = enabled;
+
         }, this);
 
         this.Win.on(Button.EventType.CLICK, () => {
