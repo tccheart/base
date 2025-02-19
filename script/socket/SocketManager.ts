@@ -20,7 +20,7 @@ export class SocketManager {
     private socket: WebSocket;
 
     /**單機假server */
-    public fakeServer: ISocket;
+    public fakeSocket: ISocket;
 
     /**封包清單 */
     private sendMessageList: ISendMessage[] = [];
@@ -36,8 +36,8 @@ export class SocketManager {
 
         SocketEvent.message.on(this.onMessage, this);
 
-        if (this.fakeServer) {
-            this.fakeServer.connect(url);
+        if (this.fakeSocket) {
+            this.fakeSocket.connect(url);
             return;
         }
 
@@ -63,8 +63,8 @@ export class SocketManager {
      * @returns 
      */
     private send(buffer: Uint8Array): void {
-        if (this.fakeServer) {
-            this.fakeServer.send(buffer);
+        if (this.fakeSocket) {
+            this.fakeSocket.send(buffer);
             return;
         }
 
@@ -78,7 +78,7 @@ export class SocketManager {
     }
 
     public isFake(): boolean {
-        return !!this.fakeServer;
+        return !!this.fakeSocket;
     }
 
 

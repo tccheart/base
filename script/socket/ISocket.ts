@@ -3,5 +3,5 @@ export interface ISocket {
     connect(url: string): void;
 
     /** 發送 */
-    send(msg: any): void;
+    send(msg: Uint8Array): void;
 }
