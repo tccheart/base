@@ -38,6 +38,9 @@ export class AudioManager {
      */
     public register(key: string, path: string): void {
         let source = this.audioNode.getChildByPath(path).getComponent(AudioSource);
+        if (this.soundMap.has(key)) {
+            logger(`AudioManager已經有對應的key = ${key}`);
+        }
         this.soundMap.set(key, source);
     }
 
