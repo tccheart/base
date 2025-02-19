@@ -170,7 +170,7 @@ export class BaseDataManager {
             this.fmtCent = new Intl.NumberFormat(locale, {
                 style: "decimal", // 可選：currency（貨幣）、percent（百分比）或單純數字
                 currency: currency,   // 貨幣類型，如 "USD", "EUR"
-                minimumFractionDigits: 2, // 最小小數位數
+                minimumFractionDigits: 0, // 最小小數位數
                 maximumFractionDigits: 2  // 最大小數位數
             });
         }
