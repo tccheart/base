@@ -123,13 +123,13 @@ export class BetPage extends Component {
         let ScrollRateContent = this.node.getChildByPath("ScrollR/view/content");
         for (let i = 0; i < BaseDataManager.getInstance().bet.getRateLength(); i++) {
             if (i == 0) {
-                ScrollRateItem.getComponent(Label).string = BaseDataManager.getInstance().NumberToCentString(BaseDataManager.getInstance().bet.getRateAt(0));
+                ScrollRateItem.getComponent(Label).string = BaseDataManager.getInstance().NumberToCentString(BaseDataManager.getInstance().bet.getRateAt(0), false);
                 this.ScrollItemArray.Rate.push(ScrollRateItem);
             }
             else {
                 let instance = instantiate(ScrollRateItem);
                 instance.setPosition(0, (-100 - 50 * i));
-                instance.getComponent(Label).string = BaseDataManager.getInstance().NumberToCentString(BaseDataManager.getInstance().bet.getRateAt(i));
+                instance.getComponent(Label).string = BaseDataManager.getInstance().NumberToCentString(BaseDataManager.getInstance().bet.getRateAt(i), false);
                 if (i == 1) {
                     instance.getComponent(Label).fontSize = 30;
                     instance.getComponent(Label).color = this.ScrollColor.Bet_2;
@@ -187,12 +187,12 @@ export class BetPage extends Component {
         let ScrollTotalContent = this.node.getChildByPath("ScrollT/view/content");
         for (let i = 0; i < BaseDataManager.getInstance().bet.getTotalLength(); i++) {
             if (i == 0) {
-                ScrollTotalItem.getComponent(Label).string = BaseDataManager.getInstance().NumberToCentString(BaseDataManager.getInstance().bet.getTotalAt(0));
+                ScrollTotalItem.getComponent(Label).string = BaseDataManager.getInstance().NumberToCentString(BaseDataManager.getInstance().bet.getTotalAt(0), false);
                 this.ScrollItemArray.Total.push(ScrollTotalItem);
             } else {
                 let instance = instantiate(ScrollTotalItem);
                 instance.setPosition(0, (-100 - 50 * i));
-                instance.getComponent(Label).string = BaseDataManager.getInstance().NumberToCentString(BaseDataManager.getInstance().bet.getTotalAt(i));
+                instance.getComponent(Label).string = BaseDataManager.getInstance().NumberToCentString(BaseDataManager.getInstance().bet.getTotalAt(i), false);
                 if (i == 1) {
                     instance.getComponent(Label).fontSize = 30;
                     instance.getComponent(Label).color = this.ScrollColor.Total_2;

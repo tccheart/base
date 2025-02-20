@@ -60,13 +60,18 @@ export class InfoBar extends Component {
 
         //刷新下注
         BaseEvent.refreshBet.on((value: number) => {
-            Tween.stopAllByTarget(this.Bet.getChildByName("Bet"));
-            tween(this.Bet.getChildByName("Bet"))
-                .to(0.15, { scale: new Vec3(1.2, 1.2, 1) })
-                .to(0.15, { scale: new Vec3(1, 1, 1) })
-                .start();
-
-            this.Bet.getChildByName("Bet").getComponent(Label).string = BaseDataManager.getInstance().NumberToCentString(value);
+            const betNode = this.Bet.getChildByName("Bet");
+            Tween.stopAllByTarget(betNode);
+            let newBet = BaseDataManager.getInstance().NumberToCentString(value);
+            let oldBet = betNode.getComponent(Label).string;
+            //資料有異動才跳動
+            if (newBet != oldBet) {
+                tween(betNode)
+                    .to(0.15, { scale: new Vec3(1.2, 1.2, 1) })
+                    .to(0.15, { scale: new Vec3(1, 1, 1) })
+                    .start();
+            }
+            betNode.getComponent(Label).string = newBet;
         }, this);
 
         //刷新獲得

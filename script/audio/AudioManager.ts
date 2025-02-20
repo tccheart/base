@@ -55,7 +55,11 @@ export class AudioManager {
             source.play();
 
             if (duration) {
+                source.volume = 0;
                 tween(source).to(duration, { volume: 1 * this.systemVolume }).start();
+            }
+            else {
+                source.volume = 1 * this.systemVolume;
             }
         }
         else {

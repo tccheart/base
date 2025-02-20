@@ -110,6 +110,8 @@ export class BaseDataManager {
 
     /**數字格式化物件 */
     private fmtCent: Intl.NumberFormat;
+    /**數字格式化物件(不保留小數) */
+    private fmtCentNoDigit: Intl.NumberFormat;
 
     //TODO:不明
     public isMenuOn = false;
@@ -154,6 +156,12 @@ export class BaseDataManager {
             let currency = this.creditMode == CreditMode.Dollar ? "USD" : "EUR";
             let locale = this.digitMode == DigitMode.COMMA ? "vi-VN" : "en-US";
             this.fmtCent = new Intl.NumberFormat(locale, {
+                style: "decimal", // 可選：currency（貨幣）、percent（百分比）或單純數字
+                currency: currency,   // 貨幣類型，如 "USD", "EUR"
+                minimumFractionDigits: 2, // 最小小數位數
+                maximumFractionDigits: 2  // 最大小數位數
+            });
+            this.fmtCentNoDigit = new Intl.NumberFormat(locale, {
                 style: "decimal", // 可選：currency（貨幣）、percent（百分比）或單純數字
                 currency: currency,   // 貨幣類型，如 "USD", "EUR"
                 minimumFractionDigits: 0, // 最小小數位數
@@ -398,12 +406,17 @@ export class BaseDataManager {
      * 測試網址 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat
      * locale決定千分位用","或"."
      * @param value 
+     * @param 是否保留小數
      * @returns 帶入資料會以除100後格式化顯示 ex:123456 = 1,234.56
      */
-    public NumberToCentString(value: number): string {
-        return this.fmtCent.format(this.numberToFloor(value));
+    public NumberToCentString(value: number, keepDigit: boolean = true): string {
+        if (keepDigit) {
+            return this.fmtCent.format(this.numberToFloor(value));
+        }
+        else {
+            return this.fmtCentNoDigit.format(this.numberToFloor(value));
+        }
     }
-
     public numberToFloor(value: number): number {
         return Math.floor(value * 100) / 10000;
     }
