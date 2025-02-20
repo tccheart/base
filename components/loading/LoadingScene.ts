@@ -61,7 +61,7 @@ export class LoadingScene extends Component {
     /**
      * 
      */
-    onLoad() {
+    async onLoad() {
         BaseDataManager.getInstance().hasLoading = true;
 
         //在一開始就帶入(用localhost判斷是否要用api)
@@ -180,55 +180,46 @@ export class LoadingScene extends Component {
         //加入常駐節點
         director.addPersistRootNode(this.node);
 
-        //在這讀取語系bundle,再依照流程讀取bundle內各資料夾
-        assetManager.loadBundle(BaseConst.BUNDLE_LIST.shift(), this.onLoadBundle.bind(this));
-
         //逾時跳錯
         TimeoutManager.getInstance().register(BaseConst.TIMEOUT_LOADING.key, BaseConst.TIMEOUT_LOADING.seconds, () => {
             ErrorManager.getInstance().showError(ErrorCode.Timeout);
         });
-    }
 
-    private async onLoadBundle(): Promise<void> {
-        //繼續下載bundle
-        if (BaseConst.BUNDLE_LIST.length > 0) {
-            assetManager.loadBundle(BaseConst.BUNDLE_LIST.shift(), this.onLoadBundle.bind(this));
+        logger("[LoadingScene] bundle 讀取完成!");
+
+        let dir: string = BaseDataManager.getInstance().urlParam.lang + '/' + BaseConst.DIR_LOADING;
+        BundleLoader.onLoaded(BaseConst.BUNDLE_LANGUAGE, dir, (langRes: any) => {
+            this.node.getChildByPath("Loader/LoadBg").getComponent(Sprite).spriteFrame = langRes['loading_bg_01'];
+
+            let bannerIdx = Math.floor(Math.random() * 5);
+            this.node.getChildByPath("Loader/StartBefore/Banner").getComponent(Sprite).spriteFrame = langRes[`loading_banner_0${bannerIdx}`]
+
+            this.node.getChildByPath("Loader/StartBefore/LoadingText").getComponent(Sprite).spriteFrame = langRes['loading_text'];
+            this.node.getChildByPath("Loader/StartBefore/LoadingText").getComponent(UITransform).setAnchorPoint(1, 0.5);
+            this.node.getChildByPath("Loader/StartBefore/LoadingText").setPosition(10, -433);
+        })
+
+        //await等待資源讀取完成再跑後續流程 ==================================================
+        const loader = new BundleLoader();
+        loader.add(BaseConst.BUNDLE_LANGUAGE, BaseDataManager.getInstance().urlParam.lang + '/' + BaseConst.DIR_LOADING, SpriteFrame);
+        await loader.load(true);
+
+        //不走API版本
+        if (BaseDataManager.getInstance().useAPI === false) {
+            this.loadGame();
+            return;
         }
-        else {
-            logger("[LoadingScene] bundle 讀取完成!");
 
-            let dir: string = BaseDataManager.getInstance().urlParam.lang + '/' + BaseConst.DIR_LOADING;
-            BundleLoader.onLoaded(BaseConst.BUNDLE_LANGUAGE, dir, (langRes: any) => {
-                this.node.getChildByPath("Loader/LoadBg").getComponent(Sprite).spriteFrame = langRes['loading_bg_01'];
-
-                let bannerIdx = Math.floor(Math.random() * 5);
-                this.node.getChildByPath("Loader/StartBefore/Banner").getComponent(Sprite).spriteFrame = langRes[`loading_banner_0${bannerIdx}`]
-
-                this.node.getChildByPath("Loader/StartBefore/LoadingText").getComponent(Sprite).spriteFrame = langRes['loading_text'];
-                this.node.getChildByPath("Loader/StartBefore/LoadingText").getComponent(UITransform).setAnchorPoint(1, 0.5);
-                this.node.getChildByPath("Loader/StartBefore/LoadingText").setPosition(10, -433);
-            })
-            const loader = new BundleLoader();
-            loader.add(BaseConst.BUNDLE_LANGUAGE, BaseDataManager.getInstance().urlParam.lang + '/' + BaseConst.DIR_LOADING, SpriteFrame);
-            await loader.load(true);
-
-            //不走API版本
-            if (BaseDataManager.getInstance().useAPI === false) {
-                this.loadGame();
+        //API版本
+        assetManager.loadRemote<JavaScript>("./bootstrap.min.js", (err) => {
+            if (err) {
+                alert('Error : ' + err);
                 return;
             }
 
-            //API版本
-            assetManager.loadRemote<JavaScript>("./bootstrap.min.js", (err) => {
-                if (err) {
-                    alert('Error : ' + err);
-                    return;
-                }
-
-                //不斷嘗試, 直到window.hostInitialize被掛上
-                this.tryLoadAPI();
-            });
-        }
+            //不斷嘗試, 直到window.hostInitialize被掛上
+            this.tryLoadAPI();
+        });
     }
 
     private tryLoadAPI() {

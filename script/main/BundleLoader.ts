@@ -25,7 +25,7 @@ export class BundleLoader {
     }
 
     public add(bundle: string, dir: string, type: any): void {
-        this.taskList.push({ bundle: bundle, dir: dir, type: type });
+        this.taskList.push({ bundleName: bundle, dir: dir, type: type });
     }
 
     /**
@@ -45,30 +45,44 @@ export class BundleLoader {
         }
     }
 
-    private async loadTask(task): Promise<void> {
+    private async loadTask(task: LoadTask): Promise<void> {
         return new Promise<void>((res, rej) => {
-            let bundle = assetManager.getBundle(task.bundle);
-            let langRes = {};
-            bundle.loadDir(task.dir, task.type, (err, resource) => {
-                if (resource.length === 0) {
-                    console.error(`${task.bundle} ${task.dir} 內沒有資源!!!`);
-                }
-                else {
-                    resource.forEach((item) => {
-                        langRes[`${item.name}`] = item;
-                    });
+            let bundle = assetManager.getBundle(task.bundleName);
 
-                    //廣播
-                    let key: string = task.bundle + '/' + task.dir;
-                    if (BundleLoader.eventMap.has(key)) {
-                        BundleLoader.eventMap.get(key).forEach((callback) => {
-                            callback(langRes);
-                        })
+            let loadDir = () => {
+                let langRes = {};
+                bundle.loadDir(task.dir, task.type, (err, resource) => {
+                    if (resource.length === 0) {
+                        console.error(`${task.bundleName} ${task.dir} 內沒有資源!!!`);
                     }
-                    BundleLoader.eventMap.delete(key);
-                    res();
-                }
-            })
+                    else {
+                        resource.forEach((item) => {
+                            langRes[`${item.name}`] = item;
+                        });
+
+                        //廣播
+                        let key: string = task.bundleName + '/' + task.dir;
+                        if (BundleLoader.eventMap.has(key)) {
+                            BundleLoader.eventMap.get(key).forEach((callback) => {
+                                callback(langRes);
+                            })
+                        }
+                        BundleLoader.eventMap.delete(key);
+                        res();
+                    }
+                })
+            }
+
+            //bundle都沒有的話, 要先讀取bundle
+            if (!bundle) {
+                assetManager.loadBundle(task.bundleName, () => {
+                    bundle = assetManager.getBundle(task.bundleName);
+                    loadDir();
+                });
+            }
+            else {
+                loadDir();
+            }
         })
     }
 }
@@ -79,7 +93,7 @@ export class BundleLoader {
  */
 export type LoadTask = {
     /**對應bundle */
-    bundle: string;
+    bundleName: string;
     /**language下路徑 */
     dir: string;
     /**格式 */
