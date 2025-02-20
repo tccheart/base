@@ -125,45 +125,6 @@ export class Utils {
         }
         return textArr[index];
     }
-    /**
-     * 載入資源config
-     * @returns 資源config
-     */
-    public static LoadBundle(url: string): Promise<AssetManager.Bundle> {
-        return new Promise<AssetManager.Bundle>((resolve, reject) => {
-            assetManager.loadBundle(url, (error: Error, bundle: AssetManager.Bundle) => {
-                if (error === null) {
-                    resolve(bundle);
-                } else {
-                    reject(error);
-                }
-            });
-        });
-    }
-    /**
-     * 載入
-     * @param bundle 資源config
-     * @param dir 檔案位置
-     * @returns 檔案
-     */
-    public static Load<T extends Asset>(bundle: AssetManager.Bundle, dir: string): Promise<Array<T>> {
-        return new Promise<Array<T>>((resolve, reject) => {
-            bundle.loadDir<T>(dir, (finished: number, total: number, item: AssetManager.RequestItem) => {
-            }, (error: Error, data: Array<T>) => {
-                if (error == null) {
-                    let TArr: Array<T> = [];
-                    data.forEach((e: T) => {
-                        if (e.name) {
-                            TArr.push(e);
-                        }
-                    });
-                    resolve(TArr);
-                } else {
-                    reject(error);
-                }
-            });
-        });
-    }
 
     /**
      * 中獎位置軸索引清單
@@ -222,24 +183,6 @@ export class Utils {
     public static schedule(callback: (dt?: number) => void, scope: any, interval: number, repeat?: number, delay?: number) {
         Scheduler.enableForTarget(scope);
         director.getScheduler().schedule(callback, scope, interval, repeat, delay, false);
-    }
-
-    /**
-     * 載入
-     * @param bundleName bundle名稱
-     * @param dir 檔案位置
-     * @returns 檔案
-     */
-    public static Loading<T extends Asset>(bundleName: string, dir: string = ''): Promise<Array<T>> {
-        return new Promise<Array<T>>(async (resolve, reject) => {
-            try {
-                let bundle = await Utils.LoadBundle(bundleName);
-                let Load = await Utils.Load<T>(bundle, dir);
-                resolve(Load);
-            } catch (error) {
-                reject(error);
-            }
-        });
     }
 
     /**

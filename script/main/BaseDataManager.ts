@@ -1,4 +1,4 @@
-import { assetManager } from "cc";
+import { BUILD } from "cc/env";
 import { BaseConst } from "../constant/BaseConst";
 import { SocketManager } from "../socket/SocketManager";
 import { Auto, BigWinType, CreditMode, DigitMode, FeatureBuyType, ModuleID, playAction, StripTable, TurboMode, UrlParam } from "../types/BaseType";
@@ -6,7 +6,6 @@ import { APIManager } from "../utils/APIManager";
 import { ErrorCode, ErrorManager } from "../utils/ErrorManager";
 import { Utils } from "../utils/Utils";
 import { BaseData } from "./BaseData";
-import { BaseEvent } from "./BaseEvent";
 import { BetData } from "./BetData";
 
 /**
@@ -123,21 +122,6 @@ export class BaseDataManager {
     /**是否收到結果才轉動 */
     public SPIN_LATE: boolean = false;
 
-    /** TODO:不明 */
-    public yieldLoad = false;
-    /** TODO:不明 */
-    public yieldCount: number = 0;
-    public yieldAdd = (num: number) => {
-        this.yieldCount += num ? num : 1;
-    }
-    public yieldLess = (num: number) => {
-        this.yieldCount -= num ? num : 1;
-
-        if (this.yieldCount == 0) {
-            BaseEvent.langResComplete.emit(this.langRes);
-        }
-    }
-
     /**狀態回復資料 */
     public recoverData: s5g.game.proto.IRecoverData = null;
 
@@ -154,7 +138,9 @@ export class BaseDataManager {
         this.gameID = config.gameID;
         this.defaultLang = config.lang;
         this.defaultSocketUrl = config.socketUrl;
-        this.useAPI = config.useAPI;
+        if (BUILD) {
+            this.useAPI = true;
+        }
         this.SPIN_LATE = APIManager.getInstance().getSpinLate();
 
         this.parseUrlParams();
@@ -331,42 +317,6 @@ export class BaseDataManager {
             }
         }
         return null;
-    }
-
-    /**
-     * 遊戲指定讀取語系資源
-     * @param dir 語系以下路徑 ex:assets/eng/a/b, 填a/b
-     * @param prefix 資源下載完成前綴
-     * @param type 資源class
-     */
-    public loadLangDir(dir: string, prefix: string, type: any): void {
-        this.loadLangList.push({ dir: dir, prefix: prefix, type: type })
-    }
-
-    public startLoadLanguage(): void {
-        let bundle = assetManager.getBundle(BaseConst.BUNDLE_LANGUAGE);
-        //跑所有task
-        this.loadLangList.forEach((task) => {
-            this.yieldAdd(1);
-            bundle.loadDir(this.urlParam.lang + '/' + task.dir, task.type, (err, resource) => {
-                resource.forEach((item) => {
-                    this.langRes[task.prefix + item.name] = item;
-                });
-                this.yieldLess(1);
-            })
-        });
-
-        this.yieldLoad = true;
-    }
-
-    public loadLanguageDir(dir: string, type: any): void {
-        let bundle = assetManager.getBundle(BaseConst.BUNDLE_LANGUAGE);
-        bundle.loadDir(this.urlParam.lang + '/' + dir, (err, resource) => {
-            resource.forEach((item) => {
-                this.langRes[item.name] = item;
-            });
-            BaseEvent.loadBundleDirComplete.emit(dir, this.langRes);
-        });
     }
 
     public getPlayerAction(): playAction {

@@ -1,0 +1,87 @@
+import { assetManager } from "cc";
+
+/**
+ * 
+ */
+export class BundleLoader {
+
+    /**讀取完成通知註冊 */
+    private static eventMap: Map<string, ((assets: any) => void)[]> = new Map();
+
+    private taskList: LoadTask[] = [];
+
+    /**
+     * 註冊讀取完成通知
+     * @param bundle 
+     * @param dir 
+     * @param callback 
+     */
+    public static onLoaded(bundle: string, dir: string, callback: (assets: any) => void): void {
+        let key = bundle + '/' + dir;
+        if (!BundleLoader.eventMap.has(key)) {
+            BundleLoader.eventMap.set(key, []);
+        }
+        BundleLoader.eventMap.get(key).push(callback);
+    }
+
+    public add(bundle: string, dir: string, type: any): void {
+        this.taskList.push({ bundle: bundle, dir: dir, type: type });
+    }
+
+    /**
+     * 開始讀取
+     * @param waitAll 
+     */
+    public async load(waitAll: boolean = false): Promise<void> {
+        if (waitAll) {
+            let promiseList = [];
+            this.taskList.forEach((task) => {
+                promiseList.push(this.loadTask(task));
+            })
+            await Promise.all(promiseList);
+        }
+        else {
+            this.taskList.forEach((task) => this.loadTask(task));
+        }
+    }
+
+    private async loadTask(task): Promise<void> {
+        return new Promise<void>((res, rej) => {
+            let bundle = assetManager.getBundle(task.bundle);
+            let langRes = {};
+            bundle.loadDir(task.dir, task.type, (err, resource) => {
+                if (resource.length === 0) {
+                    console.error(`${task.bundle} ${task.dir} 內沒有資源!!!`);
+                }
+                else {
+                    resource.forEach((item) => {
+                        langRes[`${item.name}`] = item;
+                    });
+
+                    //廣播
+                    let key: string = task.bundle + '/' + task.dir;
+                    if (BundleLoader.eventMap.has(key)) {
+                        BundleLoader.eventMap.get(key).forEach((callback) => {
+                            callback(langRes);
+                        })
+                    }
+                    BundleLoader.eventMap.delete(key);
+                    res();
+                }
+            })
+        })
+    }
+}
+
+
+/**
+ * 逾時定義
+ */
+export type LoadTask = {
+    /**對應bundle */
+    bundle: string;
+    /**language下路徑 */
+    dir: string;
+    /**格式 */
+    type: any;
+}

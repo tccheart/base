@@ -1,8 +1,9 @@
 import { _decorator, Button, Component, Sprite } from 'cc';
 import { AudioManager } from 'db://assets/base/script/audio/AudioManager';
 import { BaseConst } from 'db://assets/base/script/constant/BaseConst';
-import { BaseEvent } from 'db://assets/base/script/main/BaseEvent';
 import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
+import { BaseDataManager } from '../../script/main/BaseDataManager';
+import { BundleLoader } from '../../script/main/BundleLoader';
 const { ccclass, property } = _decorator;
 
 /**
@@ -26,7 +27,22 @@ export class AutoPage extends Component {
      * 
      */
     onLoad() {
-        BaseEvent.langResComplete.on(this.refreshRes, this);
+        BundleLoader.onLoaded(BaseConst.BUNDLE_BASE_LANGUAGE, BaseDataManager.getInstance().urlParam.lang + '/ui3.0', (LngRes: any) => {
+            this.node.getChildByPath("Title").getComponent(Sprite).spriteFrame = LngRes['auto_title'];
+
+            let button;
+            button = this.node.getChildByPath("Btn_Always").getComponent(Button);
+            button.normalSprite = LngRes['btn_auto_00'];
+            button.pressedSprite = LngRes['btn_auto_00_h'];
+            button.hoverSprite = LngRes['btn_auto_00'];
+            button.disabledSprite = LngRes['btn_auto_00_h'];
+
+            button = this.node.getChildByPath("Btn_Tilebonus").getComponent(Button);
+            button.normalSprite = LngRes['btn_auto_01'];
+            button.pressedSprite = LngRes['btn_auto_01_h'];
+            button.hoverSprite = LngRes['btn_auto_01'];
+            button.disabledSprite = LngRes['btn_auto_01_h'];
+        });
 
         //自動(關閉)
         this.node.getChildByPath("Btn_Close").on(Button.EventType.CLICK, () => {
@@ -65,27 +81,6 @@ export class AutoPage extends Component {
 
         this.node.active = false;
 
-    }
-
-    /**
-     * 多語系
-     * @param LngRes 
-     */
-    private refreshRes(LngRes: any): void {
-        this.node.getChildByPath("Title").getComponent(Sprite).spriteFrame = LngRes['UI3_auto_title'];
-
-        let button;
-        button = this.node.getChildByPath("Btn_Always").getComponent(Button);
-        button.normalSprite = LngRes['UI3_btn_auto_00'];
-        button.pressedSprite = LngRes['UI3_btn_auto_00_h'];
-        button.hoverSprite = LngRes['UI3_btn_auto_00'];
-        button.disabledSprite = LngRes['UI3_btn_auto_00_h'];
-
-        button = this.node.getChildByPath("Btn_Tilebonus").getComponent(Button);
-        button.normalSprite = LngRes['UI3_btn_auto_01'];
-        button.pressedSprite = LngRes['UI3_btn_auto_01_h'];
-        button.hoverSprite = LngRes['UI3_btn_auto_01'];
-        button.disabledSprite = LngRes['UI3_btn_auto_01_h'];
     }
 
     private onOpen(): void {

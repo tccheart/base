@@ -1,7 +1,8 @@
 import { _decorator, Animation, Button, Component, Label, Sprite } from 'cc';
-import { BaseEvent } from 'db://assets/base/script/main/BaseEvent';
 import { XEvent, XEvent1, XEvent2 } from 'db://assets/base/script/utils/XEvent';
+import { BaseConst } from '../../script/constant/BaseConst';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
+import { BundleLoader } from '../../script/main/BundleLoader';
 import { TurboMode } from '../../script/types/BaseType';
 const { ccclass, property } = _decorator;
 
@@ -106,30 +107,17 @@ export class Notice extends Component {
             }
         }, this);
 
-        BaseEvent.langResComplete.on(this.refreshRes, this);
-    }
+        BundleLoader.onLoaded(BaseConst.BUNDLE_BASE_LANGUAGE, BaseDataManager.getInstance().urlParam.lang + '/ui3.0', (langRes: any) => {
+            //多語系資源讀取完成後, 就不再使用系統字
+            this.label.node.active = false;
 
-    /**
-     * 多語系
-     * @param LngRes 
-     */
-    private refreshRes(LngRes: any): void {
+            this.node.getChildByPath("InfoBg/text").getComponent(Sprite).spriteFrame = langRes["popui_txt_01"];
+            this.node.getChildByPath("InfoNoBalance/text").getComponent(Sprite).spriteFrame = langRes["popui_txt_00"];
 
-        //多語系資源讀取完成後, 就不再使用系統字
-        this.label.node.active = false;
-
-        //ui3.0/common
-        {
-            this.node.getChildByPath("InfoBg/text").getComponent(Sprite).spriteFrame = LngRes["Msg_popui_txt_01"];
-            this.node.getChildByPath("InfoNoBalance/text").getComponent(Sprite).spriteFrame = LngRes["Msg_popui_txt_00"];
-        }
-
-        //ui3.0
-        {
-            this.node.getChildByPath("speedOn").getComponent(Sprite).spriteFrame = LngRes["UI3_hint_speed_on"];
-            this.node.getChildByPath("turboOn").getComponent(Sprite).spriteFrame = LngRes["UI3_hint_turbo_on"];
-            this.node.getChildByPath("turboOff").getComponent(Sprite).spriteFrame = LngRes["UI3_hint_turbo_off"];
-        }
+            this.node.getChildByPath("speedOn").getComponent(Sprite).spriteFrame = langRes["hint_speed_on"];
+            this.node.getChildByPath("turboOn").getComponent(Sprite).spriteFrame = langRes["hint_turbo_on"];
+            this.node.getChildByPath("turboOff").getComponent(Sprite).spriteFrame = langRes["hint_turbo_off"];
+        });
     }
 }
 

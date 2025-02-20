@@ -6,6 +6,8 @@ import { SocketManager } from "../socket/SocketManager";
 import { TaskManager } from "../tasks/TaskManager";
 import { ErrorCode, ErrorManager } from '../utils/ErrorManager';
 import { BaseDataManager } from "./BaseDataManager";
+import { BaseEvent } from './BaseEvent';
+import { BundleLoader } from './BundleLoader';
 const { ccclass, property } = _decorator;
 /**
  * 共用遊戲主程式
@@ -13,27 +15,31 @@ const { ccclass, property } = _decorator;
 @ccclass('GameMain')
 export class GameMain extends Component {
 
+    private languageLader: BundleLoader;
+
     /**
      * 
      */
-    onLoad() {
+    async onLoad() {
         //不明的全域設定
         this.globalSetting();
 
         //keyboard
         KeyboardManager.getInstance().initialize();
 
+        //定義BundleLoader並且讓子類別添加完畢一起讀取
+        this.languageLader = new BundleLoader();
+        this.childOnLoad();
+
         //Socket
         SocketEvent.open.on(this.onOpen, this);
         SocketEvent.close.on(this.onClose, this);
-
-        //呼叫子類別onLoad
-        this.childOnLoad();
-
-        BaseDataManager.getInstance().startLoadLanguage();
-
-        //開始連線
         SocketManager.getInstance().connect(BaseDataManager.getInstance().getSocketUrl());
+
+        await this.languageLader.load(true);
+
+        //讀取完成後通知LoadingScene可以關閉
+        BaseEvent.initResourceComplete.emit();
     }
 
     private globalSetting(): void {
@@ -67,6 +73,10 @@ export class GameMain extends Component {
      */
     private onClose(): void {
         ErrorManager.getInstance().showError(ErrorCode.NetDisconnect);
+    }
+
+    protected loadLanguage(bundle: string, dir: string, type: any): void {
+        this.languageLader.add(bundle, dir, type);
     }
 
     // override ===========================================================================

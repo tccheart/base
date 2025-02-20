@@ -33,6 +33,9 @@ export class BaseConst {
     /**spin30秒內需回應 */
     public static TIMEOUT_RESULT_RECALL: Timeout = { key: "ResultRecall", seconds: 30 };
 
+    public static BUNDLE_BASE_LANGUAGE: string = "baseLanguage";
     public static BUNDLE_LANGUAGE: string = "language";
+    public static BUNDLE_LIST: string[] = [BaseConst.BUNDLE_BASE_LANGUAGE, BaseConst.BUNDLE_LANGUAGE];
+
     public static DIR_LOADING: string = "loading";
 }

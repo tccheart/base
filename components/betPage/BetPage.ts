@@ -1,9 +1,10 @@
 import { _decorator, Button, Color, Component, EventHandler, instantiate, Label, ScrollView, sp, Sprite, UITransform } from 'cc';
 import { AudioManager } from 'db://assets/base/script/audio/AudioManager';
 import { BaseDataManager } from 'db://assets/base/script/main/BaseDataManager';
-import { BaseEvent } from 'db://assets/base/script/main/BaseEvent';
 import { CreditMode, ScrollEventType } from 'db://assets/base/script/types/BaseType';
 import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
+import { BaseConst } from '../../script/constant/BaseConst';
+import { BundleLoader } from '../../script/main/BundleLoader';
 const { ccclass, property } = _decorator;
 
 @ccclass('BetPage')
@@ -46,7 +47,11 @@ export class BetPage extends Component {
      * 
      */
     onLoad() {
-        BaseEvent.langResComplete.on(this.refreshRes, this);
+        BundleLoader.onLoaded(BaseConst.BUNDLE_BASE_LANGUAGE, BaseDataManager.getInstance().urlParam.lang + '/ui3.0', (langRes: any) => {
+            this.node.getChildByPath("ScrollBg/text1").getComponent(Sprite).spriteFrame = langRes['bet_title'];
+            this.node.getChildByPath("ScrollBg/text2").getComponent(Sprite).spriteFrame = langRes['bet_title_1'];
+            this.node.getChildByPath("MaxBetAnm/MaxBetTxt").getComponent(Sprite).spriteFrame = langRes['maxBet'];
+        });
 
         BetPage.show.on(this.onShow, this);
 
@@ -206,15 +211,6 @@ export class BetPage extends Component {
                 }
             }
         }
-    }
-    /**
-     * 多語系
-     * @param LngRes 
-     */
-    private refreshRes(LngRes: any): void {
-        this.node.getChildByPath("ScrollBg/text1").getComponent(Sprite).spriteFrame = LngRes["UI3_bet_title"];
-        this.node.getChildByPath("ScrollBg/text2").getComponent(Sprite).spriteFrame = LngRes["UI3_bet_title_1"];
-        this.node.getChildByPath("MaxBetAnm/MaxBetTxt").getComponent(Sprite).spriteFrame = LngRes["UI3_maxBet"];
     }
 
     /**

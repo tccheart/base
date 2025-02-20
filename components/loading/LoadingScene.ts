@@ -1,7 +1,8 @@
-import { _decorator, assetManager, Button, Component, director, EventKeyboard, find, game, input, Input, instantiate, JavaScript, KeyCode, Label, log, macro, Mask, Node, Prefab, screen, Sprite, SpriteFrame, sys, UITransform, View } from 'cc';
+import { _decorator, assetManager, Button, Component, director, EventKeyboard, find, game, input, Input, instantiate, JavaScript, KeyCode, Label, macro, Mask, Node, Prefab, screen, Sprite, SpriteFrame, sys, UITransform, View } from 'cc';
 import { BaseConst } from '../../script/constant/BaseConst';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
 import { BaseEvent } from '../../script/main/BaseEvent';
+import { BundleLoader } from '../../script/main/BundleLoader';
 import { APIManager } from '../../script/utils/APIManager';
 import { ErrorCode, ErrorManager } from '../../script/utils/ErrorManager';
 import { TimeoutManager } from '../../script/utils/TimeoutManager';
@@ -49,6 +50,8 @@ export class LoadingScene extends Component {
     /**底圖 */
     private widthBg: Node;
 
+    /**遊戲資源是否讀取完成 */
+    private isInitResourceComplete: boolean = false;
     /**初始化封包是否完成 */
     private isInitMessageComplete: boolean = false;
 
@@ -96,6 +99,13 @@ export class LoadingScene extends Component {
             this.isInitMessageComplete = true;
             //如果是狀態回復要強制關閉loading, 直接設定對應flag
             this.tryHideLoading(BaseDataManager.getInstance().recoverData !== null);
+        }, this);
+
+        //監聽遊戲資源讀取完成通知
+        BaseEvent.initResourceComplete.on(() => {
+            this.isInitResourceComplete = true;
+            this.openStartBtn();
+            this.tryHideLoading();
         }, this);
 
         //跳錯時顯示底圖, 遮蔽遊戲畫面
@@ -171,7 +181,7 @@ export class LoadingScene extends Component {
         director.addPersistRootNode(this.node);
 
         //在這讀取語系bundle,再依照流程讀取bundle內各資料夾
-        assetManager.loadBundle(BaseConst.BUNDLE_LANGUAGE, this.onLoadLanguageBundle.bind(this));
+        assetManager.loadBundle(BaseConst.BUNDLE_LIST.shift(), this.onLoadBundle.bind(this));
 
         //逾時跳錯
         TimeoutManager.getInstance().register(BaseConst.TIMEOUT_LOADING.key, BaseConst.TIMEOUT_LOADING.seconds, () => {
@@ -179,55 +189,46 @@ export class LoadingScene extends Component {
         });
     }
 
-
-    /**
-     * 
-     * @param err 
-     * @param bundle 
-     */
-    private onLoadLanguageBundle(err, bundle): void {
-
-        logger("[LoadingScene] Language bundle 讀取完成!");
-
-        BaseEvent.loadBundleDirComplete.on(this.refreshLangRes, this);
-
-        BaseDataManager.getInstance().loadLanguageDir(BaseConst.DIR_LOADING, SpriteFrame);
-    }
-
-
-    /**
-     * 
-     */
-    private refreshLangRes(dir: string, langRes: [key: string, value: any]): void {
-        if (dir !== BaseConst.DIR_LOADING) {
-            return;
+    private async onLoadBundle(): Promise<void> {
+        //繼續下載bundle
+        if (BaseConst.BUNDLE_LIST.length > 0) {
+            assetManager.loadBundle(BaseConst.BUNDLE_LIST.shift(), this.onLoadBundle.bind(this));
         }
-        this.node.getChildByPath("Loader/LoadBg").getComponent(Sprite).spriteFrame = langRes["loading_bg_01"];
+        else {
+            logger("[LoadingScene] bundle 讀取完成!");
 
-        let bannerIdx = Math.floor(Math.random() * 5);
-        this.node.getChildByPath("Loader/StartBefore/Banner").getComponent(Sprite).spriteFrame = langRes[`loading_banner_0${bannerIdx}`]
+            let dir: string = BaseDataManager.getInstance().urlParam.lang + '/' + BaseConst.DIR_LOADING;
+            BundleLoader.onLoaded(BaseConst.BUNDLE_LANGUAGE, dir, (langRes: any) => {
+                this.node.getChildByPath("Loader/LoadBg").getComponent(Sprite).spriteFrame = langRes['loading_bg_01'];
 
-        this.node.getChildByPath("Loader/StartBefore/LoadingText").getComponent(Sprite).spriteFrame = langRes["loading_text"];
-        this.node.getChildByPath("Loader/StartBefore/LoadingText").getComponent(UITransform).setAnchorPoint(1, 0.5);
-        this.node.getChildByPath("Loader/StartBefore/LoadingText").setPosition(10, -433);
+                let bannerIdx = Math.floor(Math.random() * 5);
+                this.node.getChildByPath("Loader/StartBefore/Banner").getComponent(Sprite).spriteFrame = langRes[`loading_banner_0${bannerIdx}`]
 
+                this.node.getChildByPath("Loader/StartBefore/LoadingText").getComponent(Sprite).spriteFrame = langRes['loading_text'];
+                this.node.getChildByPath("Loader/StartBefore/LoadingText").getComponent(UITransform).setAnchorPoint(1, 0.5);
+                this.node.getChildByPath("Loader/StartBefore/LoadingText").setPosition(10, -433);
+            })
+            const loader = new BundleLoader();
+            loader.add(BaseConst.BUNDLE_LANGUAGE, BaseDataManager.getInstance().urlParam.lang + '/' + BaseConst.DIR_LOADING, SpriteFrame);
+            await loader.load(true);
 
-        //不走API版本
-        if (BaseDataManager.getInstance().useAPI === false) {
-            this.loadGame();
-            return;
-        }
-
-        //API版本
-        assetManager.loadRemote<JavaScript>("./bootstrap.min.js", (err) => {
-            if (err) {
-                alert('Error : ' + err);
+            //不走API版本
+            if (BaseDataManager.getInstance().useAPI === false) {
+                this.loadGame();
                 return;
             }
 
-            //不斷嘗試, 直到window.hostInitialize被掛上
-            this.tryLoadAPI();
-        });
+            //API版本
+            assetManager.loadRemote<JavaScript>("./bootstrap.min.js", (err) => {
+                if (err) {
+                    alert('Error : ' + err);
+                    return;
+                }
+
+                //不斷嘗試, 直到window.hostInitialize被掛上
+                this.tryLoadAPI();
+            });
+        }
     }
 
     private tryLoadAPI() {
@@ -248,11 +249,14 @@ export class LoadingScene extends Component {
 
         let scene = "main";
         //預載scene資源
-        BaseDataManager.getInstance().yieldAdd(2);
-        director.preloadScene(scene, this.onPreloadProgress.bind(this), this.onPreloadSceneComplete.bind(this));
+        director.preloadScene(scene, this.onPreloadProgress.bind(this), () => {
+            logger("[LoadingScene] preloadScene 完成!");
+        });
 
         //轉換scene
-        director.loadScene(scene, this.onLoadSceneComplete.bind(this));
+        director.loadScene(scene, () => {
+            logger("[LoadingScene] loadScene 完成!");
+        });
     }
 
 
@@ -271,30 +275,6 @@ export class LoadingScene extends Component {
             this.loadMaskUp.setPosition(-360 + 720 * pre, -540);
             this.loadMaskUp.getChildByName('loading').setPosition(720 - 720 * pre, 540);
         }
-    }
-
-    /**
-     * 資源讀取完成, 提早開啟按鈕
-     */
-    private onPreloadSceneComplete(): void {
-        BaseDataManager.getInstance().yieldLess(1);
-
-        log("enter Preload");
-        let updateWait = () => {
-            if (this.isResourceLoadComplete() === true) {
-                this.unschedule(updateWait);
-                this.openStartBtn();
-            }
-        };
-        this.schedule(updateWait);
-    }
-
-    /**
-     * 
-     */
-    private onLoadSceneComplete(err, scene): void {
-        BaseDataManager.getInstance().yieldLess(1);
-        log("enter OnFinish")
     }
 
     /**
@@ -407,7 +387,7 @@ export class LoadingScene extends Component {
             }
 
             //資源尚未下載完畢
-            if (this.isResourceLoadComplete() === false) {
+            if (this.isInitResourceComplete === false) {
                 return;
             }
 
@@ -438,13 +418,5 @@ export class LoadingScene extends Component {
                 // find("Canvas/Teacher/VideoPlayer").getComponent(VideoPlayer).play();
             }
         }, 0.1);
-    }
-
-    /**
-     * 資源是否讀取完成
-     * @returns 
-     */
-    private isResourceLoadComplete(): boolean {
-        return BaseDataManager.getInstance().yieldCount == 0 && BaseDataManager.getInstance().yieldLoad == true;
     }
 }
