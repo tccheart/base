@@ -1,7 +1,9 @@
-import { _decorator, Button, Color, Component, Label, Node, Rect, Sprite, SpriteFrame, tween, Tween, Vec3 } from 'cc';
+import { _decorator, Button, Color, Component, Label, Node, Rect, Sprite, tween, Tween, Vec3 } from 'cc';
 import { BaseEvent } from 'db://assets/base/script/main/BaseEvent';
 import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
+import { BaseConst } from '../../script/constant/BaseConst';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
+import { BundleLoader } from '../../script/main/BundleLoader';
 import { TextAdjust } from '../TextAdjust';
 const { ccclass, property } = _decorator;
 
@@ -18,8 +20,6 @@ export class InfoBar extends Component {
 
     public static clickBet: XEvent = new XEvent();
     public static clickWin: XEvent = new XEvent();
-
-    public static updateCurrency: XEvent1<SpriteFrame[]> = new XEvent1();
 
     public static setEnabled: XEvent1<boolean> = new XEvent1();
 
@@ -72,30 +72,6 @@ export class InfoBar extends Component {
         //刷新獲得
         BaseEvent.refreshWin.on((value: number) => {
             this.Win.getChildByName("Win").getComponent(Label).string = BaseDataManager.getInstance().NumberToCentString(value);
-        }, this);
-
-        //刷新幣別
-        InfoBar.updateCurrency.on((value: SpriteFrame[]) => {
-            if (value.length == 1) {
-                let Img = value[0];
-                //TODO:未開放屬性,先這樣處理避免紅字, 可考慮用Img.width?
-                let rect: Rect = Img['_rect'];
-                this.Credit.getComponent(TextAdjust).setContentWidth(rect.width);
-                this.Credit.setPosition((-210 + rect.width / 2), -1);
-                this.CreditCCy.getComponent(Sprite).spriteFrame = Img;
-                this.Bet.getChildByName("Bet").getComponent(TextAdjust).setContentWidth(rect.width);
-                this.Bet.getChildByName("Bet").setPosition((33 + rect.width / 2), -1);
-                this.Win.getChildByName("Win").getComponent(TextAdjust).setContentWidth(rect.width);
-                this.Win.getChildByName("Win").setPosition((31 + rect.width / 2), -1);
-
-                this.Bet.getChildByName("BetCurrency").getComponent(Sprite).spriteFrame = Img;
-                this.Win.getChildByName("WinCurrency").getComponent(Sprite).spriteFrame = Img;
-            }
-            else {
-                this.CreditCCy.active = false;
-                this.Bet.getChildByName("BetCurrency").active = false;
-                this.Win.getChildByName("WinCurrency").active = false;
-            }
         }, this);
 
         //設定是否可用
@@ -152,6 +128,32 @@ export class InfoBar extends Component {
         this.Bet.on(Button.EventType.CLICK, () => {
             InfoBar.clickBet.emit();
         }, this);
+
+        //刷新幣別
+        BundleLoader.onLoaded(BaseConst.BUNDLE_BASE_CURRENCY, "", (assets) => {
+            let currency = BaseDataManager.getInstance().urlParam.currency;
+            let Img = assets[currency];
+            if (Img) {
+                let Img = assets[currency];
+                //TODO:未開放屬性,先這樣處理避免紅字, 可考慮用Img.width?
+                let rect: Rect = Img['_rect'];
+                this.Credit.getComponent(TextAdjust).setContentWidth(rect.width);
+                this.Credit.setPosition((-210 + rect.width / 2), -1);
+                this.CreditCCy.getComponent(Sprite).spriteFrame = Img;
+                this.Bet.getChildByName("Bet").getComponent(TextAdjust).setContentWidth(rect.width);
+                this.Bet.getChildByName("Bet").setPosition((33 + rect.width / 2), -1);
+                this.Win.getChildByName("Win").getComponent(TextAdjust).setContentWidth(rect.width);
+                this.Win.getChildByName("Win").setPosition((31 + rect.width / 2), -1);
+
+                this.Bet.getChildByName("BetCurrency").getComponent(Sprite).spriteFrame = Img;
+                this.Win.getChildByName("WinCurrency").getComponent(Sprite).spriteFrame = Img;
+            }
+            else {
+                this.CreditCCy.active = false;
+                this.Bet.getChildByName("BetCurrency").active = false;
+                this.Win.getChildByName("WinCurrency").active = false;
+            }
+        });
     }
 
     start() {

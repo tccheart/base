@@ -1,5 +1,6 @@
 //ts
-import { _decorator, Component, dynamicAtlasManager, macro } from 'cc';
+import { _decorator, Component, dynamicAtlasManager, macro, SpriteFrame } from 'cc';
+import { BaseConst } from '../constant/BaseConst';
 import { KeyboardManager } from "../keyboard/KeyboardManager";
 import { SocketEvent } from "../socket/SocketEvent";
 import { SocketManager } from "../socket/SocketManager";
@@ -29,6 +30,11 @@ export class GameMain extends Component {
 
         //定義BundleLoader並且讓子類別添加完畢一起讀取
         this.languageLader = new BundleLoader();
+
+        let lang: string = BaseDataManager.getInstance().urlParam.lang;
+        this.loadLanguage(BaseConst.BUNDLE_BASE_LANGUAGE, `${lang}/ui3.0`, SpriteFrame);
+        this.loadLanguage(BaseConst.BUNDLE_BASE_CURRENCY, "", SpriteFrame);
+
         this.childOnLoad();
 
         //Socket
