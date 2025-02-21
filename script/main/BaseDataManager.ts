@@ -63,12 +63,6 @@ export class BaseDataManager {
     /**購買功能限制倍率(超過倍率不允許使用) */
     public luckyStrikeBlockRate: number = 0;
 
-    /**語系資源 */
-    private langRes = [];
-
-    /**資源下載任務清單 */
-    private loadLangList: { dir: string, prefix: string, type: any }[] = [];
-
     /**是否開啟webview */
     public webViewVisible: boolean = false;
 
@@ -126,6 +120,9 @@ export class BaseDataManager {
 
     /**狀態回復資料 */
     public recoverData: s5g.game.proto.IRecoverData = null;
+
+    /**8x12初始盤面 */
+    public initFullSymbolPattern: number[] = [];
 
     /**
      * 

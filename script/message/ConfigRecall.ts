@@ -2,7 +2,6 @@ import { BaseDataManager } from "db://assets/base/script/main/BaseDataManager";
 import { ErrorCode, ErrorManager } from "db://assets/base/script/utils/ErrorManager";
 import { IReceiveMessage, SocketManager } from "../socket/SocketManager";
 import { logger, Utils } from "../utils/Utils";
-import { GameData } from "../../../game/script/main/GameData";
 
 export class ConfigRecall implements IReceiveMessage {
     msgid: s5g.game.proto.EMSGID = s5g.game.proto.EMSGID.eConfigRecall;
@@ -50,9 +49,11 @@ export class ConfigRecall implements IReceiveMessage {
 
         //玩家最後一次BS盤面
         if (message.last_bs_result) {
-            BaseDataManager.getInstance().getData<GameData>().initMap = message.last_bs_result.full_symbol_pattern;
+            if (message.last_bs_result.full_symbol_pattern) {
+                BaseDataManager.getInstance().initFullSymbolPattern = message.last_bs_result.full_symbol_pattern;
+            }
             if (message.last_bs_result.total_star_times.length > 0) {
-                BaseDataManager.getInstance().getData<GameData>().initMap = message.last_bs_result.total_star_times[(message.last_bs_result.total_star_times.length - 1)].times;
+                BaseDataManager.getInstance().initFullSymbolPattern = message.last_bs_result.total_star_times[(message.last_bs_result.total_star_times.length - 1)].times;
             }
         }
 
