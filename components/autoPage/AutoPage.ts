@@ -2,6 +2,7 @@ import { _decorator, Button, Component, Sprite } from 'cc';
 import { AudioManager } from 'db://assets/base/script/audio/AudioManager';
 import { BaseConst } from 'db://assets/base/script/constant/BaseConst';
 import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
+import { AudioKey } from '../../script/audio/AudioKey';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
 import { BundleLoader } from '../../script/main/BundleLoader';
 const { ccclass, property } = _decorator;
@@ -18,10 +19,6 @@ export class AutoPage extends Component {
     public static close: XEvent = new XEvent();
     /**次數選擇 */
     public static choose: XEvent1<number> = new XEvent1();
-
-    public static setConfig: XEvent1<AutoPageConfig> = new XEvent1();
-
-    private config: AutoPageConfig;
 
     /**
      * 
@@ -46,7 +43,7 @@ export class AutoPage extends Component {
 
         //自動(關閉)
         this.node.getChildByPath("Btn_Close").on(Button.EventType.CLICK, () => {
-            AudioManager.getInstance().play(this.config.audioBtnClick);
+            AudioManager.getInstance().play(AudioKey.BtnClick2);
             this.onClose();
         }, this);
         //自動(底板上)
@@ -75,9 +72,6 @@ export class AutoPage extends Component {
         }, this);
 
         AutoPage.open.on(this.onOpen, this);
-        AutoPage.setConfig.on((config) => {
-            this.config = config;
-        }, this);
 
         this.node.active = false;
 
@@ -90,13 +84,5 @@ export class AutoPage extends Component {
     private onClose(): void {
         this.node.active = false;
         AutoPage.close.emit();
-    }
-}
-
-export class AutoPageConfig {
-    public audioBtnClick: string;
-
-    constructor(audioBtnClick: string) {
-        this.audioBtnClick = audioBtnClick;
     }
 }

@@ -2,8 +2,10 @@ import { _decorator, Button, Color, Component, EventHandler, instantiate, Label,
 import { AudioManager } from 'db://assets/base/script/audio/AudioManager';
 import { BaseDataManager } from 'db://assets/base/script/main/BaseDataManager';
 import { CreditMode, ScrollEventType } from 'db://assets/base/script/types/BaseType';
-import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
+import { XEvent } from 'db://assets/base/script/utils/XEvent';
+import { AudioKey } from '../../script/audio/AudioKey';
 import { BaseConst } from '../../script/constant/BaseConst';
+import { BaseEvent } from '../../script/main/BaseEvent';
 import { BundleLoader } from '../../script/main/BundleLoader';
 const { ccclass, property } = _decorator;
 
@@ -11,9 +13,6 @@ const { ccclass, property } = _decorator;
 export class BetPage extends Component {
 
     public static show: XEvent = new XEvent();
-
-    /**收到資料初始化 */
-    public static init: XEvent1<BetPageConfig> = new XEvent1();
 
     /**面板關閉通知 */
     public static onHide: XEvent = new XEvent();
@@ -41,8 +40,6 @@ export class BetPage extends Component {
         Total: []
     }
 
-    /**外部註冊音效Key */
-    private config: BetPageConfig;
     /**
      * 
      */
@@ -102,7 +99,8 @@ export class BetPage extends Component {
             BetPage.onBetCheck.emit();
         }, this);
 
-        BetPage.init.on(this.onInit, this);
+        //收到封包後初始化資料
+        BaseEvent.initMessageComplete.on(this.onInit, this);
 
         this.node.active = false;
     }
@@ -114,9 +112,7 @@ export class BetPage extends Component {
     /**
      * 收到資料初始化
      */
-    private onInit(config: BetPageConfig): void {
-
-        this.config = config;
+    private onInit(): void {
 
         // RateScroll
         let ScrollRateItem = this.node.getChildByPath("ScrollR/view/content/item");
@@ -252,8 +248,8 @@ export class BetPage extends Component {
             this.node.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).addAnimation(0, 'hit', true);
         }
         else if (event.type == "touch-end") {
-            AudioManager.getInstance().stop(this.config.audioMaxBet);
-            AudioManager.getInstance().play(this.config.audioMaxBet);
+            AudioManager.getInstance().stop(AudioKey.MaxBet);
+            AudioManager.getInstance().play(AudioKey.MaxBet);
 
             this.node.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).clearTrack(1);
             this.node.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).addAnimation(1, 'begin', false);
@@ -296,7 +292,7 @@ export class BetPage extends Component {
                     }
                     else if (idx == index) {
                         if (e.getComponent(Label).fontSize != 40) {
-                            AudioManager.getInstance().play(this.config.audioBtnClick);
+                            AudioManager.getInstance().play(AudioKey.BtnClick2);
                         }
                         e.getComponent(Label).fontSize = 40;
                         e.getComponent(Label).color = this.ScrollColor.Bet_1;
@@ -337,7 +333,7 @@ export class BetPage extends Component {
                     }
                     else if (idx == index) {
                         if (e.getComponent(Label).fontSize != 40) {
-                            AudioManager.getInstance().play(this.config.audioBtnClick);
+                            AudioManager.getInstance().play(AudioKey.BtnClick2);
                         }
                         e.getComponent(Label).fontSize = 40;
                         e.getComponent(Label).color = this.ScrollColor.Bet_1;
@@ -379,7 +375,7 @@ export class BetPage extends Component {
                     }
                     else if (idx == index) {
                         if (e.getComponent(Label).fontSize != 40) {
-                            AudioManager.getInstance().play(this.config.audioBtnClick);
+                            AudioManager.getInstance().play(AudioKey.BtnClick2);
                         }
                         e.getComponent(Label).fontSize = 40;
                         e.getComponent(Label).color = this.ScrollColor.Total_1;
@@ -435,7 +431,7 @@ export class BetPage extends Component {
             }
         }
         else if (event.type == "touch-end" || event.type == "touch-cancel") {
-            AudioManager.getInstance().play(this.config.audioBtnClick);
+            AudioManager.getInstance().play(AudioKey.BtnClick2);
             if (event.target.getPosition().y > 0) {
                 if (event.target._name.indexOf("R") > -1) {
                     this.ScrollIndex.setRate(this.ScrollIndex.getRate() - 1);
@@ -590,18 +586,5 @@ class ScrollIndex {
     }
     public getTotal(): number {
         return this.Total;
-    }
-}
-
-/**
- * BetPage設定值
- */
-export class BetPageConfig {
-    public audioMaxBet: string;
-    public audioBtnClick: string;
-
-    constructor(audioMaxBet: string, audioBtnClick: string) {
-        this.audioMaxBet = audioMaxBet;
-        this.audioBtnClick = audioBtnClick;
     }
 }

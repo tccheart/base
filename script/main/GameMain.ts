@@ -6,6 +6,7 @@ import { SocketEvent } from "../socket/SocketEvent";
 import { SocketManager } from "../socket/SocketManager";
 import { TaskManager } from "../tasks/TaskManager";
 import { ErrorCode, ErrorManager } from '../utils/ErrorManager';
+import { UIManager } from '../utils/UIManager';
 import { BaseDataManager } from "./BaseDataManager";
 import { BaseEvent } from './BaseEvent';
 import { BundleLoader } from './BundleLoader';
@@ -22,11 +23,16 @@ export class GameMain extends Component {
      * 
      */
     async onLoad() {
-        //不明的全域設定
-        this.globalSetting();
+        //不明的全域設定 ======================================================
+        macro.CLEANUP_IMAGE_CACHE = false;
+        dynamicAtlasManager.enabled = true;
+        dynamicAtlasManager.maxFrameSize = 512;
 
-        //keyboard
+        //keyboard ======================================================
         KeyboardManager.getInstance().initialize();
+
+        //需要注意各UI onLoad時機
+        UIManager.getInstance().initialize();
 
         //定義BundleLoader並且讓子類別添加完畢一起讀取
         this.languageLader = new BundleLoader();
@@ -46,12 +52,6 @@ export class GameMain extends Component {
 
         //讀取完成後通知LoadingScene可以關閉
         BaseEvent.initResourceComplete.emit();
-    }
-
-    private globalSetting(): void {
-        macro.CLEANUP_IMAGE_CACHE = false;
-        dynamicAtlasManager.enabled = true;
-        dynamicAtlasManager.maxFrameSize = 512;
     }
 
     // component ===========================================================================
