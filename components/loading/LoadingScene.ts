@@ -370,6 +370,11 @@ export class LoadingScene extends Component {
      */
     private tryHideLoading(forceHide: boolean = false): void {
 
+        //資源和封包都好了就要移除Timeout
+        if (this.isInitResourceComplete && this.isInitMessageComplete) {
+            TimeoutManager.getInstance().remove(BaseConst.TIMEOUT_LOADING.key);
+        }
+
         //非強制關閉裁判斷其他flag
         if (forceHide === false) {
             //第一層都沒關, 就不處理, 等玩家自行關閉
@@ -394,8 +399,6 @@ export class LoadingScene extends Component {
             return;
         }
         this.isHideLoading = true;
-
-        TimeoutManager.getInstance().remove(BaseConst.TIMEOUT_LOADING.key);
 
         this.widthBg.active = false;
 

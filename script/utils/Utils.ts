@@ -1,4 +1,4 @@
-import { Asset, AssetManager, assetManager, director, Scheduler, sp } from "cc";
+import { director, Scheduler, sp } from "cc";
 import { BaseConst } from "../constant/BaseConst";
 import { Grid, SpreadObject } from "../types/BaseType";
 
@@ -266,6 +266,10 @@ export class Utils {
         el.select();
         document.execCommand('copy');
         document.body.removeChild(el);
+
+        //複製完要把focus還給遊戲
+        let game = document.getElementById("GameCanvas");
+        game.focus();
     }
 }
 
