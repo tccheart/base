@@ -1,4 +1,5 @@
 import { Vec2 } from "cc";
+import { BaseEvent } from "../main/BaseEvent";
 
 /**
  * 大獎類型
@@ -234,6 +235,16 @@ export class Auto {
     /**是否正在自動轉 */
     public isAutoPlay(): boolean {
         return this.mode != AutoPlayMode.disable;
+    }
+
+    /**
+     * 停止自動轉並廣播
+     */
+    public stopAuto(): void {
+        if (this.isAutoPlay()) {
+            this.mode = AutoPlayMode.disable;
+            BaseEvent.onStopAuto.emit();
+        }
     }
 }
 

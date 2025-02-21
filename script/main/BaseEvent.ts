@@ -36,4 +36,7 @@ export class BaseEvent {
 
     /**按下鍵盤 */
     public static keyDown: XEvent1<KeyCode> = new XEvent1<KeyCode>();
+
+    /**停止自動轉通知 */
+    public static onStopAuto: XEvent = new XEvent();
 }

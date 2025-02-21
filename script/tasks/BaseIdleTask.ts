@@ -90,11 +90,14 @@ export abstract class BaseIdleTask extends GameTask {
             if (featureBuyTotal < BaseDataManager.getInstance().lawMinBet) {
                 featureBuyTotal = BaseDataManager.getInstance().lawMinBet;
             }
+            BaseDataManager.getInstance().auto.stopAuto();
             Notice.showSpinMin.emit(featureBuyTotal, BaseDataManager.getInstance().lawMinBet);
             this.idleState();
         }
         // 餘額不足
         else if (BaseDataManager.getInstance().playerCent < curBet) {
+            BaseEvent.refreshCredit.emit(BaseDataManager.getInstance().playerCent);
+            BaseDataManager.getInstance().auto.stopAuto();
             Notice.showNoBalance.emit();
             this.idleState();
         }

@@ -1,0 +1,78 @@
+import { InfoBar } from "db://assets/base/components/infoBar/InfoBar";
+import { SettingsPage1 } from "db://assets/base/components/settingsPage/SettingsPage1";
+import { AudioKey } from 'db://assets/base/script/audio/AudioKey';
+import { AudioManager } from "../../../base/script/audio/AudioManager";
+import { BaseDataManager } from "../../../base/script/main/BaseDataManager";
+import { BaseEvent } from "../../../base/script/main/BaseEvent";
+import { SocketManager } from "../../../base/script/socket/SocketManager";
+import { GameTask } from "../../../base/script/tasks/GameTask";
+import { AutoPlayMode, SpinButtonState, TurboMode } from "../../../base/script/types/BaseType";
+import { logger } from "../../../base/script/utils/Utils";
+/**
+ * 共用開始轉動流程(成功送出Spin請求)
+ */
+export class BaseSpinTask extends GameTask {
+
+    protected name: string = "SpinTask";
+
+    execute(): void {
+        logger("==========================================新局開始==========================================");
+
+        AudioManager.getInstance().play(AudioKey.SpinClick);
+        AudioManager.getInstance().play(AudioKey.SpinLoop);
+
+        // AudioController
+        if (AudioManager.getInstance().isPlaying(AudioKey.BsMusic) === false &&
+            AudioManager.getInstance().isPlaying(AudioKey.FsMusic) === false) {
+            AudioManager.getInstance().play(AudioKey.BsMusic);
+        }
+
+        InfoBar.setEnabled.emit(false);
+
+        BaseEvent.buyFeatureEnabled.emit(BaseDataManager.getInstance().isFeatureBuyEnabled());
+
+        SettingsPage1.setSpinState.emit(SpinButtonState.Start);
+
+        SettingsPage1.setEnabled.emit(false);
+        SettingsPage1.lessEnabled.emit(false);
+        SettingsPage1.plusEnabled.emit(false);
+
+
+        //購買幸運一擊強制取消Turbo, 但不跳通知
+        if (BaseDataManager.getInstance().buyFs == true && BaseDataManager.getInstance().isTurboOn() == true) {
+            BaseDataManager.getInstance().setTurboMode(TurboMode.Normal);
+            BaseDataManager.getInstance().tempTurboMode = TurboMode.Normal;
+            SettingsPage1.setTurbo.emit(BaseDataManager.getInstance().getTurboMode());
+
+            //購買幸運一擊強制取消Turbo, 但不跳通知
+            // Notice.showMode.emit(BaseDataManager.getInstance().TurboMode);
+        }
+
+        if (BaseDataManager.getInstance().auto.isAutoPlay() == true &&
+            BaseDataManager.getInstance().auto.mode == AutoPlayMode.num &&
+            BaseDataManager.getInstance().auto.num <= 0) {
+            BaseDataManager.getInstance().auto.stopAuto();
+        }
+
+        if (BaseDataManager.getInstance().buyFs == true) {
+            BaseDataManager.getInstance().setState(s5g.game.proto.ESTATEID.K_SPIN);
+            SocketManager.getInstance().sendMessage(s5g.game.proto.EMSGID.eResultCall);
+        }
+        else {
+            BaseDataManager.getInstance().setState(s5g.game.proto.ESTATEID.K_FEATURE_SPIN);
+            SocketManager.getInstance().sendMessage(s5g.game.proto.EMSGID.eResultCall);
+        }
+
+        this.childExecute();
+
+        this.finish();
+
+    }
+    update(deltaTime: number): void {
+        // throw new Error("Method not implemented.");
+    }
+
+    protected childExecute(): void {
+        //由子類別覆寫, 處理閒置狀態額外需要的動作
+    }
+}

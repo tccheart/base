@@ -3,6 +3,7 @@ import { BaseDataManager } from 'db://assets/base/script/main/BaseDataManager';
 import { AutoPlayMode, SpinButtonState, TurboMode } from 'db://assets/base/script/types/BaseType';
 import { Utils } from 'db://assets/base/script/utils/Utils';
 import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
+import { BaseEvent } from '../../script/main/BaseEvent';
 import { BaseSettingsPage } from './BaseSettingsPage';
 const { ccclass, property } = _decorator;
 
@@ -165,7 +166,7 @@ export class SettingsPage1 extends BaseSettingsPage {
         }, this);
 
         //停止自動
-        SettingsPage1.stopAuto.on(() => {
+        BaseEvent.onStopAuto.on(() => {
             this.AutoBtn.getChildByName("AutoAnm").getComponent(sp.Skeleton).clearTrack(1);
             this.AutoBtn.getChildByName("AutoAnm").getComponent(sp.Skeleton).addAnimation(1, 'end', false);
             this.node.getChildByPath("SpinBtn/SpinNum").active = false;
