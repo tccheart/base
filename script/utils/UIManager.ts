@@ -1,5 +1,4 @@
 import { KeyCode } from "cc";
-import { FeatureBuy } from "db://assets/game/script/components/FeatureBuy";
 import { AutoPage } from "../../components/autoPage/AutoPage";
 import { BackGame } from "../../components/backGame/BackGame";
 import { BetPage } from "../../components/betPage/BetPage";
@@ -235,13 +234,13 @@ export class UIManager {
             this.currentSettingPage = 0;
             SettingsPage1.fadeIn.emit();
             SettingsPage2.fadeOut.emit();
-            FeatureBuy.fadeIn.emit();
+            BaseEvent.fadeInFeatureBuy.emit();
         }
         else if (page === 1) {
             this.currentSettingPage = 1;
             SettingsPage1.fadeOut.emit();
             SettingsPage2.fadeIn.emit();
-            FeatureBuy.fadeOut.emit();
+            BaseEvent.fadeOutFeatureBuy.emit();
         }
     }
 
@@ -321,7 +320,7 @@ export class UIManager {
             this.currentSettingPage = 0;
             SettingsPage1.show.emit();
             SettingsPage2.hide.emit();
-            FeatureBuy.fadeIn.emit();
+            BaseEvent.fadeInFeatureBuy.emit();
         }
 
         BetPage.show.emit();

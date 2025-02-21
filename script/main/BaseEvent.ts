@@ -42,4 +42,9 @@ export class BaseEvent {
 
     /**結果回應 */
     public static onResultRecall: XEvent1<s5g.game.proto.ResultRecall> = new XEvent1();
+
+    /**淡入FeatureBuy */
+    public static fadeInFeatureBuy: XEvent = new XEvent();
+    /**淡出FeatureBuy */
+    public static fadeOutFeatureBuy: XEvent = new XEvent();
 }
