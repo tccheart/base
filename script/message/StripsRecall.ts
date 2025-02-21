@@ -3,7 +3,6 @@ import { BaseDataManager } from "../main/BaseDataManager";
 import { IReceiveMessage } from "../socket/SocketManager";
 import { ModuleID, StripTable } from "../types/BaseType";
 import { ErrorCode, ErrorManager } from "../utils/ErrorManager";
-import { GameData } from "../../../game/script/main/GameData";
 
 /**
  * 輪帶封包
@@ -45,8 +44,7 @@ export class StripsRecall implements IReceiveMessage {
                         for (let g = 0; g < reelStrip.strip_arr.length; g++) {
                             //某一格輪帶值
                             let stripValue = reelStrip.strip_arr[g];
-                            //輪帶值為0時要隨機產生
-                            temp_strip_arr.push(stripValue === 0 ? BaseDataManager.getInstance().getData<GameData>().getRandomSymbol() : stripValue);
+                            temp_strip_arr.push(stripValue);
                         }
                         strips.push(temp_strip_arr);
                     }
