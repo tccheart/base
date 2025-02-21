@@ -50,7 +50,7 @@ export class AudioManager {
      * @param duration 花幾秒音量到1
      */
     public play(key: string, duration?: number): void {
-        let source = this.soundMap.get(key);
+        let source = this.getAudioSource(key);
         if (source) {
             source.play();
 
@@ -62,9 +62,6 @@ export class AudioManager {
                 source.volume = 1 * this.systemVolume;
             }
         }
-        else {
-            logger(`AudioManager找不到對應的key = ${key}`);
-        }
     }
 
     /**
@@ -73,7 +70,7 @@ export class AudioManager {
      * @param duration 花幾秒音樂到0
      */
     public stop(key: string, duration?: number): void {
-        let source = this.soundMap.get(key);
+        let source = this.getAudioSource(key);
         if (source) {
             //時間停
             if (duration) {
@@ -86,9 +83,6 @@ export class AudioManager {
             else {
                 source.stop();
             }
-        }
-        else {
-            logger(`AudioManager找不到對應的key = ${key}`);
         }
     }
 
@@ -110,23 +104,28 @@ export class AudioManager {
 
 
     public isPlaying(key: string): boolean {
-        let source = this.soundMap.get(key);
+        let source = this.getAudioSource(key);
         if (source) {
             return source.playing;
-        }
-        else {
-            logger(`AudioManager找不到對應的key = ${key}`);
         }
         return false;
     }
 
     public edit(key: string, volume?: number): void {
-        let source = this.soundMap.get(key);
+        let source = this.getAudioSource(key);
         if (source) {
             source.volume = volume;
+        }
+    }
+
+    private getAudioSource(key: string): AudioSource {
+        let source = this.soundMap.get(key);
+        if (source) {
+            return source;
         }
         else {
             logger(`AudioManager找不到對應的key = ${key}`);
         }
+        return null;
     }
 }

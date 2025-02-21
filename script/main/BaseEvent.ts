@@ -1,6 +1,6 @@
 import { KeyCode } from "cc";
 import { ModuleID } from "../types/BaseType";
-import { XEvent, XEvent1, XEvent2 } from "../utils/XEvent";
+import { XEvent, XEvent1 } from "../utils/XEvent";
 
 /**
  * 共用遊戲事件
@@ -20,6 +20,8 @@ export class BaseEvent {
 
     /**購買功能 */
     public static buyFeature: XEvent = new XEvent();
+    /**廣播是否可使用購買功能 */
+    public static buyFeatureEnabled: XEvent1<boolean> = new XEvent1();
 
 
     /**刷新獲得 */
