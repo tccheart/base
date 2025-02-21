@@ -243,6 +243,22 @@ export class BaseDataManager {
     public getWinMultipleByValue(value: number): number {
         return value / this.bet.getCurBetXCurLine();
     }
+
+    /**
+     * 取得橫幅等級
+     * @param value 
+     */
+    public getBannerLevelByValue(value: number): number {
+        let multiple: number = this.getWinMultipleByValue(value);
+        let level: number = 0;
+        for (let i = 0; i < BaseConst.BANNER_WIN_RANGE.length; i++) {
+            if (multiple > BaseConst.BANNER_WIN_RANGE[i]) {
+                level = i;
+            }
+        }
+        return level;
+    }
+
     /**
      * 取得value對應BigWin類型
      * @param value 

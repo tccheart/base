@@ -15,6 +15,9 @@ export class BaseConst {
         Time: [4, 4, 7, 4, 4, 3]
     };
 
+    /**Banner中獎等級倍數 */
+    public static BANNER_WIN_RANGE: number[] = [0, 5, 10];
+
     /**自動轉次數選項 */
     public static AUTO_OPTIONS: number[] = [10, 30, 50, 80, 1000];
 
