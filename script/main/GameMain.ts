@@ -2,6 +2,16 @@
 import { _decorator, Component, dynamicAtlasManager, macro, SpriteFrame } from 'cc';
 import { BaseConst } from '../constant/BaseConst';
 import { KeyboardManager } from "../keyboard/KeyboardManager";
+import { ConfigCall } from '../message/ConfigCall';
+import { ConfigRecall } from '../message/ConfigRecall';
+import { LoginCall } from '../message/LoginCall';
+import { LoginRecall } from '../message/LoginRecall';
+import { ResultCall } from '../message/ResultCall';
+import { ResultRecall } from '../message/ResultRecall';
+import { StateCall } from '../message/StateCall';
+import { StateRecall } from '../message/StateRecall';
+import { StripsCall } from '../message/StripsCall';
+import { StripsRecall } from '../message/StripsRecall';
 import { SocketEvent } from "../socket/SocketEvent";
 import { SocketManager } from "../socket/SocketManager";
 import { TaskManager } from "../tasks/TaskManager";
@@ -27,6 +37,25 @@ export class GameMain extends Component {
         macro.CLEANUP_IMAGE_CACHE = false;
         dynamicAtlasManager.enabled = true;
         dynamicAtlasManager.maxFrameSize = 512;
+
+        //不明的全域設定 ======================================================
+        //註冊封包
+        {
+            SocketManager.getInstance().registerSendMessage(new LoginCall());
+            SocketManager.getInstance().registerReceiveMessage(new LoginRecall());
+
+            SocketManager.getInstance().registerSendMessage(new ConfigCall());
+            SocketManager.getInstance().registerReceiveMessage(new ConfigRecall());
+
+            SocketManager.getInstance().registerSendMessage(new StripsCall());
+            SocketManager.getInstance().registerReceiveMessage(new StripsRecall());
+
+            SocketManager.getInstance().registerSendMessage(new ResultCall());
+            SocketManager.getInstance().registerReceiveMessage(new ResultRecall());
+
+            SocketManager.getInstance().registerSendMessage(new StateCall());
+            SocketManager.getInstance().registerReceiveMessage(new StateRecall());
+        }
 
         //keyboard ======================================================
         KeyboardManager.getInstance().initialize();
