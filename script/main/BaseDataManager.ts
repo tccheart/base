@@ -124,6 +124,10 @@ export class BaseDataManager {
     /**8x12初始盤面 */
     public initFullSymbolPattern: number[] = [];
 
+    /**輪帶索引 */
+    public rng: number[] = [];
+
+
     /**
      * 
      * @param config 

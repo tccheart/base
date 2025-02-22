@@ -33,6 +33,7 @@ export class ConfigRecall implements IReceiveMessage {
         BaseDataManager.getInstance().bet.setup(message.rate_arr, message.bet_5_arr, message.line_5_arr, message.rate_default_index);
         BaseDataManager.getInstance().playerCent = 0;
         BaseDataManager.getInstance().luckyStrikeBlockRate = message.lucky_strike_block_rate;
+        BaseDataManager.getInstance().rng = message.last_rng;
 
         if (message.player_cent) {
             let cent = Utils.convertToLong(message.player_cent);

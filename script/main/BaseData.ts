@@ -29,9 +29,4 @@ export class BaseData {
     REEL_GAP_X = 0;
     /**軸Y間隔 */
     REEL_GAP_Y = -20;
-
-    REEL_COL_FAKE = 6;
-    REEL_ROW_FAKE = 6;
-
-    REEL_ROW_LENGTH = 7;
 }
