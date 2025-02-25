@@ -53,6 +53,7 @@ export class TaskManager {
     private onFinishTask(task: GameTask) {
         if (task != this.curTask) {
             logger('TaskManager 不是當前任務');
+            return;
         }
 
         this.doNextTask();

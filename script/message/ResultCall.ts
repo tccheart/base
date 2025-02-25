@@ -40,29 +40,7 @@ export class ResultCall implements ISendMessage {
         let spinCmdUint8 = s5g.math.proto.SpinIndexCommand.encode(spinCmd).finish();
         msg.module_command.push(spinCmdUint8);
 
-        //BaseDataManager.getInstance().resultCall==================================
-        {
-            BaseDataManager.getInstance().buyFs = false;
-            //TODO:狀態回復
-            /*
-            {
-                if (BaseDataManager.getInstance().curState == s5g.game.proto.ESTATEID.K_FEATURE_SPIN && this.ServerRecoverData != null && this.ServerRecoverData != undefined) {
-                    FSUI.show.emit();
-                    InfoComponent.moveToDown.emit();
-                    find("Canvas/BaseGame/Layer/Animation/Shake_Banner/Node/BannerController/BannerBg").getComponent(Sprite).spriteFrame = this.Banner[1];
-
-                    BaseDataManager.ProtoData.FillWinData(BaseDataManager.getInstance().getWinData(), this.ServerRecoverData.bonus_result_group[0].slot_result);
-                    this.scheduleOnce(() => {
-                        this.NetReceiveResult();
-                    }, 0.1);
-                }
-                else {
-                    SocketManager.getInstance().sendMessage(s5g.game.proto.EMSGID.eResultCall);
-                    BaseDataManager.getInstance().buyFs = false;
-                }
-            }
-            */
-        }
+        BaseDataManager.getInstance().buyFs = false;
 
         return s5g.game.proto.ResultCall.encode(msg).finish();
     }

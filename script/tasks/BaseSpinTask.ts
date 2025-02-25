@@ -54,7 +54,7 @@ export class BaseSpinTask extends GameTask {
             BaseDataManager.getInstance().auto.stopAuto();
         }
 
-        if (BaseDataManager.getInstance().buyFs == true) {
+        if (BaseDataManager.getInstance().isBS() === true) {
             BaseDataManager.getInstance().setState(s5g.game.proto.ESTATEID.K_SPIN);
             SocketManager.getInstance().sendMessage(s5g.game.proto.EMSGID.eResultCall);
         }

@@ -346,21 +346,6 @@ export class LoadingScene extends Component {
             screen.autoFullScreen(null, null);
         }
 
-        //關閉第一層再把版本文字放到Help內
-        if (sys.isMobile == true) {
-            find("Canvas/shake/BaseGame/Page/HelpPage").addChild(this.GameVersion);
-            let rect = game.canvas.getBoundingClientRect();
-            if ((rect.width / rect.height) > 720 / 1280) {
-                this.GameVersion.setPosition((rect.width * (1280 / rect.height) / 2) - 20, -(rect.height * (1280 / rect.height) / 2 + 100));
-            }
-            else {
-                this.GameVersion.setPosition((rect.width * (720 / rect.width) / 2) - 20, -(rect.height * (720 / rect.width) / 2 + 100));
-            }
-        }
-        else {
-            find("Canvas").addChild(this.GameVersion);
-        }
-
         this.tryHideLoading();
     }
 
@@ -405,12 +390,5 @@ export class LoadingScene extends Component {
         this.Loader.active = false;
 
         this.FakeLoad.active = false;
-
-        this.scheduleOnce(() => {
-            if (sys.localStorage.getItem('teach') != "true") {
-                // find("Canvas/Teacher").active = true;
-                // find("Canvas/Teacher/VideoPlayer").getComponent(VideoPlayer).play();
-            }
-        }, 0.1);
     }
 }
