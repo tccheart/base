@@ -38,6 +38,7 @@ export class TaskManager {
         if (this.curTask) {
             //第一次進入該任務才執行baseExecute
             if (this.curTask.executed === false) {
+                logger("TaskManager 执行任務 " + this.curTask.getName());
                 this.curTask.baseExecute();
             }
             else {

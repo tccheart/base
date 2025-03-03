@@ -58,7 +58,7 @@ export class StripsRecall implements IReceiveMessage {
                     let strip = moduleStripData.strips[j];
                     let temp: number[] = [];
                     for (let k = 0; k < strip.strip_arr.length; k++) {
-                        temp.push(strip.strip_arr[k] > 0 ? strip.strip_arr[k] + 1 : strip.strip_arr[k]);
+                        temp.push(strip.strip_arr[k]);
                     }
                     strips.push(temp);
                 }
