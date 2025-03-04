@@ -1,0 +1,198 @@
+import { _decorator, Component } from 'cc';
+
+import { CCFloat, CCInteger, Prefab, RealCurve } from 'cc';
+import { XEvent } from 'db://assets/base/script/utils/XEvent';
+import { SlotReel } from './SlotReel';
+import { SlotReelConfig } from './SlotType';
+const { ccclass, property } = _decorator;
+
+/**
+ * 老虎機
+ */
+@ccclass('SlotMachine')
+export class SlotMachine extends Component {
+
+
+    @property({ type: Prefab })
+    public symbolPrefab: Prefab = null;
+
+    @property({
+        group: "軸參數", type: RealCurve, tooltip:
+            "運動曲線\n" +
+            "[啟動] 時間:(0.00 ~ 0.50), 值:(-0.5 ~ 0)"
+    })
+    beginCurve = (() => {
+        const curve = new RealCurve();
+        curve.assignSorted([
+            [0, { value: 0 }],
+            [1, { value: 1 }],
+        ]);
+        return curve;
+    })();
+    @property({
+        group: "軸參數", type: RealCurve, tooltip:
+            "運動曲線\n" +
+            "[結束] 時間:(0.50 ~ 1.00), 值:(0 ~ 1)\n"
+    })
+    endCurve = (() => {
+        const curve = new RealCurve();
+        curve.assignSorted([
+            [0, { value: 0 }],
+            [1, { value: 1 }],
+        ]);
+        return curve;
+    })();
+
+    @property({ group: "軸參數", type: CCFloat, tooltip: "啟動速度" })
+    beginSpeed: number = 3;
+    @property({ group: "軸參數", type: CCFloat, tooltip: "加速速度" })
+    loopSpeed: number = 20;
+    @property({ group: "軸參數", type: CCFloat, tooltip: "結尾速度" })
+    endSpeed: number = 3;
+    @property({ group: "軸參數", type: CCFloat, tooltip: "軸間隔時間" })
+    reelInterval: number = 0.05;
+
+    @property({ group: "軸參數", type: CCInteger, tooltip: "畫面列數" })
+    private viewRow: number = 3;
+    @property({ group: "軸參數", type: CCInteger, tooltip: "上下保留列數" })
+    private keepRow: number = 2;
+    @property({ group: "軸參數", type: CCInteger, tooltip: "停止格數" })
+    private stopCount: number = 10;
+    @property({ group: "軸參數", type: CCInteger, tooltip: "方向(1:向下,-1:向上" })
+    private direction: number = 1;
+
+    /**老虎機轉動完成 */
+    public static stopComplete: XEvent = new XEvent();
+
+    /**軸清單 */
+    private reelList: SlotReel[] = [];
+
+    /**是否已要求停止 */
+    private requestStop: boolean = false;
+
+    /**輪帶索引清單 */
+    private finalRngList: number[];
+
+    /**老虎機狀態 */
+    private state: SlotMachineState = SlotMachineState.IDLE;
+
+    /**
+     * 建立物件
+     */
+    onLoad() {
+        let config = new SlotReelConfig();
+        config.symbolPrefab = this.symbolPrefab;
+        config.beginCurve = this.beginCurve;
+        config.endCurve = this.endCurve;
+        config.beginSpeed = this.beginSpeed;
+        config.loopSpeed = this.loopSpeed;
+        config.endSpeed = this.endSpeed;
+        config.viewRow = this.viewRow;
+        config.keepRow = this.keepRow;
+        config.stopCount = this.stopCount;
+        config.direction = this.direction;
+
+        //尋找符合命名的軸物件
+        let idx: number = 0;
+        let reelNode = this.node.getChildByName(`Reel${idx}`);
+        while (reelNode != null) {
+            let reel = reelNode.getComponent(SlotReel);
+            reel.init(idx, config);
+            this.reelList.push(reel);
+            idx++;
+            reelNode = this.node.getChildByPath(`Reel${idx}`);
+        }
+    }
+
+    /**
+     * 初始化
+     * @param stripTable 
+     * @param rngList 
+     */
+    public setupStripTableAndRng(stripTable: number[][], rngList: number[]): void {
+        rngList = [3, 3, 3, 2, 3];
+        for (let i = 0; i < this.reelList.length; i++) {
+            this.reelList[i].setupStripAndRng(stripTable[i], rngList[i]);
+        }
+    }
+
+
+    /**
+     * 開始轉動
+     */
+    public spin(): void {
+        this.state = SlotMachineState.BEGIN;
+        let count: number = this.reelList.length;
+        for (let i = 0; i < this.reelList.length; i++) {
+            this.reelList[i].node.on(SlotReel.BEGIN_COMPLETE, (idx: number) => {
+                count -= 1;
+                if (count <= 0) {
+                    this.state = SlotMachineState.LOOP;
+                    //啟動完成確認是否已要求停止
+                    if (this.requestStop) {
+                        this.realStop(this.finalRngList);
+                    }
+                }
+            }, this);
+
+            setTimeout(() => {
+                this.reelList[i].spin();
+            }, this.reelInterval * 1000 * i);
+        }
+    }
+
+    /**
+     * 要求停輪
+     * @param rngList 
+     */
+    public stop(rngList: number[]): void {
+        this.requestStop = true;
+        this.finalRngList = rngList;
+
+        //後轉型, 要補開始轉動做
+        if (this.state === SlotMachineState.IDLE) {
+            this.spin();
+        }
+        //啟動中, 等待啟動完成通知才能停
+        else if (this.state === SlotMachineState.BEGIN) {
+            //
+        }
+        //已經在循環, 可以停
+        else if (this.state === SlotMachineState.LOOP) {
+            this.realStop(this.finalRngList);
+        }
+    }
+
+    /**
+     * 停止
+     */
+    public realStop(rngList: number[]): void {
+        let count: number = this.reelList.length;
+        for (let i = 0; i < this.reelList.length; i++) {
+            this.reelList[i].node.on(SlotReel.STOP_COMPLETE, (idx: number) => {
+                count -= 1;
+                if (count <= 0) {
+                    this.state = SlotMachineState.IDLE;
+                    SlotMachine.stopComplete.emit();
+                }
+            }, this);
+
+            setTimeout(() => {
+                this.reelList[i].stop(rngList[i]);
+            }, this.reelInterval * 1000 * i)
+        }
+    }
+}
+
+enum SlotMachineState {
+    /**待機 */
+    IDLE = 0,
+    /**啟動 */
+    BEGIN,
+    /**循環 */
+    LOOP,
+    /**停止中 */
+    STOP,
+    /**結尾 */
+    END
+}
