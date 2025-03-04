@@ -37,13 +37,13 @@ export class InfoBar extends Component {
     onLoad() {
         //移到上方
         InfoBar.moveToTop.on(() => {
-            this.node.setPosition(360, 225);
+            this.node.setPosition(0, -414);
             InfoBar.setEnabled.emit(true);
 
         }, this);
         //移到下方(禁止按鈕點擊)
         InfoBar.moveToDown.on(() => {
-            this.node.setPosition(360, 32);
+            this.node.setPosition(0, -608);
             InfoBar.setEnabled.emit(false);
         }, this);
 

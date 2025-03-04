@@ -28,5 +28,5 @@ export class BaseData {
     /**軸X間隔 */
     REEL_GAP_X = 0;
     /**軸Y間隔 */
-    REEL_GAP_Y = -20;
+    REEL_GAP_Y = 0;
 }
