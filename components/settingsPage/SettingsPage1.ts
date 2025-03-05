@@ -120,6 +120,7 @@ export class SettingsPage1 extends BaseSettingsPage {
     }
 
     onLoad() {
+        super.onLoad();
         this.spinBtn = instantiate(this.spinBtnPrefab);
         this.node.addChild(this.spinBtn);
         this.spinBtn.setSiblingIndex(0);
@@ -245,16 +246,12 @@ export class SettingsPage1 extends BaseSettingsPage {
 
         //顯示
         SettingsPage1.show.on(() => {
-            this.node.setPosition(0, 0);
-            this.node.active = true;
+            this.show();
             this.setButtonEnabled(true);
         }, this);
 
         //隱藏
-        SettingsPage1.hide.on(() => {
-            this.node.setPosition(0, -160);
-            this.node.active = false;
-        }, this);
+        SettingsPage1.hide.on(this.hide, this);
 
         this.node.active = true;
     }

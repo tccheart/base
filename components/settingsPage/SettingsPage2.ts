@@ -35,7 +35,7 @@ export class SettingsPage2 extends BaseSettingsPage {
     public Voice_off = null;
 
     onLoad() {
-
+        super.onLoad();
         this.node.getChildByPath("CancelButton").on(Button.EventType.CLICK, () => {
             SettingsPage2.clickCancel.emit();
         }, this);
@@ -52,14 +52,11 @@ export class SettingsPage2 extends BaseSettingsPage {
             SettingsPage2.clickHome.emit();
         }, this);
 
-        SettingsPage2.show.on(() => {
-            this.node.setPosition(0, 0);
-            this.node.active = true;
-        }, this);
-        SettingsPage2.hide.on(() => {
-            this.node.setPosition(0, -160);
-            this.node.active = false;
-        }, this);
+        //顯示
+        SettingsPage2.show.on(this.show, this);
+        //隱藏
+        SettingsPage2.hide.on(this.hide, this);
+
 
         this.node.getChildByName("VoiceButton").on(Button.EventType.CLICK, () => {
             SettingsPage2.clickVoice.emit();
@@ -81,7 +78,7 @@ export class SettingsPage2 extends BaseSettingsPage {
             this.node.getChildByPath("HistoryButton").active = v;
         }, this);
 
-        this.node.active = false;
+        this.hide();
     }
 }
 

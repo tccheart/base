@@ -7,6 +7,14 @@ const { ccclass, property } = _decorator;
 @ccclass('BaseSettingsPage')
 export class BaseSettingsPage extends Component {
 
+    private showPos: Vec3;
+    private hidePos: Vec3;
+
+
+    public onLoad() {
+        this.showPos = this.node.position.clone();
+        this.hidePos = new Vec3(this.showPos.x, this.showPos.y - 160, this.showPos.z);
+    }
     protected fadeIn(): void {
         this.node.active = true;
         this.setButtonEnabled(false);
@@ -14,7 +22,7 @@ export class BaseSettingsPage extends Component {
         tween()
             .target(this.node)
             .to(0.25, {
-                position: new Vec3(0, 0, 0)
+                position: this.showPos
             })
             .call(() => {
                 this.setButtonEnabled(true);
@@ -27,12 +35,23 @@ export class BaseSettingsPage extends Component {
 
         tween()
             .target(this.node)
-            .to(0.25, { position: new Vec3(0, -160, 0) })
+            .to(0.25, { position: this.hidePos })
             .call(() => {
                 this.node.active = false;
             })
             .start();
     }
+
+    protected show(): void {
+        this.node.setPosition(this.showPos);
+        this.node.active = true;
+    }
+
+    protected hide(): void {
+        this.node.setPosition(this.hidePos);
+        this.node.active = false;
+    }
+
 
     /**
      * 設定按鈕是否用
