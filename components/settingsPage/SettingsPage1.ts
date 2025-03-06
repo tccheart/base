@@ -122,13 +122,13 @@ export class SettingsPage1 extends BaseSettingsPage {
     onLoad() {
         super.onLoad();
         this.spinBtn = instantiate(this.spinBtnPrefab);
-        this.node.addChild(this.spinBtn);
+        this.node.getChildByName("SpinBtnNode").addChild(this.spinBtn);
         this.spinBtn.setSiblingIndex(0);
 
         this.node.getChildByPath("TurboBtn").on(Button.EventType.CLICK, () => {
             SettingsPage1.clickTurbo.emit();
         }, this);
-        this.node.getChildByPath("SpinBtn").on(Button.EventType.CLICK, () => {
+        this.spinBtn.on(Button.EventType.CLICK, () => {
             SettingsPage1.clickSpin.emit();
         }, this);
 
@@ -142,9 +142,9 @@ export class SettingsPage1 extends BaseSettingsPage {
         }, this);
 
 
-        this.node.getChildByPath("SpinBtn/SpinAnm").getComponent(sp.Skeleton).clearTracks();
-        this.node.getChildByPath("SpinBtn/SpinAnm").getComponent(sp.Skeleton).setToSetupPose();
-        this.node.getChildByPath("SpinBtn/SpinAnm").getComponent(sp.Skeleton).addAnimation(0, 'idle', true);
+        this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).clearTracks();
+        this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setToSetupPose();
+        this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(0, 'idle', true);
 
         //靜音
         SettingsPage1.setMute.on((mute) => {
@@ -170,9 +170,9 @@ export class SettingsPage1 extends BaseSettingsPage {
         BaseEvent.onStopAuto.on(() => {
             this.AutoBtn.getChildByName("AutoAnm").getComponent(sp.Skeleton).clearTrack(1);
             this.AutoBtn.getChildByName("AutoAnm").getComponent(sp.Skeleton).addAnimation(1, 'end', false);
-            this.node.getChildByPath("SpinBtn/SpinNum").active = false;
-            this.node.getChildByPath("SpinBtn/SpinAnm").active = true;
-            this.node.getChildByPath("SpinBtn/SpinAnmAuto").active = false;
+            this.spinBtn.getChildByName("SpinNum").active = false;
+            this.spinBtn.getChildByName("SpinAnm").active = true;
+            this.spinBtn.getChildByName("SpinAnmAuto").active = false;
 
             if (BaseDataManager.getInstance().curState != s5g.game.proto.ESTATEID.K_IDLE) {
                 this.AutoBtn.getComponent(Button).interactable = false;
@@ -238,7 +238,7 @@ export class SettingsPage1 extends BaseSettingsPage {
         SettingsPage1.setSpinState.on(this.setSpinState, this);
 
         SettingsPage1.setSpinNum.on((value) => {
-            this.node.getChildByPath("SpinBtn/SpinNum").getComponent(Label).string = Utils.SpriteNumberInNumber(value);
+            this.spinBtn.getChildByName("SpinNum").getComponent(Label).string = Utils.SpriteNumberInNumber(value);
         }, this);
 
         SettingsPage1.fadeIn.on(this.fadeIn, this);
@@ -325,37 +325,37 @@ export class SettingsPage1 extends BaseSettingsPage {
     private setSpinState(state) {
         switch (state) {
             case SpinButtonState.Idle: //idle
-                this.node.getChildByPath("SpinBtn/SpinAnm").getComponent(sp.Skeleton).clearTracks();
-                this.node.getChildByPath("SpinBtn/SpinAnm").getComponent(sp.Skeleton).setToSetupPose();
-                this.node.getChildByPath("SpinBtn/SpinAnm").getComponent(sp.Skeleton).addAnimation(0, 'idle', true);
+                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).clearTracks();
+                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setToSetupPose();
+                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(0, 'idle', true);
                 break;
             case SpinButtonState.Start:  //start
-                this.node.getChildByPath("SpinBtn/SpinAnm").getComponent(sp.Skeleton).addAnimation(1, 'loop', true);
-                this.node.getChildByPath("SpinBtn/SpinAnm").getComponent(sp.Skeleton).addAnimation(2, 'begin', false);
+                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(1, 'loop', true);
+                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(2, 'begin', false);
                 break;
             case SpinButtonState.Win:  //win
-                this.node.getChildByPath("SpinBtn/SpinAnm").getComponent(sp.Skeleton).clearTracks();
-                this.node.getChildByPath("SpinBtn/SpinAnm").getComponent(sp.Skeleton).setToSetupPose();
-                this.node.getChildByPath("SpinBtn/SpinAnm").getComponent(sp.Skeleton).addAnimation(0, 'disabled', true);
+                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).clearTracks();
+                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setToSetupPose();
+                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(0, 'disabled', true);
                 break;
             case SpinButtonState.Auto:  //auto
-                this.node.getChildByPath("SpinBtn/SpinAnmAuto").active = true;
-                this.node.getChildByPath("SpinBtn/SpinAnmAuto").getComponent(sp.Skeleton).clearTracks();
-                this.node.getChildByPath("SpinBtn/SpinAnmAuto").getComponent(sp.Skeleton).setToSetupPose();
+                this.spinBtn.getChildByName("SpinAnmAuto").active = true;
+                this.spinBtn.getChildByName("SpinAnmAuto").getComponent(sp.Skeleton).clearTracks();
+                this.spinBtn.getChildByName("SpinAnmAuto").getComponent(sp.Skeleton).setToSetupPose();
                 if (BaseDataManager.getInstance().auto.mode == AutoPlayMode.always || BaseDataManager.getInstance().auto.mode == AutoPlayMode.tillBonus) {
-                    this.node.getChildByPath("SpinBtn/SpinAnmAuto").getComponent(sp.Skeleton).addAnimation(0, 'always', true);
+                    this.spinBtn.getChildByName("SpinAnmAuto").getComponent(sp.Skeleton).addAnimation(0, 'always', true);
                 }
                 else if (BaseDataManager.getInstance().auto.mode == AutoPlayMode.num) {
-                    this.node.getChildByPath("SpinBtn/SpinAnmAuto").getComponent(sp.Skeleton).addAnimation(0, 'auto', true);
-                    this.node.getChildByPath("SpinBtn/SpinNum").getComponent(Label).string = Utils.SpriteNumberInNumber(BaseDataManager.getInstance().auto.num);
-                    this.node.getChildByPath("SpinBtn/SpinNum").active = true;
+                    this.spinBtn.getChildByName("SpinAnmAuto").getComponent(sp.Skeleton).addAnimation(0, 'auto', true);
+                    this.spinBtn.getChildByName("SpinNum").getComponent(Label).string = Utils.SpriteNumberInNumber(BaseDataManager.getInstance().auto.num);
+                    this.spinBtn.getChildByName("SpinNum").active = true;
                 }
-                this.node.getChildByPath("SpinBtn/SpinAnm").active = false;
+                this.spinBtn.getChildByName("SpinAnm").active = false;
                 break;
             case SpinButtonState.Disabled:  //disabled
-                this.node.getChildByPath("SpinBtn/SpinAnm").getComponent(sp.Skeleton).clearTracks();
-                this.node.getChildByPath("SpinBtn/SpinAnm").getComponent(sp.Skeleton).setToSetupPose();
-                this.node.getChildByPath("SpinBtn/SpinAnm").getComponent(sp.Skeleton).addAnimation(0, 'disabled', true);
+                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).clearTracks();
+                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setToSetupPose();
+                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(0, 'disabled', true);
                 break;
             default:
                 break

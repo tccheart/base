@@ -99,8 +99,8 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 360,
-      "y": 640,
+      "x": 0,
+      "y": 0,
       "z": 0
     },
     "_lrot": {
@@ -251,8 +251,8 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 80,
-      "y": 105,
+      "x": -280,
+      "y": -535,
       "z": 0
     },
     "_lrot": {
@@ -450,8 +450,8 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 220,
-      "y": 105,
+      "x": -140,
+      "y": -535,
       "z": 0
     },
     "_lrot": {
@@ -646,8 +646,8 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 360,
-      "y": 105,
+      "x": 0,
+      "y": -535,
       "z": 0
     },
     "_lrot": {
@@ -842,8 +842,8 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 500,
-      "y": 105,
+      "x": 140,
+      "y": -535,
       "z": 0
     },
     "_lrot": {
@@ -1038,8 +1038,8 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 640,
-      "y": 105,
+      "x": 280,
+      "y": -535,
       "z": 0
     },
     "_lrot": {
@@ -1183,10 +1183,7 @@
       "__expectedType__": "cc.SpriteFrame"
     },
     "_hoverSprite": null,
-    "_pressedSprite": {
-      "__uuid__": "dbb30f7d-9bc0-4f97-a7f7-a66e451f6ba8@f9941",
-      "__expectedType__": "cc.SpriteFrame"
-    },
+    "_pressedSprite": null,
     "_disabledSprite": null,
     "_duration": 0.1,
     "_zoomScale": 0.85,

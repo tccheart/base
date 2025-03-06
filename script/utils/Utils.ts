@@ -38,6 +38,10 @@ export class Utils {
         return list[Math.floor(Math.random() * list.length)];
     }
 
+    public static randomInt(min: number, max: number) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
 
     /**
      * 資料索引轉換為視覺盤面索引
