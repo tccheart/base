@@ -32,7 +32,7 @@ export class BaseConst {
     /**待機5秒後靜音 */
     public static TIMEOUT_IDLE_MUTE: Timeout = { key: "IdleMute", seconds: 5 };
     /**FS10秒自動進入 */
-    public static TIMEOUT_FEATURE_WAIT_START: Timeout = { key: "FeatureWaitStart", seconds: 100000 };
+    public static TIMEOUT_FEATURE_WAIT_START: Timeout = { key: "FeatureWaitStart", seconds: 10 };
     /**spin30秒內需回應 */
     public static TIMEOUT_RESULT_RECALL: Timeout = { key: "ResultRecall", seconds: 30 };
 
