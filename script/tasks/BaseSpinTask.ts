@@ -19,7 +19,6 @@ export class BaseSpinTask extends GameTask {
         logger("==========================================新局開始==========================================");
 
         AudioManager.getInstance().play(AudioKey.SpinClick);
-        AudioManager.getInstance().play(AudioKey.SpinLoop);
 
         // AudioController
         if (AudioManager.getInstance().isPlaying(AudioKey.BsMusic) === false &&
