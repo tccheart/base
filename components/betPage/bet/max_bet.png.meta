@@ -35,7 +35,7 @@
   },
   "userData": {
     "type": "texture",
-    "fixAlphaTransparencyArtifacts": true,
+    "fixAlphaTransparencyArtifacts": false,
     "hasAlpha": true,
     "redirect": "522183cf-7e9c-4484-8fdf-e28ceb21dc3a@6c48a",
     "compressSettings": {

@@ -127,7 +127,7 @@
   },
   "userData": {
     "type": "sprite-frame",
-    "fixAlphaTransparencyArtifacts": true,
+    "fixAlphaTransparencyArtifacts": false,
     "hasAlpha": true,
     "redirect": "28e2e06f-9271-4cc9-b230-a9fb5c3c31e0@f9941",
     "compressSettings": {
