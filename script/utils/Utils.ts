@@ -275,6 +275,10 @@ export class Utils {
         let game = document.getElementById("GameCanvas");
         game.focus();
     }
+
+    public static uniq(list: any[]) {
+        return Array.from(new Set(list));
+    }
 }
 
 export function logger(str: string) {

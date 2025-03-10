@@ -467,4 +467,31 @@ export class BaseDataManager {
     public isTurboOn(): boolean {
         return this.getTurboMode() !== TurboMode.Normal;
     }
+
+
+    /**
+     * Rng是1-base所以要-1
+     * @param rngList 
+     * @returns 
+     */
+    public getMapByRng(rngList: number[]): number[] {
+        let strips = BaseDataManager.getInstance().stripTables[0]._strips;
+        let map: number[] = [];
+        for (let row: number = 0; row < 8; ++row) {
+            for (let col: number = 0; col < 8; ++col) {
+                let symbol: number = -1;
+                let reel_strip = strips[col];
+                if (reel_strip && row < this.data.REEL_ROW) {
+                    let rng = (rngList[col] - 1 + row + strips[col].length) % strips[col].length;
+                    symbol = strips[col][rng];
+                }
+                else {
+                    symbol = 255;
+                }
+
+                map.push(symbol);
+            }
+        }
+        return map;
+    }
 }
