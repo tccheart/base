@@ -276,6 +276,11 @@ export class Utils {
         game.focus();
     }
 
+    /**
+     * 排除陣列重複資料
+     * @param list 
+     * @returns 
+     */
     public static uniq(list: any[]) {
         return Array.from(new Set(list));
     }
