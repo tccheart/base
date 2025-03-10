@@ -327,16 +327,16 @@ export class SettingsPage1 extends BaseSettingsPage {
             case SpinButtonState.Idle: //idle
                 this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).clearTracks();
                 this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setToSetupPose();
-                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(0, 'idle', true);
+                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(0, SpinAnimation.idle, true);
                 break;
             case SpinButtonState.Start:  //start
-                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(1, 'loop', true);
-                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(2, 'begin', false);
+                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(1, SpinAnimation.begin, false);
+                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(2, SpinAnimation.loop, true);
                 break;
             case SpinButtonState.Win:  //win
                 this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).clearTracks();
                 this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setToSetupPose();
-                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(0, 'disabled', true);
+                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(0, SpinAnimation.disabled, true);
                 break;
             case SpinButtonState.Auto:  //auto
                 this.spinBtn.getChildByName("SpinAnmAuto").active = true;
@@ -355,10 +355,20 @@ export class SettingsPage1 extends BaseSettingsPage {
             case SpinButtonState.Disabled:  //disabled
                 this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).clearTracks();
                 this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setToSetupPose();
-                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(0, 'disabled', true);
+                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(0, SpinAnimation.disabled, true);
                 break;
             default:
                 break
         }
     }
+}
+
+enum SpinAnimation {
+    always = 'always',
+    auto = 'auto',
+    begin = 'begin',
+    disabled = 'disabled',
+    idle = 'idle',
+    loop = 'loop',
+    money = 'money',
 }
