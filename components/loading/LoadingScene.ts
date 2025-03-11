@@ -390,5 +390,7 @@ export class LoadingScene extends Component {
         this.Loader.active = false;
 
         this.FakeLoad.active = false;
+
+        BaseEvent.startGame.emit();
     }
 }

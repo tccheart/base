@@ -14,6 +14,8 @@ export class BaseEvent {
     public static initMessageComplete: XEvent = new XEvent();
     /**遊戲資源讀取完成 */
     public static initResourceComplete: XEvent = new XEvent();
+    /**讀取畫面關閉,開始遊戲 */
+    public static startGame: XEvent = new XEvent();
 
     /**點擊SPIN */
     public static clickSpin: XEvent1<boolean> = new XEvent1();
