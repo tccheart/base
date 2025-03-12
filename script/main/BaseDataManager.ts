@@ -335,9 +335,9 @@ export class BaseDataManager {
      * @param id 
      * @returns 
      */
-    public getStripTable(id: ModuleID) {
+    public getStripTable() {
         for (let i = 0; i < this.stripTables.length; i++) {
-            if (this.stripTables[i]._id == id) {
+            if (this.stripTables[i]._id == this.curModuleID) {
                 return this.stripTables[i];
             }
         }
@@ -475,7 +475,8 @@ export class BaseDataManager {
      * @returns 
      */
     public getMapByRng(rngList: number[]): number[] {
-        let strips = BaseDataManager.getInstance().stripTables[0]._strips;
+        let stripTable = this.getStripTable();
+        let strips = stripTable._strips;
         let map: number[] = [];
         for (let row: number = 0; row < 8; ++row) {
             for (let col: number = 0; col < 8; ++col) {
