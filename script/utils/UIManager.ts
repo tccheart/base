@@ -353,7 +353,7 @@ export class UIManager {
      */
     private refreshBet(): void {
         BaseEvent.refreshBet.emit(BaseDataManager.getInstance().bet.getCurTotal());
-        BaseEvent.buyFeatureEnabled.emit(BaseDataManager.getInstance().isFeatureBuyEnabled());
+        BaseEvent.buyFeatureVisible.emit(BaseDataManager.getInstance().isFeatureBuyEnabled());
 
         SettingsPage1.lessEnabled.emit(BaseDataManager.getInstance().bet.getLessEnabled());
         SettingsPage1.plusEnabled.emit(BaseDataManager.getInstance().bet.getPlusEnabled());

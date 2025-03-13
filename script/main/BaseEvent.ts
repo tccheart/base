@@ -22,7 +22,9 @@ export class BaseEvent {
 
     /**購買功能 */
     public static buyFeature: XEvent = new XEvent();
-    /**廣播是否可使用購買功能 */
+    /**廣播是否可看見購買功能 */
+    public static buyFeatureVisible: XEvent1<boolean> = new XEvent1();
+    /**廣播是否可點擊購買功能 */
     public static buyFeatureEnabled: XEvent1<boolean> = new XEvent1();
 
 

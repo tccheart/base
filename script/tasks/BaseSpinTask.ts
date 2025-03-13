@@ -28,7 +28,7 @@ export class BaseSpinTask extends GameTask {
 
         InfoBar.setEnabled.emit(false);
 
-        BaseEvent.buyFeatureEnabled.emit(BaseDataManager.getInstance().isFeatureBuyEnabled());
+        BaseEvent.buyFeatureEnabled.emit(false);
 
         SettingsPage1.setSpinState.emit(SpinButtonState.Start);
 

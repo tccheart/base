@@ -53,7 +53,8 @@ export abstract class BaseIdleTask extends GameTask {
         SettingsPage1.setEnabled.emit(true);
 
         BaseEvent.refreshBet.emit(BaseDataManager.getInstance().bet.getCurTotal());
-        BaseEvent.buyFeatureEnabled.emit(BaseDataManager.getInstance().isFeatureBuyEnabled());
+        BaseEvent.buyFeatureVisible.emit(BaseDataManager.getInstance().isFeatureBuyEnabled());
+        BaseEvent.buyFeatureEnabled.emit(true);
 
         BaseEvent.clickSpin.on(() => {
             this.onSpin(false);
