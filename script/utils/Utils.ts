@@ -1,6 +1,8 @@
 import { director, Scheduler, sp } from "cc";
 import { BaseConst } from "../constant/BaseConst";
 import { Grid, SpreadObject } from "../types/BaseType";
+import { random } from "cc";
+import { randomRangeInt } from "cc";
 
 /**
  * 共用工具方法類
@@ -37,11 +39,6 @@ export class Utils {
     public static getRandomFromList<T>(list: T[]): T {
         return list[Math.floor(Math.random() * list.length)];
     }
-
-    public static randomInt(min: number, max: number) {
-        return Math.floor(Math.random() * (max - min + 1)) + min;
-    }
-
 
     /**
      * 資料索引轉換為視覺盤面索引

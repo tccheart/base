@@ -10,17 +10,17 @@ export class SlotReelConfig {
     beginCurve: RealCurve;
     endCurve: RealCurve;
     /**啟動時間 */
-    beginSpeed: number = 1;
+    beginTime: number = 1;
     /**循環時間 */
-    loopSpeed: number = 10;
+    loopTime: number = 10;
     /**結尾時間 */
-    endSpeed: number = 1;
+    endTIme: number = 1;
     /**畫面列數 */
     viewRow: number = 3;
     /**保留列數 */
     keepRow: number = 2;
-    /**停止格數 */
-    stopCount: number = 10;
+    /**至少滾動N秒 */
+    spinTime: number = 10;
     /**方向 */
     direction: number = 1;
 }

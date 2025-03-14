@@ -43,12 +43,15 @@ export class SlotMachine extends Component {
         return curve;
     })();
 
-    @property({ group: "軸參數", type: CCFloat, tooltip: "啟動速度" })
-    beginSpeed: number = 3;
-    @property({ group: "軸參數", type: CCFloat, tooltip: "加速速度" })
-    loopSpeed: number = 20;
-    @property({ group: "軸參數", type: CCFloat, tooltip: "結尾速度" })
-    endSpeed: number = 3;
+    @property({ group: "軸參數", type: CCFloat, tooltip: "啟動曲線時間" })
+    beginCurveTime: number = 1;
+    @property({ group: "軸參數", type: CCFloat, tooltip: "加速曲線時間" })
+    loopCurveTime: number = 1;
+    @property({ group: "軸參數", type: CCFloat, tooltip: "結尾曲線時間" })
+    endCurveTime: number = 1;
+    @property({ group: "軸參數", type: CCFloat, tooltip: "至少滾動N秒停止" })
+    spinTime: number = 3;
+
     @property({ group: "軸參數", type: CCFloat, tooltip: "軸間隔時間" })
     reelInterval: number = 0.05;
 
@@ -56,8 +59,6 @@ export class SlotMachine extends Component {
     private viewRow: number = 3;
     @property({ group: "軸參數", type: CCInteger, tooltip: "上下保留列數" })
     private keepRow: number = 2;
-    @property({ group: "軸參數", type: CCInteger, tooltip: "停止格數" })
-    private stopCount: number = 10;
     @property({ group: "軸參數", type: CCInteger, tooltip: "方向(1:向下,-1:向上" })
     private direction: number = 1;
 
@@ -84,12 +85,13 @@ export class SlotMachine extends Component {
         config.symbolPrefab = this.symbolPrefab;
         config.beginCurve = this.beginCurve;
         config.endCurve = this.endCurve;
-        config.beginSpeed = this.beginSpeed;
-        config.loopSpeed = this.loopSpeed;
-        config.endSpeed = this.endSpeed;
+        config.beginTime = this.beginCurveTime;
+        config.loopTime = this.loopCurveTime;
+        config.loopTime = this.loopCurveTime;
+        config.endTIme = this.endCurveTime;
         config.viewRow = this.viewRow;
         config.keepRow = this.keepRow;
-        config.stopCount = this.stopCount;
+        config.spinTime = this.spinTime;
         config.direction = this.direction;
 
         //尋找符合命名的軸物件

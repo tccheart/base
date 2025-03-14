@@ -18,9 +18,6 @@ export class SlotReel extends Component {
     /**第一軸走的顆數,後面的軸要停輪時至少要走到相等顆數才能停, 否則有可能後面的軸先停 */
     public static firstReelCount: number = 20;
 
-    /**目前階段表演時長 */
-    private currentSpeed: number;
-
     /**節點位置 */
     private posList: Node[] = [];
 
@@ -42,10 +39,16 @@ export class SlotReel extends Component {
     /**是否已要求停止 */
     private requestStop: boolean = false;
 
-    /**目前已走顆數 */
-    private currentCount = 0;
-
     private config: SlotReelConfig;
+
+    /**目前累計秒數 */
+    private time = 0;
+
+    /**loop持續時間 */
+    private loopTime = 0;
+
+    private isSpinning: boolean = false;
+
 
     /**
      * 設置輪帶
@@ -75,6 +78,7 @@ export class SlotReel extends Component {
             this.symbolList.push(symbol);
             this.node.addChild(symbol.node);
             symbol.node.setPosition(posNode.getPosition(symbol.node.position));
+            symbol.node.setScale(posNode.getScale(symbol.node.scale));
             idx++;
             posNode = this.node.getChildByName(`NodePos${idx}`);
         }
@@ -112,15 +116,15 @@ export class SlotReel extends Component {
             SlotReel.firstReelCount = 0;
         }
 
+        this.isSpinning = true;
         this.requestStop = false;
-        this.currentCount = 0;
         this.reelState = ReelState.BEGIN;
-        this.currentSpeed = this.config.beginSpeed;
         this.symbolList.forEach((symbol, idx) => {
             let hidePos: number = this.config.direction > 0 ? this.posList.length - 1 : 0;
             symbol.getComponent(UIOpacity).opacity = (symbol.posIndex === hidePos) ? 0 : 255;
         });
-        this.curveX = 0;
+        this.time = 0;
+        this.loopTime = 0;
         // this.spinTween();
     }
 
@@ -132,44 +136,142 @@ export class SlotReel extends Component {
         this.requestStop = true;
         this.finalRng = rng - 1;
         if (this.reelIndex === 0) {
-            SlotReel.firstReelCount = this.currentCount + this.config.stopCount;
+            SlotReel.firstReelCount = this.config.spinTime;
         }
     }
 
-    private curveX = 0;
     public update(deltaTime: number): void {
-        this.curveX += this.currentSpeed * deltaTime;//決定curve曲線移動速度
-        let curveY = 0;//目前curveX對應Y值
-        let maxX = 1;
+        if (!this.isSpinning) {
+            return;
+        }
+
+        //累積時間
+        this.time += deltaTime;
+        //目前curveX對應Y值
+        let curveTime: number = 0;
+        //0-1比例值
+        let curveValue: number = 0;
+        let maxX: number = 1;
+        //這次update要走的步數
+        let step: number = 0;
         //啟動
         if (this.reelState === ReelState.BEGIN) {
-            maxX = this.config.beginCurve.rangeMax;
-            curveY = this.config.beginCurve.evaluate(this.curveX) / 0.5;//cocos曲線沒辦法超過1,所以end曲線上限為0.5
-            this.refreshPos(curveY);
+            //超過begin就切換到loop
+            if (this.time >= this.config.beginTime) {
+                this.node.emit(SlotReel.BEGIN_COMPLETE, this.reelIndex);
+                this.reelState = ReelState.LOOP;
+                this.time = this.time % this.config.beginTime;
+                this.symbolList.forEach((symbol, idx) => {
+                    symbol.setState(1);
+                })
+                step++;
+            }
+            else {
+                maxX = this.config.beginCurve.rangeMax;
+                curveTime = this.time / this.config.beginTime;
+                curveValue = this.config.beginCurve.evaluate(curveTime) / 0.5;//cocos曲線沒辦法超過1,所以end曲線上限為0.5
+            }
         }
-        //循環
+        //循環(線性)
         if (this.reelState === ReelState.LOOP) {
-            curveY = this.curveX;
-            this.refreshPos(curveY);
+            if (this.time >= this.config.loopTime) {
+                this.time = this.time % this.config.loopTime;
+                step++;
+            }
 
+            curveTime = this.time / this.config.loopTime;
+            curveValue = curveTime;
+
+            this.loopTime += deltaTime;
+
+            //滿足停軸條件
+            if (this.loopTime >= this.config.spinTime && this.requestStop) {
+                //開始替換最終輪帶
+                let lastCount: number = this.config.keepRow + this.config.viewRow;
+                if (this.config.direction > 0) {
+                    this.currentRng = (this.finalRng + lastCount + this.strip.length) % this.strip.length;
+                }
+                else if (this.config.direction < 0) {
+                    this.currentRng = (this.finalRng - lastCount + 1 + this.strip.length) % this.strip.length;
+                }
+                this.reelState = ReelState.STOPPING;
+            }
+        }
+        //最後N顆
+        if (this.reelState === ReelState.STOPPING) {
+            if (this.time >= this.config.loopTime) {
+                this.time = this.time % this.config.loopTime;
+                step++;
+            }
+
+            curveTime = this.time / this.config.loopTime;
+            curveValue = curveTime;
+
+            if (this.currentRng === this.finalRng) {
+                this.reelState = ReelState.END;
+                this.symbolList.forEach((symbol, idx) => {
+                    symbol.setState(0);
+                })
+            }
         }
         //煞車
         if (this.reelState === ReelState.END) {
+
+            curveTime = this.time / this.config.endTIme;
             maxX = this.config.endCurve.rangeMax;
-            curveY = this.config.endCurve.evaluate(this.curveX) / 0.5;//cocos曲線沒辦法超過1,所以end曲線上限為0.5
-            this.refreshPos(curveY);
+            curveValue = this.config.endCurve.evaluate(curveTime) / 0.5;//cocos曲線沒辦法超過1,所以end曲線上限為0.5
+            if (curveTime >= 1) {
+                this.reelState = ReelState.IDLE;
+                this.isSpinning = false;
+                this.currentRng = this.finalRng;
+                step = 1;
+                curveValue = 0;
+                this.node.emit(SlotReel.STOP_COMPLETE, this.reelIndex);
+            }
 
         }
 
+        this.symbolList.forEach((symbol, idx) => {
+            //這次update要走的步數刷新posIndex
+            symbol.posIndex = this.getPosIdx(symbol.posIndex + this.config.direction * step);
+            symbol.node.setSiblingIndex(symbol.posIndex);//由上至下,深度排序
+            symbol.getComponent(UIOpacity).opacity = (symbol.posIndex === this.symbolList.length - 1) ? 0 : 255;
+
+            let curNode = this.posList[this.getPosIdx(symbol.posIndex)];
+            let nextNode = this.posList[this.getPosIdx(symbol.posIndex + this.config.direction)];
+
+            //座標
+            let curPos: Vec3 = curNode.getPosition();
+            let nextPos: Vec3 = nextNode.getPosition();
+            let newX: number = (curPos.x + (nextPos.x - curPos.x) * curveValue);
+            let newY: number = (curPos.y + (nextPos.y - curPos.y) * curveValue);
+            symbol.node.setPosition(new Vec3(newX, newY, 1));
+
+            //縮放
+            let curScale = curNode.getScale();
+            let nextScale = nextNode.getScale();
+            symbol.node.setScale(new Vec3((curScale.x + (nextScale.x - curScale.x) * curveValue), (curScale.y + (nextScale.y - curScale.y) * curveValue), 1));
+
+
+            //只對posIdx為0的塞新的symbol
+            if (symbol.posIndex === 0) {
+                this.currentRng = (this.currentRng - (this.config.direction * step) + this.strip.length) % this.strip.length;//下一顆新圖示輪帶索引
+                let stripIdx = (this.currentRng - (this.config.direction * this.config.keepRow) + this.strip.length) % this.strip.length;//轉換成拿來換圖的那一顆索引
+                symbol.setSymbolID(this.strip[stripIdx]);
+            }
+        });
+
+
+        /*
         //走完一格
-        if (this.curveX >= maxX) {
-            this.currentCount++;
-            this.curveX = 0;//累計時間歸零
+        if (this.time >= maxX) {
             this.symbolList.forEach((symbol, idx) => {
                 symbol.posIndex = this.getPosIdx(symbol.posIndex + this.config.direction);
                 symbol.getComponent(UIOpacity).opacity = (symbol.posIndex === this.symbolList.length - 1) ? 0 : 255;
                 let correctPos = this.posList[symbol.posIndex].getPosition();
-                symbol.node.setPosition(new Vec3(correctPos.x, correctPos.y, 0));
+                let correctScale = this.posList[symbol.posIndex].getScale();
+                symbol.node.setPosition(correctPos);
+                symbol.node.setScale(correctScale);
                 symbol.node.setSiblingIndex(symbol.posIndex);//由上至下,深度排序
 
                 //只對posIdx為0的塞新的symbol
@@ -184,7 +286,7 @@ export class SlotReel extends Component {
             if (this.reelState === ReelState.BEGIN) {
                 this.node.emit(SlotReel.BEGIN_COMPLETE, this.reelIndex);
                 this.reelState = ReelState.LOOP;
-                this.currentSpeed = this.config.loopSpeed;
+                this.currentSpeed = this.config.loopTime;
                 this.symbolList.forEach((symbol, idx) => {
                     symbol.setState(1);
                 })
@@ -207,7 +309,7 @@ export class SlotReel extends Component {
                 //準備剎車
                 else if (this.requestStop && remainCount <= 1) {
                     this.reelState = ReelState.END;
-                    this.currentSpeed = this.config.endSpeed;
+                    this.currentSpeed = this.config.endTIme;
                     //還原一般狀態
                     this.symbolList.forEach((symbol, idx) => {
                         symbol.setState(0);
@@ -225,6 +327,7 @@ export class SlotReel extends Component {
                 this.node.emit(SlotReel.STOP_COMPLETE, this.reelIndex);
             }
         }
+            */
     }
 
     /**
@@ -239,7 +342,13 @@ export class SlotReel extends Component {
             newPos = this.posList[this.getPosIdx(symbol.posIndex + this.config.direction)].getPosition();
             let curveX: number = oldPos.x + (newPos.x - oldPos.x) * ratio;
             let curveY: number = oldPos.y + (newPos.y - oldPos.y) * ratio;
-            symbol.node.setPosition(new Vec3(curveX, curveY, 0));
+
+            let oldScale = this.posList[this.getPosIdx(symbol.posIndex)].getScale();
+            let newScale = this.posList[this.getPosIdx(symbol.posIndex + this.config.direction)].getScale();
+            let curveScaleX: number = oldScale.x + (newScale.x - oldScale.x) * ratio;
+            let curveScaleY: number = oldScale.y + (newScale.y - oldScale.y) * ratio;
+            symbol.node.setPosition(new Vec3(curveX, curveY, 1));
+            symbol.node.setScale(new Vec3(curveScaleX, curveScaleY, 1));
         });
     }
 
@@ -258,6 +367,8 @@ export enum ReelState {
     BEGIN,
     /**循環 */
     LOOP,
+    /**最後N顆 */
+    STOPPING,
     /**結尾 */
     END
 }
