@@ -1,4 +1,4 @@
-import { _decorator, Button, Component, Sprite } from 'cc';
+import { _decorator, Button, Component, Node, Sprite } from 'cc';
 import { AudioManager } from 'db://assets/base/script/audio/AudioManager';
 import { BaseConst } from 'db://assets/base/script/constant/BaseConst';
 import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
@@ -20,53 +20,56 @@ export class AutoPage extends Component {
     /**次數選擇 */
     public static choose: XEvent1<number> = new XEvent1();
 
+    private container: Node;
     /**
      * 
      */
     onLoad() {
         BundleLoader.onLoaded(BaseConst.BUNDLE_BASE_LANGUAGE, BaseDataManager.getInstance().urlParam.lang + '/ui3.0', (LngRes: any) => {
-            this.node.getChildByPath("Title").getComponent(Sprite).spriteFrame = LngRes['auto_title'];
+            this.container.getChildByPath("Title").getComponent(Sprite).spriteFrame = LngRes['auto_title'];
 
             let button;
-            button = this.node.getChildByPath("Btn_Always").getComponent(Button);
+            button = this.container.getChildByPath("Btn_Always").getComponent(Button);
             button.normalSprite = LngRes['btn_auto_00'];
             button.pressedSprite = LngRes['btn_auto_00_h'];
             button.hoverSprite = LngRes['btn_auto_00'];
             button.disabledSprite = LngRes['btn_auto_00_h'];
 
-            button = this.node.getChildByPath("Btn_Tilebonus").getComponent(Button);
+            button = this.container.getChildByPath("Btn_Tilebonus").getComponent(Button);
             button.normalSprite = LngRes['btn_auto_01'];
             button.pressedSprite = LngRes['btn_auto_01_h'];
             button.hoverSprite = LngRes['btn_auto_01'];
             button.disabledSprite = LngRes['btn_auto_01_h'];
         });
 
+        this.container = this.node.getChildByPath("Container");
+
         //自動(關閉)
-        this.node.getChildByPath("Btn_Close").on(Button.EventType.CLICK, () => {
+        this.container.getChildByPath("Btn_Close").on(Button.EventType.CLICK, () => {
             AudioManager.getInstance().play(AudioKey.BtnClick2);
             this.onClose();
         }, this);
         //自動(底板上)
-        this.node.getChildByPath("Block").on(Button.EventType.CLICK, () => {
+        this.container.getChildByPath("Block").on(Button.EventType.CLICK, () => {
             this.onClose();
         }, this);
         //自動(底板下)
-        this.node.getChildByPath("Block2").on(Button.EventType.CLICK, () => {
+        this.container.getChildByPath("Block2").on(Button.EventType.CLICK, () => {
             this.onClose();
         }, this);
 
         BaseConst.AUTO_OPTIONS.forEach((v, i) => {
-            this.node.getChildByPath("Btn_" + v).on(Button.EventType.CLICK, () => {
+            this.container.getChildByPath("Btn_" + v).on(Button.EventType.CLICK, () => {
                 AutoPage.choose.emit(v);
                 this.onClose();
             }, this);
         })
-        this.node.getChildByPath("Btn_Tilebonus").on(Button.EventType.CLICK, () => {
+        this.container.getChildByPath("Btn_Tilebonus").on(Button.EventType.CLICK, () => {
             AutoPage.choose.emit(2);
             this.onClose();
 
         }, this);
-        this.node.getChildByPath("Btn_Always").on(Button.EventType.CLICK, () => {
+        this.container.getChildByPath("Btn_Always").on(Button.EventType.CLICK, () => {
             AutoPage.choose.emit(1);
             this.onClose();
         }, this);

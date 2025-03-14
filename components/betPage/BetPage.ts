@@ -1,4 +1,4 @@
-import { _decorator, Button, Color, Component, EventHandler, instantiate, Label, ScrollView, sp, Sprite, UITransform } from 'cc';
+import { _decorator, Button, Color, Component, EventHandler, instantiate, Label, Node, ScrollView, sp, Sprite, UITransform } from 'cc';
 import { AudioManager } from 'db://assets/base/script/audio/AudioManager';
 import { BaseDataManager } from 'db://assets/base/script/main/BaseDataManager';
 import { CreditMode, ScrollEventType } from 'db://assets/base/script/types/BaseType';
@@ -23,6 +23,8 @@ export class BetPage extends Component {
     /**下注索引儲存 */
     private ScrollIndex: ScrollIndex = new ScrollIndex();
 
+    private container: Node;
+
     /** */
     private ScrollColor = {
         Total_1: new Color(213, 123, 33, 255),
@@ -45,42 +47,44 @@ export class BetPage extends Component {
      */
     onLoad() {
         BundleLoader.onLoaded(BaseConst.BUNDLE_BASE_LANGUAGE, BaseDataManager.getInstance().urlParam.lang + '/ui3.0', (langRes: any) => {
-            this.node.getChildByPath("ScrollBg/text1").getComponent(Sprite).spriteFrame = langRes['bet_title'];
-            this.node.getChildByPath("ScrollBg/text2").getComponent(Sprite).spriteFrame = langRes['bet_title_1'];
-            this.node.getChildByPath("MaxBetAnm/MaxBetTxt").getComponent(Sprite).spriteFrame = langRes['maxBet'];
+            this.container.getChildByPath("ScrollBg/text1").getComponent(Sprite).spriteFrame = langRes['bet_title'];
+            this.container.getChildByPath("ScrollBg/text2").getComponent(Sprite).spriteFrame = langRes['bet_title_1'];
+            this.container.getChildByPath("MaxBetAnm/MaxBetTxt").getComponent(Sprite).spriteFrame = langRes['maxBet'];
         });
 
         BetPage.show.on(this.onShow, this);
 
-        this.node.getChildByPath("Block2").on(Button.EventType.CLICK, this.onClickClose, this);
-        this.node.getChildByPath("BtnClose").on(Button.EventType.CLICK, this.onClickClose, this);
-        this.node.getChildByPath("Block").on(Button.EventType.CLICK, this.onClickClose, this);
+        this.container = this.node.getChildByPath("Container");
+
+        this.container.getChildByPath("Block2").on(Button.EventType.CLICK, this.onClickClose, this);
+        this.container.getChildByPath("BtnClose").on(Button.EventType.CLICK, this.onClickClose, this);
+        this.container.getChildByPath("Block").on(Button.EventType.CLICK, this.onClickClose, this);
 
         //Max
-        this.node.getChildByPath("MaxBetAnm/MaxBetAlpha").on("touch-start", this.MaxAnmState, this);
-        this.node.getChildByPath("MaxBetAnm/MaxBetAlpha").on("touch-end", this.MaxAnmState, this);
-        this.node.getChildByPath("MaxBetAnm/MaxBetAlpha").on("touch-cancel", this.MaxAnmState, this);
+        this.container.getChildByPath("MaxBetAnm/MaxBetAlpha").on("touch-start", this.MaxAnmState, this);
+        this.container.getChildByPath("MaxBetAnm/MaxBetAlpha").on("touch-end", this.MaxAnmState, this);
+        this.container.getChildByPath("MaxBetAnm/MaxBetAlpha").on("touch-cancel", this.MaxAnmState, this);
 
-        this.node.getChildByPath("ScrollBtn/ScrollUpR").on("touch-start", this.ScrollSingleBtn, this);
-        this.node.getChildByPath("ScrollBtn/ScrollUpR").on("touch-end", this.ScrollSingleBtn, this)
-        this.node.getChildByPath("ScrollBtn/ScrollUpR").on("touch-cancel", this.ScrollSingleBtn, this);
-        this.node.getChildByPath("ScrollBtn/ScrollDownR").on("touch-start", this.ScrollSingleBtn, this);
-        this.node.getChildByPath("ScrollBtn/ScrollDownR").on("touch-end", this.ScrollSingleBtn, this)
-        this.node.getChildByPath("ScrollBtn/ScrollDownR").on("touch-cancel", this.ScrollSingleBtn, this);
+        this.container.getChildByPath("ScrollBtn/ScrollUpR").on("touch-start", this.ScrollSingleBtn, this);
+        this.container.getChildByPath("ScrollBtn/ScrollUpR").on("touch-end", this.ScrollSingleBtn, this)
+        this.container.getChildByPath("ScrollBtn/ScrollUpR").on("touch-cancel", this.ScrollSingleBtn, this);
+        this.container.getChildByPath("ScrollBtn/ScrollDownR").on("touch-start", this.ScrollSingleBtn, this);
+        this.container.getChildByPath("ScrollBtn/ScrollDownR").on("touch-end", this.ScrollSingleBtn, this)
+        this.container.getChildByPath("ScrollBtn/ScrollDownR").on("touch-cancel", this.ScrollSingleBtn, this);
 
-        this.node.getChildByPath("ScrollBtn/ScrollUpB").on("touch-start", this.ScrollSingleBtn, this);
-        this.node.getChildByPath("ScrollBtn/ScrollUpB").on("touch-end", this.ScrollSingleBtn, this)
-        this.node.getChildByPath("ScrollBtn/ScrollUpB").on("touch-cancel", this.ScrollSingleBtn, this);
-        this.node.getChildByPath("ScrollBtn/ScrollDownB").on("touch-start", this.ScrollSingleBtn, this);
-        this.node.getChildByPath("ScrollBtn/ScrollDownB").on("touch-end", this.ScrollSingleBtn, this)
-        this.node.getChildByPath("ScrollBtn/ScrollDownB").on("touch-cancel", this.ScrollSingleBtn, this);
+        this.container.getChildByPath("ScrollBtn/ScrollUpB").on("touch-start", this.ScrollSingleBtn, this);
+        this.container.getChildByPath("ScrollBtn/ScrollUpB").on("touch-end", this.ScrollSingleBtn, this)
+        this.container.getChildByPath("ScrollBtn/ScrollUpB").on("touch-cancel", this.ScrollSingleBtn, this);
+        this.container.getChildByPath("ScrollBtn/ScrollDownB").on("touch-start", this.ScrollSingleBtn, this);
+        this.container.getChildByPath("ScrollBtn/ScrollDownB").on("touch-end", this.ScrollSingleBtn, this)
+        this.container.getChildByPath("ScrollBtn/ScrollDownB").on("touch-cancel", this.ScrollSingleBtn, this);
 
-        this.node.getChildByPath("ScrollBtn/ScrollUpT").on("touch-start", this.ScrollSingleBtn, this);
-        this.node.getChildByPath("ScrollBtn/ScrollUpT").on("touch-end", this.ScrollSingleBtn, this)
-        this.node.getChildByPath("ScrollBtn/ScrollUpT").on("touch-cancel", this.ScrollSingleBtn, this);
-        this.node.getChildByPath("ScrollBtn/ScrollDownT").on("touch-start", this.ScrollSingleBtn, this);
-        this.node.getChildByPath("ScrollBtn/ScrollDownT").on("touch-end", this.ScrollSingleBtn, this)
-        this.node.getChildByPath("ScrollBtn/ScrollDownT").on("touch-cancel", this.ScrollSingleBtn, this);
+        this.container.getChildByPath("ScrollBtn/ScrollUpT").on("touch-start", this.ScrollSingleBtn, this);
+        this.container.getChildByPath("ScrollBtn/ScrollUpT").on("touch-end", this.ScrollSingleBtn, this)
+        this.container.getChildByPath("ScrollBtn/ScrollUpT").on("touch-cancel", this.ScrollSingleBtn, this);
+        this.container.getChildByPath("ScrollBtn/ScrollDownT").on("touch-start", this.ScrollSingleBtn, this);
+        this.container.getChildByPath("ScrollBtn/ScrollDownT").on("touch-end", this.ScrollSingleBtn, this)
+        this.container.getChildByPath("ScrollBtn/ScrollDownT").on("touch-cancel", this.ScrollSingleBtn, this);
 
         let scrollType: string[] = ['R', 'B', 'L', 'T'];
         scrollType.forEach((type) => {
@@ -89,11 +93,11 @@ export class BetPage extends Component {
             scrollViewEventHandler.component = 'BetPage';// 这个是脚本类名
             scrollViewEventHandler.handler = 'ScrollCallback';
             scrollViewEventHandler.customEventData = type;
-            const scrollview = this.node.getChildByPath(`Scroll${type}`).getComponent(ScrollView);
+            const scrollview = this.container.getChildByPath(`Scroll${type}`).getComponent(ScrollView);
             scrollview.scrollEvents.push(scrollViewEventHandler);
         })
 
-        this.node.getChildByPath("MaxBetAnm/BetCheck").on(Button.EventType.CLICK, () => {
+        this.container.getChildByPath("MaxBetAnm/BetCheck").on(Button.EventType.CLICK, () => {
             BaseDataManager.getInstance().bet.setTotalIndex(this.ScrollIndex.getTotal());
             this.onClickClose();
             BetPage.onBetCheck.emit();
@@ -115,8 +119,8 @@ export class BetPage extends Component {
     private onInit(): void {
 
         // RateScroll
-        let ScrollRateItem = this.node.getChildByPath("ScrollR/view/content/item");
-        let ScrollRateContent = this.node.getChildByPath("ScrollR/view/content");
+        let ScrollRateItem = this.container.getChildByPath("ScrollR/view/content/item");
+        let ScrollRateContent = this.container.getChildByPath("ScrollR/view/content");
         for (let i = 0; i < BaseDataManager.getInstance().bet.getRateLength(); i++) {
             if (i == 0) {
                 ScrollRateItem.getComponent(Label).string = BaseDataManager.getInstance().NumberToCentString(BaseDataManager.getInstance().bet.getRateAt(0), false);
@@ -137,7 +141,7 @@ export class BetPage extends Component {
                 this.ScrollItemArray.Rate.push(instance);
 
                 if (i == BaseDataManager.getInstance().bet.getRateLength() - 1) {
-                    let instance = instantiate(this.node.getChildByPath("ScrollR/view/content/-"));
+                    let instance = instantiate(this.container.getChildByPath("ScrollR/view/content/-"));
                     instance.setPosition(0, (-100 - 50 * (i + 1)));
                     ScrollRateContent.addChild(instance);
                     ScrollRateContent.getComponent(UITransform).setContentSize(110, (300 + 50 * (i - 1)));
@@ -145,8 +149,8 @@ export class BetPage extends Component {
             }
         }
         // BetScroll
-        let ScrollBetItem = this.node.getChildByPath("ScrollB/view/content/item");
-        let ScrollBetContent = this.node.getChildByPath("ScrollB/view/content");
+        let ScrollBetItem = this.container.getChildByPath("ScrollB/view/content/item");
+        let ScrollBetContent = this.container.getChildByPath("ScrollB/view/content");
         for (let i = 0; i < BaseDataManager.getInstance().bet.getBetLength(); i++) {
             if (i == 0) {
                 ScrollBetItem.getComponent(Label).string = BaseDataManager.getInstance().bet.getBetAt(0).toString();
@@ -167,7 +171,7 @@ export class BetPage extends Component {
                 this.ScrollItemArray.Bet.push(instance);
 
                 if (i == BaseDataManager.getInstance().bet.getBetLength() - 1) {
-                    let instance = instantiate(this.node.getChildByPath("ScrollB/view/content/-"));
+                    let instance = instantiate(this.container.getChildByPath("ScrollB/view/content/-"));
                     instance.setPosition(0, (-100 - 50 * (i + 1)));
                     ScrollBetContent.addChild(instance);
                     ScrollBetContent.getComponent(UITransform).setContentSize(110, (300 + 50 * (i - 1)));
@@ -175,12 +179,12 @@ export class BetPage extends Component {
             }
         }
         // LineScroll
-        let ScrollLineItem = this.node.getChildByPath("ScrollL/view/content/item");
+        let ScrollLineItem = this.container.getChildByPath("ScrollL/view/content/item");
         ScrollLineItem.getComponent(Label).string = BaseDataManager.getInstance().bet.getLineAt(0).toString();
 
         // BetScroll
-        let ScrollTotalItem = this.node.getChildByPath("ScrollT/view/content/item");
-        let ScrollTotalContent = this.node.getChildByPath("ScrollT/view/content");
+        let ScrollTotalItem = this.container.getChildByPath("ScrollT/view/content/item");
+        let ScrollTotalContent = this.container.getChildByPath("ScrollT/view/content");
         for (let i = 0; i < BaseDataManager.getInstance().bet.getTotalLength(); i++) {
             if (i == 0) {
                 ScrollTotalItem.getComponent(Label).string = BaseDataManager.getInstance().NumberToCentString(BaseDataManager.getInstance().bet.getTotalAt(0), false);
@@ -200,7 +204,7 @@ export class BetPage extends Component {
                 this.ScrollItemArray.Total.push(instance);
 
                 if (i == BaseDataManager.getInstance().bet.getTotalLength() - 1) {
-                    let instance = instantiate(this.node.getChildByPath("ScrollT/view/content/-"));
+                    let instance = instantiate(this.container.getChildByPath("ScrollT/view/content/-"));
                     instance.setPosition(0, (-100 - 50 * (i + 1)));
                     ScrollTotalContent.addChild(instance);
                     ScrollTotalContent.getComponent(UITransform).setContentSize(110, (300 + 50 * (i - 1)));
@@ -218,7 +222,7 @@ export class BetPage extends Component {
         this.refreshContent();
 
         //最大投注
-        let MaxBetNum = this.node.getChildByPath("MaxBetNum");
+        let MaxBetNum = this.container.getChildByPath("MaxBetNum");
         if (BaseDataManager.getInstance().creditMode === CreditMode.Credit) {
             MaxBetNum.getComponent(Label).string = BaseDataManager.getInstance().bet.getMaxTotal().toString();
         }
@@ -243,16 +247,16 @@ export class BetPage extends Component {
      */
     private MaxAnmState(event) {
         if (event.type == "touch-start") {
-            this.node.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).clearTracks();
-            this.node.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).setToSetupPose();
-            this.node.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).addAnimation(0, 'hit', true);
+            this.container.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).clearTracks();
+            this.container.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).setToSetupPose();
+            this.container.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).addAnimation(0, 'hit', true);
         }
         else if (event.type == "touch-end") {
             AudioManager.getInstance().stop(AudioKey.MaxBet);
             AudioManager.getInstance().play(AudioKey.MaxBet);
 
-            this.node.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).clearTrack(1);
-            this.node.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).addAnimation(1, 'begin', false);
+            this.container.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).clearTrack(1);
+            this.container.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).addAnimation(1, 'begin', false);
 
             this.ScrollIndex.setTotal(this.ScrollItemArray.Total.length - 1);
             this.scheduleOnce(() => {
@@ -260,9 +264,9 @@ export class BetPage extends Component {
             }, 0.35);
         }
         else {
-            this.node.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).clearTracks();
-            this.node.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).setToSetupPose();
-            this.node.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).addAnimation(0, 'normal', true);
+            this.container.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).clearTracks();
+            this.container.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).setToSetupPose();
+            this.container.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).addAnimation(0, 'normal', true);
         }
     }
 
@@ -275,7 +279,7 @@ export class BetPage extends Component {
     private ScrollCallback(event, event_id, type) {
         if (type.indexOf("R") > -1) {
             if (event_id === ScrollEventType.SCROLLING || event_id === ScrollEventType.SCROLL_ENDED) {
-                let content = this.node.getChildByPath("ScrollR/view/content");
+                let content = this.container.getChildByPath("ScrollR/view/content");
                 let cost = content.getPosition().y - 125;
                 if (cost < 0)
                     cost = 0;
@@ -316,7 +320,7 @@ export class BetPage extends Component {
         }
         else if (type.indexOf("B") > -1) {
             if (event_id === ScrollEventType.SCROLLING || event_id === ScrollEventType.SCROLL_ENDED) {
-                let content = this.node.getChildByPath("ScrollB/view/content");
+                let content = this.container.getChildByPath("ScrollB/view/content");
                 let cost = content.getPosition().y - 125;
                 if (cost < 0)
                     cost = 0;
@@ -357,7 +361,7 @@ export class BetPage extends Component {
         }
         else if (type.indexOf("T") > -1) {
             if (event_id === ScrollEventType.SCROLLING || event_id === ScrollEventType.SCROLL_ENDED) {
-                let content = this.node.getChildByPath("ScrollT/view/content");
+                let content = this.container.getChildByPath("ScrollT/view/content");
                 let cost = content.getPosition().y - 125;
                 if (cost < 0)
                     cost = 0;
@@ -472,9 +476,9 @@ export class BetPage extends Component {
      */
     private refreshContent() {
 
-        this.node.getChildByPath("ScrollB/view/content").setPosition(0, (125 + 50 * this.ScrollIndex.getBet()));
-        this.node.getChildByPath("ScrollR/view/content").setPosition(0, (125 + 50 * this.ScrollIndex.getRate()));
-        this.node.getChildByPath("ScrollT/view/content").setPosition(0, (125 + 50 * this.ScrollIndex.getTotal()));
+        this.container.getChildByPath("ScrollB/view/content").setPosition(0, (125 + 50 * this.ScrollIndex.getBet()));
+        this.container.getChildByPath("ScrollR/view/content").setPosition(0, (125 + 50 * this.ScrollIndex.getRate()));
+        this.container.getChildByPath("ScrollT/view/content").setPosition(0, (125 + 50 * this.ScrollIndex.getTotal()));
 
         this.ScrollItemArray.Bet.forEach((e, idx) => {
             if (idx <= (this.ScrollIndex.getBet() - 2)) {
