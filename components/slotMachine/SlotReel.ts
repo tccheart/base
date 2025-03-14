@@ -72,6 +72,7 @@ export class SlotReel extends Component {
         let idx: number = 0;
         let posNode = this.node.getChildByName(`NodePos${idx}`);
         while (posNode != null) {
+            posNode.removeAllChildren();
             this.posList.push(posNode);
             let symbol = instantiate(config.symbolPrefab).getComponent(BaseSymbol);
             symbol.posIndex = idx;
