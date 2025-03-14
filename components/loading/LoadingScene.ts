@@ -62,6 +62,12 @@ export class LoadingScene extends Component {
      * 
      */
     async onLoad() {
+
+        //尝试使当前屏幕进入全屏模式，很多浏览器不允许程序触发这样的行为，必须在一个用户交互回调中才会生效。 如果进入全屏失败，会在下一次用户发生交互时，再次尝试进入全屏。
+        if (sys.isMobile == true && sys.os != sys.OS.IOS && screen.fullScreen() == false) {
+            screen.autoFullScreen(null, null);
+        }
+
         BaseDataManager.getInstance().hasLoading = true;
 
         //在一開始就帶入(用localhost判斷是否要用api)
@@ -339,12 +345,6 @@ export class LoadingScene extends Component {
     private onClickStartGame() {
         //關閉第一層讀取畫面
         this.Loader.active = false;
-
-        //尝试使当前屏幕进入全屏模式，很多浏览器不允许程序触发这样的行为，必须在一个用户交互回调中才会生效。 如果进入全屏失败，会在下一次用户发生交互时，再次尝试进入全屏。
-        if (sys.isMobile == true && sys.os != sys.OS.IOS && screen.fullScreen() == false) {
-            screen.requestFullScreen();
-            screen.autoFullScreen(null, null);
-        }
 
         this.tryHideLoading();
     }
