@@ -34,24 +34,26 @@ export class InfoBar extends Component {
     /**啟用顏色 */
     private enableColor: Color = new Color(176, 224, 230, 255);
 
+    private container: Node;
     onLoad() {
         //移到上方
         InfoBar.moveToTop.on(() => {
-            this.node.setPosition(0, -414);
+            this.container.setPosition(0, -414);
             InfoBar.setEnabled.emit(true);
 
         }, this);
         //移到下方(禁止按鈕點擊)
         InfoBar.moveToDown.on(() => {
-            this.node.setPosition(0, -608);
+            this.container.setPosition(0, -608);
             InfoBar.setEnabled.emit(false);
         }, this);
 
-        this.Credit = this.node.getChildByPath("Credit");
-        this.CreditCCy = this.node.getChildByPath("CreditCurrency");
+        this.container = this.node.getChildByPath("Container");
+        this.Credit = this.container.getChildByPath("Credit");
+        this.CreditCCy = this.container.getChildByPath("CreditCurrency");
 
-        this.Bet = this.node.getChildByPath("BtnBet");
-        this.Win = this.node.getChildByPath("WinBtn");
+        this.Bet = this.container.getChildByPath("BtnBet");
+        this.Win = this.container.getChildByPath("WinBtn");
 
         //刷新餘額
         BaseEvent.refreshCredit.on((value: number) => {

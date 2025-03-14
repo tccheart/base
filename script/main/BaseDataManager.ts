@@ -141,9 +141,7 @@ export class BaseDataManager {
         this.gameID = config.gameID;
         this.defaultLang = config.lang;
         this.defaultSocketUrl = config.socketUrl;
-        if (BUILD) {
-            this.useAPI = true;
-        }
+        this.useAPI = config.useAPI;
         this.SPIN_LATE = APIManager.getInstance().getSpinLate();
 
         this.parseUrlParams();
