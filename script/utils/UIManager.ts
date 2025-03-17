@@ -113,7 +113,7 @@ export class UIManager {
         if (BaseDataManager.getInstance().isBS() === false) return;
         AudioManager.getInstance().play(AudioKey.TurboClick);
         let newTurboMode;
-        switch (BaseDataManager.getInstance().getTurboMode()) {
+        switch (BaseDataManager.getInstance().tempTurboMode) {
             case TurboMode.Normal:
                 newTurboMode = TurboMode.Speed;
                 break;
