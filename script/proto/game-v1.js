@@ -366,6 +366,7 @@
                      * @property {number} kOutOfDate=5 kOutOfDate value
                      * @property {number} kFreeGameEnd=6 kFreeGameEnd value
                      * @property {number} kNoMoreBets=7 kNoMoreBets value
+                     * @property {number} kNotEnoughMinBet=8 kNotEnoughMinBet value
                      */
                     Status.Code = (function() {
                         var valuesById = {}, values = Object.create(valuesById);
@@ -377,6 +378,7 @@
                         values[valuesById[5] = "kOutOfDate"] = 5;
                         values[valuesById[6] = "kFreeGameEnd"] = 6;
                         values[valuesById[7] = "kNoMoreBets"] = 7;
+                        values[valuesById[8] = "kNotEnoughMinBet"] = 8;
                         return values;
                     })();
     
@@ -1270,6 +1272,7 @@
                         case 5:
                         case 6:
                         case 7:
+                        case 8:
                             break;
                         }
                         if (message.token != null && message.hasOwnProperty("token"))
@@ -1412,6 +1415,10 @@
                         case "kNoMoreBets":
                         case 7:
                             message.status_code = 7;
+                            break;
+                        case "kNotEnoughMinBet":
+                        case 8:
+                            message.status_code = 8;
                             break;
                         }
                         if (object.token != null)
@@ -4316,6 +4323,7 @@
                      * @property {s5g.game.proto.SlotResult.IArcadeFootBall|null} [arcade_football] SlotResult arcade_football
                      * @property {s5g.game.proto.SlotResult.IArcadeTamagotchi|null} [arcade_tamagotchi] SlotResult arcade_tamagotchi
                      * @property {Array.<s5g.game.proto.SlotResult.IRecordList>|null} [record_list] SlotResult record_list
+                     * @property {s5g.game.proto.SlotResult.IColorBingo|null} [color_bingo] SlotResult color_bingo
                      */
     
                     /**
@@ -5005,6 +5013,14 @@
                     SlotResult.prototype.record_list = $util.emptyArray;
     
                     /**
+                     * SlotResult color_bingo.
+                     * @member {s5g.game.proto.SlotResult.IColorBingo|null|undefined} color_bingo
+                     * @memberof s5g.game.proto.SlotResult
+                     * @instance
+                     */
+                    SlotResult.prototype.color_bingo = null;
+    
+                    /**
                      * Creates a new SlotResult instance using the specified properties.
                      * @function create
                      * @memberof s5g.game.proto.SlotResult
@@ -5223,6 +5239,8 @@
                         if (message.record_list != null && message.record_list.length)
                             for (var i = 0; i < message.record_list.length; ++i)
                                 $root.s5g.game.proto.SlotResult.RecordList.encode(message.record_list[i], writer.uint32(/* id 79, wireType 2 =*/634).fork()).ldelim();
+                        if (message.color_bingo != null && message.hasOwnProperty("color_bingo"))
+                            $root.s5g.game.proto.SlotResult.ColorBingo.encode(message.color_bingo, writer.uint32(/* id 80, wireType 2 =*/642).fork()).ldelim();
                         return writer;
                     };
     
@@ -5712,6 +5730,9 @@
                                     message.record_list = [];
                                 message.record_list.push($root.s5g.game.proto.SlotResult.RecordList.decode(reader, reader.uint32()));
                                 break;
+                            case 80:
+                                message.color_bingo = $root.s5g.game.proto.SlotResult.ColorBingo.decode(reader, reader.uint32());
+                                break;
                             default:
                                 reader.skipType(tag & 7);
                                 break;
@@ -6188,6 +6209,11 @@
                                     return "record_list." + error;
                             }
                         }
+                        if (message.color_bingo != null && message.hasOwnProperty("color_bingo")) {
+                            var error = $root.s5g.game.proto.SlotResult.ColorBingo.verify(message.color_bingo);
+                            if (error)
+                                return "color_bingo." + error;
+                        }
                         return null;
                     };
     
@@ -6639,6 +6665,11 @@
                                 message.record_list[i] = $root.s5g.game.proto.SlotResult.RecordList.fromObject(object.record_list[i]);
                             }
                         }
+                        if (object.color_bingo != null) {
+                            if (typeof object.color_bingo !== "object")
+                                throw TypeError(".s5g.game.proto.SlotResult.color_bingo: object expected");
+                            message.color_bingo = $root.s5g.game.proto.SlotResult.ColorBingo.fromObject(object.color_bingo);
+                        }
                         return message;
                     };
     
@@ -6741,6 +6772,7 @@
                             object.village_infor = null;
                             object.arcade_football = null;
                             object.arcade_tamagotchi = null;
+                            object.color_bingo = null;
                         }
                         if (message.module_id != null && message.hasOwnProperty("module_id"))
                             object.module_id = message.module_id;
@@ -7023,6 +7055,8 @@
                             for (var j = 0; j < message.record_list.length; ++j)
                                 object.record_list[j] = $root.s5g.game.proto.SlotResult.RecordList.toObject(message.record_list[j], options);
                         }
+                        if (message.color_bingo != null && message.hasOwnProperty("color_bingo"))
+                            object.color_bingo = $root.s5g.game.proto.SlotResult.ColorBingo.toObject(message.color_bingo, options);
                         return object;
                     };
     
@@ -17589,6 +17623,1556 @@
                         return RecordList;
                     })();
     
+                    SlotResult.ColorBingo = (function() {
+    
+                        /**
+                         * Properties of a ColorBingo.
+                         * @memberof s5g.game.proto.SlotResult
+                         * @interface IColorBingo
+                         * @property {s5g.game.proto.SlotResult.ColorBingo.IBingoFeature|null} [bingo_feature] ColorBingo bingo_feature
+                         * @property {s5g.game.proto.SlotResult.ColorBingo.IWheelFeature|null} [wheel_feature] ColorBingo wheel_feature
+                         * @property {Array.<s5g.game.proto.SlotResult.ColorBingo.IResultList>|null} [sub_result] ColorBingo sub_result
+                         * @property {Array.<number>|null} [symbol_pattern] ColorBingo symbol_pattern
+                         * @property {Array.<number>|null} [color_reel_id] ColorBingo color_reel_id
+                         */
+    
+                        /**
+                         * Constructs a new ColorBingo.
+                         * @memberof s5g.game.proto.SlotResult
+                         * @classdesc Represents a ColorBingo.
+                         * @implements IColorBingo
+                         * @constructor
+                         * @param {s5g.game.proto.SlotResult.IColorBingo=} [properties] Properties to set
+                         */
+                        function ColorBingo(properties) {
+                            this.sub_result = [];
+                            this.symbol_pattern = [];
+                            this.color_reel_id = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ColorBingo bingo_feature.
+                         * @member {s5g.game.proto.SlotResult.ColorBingo.IBingoFeature|null|undefined} bingo_feature
+                         * @memberof s5g.game.proto.SlotResult.ColorBingo
+                         * @instance
+                         */
+                        ColorBingo.prototype.bingo_feature = null;
+    
+                        /**
+                         * ColorBingo wheel_feature.
+                         * @member {s5g.game.proto.SlotResult.ColorBingo.IWheelFeature|null|undefined} wheel_feature
+                         * @memberof s5g.game.proto.SlotResult.ColorBingo
+                         * @instance
+                         */
+                        ColorBingo.prototype.wheel_feature = null;
+    
+                        /**
+                         * ColorBingo sub_result.
+                         * @member {Array.<s5g.game.proto.SlotResult.ColorBingo.IResultList>} sub_result
+                         * @memberof s5g.game.proto.SlotResult.ColorBingo
+                         * @instance
+                         */
+                        ColorBingo.prototype.sub_result = $util.emptyArray;
+    
+                        /**
+                         * ColorBingo symbol_pattern.
+                         * @member {Array.<number>} symbol_pattern
+                         * @memberof s5g.game.proto.SlotResult.ColorBingo
+                         * @instance
+                         */
+                        ColorBingo.prototype.symbol_pattern = $util.emptyArray;
+    
+                        /**
+                         * ColorBingo color_reel_id.
+                         * @member {Array.<number>} color_reel_id
+                         * @memberof s5g.game.proto.SlotResult.ColorBingo
+                         * @instance
+                         */
+                        ColorBingo.prototype.color_reel_id = $util.emptyArray;
+    
+                        /**
+                         * Creates a new ColorBingo instance using the specified properties.
+                         * @function create
+                         * @memberof s5g.game.proto.SlotResult.ColorBingo
+                         * @static
+                         * @param {s5g.game.proto.SlotResult.IColorBingo=} [properties] Properties to set
+                         * @returns {s5g.game.proto.SlotResult.ColorBingo} ColorBingo instance
+                         */
+                        ColorBingo.create = function create(properties) {
+                            return new ColorBingo(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ColorBingo message. Does not implicitly {@link s5g.game.proto.SlotResult.ColorBingo.verify|verify} messages.
+                         * @function encode
+                         * @memberof s5g.game.proto.SlotResult.ColorBingo
+                         * @static
+                         * @param {s5g.game.proto.SlotResult.IColorBingo} message ColorBingo message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ColorBingo.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.bingo_feature != null && message.hasOwnProperty("bingo_feature"))
+                                $root.s5g.game.proto.SlotResult.ColorBingo.BingoFeature.encode(message.bingo_feature, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.wheel_feature != null && message.hasOwnProperty("wheel_feature"))
+                                $root.s5g.game.proto.SlotResult.ColorBingo.WheelFeature.encode(message.wheel_feature, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            if (message.sub_result != null && message.sub_result.length)
+                                for (var i = 0; i < message.sub_result.length; ++i)
+                                    $root.s5g.game.proto.SlotResult.ColorBingo.ResultList.encode(message.sub_result[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+                            if (message.symbol_pattern != null && message.symbol_pattern.length)
+                                for (var i = 0; i < message.symbol_pattern.length; ++i)
+                                    writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.symbol_pattern[i]);
+                            if (message.color_reel_id != null && message.color_reel_id.length)
+                                for (var i = 0; i < message.color_reel_id.length; ++i)
+                                    writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.color_reel_id[i]);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ColorBingo message, length delimited. Does not implicitly {@link s5g.game.proto.SlotResult.ColorBingo.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof s5g.game.proto.SlotResult.ColorBingo
+                         * @static
+                         * @param {s5g.game.proto.SlotResult.IColorBingo} message ColorBingo message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ColorBingo.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a ColorBingo message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof s5g.game.proto.SlotResult.ColorBingo
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {s5g.game.proto.SlotResult.ColorBingo} ColorBingo
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ColorBingo.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.s5g.game.proto.SlotResult.ColorBingo();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.bingo_feature = $root.s5g.game.proto.SlotResult.ColorBingo.BingoFeature.decode(reader, reader.uint32());
+                                    break;
+                                case 2:
+                                    message.wheel_feature = $root.s5g.game.proto.SlotResult.ColorBingo.WheelFeature.decode(reader, reader.uint32());
+                                    break;
+                                case 3:
+                                    if (!(message.sub_result && message.sub_result.length))
+                                        message.sub_result = [];
+                                    message.sub_result.push($root.s5g.game.proto.SlotResult.ColorBingo.ResultList.decode(reader, reader.uint32()));
+                                    break;
+                                case 4:
+                                    if (!(message.symbol_pattern && message.symbol_pattern.length))
+                                        message.symbol_pattern = [];
+                                    if ((tag & 7) === 2) {
+                                        var end2 = reader.uint32() + reader.pos;
+                                        while (reader.pos < end2)
+                                            message.symbol_pattern.push(reader.uint32());
+                                    } else
+                                        message.symbol_pattern.push(reader.uint32());
+                                    break;
+                                case 5:
+                                    if (!(message.color_reel_id && message.color_reel_id.length))
+                                        message.color_reel_id = [];
+                                    if ((tag & 7) === 2) {
+                                        var end2 = reader.uint32() + reader.pos;
+                                        while (reader.pos < end2)
+                                            message.color_reel_id.push(reader.uint32());
+                                    } else
+                                        message.color_reel_id.push(reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a ColorBingo message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof s5g.game.proto.SlotResult.ColorBingo
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {s5g.game.proto.SlotResult.ColorBingo} ColorBingo
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ColorBingo.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a ColorBingo message.
+                         * @function verify
+                         * @memberof s5g.game.proto.SlotResult.ColorBingo
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ColorBingo.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.bingo_feature != null && message.hasOwnProperty("bingo_feature")) {
+                                var error = $root.s5g.game.proto.SlotResult.ColorBingo.BingoFeature.verify(message.bingo_feature);
+                                if (error)
+                                    return "bingo_feature." + error;
+                            }
+                            if (message.wheel_feature != null && message.hasOwnProperty("wheel_feature")) {
+                                var error = $root.s5g.game.proto.SlotResult.ColorBingo.WheelFeature.verify(message.wheel_feature);
+                                if (error)
+                                    return "wheel_feature." + error;
+                            }
+                            if (message.sub_result != null && message.hasOwnProperty("sub_result")) {
+                                if (!Array.isArray(message.sub_result))
+                                    return "sub_result: array expected";
+                                for (var i = 0; i < message.sub_result.length; ++i) {
+                                    var error = $root.s5g.game.proto.SlotResult.ColorBingo.ResultList.verify(message.sub_result[i]);
+                                    if (error)
+                                        return "sub_result." + error;
+                                }
+                            }
+                            if (message.symbol_pattern != null && message.hasOwnProperty("symbol_pattern")) {
+                                if (!Array.isArray(message.symbol_pattern))
+                                    return "symbol_pattern: array expected";
+                                for (var i = 0; i < message.symbol_pattern.length; ++i)
+                                    if (!$util.isInteger(message.symbol_pattern[i]))
+                                        return "symbol_pattern: integer[] expected";
+                            }
+                            if (message.color_reel_id != null && message.hasOwnProperty("color_reel_id")) {
+                                if (!Array.isArray(message.color_reel_id))
+                                    return "color_reel_id: array expected";
+                                for (var i = 0; i < message.color_reel_id.length; ++i)
+                                    if (!$util.isInteger(message.color_reel_id[i]))
+                                        return "color_reel_id: integer[] expected";
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a ColorBingo message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof s5g.game.proto.SlotResult.ColorBingo
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {s5g.game.proto.SlotResult.ColorBingo} ColorBingo
+                         */
+                        ColorBingo.fromObject = function fromObject(object) {
+                            if (object instanceof $root.s5g.game.proto.SlotResult.ColorBingo)
+                                return object;
+                            var message = new $root.s5g.game.proto.SlotResult.ColorBingo();
+                            if (object.bingo_feature != null) {
+                                if (typeof object.bingo_feature !== "object")
+                                    throw TypeError(".s5g.game.proto.SlotResult.ColorBingo.bingo_feature: object expected");
+                                message.bingo_feature = $root.s5g.game.proto.SlotResult.ColorBingo.BingoFeature.fromObject(object.bingo_feature);
+                            }
+                            if (object.wheel_feature != null) {
+                                if (typeof object.wheel_feature !== "object")
+                                    throw TypeError(".s5g.game.proto.SlotResult.ColorBingo.wheel_feature: object expected");
+                                message.wheel_feature = $root.s5g.game.proto.SlotResult.ColorBingo.WheelFeature.fromObject(object.wheel_feature);
+                            }
+                            if (object.sub_result) {
+                                if (!Array.isArray(object.sub_result))
+                                    throw TypeError(".s5g.game.proto.SlotResult.ColorBingo.sub_result: array expected");
+                                message.sub_result = [];
+                                for (var i = 0; i < object.sub_result.length; ++i) {
+                                    if (typeof object.sub_result[i] !== "object")
+                                        throw TypeError(".s5g.game.proto.SlotResult.ColorBingo.sub_result: object expected");
+                                    message.sub_result[i] = $root.s5g.game.proto.SlotResult.ColorBingo.ResultList.fromObject(object.sub_result[i]);
+                                }
+                            }
+                            if (object.symbol_pattern) {
+                                if (!Array.isArray(object.symbol_pattern))
+                                    throw TypeError(".s5g.game.proto.SlotResult.ColorBingo.symbol_pattern: array expected");
+                                message.symbol_pattern = [];
+                                for (var i = 0; i < object.symbol_pattern.length; ++i)
+                                    message.symbol_pattern[i] = object.symbol_pattern[i] >>> 0;
+                            }
+                            if (object.color_reel_id) {
+                                if (!Array.isArray(object.color_reel_id))
+                                    throw TypeError(".s5g.game.proto.SlotResult.ColorBingo.color_reel_id: array expected");
+                                message.color_reel_id = [];
+                                for (var i = 0; i < object.color_reel_id.length; ++i)
+                                    message.color_reel_id[i] = object.color_reel_id[i] >>> 0;
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a ColorBingo message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof s5g.game.proto.SlotResult.ColorBingo
+                         * @static
+                         * @param {s5g.game.proto.SlotResult.ColorBingo} message ColorBingo
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ColorBingo.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults) {
+                                object.sub_result = [];
+                                object.symbol_pattern = [];
+                                object.color_reel_id = [];
+                            }
+                            if (options.defaults) {
+                                object.bingo_feature = null;
+                                object.wheel_feature = null;
+                            }
+                            if (message.bingo_feature != null && message.hasOwnProperty("bingo_feature"))
+                                object.bingo_feature = $root.s5g.game.proto.SlotResult.ColorBingo.BingoFeature.toObject(message.bingo_feature, options);
+                            if (message.wheel_feature != null && message.hasOwnProperty("wheel_feature"))
+                                object.wheel_feature = $root.s5g.game.proto.SlotResult.ColorBingo.WheelFeature.toObject(message.wheel_feature, options);
+                            if (message.sub_result && message.sub_result.length) {
+                                object.sub_result = [];
+                                for (var j = 0; j < message.sub_result.length; ++j)
+                                    object.sub_result[j] = $root.s5g.game.proto.SlotResult.ColorBingo.ResultList.toObject(message.sub_result[j], options);
+                            }
+                            if (message.symbol_pattern && message.symbol_pattern.length) {
+                                object.symbol_pattern = [];
+                                for (var j = 0; j < message.symbol_pattern.length; ++j)
+                                    object.symbol_pattern[j] = message.symbol_pattern[j];
+                            }
+                            if (message.color_reel_id && message.color_reel_id.length) {
+                                object.color_reel_id = [];
+                                for (var j = 0; j < message.color_reel_id.length; ++j)
+                                    object.color_reel_id[j] = message.color_reel_id[j];
+                            }
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ColorBingo to JSON.
+                         * @function toJSON
+                         * @memberof s5g.game.proto.SlotResult.ColorBingo
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ColorBingo.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        ColorBingo.DataVec = (function() {
+    
+                            /**
+                             * Properties of a DataVec.
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo
+                             * @interface IDataVec
+                             * @property {Array.<number>|null} [data] DataVec data
+                             */
+    
+                            /**
+                             * Constructs a new DataVec.
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo
+                             * @classdesc Represents a DataVec.
+                             * @implements IDataVec
+                             * @constructor
+                             * @param {s5g.game.proto.SlotResult.ColorBingo.IDataVec=} [properties] Properties to set
+                             */
+                            function DataVec(properties) {
+                                this.data = [];
+                                if (properties)
+                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                        if (properties[keys[i]] != null)
+                                            this[keys[i]] = properties[keys[i]];
+                            }
+    
+                            /**
+                             * DataVec data.
+                             * @member {Array.<number>} data
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.DataVec
+                             * @instance
+                             */
+                            DataVec.prototype.data = $util.emptyArray;
+    
+                            /**
+                             * Creates a new DataVec instance using the specified properties.
+                             * @function create
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.DataVec
+                             * @static
+                             * @param {s5g.game.proto.SlotResult.ColorBingo.IDataVec=} [properties] Properties to set
+                             * @returns {s5g.game.proto.SlotResult.ColorBingo.DataVec} DataVec instance
+                             */
+                            DataVec.create = function create(properties) {
+                                return new DataVec(properties);
+                            };
+    
+                            /**
+                             * Encodes the specified DataVec message. Does not implicitly {@link s5g.game.proto.SlotResult.ColorBingo.DataVec.verify|verify} messages.
+                             * @function encode
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.DataVec
+                             * @static
+                             * @param {s5g.game.proto.SlotResult.ColorBingo.IDataVec} message DataVec message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            DataVec.encode = function encode(message, writer) {
+                                if (!writer)
+                                    writer = $Writer.create();
+                                if (message.data != null && message.data.length)
+                                    for (var i = 0; i < message.data.length; ++i)
+                                        writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.data[i]);
+                                return writer;
+                            };
+    
+                            /**
+                             * Encodes the specified DataVec message, length delimited. Does not implicitly {@link s5g.game.proto.SlotResult.ColorBingo.DataVec.verify|verify} messages.
+                             * @function encodeDelimited
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.DataVec
+                             * @static
+                             * @param {s5g.game.proto.SlotResult.ColorBingo.IDataVec} message DataVec message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            DataVec.encodeDelimited = function encodeDelimited(message, writer) {
+                                return this.encode(message, writer).ldelim();
+                            };
+    
+                            /**
+                             * Decodes a DataVec message from the specified reader or buffer.
+                             * @function decode
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.DataVec
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @param {number} [length] Message length if known beforehand
+                             * @returns {s5g.game.proto.SlotResult.ColorBingo.DataVec} DataVec
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            DataVec.decode = function decode(reader, length) {
+                                if (!(reader instanceof $Reader))
+                                    reader = $Reader.create(reader);
+                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.s5g.game.proto.SlotResult.ColorBingo.DataVec();
+                                while (reader.pos < end) {
+                                    var tag = reader.uint32();
+                                    switch (tag >>> 3) {
+                                    case 1:
+                                        if (!(message.data && message.data.length))
+                                            message.data = [];
+                                        if ((tag & 7) === 2) {
+                                            var end2 = reader.uint32() + reader.pos;
+                                            while (reader.pos < end2)
+                                                message.data.push(reader.uint32());
+                                        } else
+                                            message.data.push(reader.uint32());
+                                        break;
+                                    default:
+                                        reader.skipType(tag & 7);
+                                        break;
+                                    }
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Decodes a DataVec message from the specified reader or buffer, length delimited.
+                             * @function decodeDelimited
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.DataVec
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @returns {s5g.game.proto.SlotResult.ColorBingo.DataVec} DataVec
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            DataVec.decodeDelimited = function decodeDelimited(reader) {
+                                if (!(reader instanceof $Reader))
+                                    reader = new $Reader(reader);
+                                return this.decode(reader, reader.uint32());
+                            };
+    
+                            /**
+                             * Verifies a DataVec message.
+                             * @function verify
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.DataVec
+                             * @static
+                             * @param {Object.<string,*>} message Plain object to verify
+                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                             */
+                            DataVec.verify = function verify(message) {
+                                if (typeof message !== "object" || message === null)
+                                    return "object expected";
+                                if (message.data != null && message.hasOwnProperty("data")) {
+                                    if (!Array.isArray(message.data))
+                                        return "data: array expected";
+                                    for (var i = 0; i < message.data.length; ++i)
+                                        if (!$util.isInteger(message.data[i]))
+                                            return "data: integer[] expected";
+                                }
+                                return null;
+                            };
+    
+                            /**
+                             * Creates a DataVec message from a plain object. Also converts values to their respective internal types.
+                             * @function fromObject
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.DataVec
+                             * @static
+                             * @param {Object.<string,*>} object Plain object
+                             * @returns {s5g.game.proto.SlotResult.ColorBingo.DataVec} DataVec
+                             */
+                            DataVec.fromObject = function fromObject(object) {
+                                if (object instanceof $root.s5g.game.proto.SlotResult.ColorBingo.DataVec)
+                                    return object;
+                                var message = new $root.s5g.game.proto.SlotResult.ColorBingo.DataVec();
+                                if (object.data) {
+                                    if (!Array.isArray(object.data))
+                                        throw TypeError(".s5g.game.proto.SlotResult.ColorBingo.DataVec.data: array expected");
+                                    message.data = [];
+                                    for (var i = 0; i < object.data.length; ++i)
+                                        message.data[i] = object.data[i] >>> 0;
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Creates a plain object from a DataVec message. Also converts values to other types if specified.
+                             * @function toObject
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.DataVec
+                             * @static
+                             * @param {s5g.game.proto.SlotResult.ColorBingo.DataVec} message DataVec
+                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                             * @returns {Object.<string,*>} Plain object
+                             */
+                            DataVec.toObject = function toObject(message, options) {
+                                if (!options)
+                                    options = {};
+                                var object = {};
+                                if (options.arrays || options.defaults)
+                                    object.data = [];
+                                if (message.data && message.data.length) {
+                                    object.data = [];
+                                    for (var j = 0; j < message.data.length; ++j)
+                                        object.data[j] = message.data[j];
+                                }
+                                return object;
+                            };
+    
+                            /**
+                             * Converts this DataVec to JSON.
+                             * @function toJSON
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.DataVec
+                             * @instance
+                             * @returns {Object.<string,*>} JSON object
+                             */
+                            DataVec.prototype.toJSON = function toJSON() {
+                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                            };
+    
+                            return DataVec;
+                        })();
+    
+                        ColorBingo.ResultList = (function() {
+    
+                            /**
+                             * Properties of a ResultList.
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo
+                             * @interface IResultList
+                             * @property {number|Long} credit ResultList credit
+                             * @property {Array.<s5g.game.proto.SlotResult.IWinLine>|null} [win_line_group] ResultList win_line_group
+                             * @property {Array.<s5g.game.proto.SlotResult.ColorBingo.IDataVec>|null} [symbol_pattern] ResultList symbol_pattern
+                             * @property {number|null} [multiplier] ResultList multiplier
+                             */
+    
+                            /**
+                             * Constructs a new ResultList.
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo
+                             * @classdesc Represents a ResultList.
+                             * @implements IResultList
+                             * @constructor
+                             * @param {s5g.game.proto.SlotResult.ColorBingo.IResultList=} [properties] Properties to set
+                             */
+                            function ResultList(properties) {
+                                this.win_line_group = [];
+                                this.symbol_pattern = [];
+                                if (properties)
+                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                        if (properties[keys[i]] != null)
+                                            this[keys[i]] = properties[keys[i]];
+                            }
+    
+                            /**
+                             * ResultList credit.
+                             * @member {number|Long} credit
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.ResultList
+                             * @instance
+                             */
+                            ResultList.prototype.credit = $util.Long ? $util.Long.fromBits(0,0,true) : 0;
+    
+                            /**
+                             * ResultList win_line_group.
+                             * @member {Array.<s5g.game.proto.SlotResult.IWinLine>} win_line_group
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.ResultList
+                             * @instance
+                             */
+                            ResultList.prototype.win_line_group = $util.emptyArray;
+    
+                            /**
+                             * ResultList symbol_pattern.
+                             * @member {Array.<s5g.game.proto.SlotResult.ColorBingo.IDataVec>} symbol_pattern
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.ResultList
+                             * @instance
+                             */
+                            ResultList.prototype.symbol_pattern = $util.emptyArray;
+    
+                            /**
+                             * ResultList multiplier.
+                             * @member {number} multiplier
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.ResultList
+                             * @instance
+                             */
+                            ResultList.prototype.multiplier = 0;
+    
+                            /**
+                             * Creates a new ResultList instance using the specified properties.
+                             * @function create
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.ResultList
+                             * @static
+                             * @param {s5g.game.proto.SlotResult.ColorBingo.IResultList=} [properties] Properties to set
+                             * @returns {s5g.game.proto.SlotResult.ColorBingo.ResultList} ResultList instance
+                             */
+                            ResultList.create = function create(properties) {
+                                return new ResultList(properties);
+                            };
+    
+                            /**
+                             * Encodes the specified ResultList message. Does not implicitly {@link s5g.game.proto.SlotResult.ColorBingo.ResultList.verify|verify} messages.
+                             * @function encode
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.ResultList
+                             * @static
+                             * @param {s5g.game.proto.SlotResult.ColorBingo.IResultList} message ResultList message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            ResultList.encode = function encode(message, writer) {
+                                if (!writer)
+                                    writer = $Writer.create();
+                                writer.uint32(/* id 1, wireType 0 =*/8).uint64(message.credit);
+                                if (message.win_line_group != null && message.win_line_group.length)
+                                    for (var i = 0; i < message.win_line_group.length; ++i)
+                                        $root.s5g.game.proto.SlotResult.WinLine.encode(message.win_line_group[i], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                                if (message.symbol_pattern != null && message.symbol_pattern.length)
+                                    for (var i = 0; i < message.symbol_pattern.length; ++i)
+                                        $root.s5g.game.proto.SlotResult.ColorBingo.DataVec.encode(message.symbol_pattern[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+                                if (message.multiplier != null && message.hasOwnProperty("multiplier"))
+                                    writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.multiplier);
+                                return writer;
+                            };
+    
+                            /**
+                             * Encodes the specified ResultList message, length delimited. Does not implicitly {@link s5g.game.proto.SlotResult.ColorBingo.ResultList.verify|verify} messages.
+                             * @function encodeDelimited
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.ResultList
+                             * @static
+                             * @param {s5g.game.proto.SlotResult.ColorBingo.IResultList} message ResultList message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            ResultList.encodeDelimited = function encodeDelimited(message, writer) {
+                                return this.encode(message, writer).ldelim();
+                            };
+    
+                            /**
+                             * Decodes a ResultList message from the specified reader or buffer.
+                             * @function decode
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.ResultList
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @param {number} [length] Message length if known beforehand
+                             * @returns {s5g.game.proto.SlotResult.ColorBingo.ResultList} ResultList
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            ResultList.decode = function decode(reader, length) {
+                                if (!(reader instanceof $Reader))
+                                    reader = $Reader.create(reader);
+                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.s5g.game.proto.SlotResult.ColorBingo.ResultList();
+                                while (reader.pos < end) {
+                                    var tag = reader.uint32();
+                                    switch (tag >>> 3) {
+                                    case 1:
+                                        message.credit = reader.uint64();
+                                        break;
+                                    case 2:
+                                        if (!(message.win_line_group && message.win_line_group.length))
+                                            message.win_line_group = [];
+                                        message.win_line_group.push($root.s5g.game.proto.SlotResult.WinLine.decode(reader, reader.uint32()));
+                                        break;
+                                    case 3:
+                                        if (!(message.symbol_pattern && message.symbol_pattern.length))
+                                            message.symbol_pattern = [];
+                                        message.symbol_pattern.push($root.s5g.game.proto.SlotResult.ColorBingo.DataVec.decode(reader, reader.uint32()));
+                                        break;
+                                    case 4:
+                                        message.multiplier = reader.uint32();
+                                        break;
+                                    default:
+                                        reader.skipType(tag & 7);
+                                        break;
+                                    }
+                                }
+                                if (!message.hasOwnProperty("credit"))
+                                    throw $util.ProtocolError("missing required 'credit'", { instance: message });
+                                return message;
+                            };
+    
+                            /**
+                             * Decodes a ResultList message from the specified reader or buffer, length delimited.
+                             * @function decodeDelimited
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.ResultList
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @returns {s5g.game.proto.SlotResult.ColorBingo.ResultList} ResultList
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            ResultList.decodeDelimited = function decodeDelimited(reader) {
+                                if (!(reader instanceof $Reader))
+                                    reader = new $Reader(reader);
+                                return this.decode(reader, reader.uint32());
+                            };
+    
+                            /**
+                             * Verifies a ResultList message.
+                             * @function verify
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.ResultList
+                             * @static
+                             * @param {Object.<string,*>} message Plain object to verify
+                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                             */
+                            ResultList.verify = function verify(message) {
+                                if (typeof message !== "object" || message === null)
+                                    return "object expected";
+                                if (!$util.isInteger(message.credit) && !(message.credit && $util.isInteger(message.credit.low) && $util.isInteger(message.credit.high)))
+                                    return "credit: integer|Long expected";
+                                if (message.win_line_group != null && message.hasOwnProperty("win_line_group")) {
+                                    if (!Array.isArray(message.win_line_group))
+                                        return "win_line_group: array expected";
+                                    for (var i = 0; i < message.win_line_group.length; ++i) {
+                                        var error = $root.s5g.game.proto.SlotResult.WinLine.verify(message.win_line_group[i]);
+                                        if (error)
+                                            return "win_line_group." + error;
+                                    }
+                                }
+                                if (message.symbol_pattern != null && message.hasOwnProperty("symbol_pattern")) {
+                                    if (!Array.isArray(message.symbol_pattern))
+                                        return "symbol_pattern: array expected";
+                                    for (var i = 0; i < message.symbol_pattern.length; ++i) {
+                                        var error = $root.s5g.game.proto.SlotResult.ColorBingo.DataVec.verify(message.symbol_pattern[i]);
+                                        if (error)
+                                            return "symbol_pattern." + error;
+                                    }
+                                }
+                                if (message.multiplier != null && message.hasOwnProperty("multiplier"))
+                                    if (!$util.isInteger(message.multiplier))
+                                        return "multiplier: integer expected";
+                                return null;
+                            };
+    
+                            /**
+                             * Creates a ResultList message from a plain object. Also converts values to their respective internal types.
+                             * @function fromObject
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.ResultList
+                             * @static
+                             * @param {Object.<string,*>} object Plain object
+                             * @returns {s5g.game.proto.SlotResult.ColorBingo.ResultList} ResultList
+                             */
+                            ResultList.fromObject = function fromObject(object) {
+                                if (object instanceof $root.s5g.game.proto.SlotResult.ColorBingo.ResultList)
+                                    return object;
+                                var message = new $root.s5g.game.proto.SlotResult.ColorBingo.ResultList();
+                                if (object.credit != null)
+                                    if ($util.Long)
+                                        (message.credit = $util.Long.fromValue(object.credit)).unsigned = true;
+                                    else if (typeof object.credit === "string")
+                                        message.credit = parseInt(object.credit, 10);
+                                    else if (typeof object.credit === "number")
+                                        message.credit = object.credit;
+                                    else if (typeof object.credit === "object")
+                                        message.credit = new $util.LongBits(object.credit.low >>> 0, object.credit.high >>> 0).toNumber(true);
+                                if (object.win_line_group) {
+                                    if (!Array.isArray(object.win_line_group))
+                                        throw TypeError(".s5g.game.proto.SlotResult.ColorBingo.ResultList.win_line_group: array expected");
+                                    message.win_line_group = [];
+                                    for (var i = 0; i < object.win_line_group.length; ++i) {
+                                        if (typeof object.win_line_group[i] !== "object")
+                                            throw TypeError(".s5g.game.proto.SlotResult.ColorBingo.ResultList.win_line_group: object expected");
+                                        message.win_line_group[i] = $root.s5g.game.proto.SlotResult.WinLine.fromObject(object.win_line_group[i]);
+                                    }
+                                }
+                                if (object.symbol_pattern) {
+                                    if (!Array.isArray(object.symbol_pattern))
+                                        throw TypeError(".s5g.game.proto.SlotResult.ColorBingo.ResultList.symbol_pattern: array expected");
+                                    message.symbol_pattern = [];
+                                    for (var i = 0; i < object.symbol_pattern.length; ++i) {
+                                        if (typeof object.symbol_pattern[i] !== "object")
+                                            throw TypeError(".s5g.game.proto.SlotResult.ColorBingo.ResultList.symbol_pattern: object expected");
+                                        message.symbol_pattern[i] = $root.s5g.game.proto.SlotResult.ColorBingo.DataVec.fromObject(object.symbol_pattern[i]);
+                                    }
+                                }
+                                if (object.multiplier != null)
+                                    message.multiplier = object.multiplier >>> 0;
+                                return message;
+                            };
+    
+                            /**
+                             * Creates a plain object from a ResultList message. Also converts values to other types if specified.
+                             * @function toObject
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.ResultList
+                             * @static
+                             * @param {s5g.game.proto.SlotResult.ColorBingo.ResultList} message ResultList
+                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                             * @returns {Object.<string,*>} Plain object
+                             */
+                            ResultList.toObject = function toObject(message, options) {
+                                if (!options)
+                                    options = {};
+                                var object = {};
+                                if (options.arrays || options.defaults) {
+                                    object.win_line_group = [];
+                                    object.symbol_pattern = [];
+                                }
+                                if (options.defaults) {
+                                    if ($util.Long) {
+                                        var long = new $util.Long(0, 0, true);
+                                        object.credit = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                                    } else
+                                        object.credit = options.longs === String ? "0" : 0;
+                                    object.multiplier = 0;
+                                }
+                                if (message.credit != null && message.hasOwnProperty("credit"))
+                                    if (typeof message.credit === "number")
+                                        object.credit = options.longs === String ? String(message.credit) : message.credit;
+                                    else
+                                        object.credit = options.longs === String ? $util.Long.prototype.toString.call(message.credit) : options.longs === Number ? new $util.LongBits(message.credit.low >>> 0, message.credit.high >>> 0).toNumber(true) : message.credit;
+                                if (message.win_line_group && message.win_line_group.length) {
+                                    object.win_line_group = [];
+                                    for (var j = 0; j < message.win_line_group.length; ++j)
+                                        object.win_line_group[j] = $root.s5g.game.proto.SlotResult.WinLine.toObject(message.win_line_group[j], options);
+                                }
+                                if (message.symbol_pattern && message.symbol_pattern.length) {
+                                    object.symbol_pattern = [];
+                                    for (var j = 0; j < message.symbol_pattern.length; ++j)
+                                        object.symbol_pattern[j] = $root.s5g.game.proto.SlotResult.ColorBingo.DataVec.toObject(message.symbol_pattern[j], options);
+                                }
+                                if (message.multiplier != null && message.hasOwnProperty("multiplier"))
+                                    object.multiplier = message.multiplier;
+                                return object;
+                            };
+    
+                            /**
+                             * Converts this ResultList to JSON.
+                             * @function toJSON
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.ResultList
+                             * @instance
+                             * @returns {Object.<string,*>} JSON object
+                             */
+                            ResultList.prototype.toJSON = function toJSON() {
+                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                            };
+    
+                            return ResultList;
+                        })();
+    
+                        ColorBingo.BingoFeature = (function() {
+    
+                            /**
+                             * Properties of a BingoFeature.
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo
+                             * @interface IBingoFeature
+                             * @property {Array.<number>|null} [bingo_map] BingoFeature bingo_map
+                             * @property {Array.<number>|null} [bingo_hit_map] BingoFeature bingo_hit_map
+                             * @property {Array.<number>|null} [bingo_type_map] BingoFeature bingo_type_map
+                             * @property {Array.<number>|null} [choose_number] BingoFeature choose_number
+                             * @property {Array.<number>|null} [win_line_id] BingoFeature win_line_id
+                             * @property {Array.<number>|null} [jackpot_hit] BingoFeature jackpot_hit
+                             * @property {number|null} [ticket_multiplier] BingoFeature ticket_multiplier
+                             */
+    
+                            /**
+                             * Constructs a new BingoFeature.
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo
+                             * @classdesc Represents a BingoFeature.
+                             * @implements IBingoFeature
+                             * @constructor
+                             * @param {s5g.game.proto.SlotResult.ColorBingo.IBingoFeature=} [properties] Properties to set
+                             */
+                            function BingoFeature(properties) {
+                                this.bingo_map = [];
+                                this.bingo_hit_map = [];
+                                this.bingo_type_map = [];
+                                this.choose_number = [];
+                                this.win_line_id = [];
+                                this.jackpot_hit = [];
+                                if (properties)
+                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                        if (properties[keys[i]] != null)
+                                            this[keys[i]] = properties[keys[i]];
+                            }
+    
+                            /**
+                             * BingoFeature bingo_map.
+                             * @member {Array.<number>} bingo_map
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.BingoFeature
+                             * @instance
+                             */
+                            BingoFeature.prototype.bingo_map = $util.emptyArray;
+    
+                            /**
+                             * BingoFeature bingo_hit_map.
+                             * @member {Array.<number>} bingo_hit_map
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.BingoFeature
+                             * @instance
+                             */
+                            BingoFeature.prototype.bingo_hit_map = $util.emptyArray;
+    
+                            /**
+                             * BingoFeature bingo_type_map.
+                             * @member {Array.<number>} bingo_type_map
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.BingoFeature
+                             * @instance
+                             */
+                            BingoFeature.prototype.bingo_type_map = $util.emptyArray;
+    
+                            /**
+                             * BingoFeature choose_number.
+                             * @member {Array.<number>} choose_number
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.BingoFeature
+                             * @instance
+                             */
+                            BingoFeature.prototype.choose_number = $util.emptyArray;
+    
+                            /**
+                             * BingoFeature win_line_id.
+                             * @member {Array.<number>} win_line_id
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.BingoFeature
+                             * @instance
+                             */
+                            BingoFeature.prototype.win_line_id = $util.emptyArray;
+    
+                            /**
+                             * BingoFeature jackpot_hit.
+                             * @member {Array.<number>} jackpot_hit
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.BingoFeature
+                             * @instance
+                             */
+                            BingoFeature.prototype.jackpot_hit = $util.emptyArray;
+    
+                            /**
+                             * BingoFeature ticket_multiplier.
+                             * @member {number} ticket_multiplier
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.BingoFeature
+                             * @instance
+                             */
+                            BingoFeature.prototype.ticket_multiplier = 0;
+    
+                            /**
+                             * Creates a new BingoFeature instance using the specified properties.
+                             * @function create
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.BingoFeature
+                             * @static
+                             * @param {s5g.game.proto.SlotResult.ColorBingo.IBingoFeature=} [properties] Properties to set
+                             * @returns {s5g.game.proto.SlotResult.ColorBingo.BingoFeature} BingoFeature instance
+                             */
+                            BingoFeature.create = function create(properties) {
+                                return new BingoFeature(properties);
+                            };
+    
+                            /**
+                             * Encodes the specified BingoFeature message. Does not implicitly {@link s5g.game.proto.SlotResult.ColorBingo.BingoFeature.verify|verify} messages.
+                             * @function encode
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.BingoFeature
+                             * @static
+                             * @param {s5g.game.proto.SlotResult.ColorBingo.IBingoFeature} message BingoFeature message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            BingoFeature.encode = function encode(message, writer) {
+                                if (!writer)
+                                    writer = $Writer.create();
+                                if (message.bingo_map != null && message.bingo_map.length)
+                                    for (var i = 0; i < message.bingo_map.length; ++i)
+                                        writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.bingo_map[i]);
+                                if (message.bingo_hit_map != null && message.bingo_hit_map.length)
+                                    for (var i = 0; i < message.bingo_hit_map.length; ++i)
+                                        writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.bingo_hit_map[i]);
+                                if (message.bingo_type_map != null && message.bingo_type_map.length)
+                                    for (var i = 0; i < message.bingo_type_map.length; ++i)
+                                        writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.bingo_type_map[i]);
+                                if (message.choose_number != null && message.choose_number.length)
+                                    for (var i = 0; i < message.choose_number.length; ++i)
+                                        writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.choose_number[i]);
+                                if (message.win_line_id != null && message.win_line_id.length)
+                                    for (var i = 0; i < message.win_line_id.length; ++i)
+                                        writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.win_line_id[i]);
+                                if (message.jackpot_hit != null && message.jackpot_hit.length)
+                                    for (var i = 0; i < message.jackpot_hit.length; ++i)
+                                        writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.jackpot_hit[i]);
+                                if (message.ticket_multiplier != null && message.hasOwnProperty("ticket_multiplier"))
+                                    writer.uint32(/* id 7, wireType 0 =*/56).uint32(message.ticket_multiplier);
+                                return writer;
+                            };
+    
+                            /**
+                             * Encodes the specified BingoFeature message, length delimited. Does not implicitly {@link s5g.game.proto.SlotResult.ColorBingo.BingoFeature.verify|verify} messages.
+                             * @function encodeDelimited
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.BingoFeature
+                             * @static
+                             * @param {s5g.game.proto.SlotResult.ColorBingo.IBingoFeature} message BingoFeature message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            BingoFeature.encodeDelimited = function encodeDelimited(message, writer) {
+                                return this.encode(message, writer).ldelim();
+                            };
+    
+                            /**
+                             * Decodes a BingoFeature message from the specified reader or buffer.
+                             * @function decode
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.BingoFeature
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @param {number} [length] Message length if known beforehand
+                             * @returns {s5g.game.proto.SlotResult.ColorBingo.BingoFeature} BingoFeature
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            BingoFeature.decode = function decode(reader, length) {
+                                if (!(reader instanceof $Reader))
+                                    reader = $Reader.create(reader);
+                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.s5g.game.proto.SlotResult.ColorBingo.BingoFeature();
+                                while (reader.pos < end) {
+                                    var tag = reader.uint32();
+                                    switch (tag >>> 3) {
+                                    case 1:
+                                        if (!(message.bingo_map && message.bingo_map.length))
+                                            message.bingo_map = [];
+                                        if ((tag & 7) === 2) {
+                                            var end2 = reader.uint32() + reader.pos;
+                                            while (reader.pos < end2)
+                                                message.bingo_map.push(reader.uint32());
+                                        } else
+                                            message.bingo_map.push(reader.uint32());
+                                        break;
+                                    case 2:
+                                        if (!(message.bingo_hit_map && message.bingo_hit_map.length))
+                                            message.bingo_hit_map = [];
+                                        if ((tag & 7) === 2) {
+                                            var end2 = reader.uint32() + reader.pos;
+                                            while (reader.pos < end2)
+                                                message.bingo_hit_map.push(reader.uint32());
+                                        } else
+                                            message.bingo_hit_map.push(reader.uint32());
+                                        break;
+                                    case 3:
+                                        if (!(message.bingo_type_map && message.bingo_type_map.length))
+                                            message.bingo_type_map = [];
+                                        if ((tag & 7) === 2) {
+                                            var end2 = reader.uint32() + reader.pos;
+                                            while (reader.pos < end2)
+                                                message.bingo_type_map.push(reader.uint32());
+                                        } else
+                                            message.bingo_type_map.push(reader.uint32());
+                                        break;
+                                    case 4:
+                                        if (!(message.choose_number && message.choose_number.length))
+                                            message.choose_number = [];
+                                        if ((tag & 7) === 2) {
+                                            var end2 = reader.uint32() + reader.pos;
+                                            while (reader.pos < end2)
+                                                message.choose_number.push(reader.uint32());
+                                        } else
+                                            message.choose_number.push(reader.uint32());
+                                        break;
+                                    case 5:
+                                        if (!(message.win_line_id && message.win_line_id.length))
+                                            message.win_line_id = [];
+                                        if ((tag & 7) === 2) {
+                                            var end2 = reader.uint32() + reader.pos;
+                                            while (reader.pos < end2)
+                                                message.win_line_id.push(reader.uint32());
+                                        } else
+                                            message.win_line_id.push(reader.uint32());
+                                        break;
+                                    case 6:
+                                        if (!(message.jackpot_hit && message.jackpot_hit.length))
+                                            message.jackpot_hit = [];
+                                        if ((tag & 7) === 2) {
+                                            var end2 = reader.uint32() + reader.pos;
+                                            while (reader.pos < end2)
+                                                message.jackpot_hit.push(reader.uint32());
+                                        } else
+                                            message.jackpot_hit.push(reader.uint32());
+                                        break;
+                                    case 7:
+                                        message.ticket_multiplier = reader.uint32();
+                                        break;
+                                    default:
+                                        reader.skipType(tag & 7);
+                                        break;
+                                    }
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Decodes a BingoFeature message from the specified reader or buffer, length delimited.
+                             * @function decodeDelimited
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.BingoFeature
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @returns {s5g.game.proto.SlotResult.ColorBingo.BingoFeature} BingoFeature
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            BingoFeature.decodeDelimited = function decodeDelimited(reader) {
+                                if (!(reader instanceof $Reader))
+                                    reader = new $Reader(reader);
+                                return this.decode(reader, reader.uint32());
+                            };
+    
+                            /**
+                             * Verifies a BingoFeature message.
+                             * @function verify
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.BingoFeature
+                             * @static
+                             * @param {Object.<string,*>} message Plain object to verify
+                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                             */
+                            BingoFeature.verify = function verify(message) {
+                                if (typeof message !== "object" || message === null)
+                                    return "object expected";
+                                if (message.bingo_map != null && message.hasOwnProperty("bingo_map")) {
+                                    if (!Array.isArray(message.bingo_map))
+                                        return "bingo_map: array expected";
+                                    for (var i = 0; i < message.bingo_map.length; ++i)
+                                        if (!$util.isInteger(message.bingo_map[i]))
+                                            return "bingo_map: integer[] expected";
+                                }
+                                if (message.bingo_hit_map != null && message.hasOwnProperty("bingo_hit_map")) {
+                                    if (!Array.isArray(message.bingo_hit_map))
+                                        return "bingo_hit_map: array expected";
+                                    for (var i = 0; i < message.bingo_hit_map.length; ++i)
+                                        if (!$util.isInteger(message.bingo_hit_map[i]))
+                                            return "bingo_hit_map: integer[] expected";
+                                }
+                                if (message.bingo_type_map != null && message.hasOwnProperty("bingo_type_map")) {
+                                    if (!Array.isArray(message.bingo_type_map))
+                                        return "bingo_type_map: array expected";
+                                    for (var i = 0; i < message.bingo_type_map.length; ++i)
+                                        if (!$util.isInteger(message.bingo_type_map[i]))
+                                            return "bingo_type_map: integer[] expected";
+                                }
+                                if (message.choose_number != null && message.hasOwnProperty("choose_number")) {
+                                    if (!Array.isArray(message.choose_number))
+                                        return "choose_number: array expected";
+                                    for (var i = 0; i < message.choose_number.length; ++i)
+                                        if (!$util.isInteger(message.choose_number[i]))
+                                            return "choose_number: integer[] expected";
+                                }
+                                if (message.win_line_id != null && message.hasOwnProperty("win_line_id")) {
+                                    if (!Array.isArray(message.win_line_id))
+                                        return "win_line_id: array expected";
+                                    for (var i = 0; i < message.win_line_id.length; ++i)
+                                        if (!$util.isInteger(message.win_line_id[i]))
+                                            return "win_line_id: integer[] expected";
+                                }
+                                if (message.jackpot_hit != null && message.hasOwnProperty("jackpot_hit")) {
+                                    if (!Array.isArray(message.jackpot_hit))
+                                        return "jackpot_hit: array expected";
+                                    for (var i = 0; i < message.jackpot_hit.length; ++i)
+                                        if (!$util.isInteger(message.jackpot_hit[i]))
+                                            return "jackpot_hit: integer[] expected";
+                                }
+                                if (message.ticket_multiplier != null && message.hasOwnProperty("ticket_multiplier"))
+                                    if (!$util.isInteger(message.ticket_multiplier))
+                                        return "ticket_multiplier: integer expected";
+                                return null;
+                            };
+    
+                            /**
+                             * Creates a BingoFeature message from a plain object. Also converts values to their respective internal types.
+                             * @function fromObject
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.BingoFeature
+                             * @static
+                             * @param {Object.<string,*>} object Plain object
+                             * @returns {s5g.game.proto.SlotResult.ColorBingo.BingoFeature} BingoFeature
+                             */
+                            BingoFeature.fromObject = function fromObject(object) {
+                                if (object instanceof $root.s5g.game.proto.SlotResult.ColorBingo.BingoFeature)
+                                    return object;
+                                var message = new $root.s5g.game.proto.SlotResult.ColorBingo.BingoFeature();
+                                if (object.bingo_map) {
+                                    if (!Array.isArray(object.bingo_map))
+                                        throw TypeError(".s5g.game.proto.SlotResult.ColorBingo.BingoFeature.bingo_map: array expected");
+                                    message.bingo_map = [];
+                                    for (var i = 0; i < object.bingo_map.length; ++i)
+                                        message.bingo_map[i] = object.bingo_map[i] >>> 0;
+                                }
+                                if (object.bingo_hit_map) {
+                                    if (!Array.isArray(object.bingo_hit_map))
+                                        throw TypeError(".s5g.game.proto.SlotResult.ColorBingo.BingoFeature.bingo_hit_map: array expected");
+                                    message.bingo_hit_map = [];
+                                    for (var i = 0; i < object.bingo_hit_map.length; ++i)
+                                        message.bingo_hit_map[i] = object.bingo_hit_map[i] >>> 0;
+                                }
+                                if (object.bingo_type_map) {
+                                    if (!Array.isArray(object.bingo_type_map))
+                                        throw TypeError(".s5g.game.proto.SlotResult.ColorBingo.BingoFeature.bingo_type_map: array expected");
+                                    message.bingo_type_map = [];
+                                    for (var i = 0; i < object.bingo_type_map.length; ++i)
+                                        message.bingo_type_map[i] = object.bingo_type_map[i] >>> 0;
+                                }
+                                if (object.choose_number) {
+                                    if (!Array.isArray(object.choose_number))
+                                        throw TypeError(".s5g.game.proto.SlotResult.ColorBingo.BingoFeature.choose_number: array expected");
+                                    message.choose_number = [];
+                                    for (var i = 0; i < object.choose_number.length; ++i)
+                                        message.choose_number[i] = object.choose_number[i] >>> 0;
+                                }
+                                if (object.win_line_id) {
+                                    if (!Array.isArray(object.win_line_id))
+                                        throw TypeError(".s5g.game.proto.SlotResult.ColorBingo.BingoFeature.win_line_id: array expected");
+                                    message.win_line_id = [];
+                                    for (var i = 0; i < object.win_line_id.length; ++i)
+                                        message.win_line_id[i] = object.win_line_id[i] >>> 0;
+                                }
+                                if (object.jackpot_hit) {
+                                    if (!Array.isArray(object.jackpot_hit))
+                                        throw TypeError(".s5g.game.proto.SlotResult.ColorBingo.BingoFeature.jackpot_hit: array expected");
+                                    message.jackpot_hit = [];
+                                    for (var i = 0; i < object.jackpot_hit.length; ++i)
+                                        message.jackpot_hit[i] = object.jackpot_hit[i] >>> 0;
+                                }
+                                if (object.ticket_multiplier != null)
+                                    message.ticket_multiplier = object.ticket_multiplier >>> 0;
+                                return message;
+                            };
+    
+                            /**
+                             * Creates a plain object from a BingoFeature message. Also converts values to other types if specified.
+                             * @function toObject
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.BingoFeature
+                             * @static
+                             * @param {s5g.game.proto.SlotResult.ColorBingo.BingoFeature} message BingoFeature
+                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                             * @returns {Object.<string,*>} Plain object
+                             */
+                            BingoFeature.toObject = function toObject(message, options) {
+                                if (!options)
+                                    options = {};
+                                var object = {};
+                                if (options.arrays || options.defaults) {
+                                    object.bingo_map = [];
+                                    object.bingo_hit_map = [];
+                                    object.bingo_type_map = [];
+                                    object.choose_number = [];
+                                    object.win_line_id = [];
+                                    object.jackpot_hit = [];
+                                }
+                                if (options.defaults)
+                                    object.ticket_multiplier = 0;
+                                if (message.bingo_map && message.bingo_map.length) {
+                                    object.bingo_map = [];
+                                    for (var j = 0; j < message.bingo_map.length; ++j)
+                                        object.bingo_map[j] = message.bingo_map[j];
+                                }
+                                if (message.bingo_hit_map && message.bingo_hit_map.length) {
+                                    object.bingo_hit_map = [];
+                                    for (var j = 0; j < message.bingo_hit_map.length; ++j)
+                                        object.bingo_hit_map[j] = message.bingo_hit_map[j];
+                                }
+                                if (message.bingo_type_map && message.bingo_type_map.length) {
+                                    object.bingo_type_map = [];
+                                    for (var j = 0; j < message.bingo_type_map.length; ++j)
+                                        object.bingo_type_map[j] = message.bingo_type_map[j];
+                                }
+                                if (message.choose_number && message.choose_number.length) {
+                                    object.choose_number = [];
+                                    for (var j = 0; j < message.choose_number.length; ++j)
+                                        object.choose_number[j] = message.choose_number[j];
+                                }
+                                if (message.win_line_id && message.win_line_id.length) {
+                                    object.win_line_id = [];
+                                    for (var j = 0; j < message.win_line_id.length; ++j)
+                                        object.win_line_id[j] = message.win_line_id[j];
+                                }
+                                if (message.jackpot_hit && message.jackpot_hit.length) {
+                                    object.jackpot_hit = [];
+                                    for (var j = 0; j < message.jackpot_hit.length; ++j)
+                                        object.jackpot_hit[j] = message.jackpot_hit[j];
+                                }
+                                if (message.ticket_multiplier != null && message.hasOwnProperty("ticket_multiplier"))
+                                    object.ticket_multiplier = message.ticket_multiplier;
+                                return object;
+                            };
+    
+                            /**
+                             * Converts this BingoFeature to JSON.
+                             * @function toJSON
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.BingoFeature
+                             * @instance
+                             * @returns {Object.<string,*>} JSON object
+                             */
+                            BingoFeature.prototype.toJSON = function toJSON() {
+                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                            };
+    
+                            return BingoFeature;
+                        })();
+    
+                        ColorBingo.WheelFeature = (function() {
+    
+                            /**
+                             * Properties of a WheelFeature.
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo
+                             * @interface IWheelFeature
+                             * @property {string|null} [award_name] WheelFeature award_name
+                             * @property {number|null} [award_id] WheelFeature award_id
+                             * @property {number|null} [jackpot_wheel] WheelFeature jackpot_wheel
+                             */
+    
+                            /**
+                             * Constructs a new WheelFeature.
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo
+                             * @classdesc Represents a WheelFeature.
+                             * @implements IWheelFeature
+                             * @constructor
+                             * @param {s5g.game.proto.SlotResult.ColorBingo.IWheelFeature=} [properties] Properties to set
+                             */
+                            function WheelFeature(properties) {
+                                if (properties)
+                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                        if (properties[keys[i]] != null)
+                                            this[keys[i]] = properties[keys[i]];
+                            }
+    
+                            /**
+                             * WheelFeature award_name.
+                             * @member {string} award_name
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.WheelFeature
+                             * @instance
+                             */
+                            WheelFeature.prototype.award_name = "";
+    
+                            /**
+                             * WheelFeature award_id.
+                             * @member {number} award_id
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.WheelFeature
+                             * @instance
+                             */
+                            WheelFeature.prototype.award_id = 0;
+    
+                            /**
+                             * WheelFeature jackpot_wheel.
+                             * @member {number} jackpot_wheel
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.WheelFeature
+                             * @instance
+                             */
+                            WheelFeature.prototype.jackpot_wheel = 0;
+    
+                            /**
+                             * Creates a new WheelFeature instance using the specified properties.
+                             * @function create
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.WheelFeature
+                             * @static
+                             * @param {s5g.game.proto.SlotResult.ColorBingo.IWheelFeature=} [properties] Properties to set
+                             * @returns {s5g.game.proto.SlotResult.ColorBingo.WheelFeature} WheelFeature instance
+                             */
+                            WheelFeature.create = function create(properties) {
+                                return new WheelFeature(properties);
+                            };
+    
+                            /**
+                             * Encodes the specified WheelFeature message. Does not implicitly {@link s5g.game.proto.SlotResult.ColorBingo.WheelFeature.verify|verify} messages.
+                             * @function encode
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.WheelFeature
+                             * @static
+                             * @param {s5g.game.proto.SlotResult.ColorBingo.IWheelFeature} message WheelFeature message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            WheelFeature.encode = function encode(message, writer) {
+                                if (!writer)
+                                    writer = $Writer.create();
+                                if (message.award_name != null && message.hasOwnProperty("award_name"))
+                                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.award_name);
+                                if (message.award_id != null && message.hasOwnProperty("award_id"))
+                                    writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.award_id);
+                                if (message.jackpot_wheel != null && message.hasOwnProperty("jackpot_wheel"))
+                                    writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.jackpot_wheel);
+                                return writer;
+                            };
+    
+                            /**
+                             * Encodes the specified WheelFeature message, length delimited. Does not implicitly {@link s5g.game.proto.SlotResult.ColorBingo.WheelFeature.verify|verify} messages.
+                             * @function encodeDelimited
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.WheelFeature
+                             * @static
+                             * @param {s5g.game.proto.SlotResult.ColorBingo.IWheelFeature} message WheelFeature message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            WheelFeature.encodeDelimited = function encodeDelimited(message, writer) {
+                                return this.encode(message, writer).ldelim();
+                            };
+    
+                            /**
+                             * Decodes a WheelFeature message from the specified reader or buffer.
+                             * @function decode
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.WheelFeature
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @param {number} [length] Message length if known beforehand
+                             * @returns {s5g.game.proto.SlotResult.ColorBingo.WheelFeature} WheelFeature
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            WheelFeature.decode = function decode(reader, length) {
+                                if (!(reader instanceof $Reader))
+                                    reader = $Reader.create(reader);
+                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.s5g.game.proto.SlotResult.ColorBingo.WheelFeature();
+                                while (reader.pos < end) {
+                                    var tag = reader.uint32();
+                                    switch (tag >>> 3) {
+                                    case 1:
+                                        message.award_name = reader.string();
+                                        break;
+                                    case 2:
+                                        message.award_id = reader.uint32();
+                                        break;
+                                    case 3:
+                                        message.jackpot_wheel = reader.uint32();
+                                        break;
+                                    default:
+                                        reader.skipType(tag & 7);
+                                        break;
+                                    }
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Decodes a WheelFeature message from the specified reader or buffer, length delimited.
+                             * @function decodeDelimited
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.WheelFeature
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @returns {s5g.game.proto.SlotResult.ColorBingo.WheelFeature} WheelFeature
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            WheelFeature.decodeDelimited = function decodeDelimited(reader) {
+                                if (!(reader instanceof $Reader))
+                                    reader = new $Reader(reader);
+                                return this.decode(reader, reader.uint32());
+                            };
+    
+                            /**
+                             * Verifies a WheelFeature message.
+                             * @function verify
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.WheelFeature
+                             * @static
+                             * @param {Object.<string,*>} message Plain object to verify
+                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                             */
+                            WheelFeature.verify = function verify(message) {
+                                if (typeof message !== "object" || message === null)
+                                    return "object expected";
+                                if (message.award_name != null && message.hasOwnProperty("award_name"))
+                                    if (!$util.isString(message.award_name))
+                                        return "award_name: string expected";
+                                if (message.award_id != null && message.hasOwnProperty("award_id"))
+                                    if (!$util.isInteger(message.award_id))
+                                        return "award_id: integer expected";
+                                if (message.jackpot_wheel != null && message.hasOwnProperty("jackpot_wheel"))
+                                    if (!$util.isInteger(message.jackpot_wheel))
+                                        return "jackpot_wheel: integer expected";
+                                return null;
+                            };
+    
+                            /**
+                             * Creates a WheelFeature message from a plain object. Also converts values to their respective internal types.
+                             * @function fromObject
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.WheelFeature
+                             * @static
+                             * @param {Object.<string,*>} object Plain object
+                             * @returns {s5g.game.proto.SlotResult.ColorBingo.WheelFeature} WheelFeature
+                             */
+                            WheelFeature.fromObject = function fromObject(object) {
+                                if (object instanceof $root.s5g.game.proto.SlotResult.ColorBingo.WheelFeature)
+                                    return object;
+                                var message = new $root.s5g.game.proto.SlotResult.ColorBingo.WheelFeature();
+                                if (object.award_name != null)
+                                    message.award_name = String(object.award_name);
+                                if (object.award_id != null)
+                                    message.award_id = object.award_id >>> 0;
+                                if (object.jackpot_wheel != null)
+                                    message.jackpot_wheel = object.jackpot_wheel >>> 0;
+                                return message;
+                            };
+    
+                            /**
+                             * Creates a plain object from a WheelFeature message. Also converts values to other types if specified.
+                             * @function toObject
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.WheelFeature
+                             * @static
+                             * @param {s5g.game.proto.SlotResult.ColorBingo.WheelFeature} message WheelFeature
+                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                             * @returns {Object.<string,*>} Plain object
+                             */
+                            WheelFeature.toObject = function toObject(message, options) {
+                                if (!options)
+                                    options = {};
+                                var object = {};
+                                if (options.defaults) {
+                                    object.award_name = "";
+                                    object.award_id = 0;
+                                    object.jackpot_wheel = 0;
+                                }
+                                if (message.award_name != null && message.hasOwnProperty("award_name"))
+                                    object.award_name = message.award_name;
+                                if (message.award_id != null && message.hasOwnProperty("award_id"))
+                                    object.award_id = message.award_id;
+                                if (message.jackpot_wheel != null && message.hasOwnProperty("jackpot_wheel"))
+                                    object.jackpot_wheel = message.jackpot_wheel;
+                                return object;
+                            };
+    
+                            /**
+                             * Converts this WheelFeature to JSON.
+                             * @function toJSON
+                             * @memberof s5g.game.proto.SlotResult.ColorBingo.WheelFeature
+                             * @instance
+                             * @returns {Object.<string,*>} JSON object
+                             */
+                            WheelFeature.prototype.toJSON = function toJSON() {
+                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                            };
+    
+                            return WheelFeature;
+                        })();
+    
+                        return ColorBingo;
+                    })();
+    
                     return SlotResult;
                 })();
     
@@ -21293,6 +22877,7 @@
                         case 5:
                         case 6:
                         case 7:
+                        case 8:
                             break;
                         }
                         if (message.bet_5_arr != null && message.hasOwnProperty("bet_5_arr")) {
@@ -21632,6 +23217,10 @@
                         case "kNoMoreBets":
                         case 7:
                             message.status_code = 7;
+                            break;
+                        case "kNotEnoughMinBet":
+                        case 8:
+                            message.status_code = 8;
                             break;
                         }
                         if (object.bet_5_arr) {
@@ -28462,6 +30051,7 @@
                         case 5:
                         case 6:
                         case 7:
+                        case 8:
                             break;
                         }
                         if (message.allstrips != null && message.hasOwnProperty("allstrips")) {
@@ -28610,6 +30200,10 @@
                         case "kNoMoreBets":
                         case 7:
                             message.status_code = 7;
+                            break;
+                        case "kNotEnoughMinBet":
+                        case 8:
+                            message.status_code = 8;
                             break;
                         }
                         if (object.allstrips) {
@@ -30150,6 +31744,7 @@
                         case 5:
                         case 6:
                         case 7:
+                        case 8:
                             break;
                         }
                         if (message.result != null && message.hasOwnProperty("result")) {
@@ -30328,6 +31923,10 @@
                         case "kNoMoreBets":
                         case 7:
                             message.status_code = 7;
+                            break;
+                        case "kNotEnoughMinBet":
+                        case 8:
+                            message.status_code = 8;
                             break;
                         }
                         if (object.result != null) {
@@ -32116,6 +33715,7 @@
                         case 5:
                         case 6:
                         case 7:
+                        case 8:
                             break;
                         }
                         if (message.player_opt_index != null && message.hasOwnProperty("player_opt_index"))
@@ -32344,6 +33944,10 @@
                         case "kNoMoreBets":
                         case 7:
                             message.status_code = 7;
+                            break;
+                        case "kNotEnoughMinBet":
+                        case 8:
+                            message.status_code = 8;
                             break;
                         }
                         if (object.player_opt_index != null)
@@ -35279,6 +36883,7 @@
                         case 5:
                         case 6:
                         case 7:
+                        case 8:
                             break;
                         }
                         return null;
@@ -35418,6 +37023,10 @@
                         case "kNoMoreBets":
                         case 7:
                             message.status_code = 7;
+                            break;
+                        case "kNotEnoughMinBet":
+                        case 8:
+                            message.status_code = 8;
                             break;
                         }
                         return message;
@@ -36282,6 +37891,7 @@
                         case 5:
                         case 6:
                         case 7:
+                        case 8:
                             break;
                         }
                         return null;
@@ -36421,6 +38031,10 @@
                         case "kNoMoreBets":
                         case 7:
                             message.status_code = 7;
+                            break;
+                        case "kNotEnoughMinBet":
+                        case 8:
+                            message.status_code = 8;
                             break;
                         }
                         return message;
@@ -37389,6 +39003,7 @@
                         case 5:
                         case 6:
                         case 7:
+                        case 8:
                             break;
                         }
                         if (message.arcade_football != null && message.hasOwnProperty("arcade_football")) {
@@ -37555,6 +39170,10 @@
                         case "kNoMoreBets":
                         case 7:
                             message.status_code = 7;
+                            break;
+                        case "kNotEnoughMinBet":
+                        case 8:
+                            message.status_code = 8;
                             break;
                         }
                         if (object.arcade_football != null) {
@@ -42335,6 +43954,7 @@
                         case 5:
                         case 6:
                         case 7:
+                        case 8:
                             break;
                         }
                         if (message.type != null && message.hasOwnProperty("type"))
@@ -42499,6 +44119,10 @@
                         case "kNoMoreBets":
                         case 7:
                             message.status_code = 7;
+                            break;
+                        case "kNotEnoughMinBet":
+                        case 8:
+                            message.status_code = 8;
                             break;
                         }
                         switch (object.type) {

@@ -184,7 +184,8 @@ export namespace s5g {
                     kHostError = 4,
                     kOutOfDate = 5,
                     kFreeGameEnd = 6,
-                    kNoMoreBets = 7
+                    kNoMoreBets = 7,
+                    kNotEnoughMinBet = 8
                 }
             }
 
@@ -1804,6 +1805,9 @@ export namespace s5g {
 
                 /** SlotResult record_list */
                 record_list?: (s5g.game.proto.SlotResult.IRecordList[]|null);
+
+                /** SlotResult color_bingo */
+                color_bingo?: (s5g.game.proto.SlotResult.IColorBingo|null);
             }
 
             /** Represents a SlotResult. */
@@ -2051,6 +2055,9 @@ export namespace s5g {
 
                 /** SlotResult record_list. */
                 public record_list: s5g.game.proto.SlotResult.IRecordList[];
+
+                /** SlotResult color_bingo. */
+                public color_bingo?: (s5g.game.proto.SlotResult.IColorBingo|null);
 
                 /**
                  * Creates a new SlotResult instance using the specified properties.
@@ -6099,6 +6106,549 @@ export namespace s5g {
                      * @returns JSON object
                      */
                     public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a ColorBingo. */
+                interface IColorBingo {
+
+                    /** ColorBingo bingo_feature */
+                    bingo_feature?: (s5g.game.proto.SlotResult.ColorBingo.IBingoFeature|null);
+
+                    /** ColorBingo wheel_feature */
+                    wheel_feature?: (s5g.game.proto.SlotResult.ColorBingo.IWheelFeature|null);
+
+                    /** ColorBingo sub_result */
+                    sub_result?: (s5g.game.proto.SlotResult.ColorBingo.IResultList[]|null);
+
+                    /** ColorBingo symbol_pattern */
+                    symbol_pattern?: (number[]|null);
+
+                    /** ColorBingo color_reel_id */
+                    color_reel_id?: (number[]|null);
+                }
+
+                /** Represents a ColorBingo. */
+                class ColorBingo implements IColorBingo {
+
+                    /**
+                     * Constructs a new ColorBingo.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: s5g.game.proto.SlotResult.IColorBingo);
+
+                    /** ColorBingo bingo_feature. */
+                    public bingo_feature?: (s5g.game.proto.SlotResult.ColorBingo.IBingoFeature|null);
+
+                    /** ColorBingo wheel_feature. */
+                    public wheel_feature?: (s5g.game.proto.SlotResult.ColorBingo.IWheelFeature|null);
+
+                    /** ColorBingo sub_result. */
+                    public sub_result: s5g.game.proto.SlotResult.ColorBingo.IResultList[];
+
+                    /** ColorBingo symbol_pattern. */
+                    public symbol_pattern: number[];
+
+                    /** ColorBingo color_reel_id. */
+                    public color_reel_id: number[];
+
+                    /**
+                     * Creates a new ColorBingo instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ColorBingo instance
+                     */
+                    public static create(properties?: s5g.game.proto.SlotResult.IColorBingo): s5g.game.proto.SlotResult.ColorBingo;
+
+                    /**
+                     * Encodes the specified ColorBingo message. Does not implicitly {@link s5g.game.proto.SlotResult.ColorBingo.verify|verify} messages.
+                     * @param message ColorBingo message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: s5g.game.proto.SlotResult.IColorBingo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ColorBingo message, length delimited. Does not implicitly {@link s5g.game.proto.SlotResult.ColorBingo.verify|verify} messages.
+                     * @param message ColorBingo message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: s5g.game.proto.SlotResult.IColorBingo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ColorBingo message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ColorBingo
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.SlotResult.ColorBingo;
+
+                    /**
+                     * Decodes a ColorBingo message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ColorBingo
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.SlotResult.ColorBingo;
+
+                    /**
+                     * Verifies a ColorBingo message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ColorBingo message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ColorBingo
+                     */
+                    public static fromObject(object: { [k: string]: any }): s5g.game.proto.SlotResult.ColorBingo;
+
+                    /**
+                     * Creates a plain object from a ColorBingo message. Also converts values to other types if specified.
+                     * @param message ColorBingo
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: s5g.game.proto.SlotResult.ColorBingo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ColorBingo to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace ColorBingo {
+
+                    /** Properties of a DataVec. */
+                    interface IDataVec {
+
+                        /** DataVec data */
+                        data?: (number[]|null);
+                    }
+
+                    /** Represents a DataVec. */
+                    class DataVec implements IDataVec {
+
+                        /**
+                         * Constructs a new DataVec.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: s5g.game.proto.SlotResult.ColorBingo.IDataVec);
+
+                        /** DataVec data. */
+                        public data: number[];
+
+                        /**
+                         * Creates a new DataVec instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns DataVec instance
+                         */
+                        public static create(properties?: s5g.game.proto.SlotResult.ColorBingo.IDataVec): s5g.game.proto.SlotResult.ColorBingo.DataVec;
+
+                        /**
+                         * Encodes the specified DataVec message. Does not implicitly {@link s5g.game.proto.SlotResult.ColorBingo.DataVec.verify|verify} messages.
+                         * @param message DataVec message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: s5g.game.proto.SlotResult.ColorBingo.IDataVec, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified DataVec message, length delimited. Does not implicitly {@link s5g.game.proto.SlotResult.ColorBingo.DataVec.verify|verify} messages.
+                         * @param message DataVec message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: s5g.game.proto.SlotResult.ColorBingo.IDataVec, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a DataVec message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns DataVec
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.SlotResult.ColorBingo.DataVec;
+
+                        /**
+                         * Decodes a DataVec message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns DataVec
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.SlotResult.ColorBingo.DataVec;
+
+                        /**
+                         * Verifies a DataVec message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a DataVec message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns DataVec
+                         */
+                        public static fromObject(object: { [k: string]: any }): s5g.game.proto.SlotResult.ColorBingo.DataVec;
+
+                        /**
+                         * Creates a plain object from a DataVec message. Also converts values to other types if specified.
+                         * @param message DataVec
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: s5g.game.proto.SlotResult.ColorBingo.DataVec, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this DataVec to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+
+                    /** Properties of a ResultList. */
+                    interface IResultList {
+
+                        /** ResultList credit */
+                        credit: (number|Long);
+
+                        /** ResultList win_line_group */
+                        win_line_group?: (s5g.game.proto.SlotResult.IWinLine[]|null);
+
+                        /** ResultList symbol_pattern */
+                        symbol_pattern?: (s5g.game.proto.SlotResult.ColorBingo.IDataVec[]|null);
+
+                        /** ResultList multiplier */
+                        multiplier?: (number|null);
+                    }
+
+                    /** Represents a ResultList. */
+                    class ResultList implements IResultList {
+
+                        /**
+                         * Constructs a new ResultList.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: s5g.game.proto.SlotResult.ColorBingo.IResultList);
+
+                        /** ResultList credit. */
+                        public credit: (number|Long);
+
+                        /** ResultList win_line_group. */
+                        public win_line_group: s5g.game.proto.SlotResult.IWinLine[];
+
+                        /** ResultList symbol_pattern. */
+                        public symbol_pattern: s5g.game.proto.SlotResult.ColorBingo.IDataVec[];
+
+                        /** ResultList multiplier. */
+                        public multiplier: number;
+
+                        /**
+                         * Creates a new ResultList instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns ResultList instance
+                         */
+                        public static create(properties?: s5g.game.proto.SlotResult.ColorBingo.IResultList): s5g.game.proto.SlotResult.ColorBingo.ResultList;
+
+                        /**
+                         * Encodes the specified ResultList message. Does not implicitly {@link s5g.game.proto.SlotResult.ColorBingo.ResultList.verify|verify} messages.
+                         * @param message ResultList message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: s5g.game.proto.SlotResult.ColorBingo.IResultList, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified ResultList message, length delimited. Does not implicitly {@link s5g.game.proto.SlotResult.ColorBingo.ResultList.verify|verify} messages.
+                         * @param message ResultList message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: s5g.game.proto.SlotResult.ColorBingo.IResultList, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a ResultList message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns ResultList
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.SlotResult.ColorBingo.ResultList;
+
+                        /**
+                         * Decodes a ResultList message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns ResultList
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.SlotResult.ColorBingo.ResultList;
+
+                        /**
+                         * Verifies a ResultList message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a ResultList message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns ResultList
+                         */
+                        public static fromObject(object: { [k: string]: any }): s5g.game.proto.SlotResult.ColorBingo.ResultList;
+
+                        /**
+                         * Creates a plain object from a ResultList message. Also converts values to other types if specified.
+                         * @param message ResultList
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: s5g.game.proto.SlotResult.ColorBingo.ResultList, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this ResultList to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+
+                    /** Properties of a BingoFeature. */
+                    interface IBingoFeature {
+
+                        /** BingoFeature bingo_map */
+                        bingo_map?: (number[]|null);
+
+                        /** BingoFeature bingo_hit_map */
+                        bingo_hit_map?: (number[]|null);
+
+                        /** BingoFeature bingo_type_map */
+                        bingo_type_map?: (number[]|null);
+
+                        /** BingoFeature choose_number */
+                        choose_number?: (number[]|null);
+
+                        /** BingoFeature win_line_id */
+                        win_line_id?: (number[]|null);
+
+                        /** BingoFeature jackpot_hit */
+                        jackpot_hit?: (number[]|null);
+
+                        /** BingoFeature ticket_multiplier */
+                        ticket_multiplier?: (number|null);
+                    }
+
+                    /** Represents a BingoFeature. */
+                    class BingoFeature implements IBingoFeature {
+
+                        /**
+                         * Constructs a new BingoFeature.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: s5g.game.proto.SlotResult.ColorBingo.IBingoFeature);
+
+                        /** BingoFeature bingo_map. */
+                        public bingo_map: number[];
+
+                        /** BingoFeature bingo_hit_map. */
+                        public bingo_hit_map: number[];
+
+                        /** BingoFeature bingo_type_map. */
+                        public bingo_type_map: number[];
+
+                        /** BingoFeature choose_number. */
+                        public choose_number: number[];
+
+                        /** BingoFeature win_line_id. */
+                        public win_line_id: number[];
+
+                        /** BingoFeature jackpot_hit. */
+                        public jackpot_hit: number[];
+
+                        /** BingoFeature ticket_multiplier. */
+                        public ticket_multiplier: number;
+
+                        /**
+                         * Creates a new BingoFeature instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns BingoFeature instance
+                         */
+                        public static create(properties?: s5g.game.proto.SlotResult.ColorBingo.IBingoFeature): s5g.game.proto.SlotResult.ColorBingo.BingoFeature;
+
+                        /**
+                         * Encodes the specified BingoFeature message. Does not implicitly {@link s5g.game.proto.SlotResult.ColorBingo.BingoFeature.verify|verify} messages.
+                         * @param message BingoFeature message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: s5g.game.proto.SlotResult.ColorBingo.IBingoFeature, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified BingoFeature message, length delimited. Does not implicitly {@link s5g.game.proto.SlotResult.ColorBingo.BingoFeature.verify|verify} messages.
+                         * @param message BingoFeature message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: s5g.game.proto.SlotResult.ColorBingo.IBingoFeature, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a BingoFeature message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns BingoFeature
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.SlotResult.ColorBingo.BingoFeature;
+
+                        /**
+                         * Decodes a BingoFeature message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns BingoFeature
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.SlotResult.ColorBingo.BingoFeature;
+
+                        /**
+                         * Verifies a BingoFeature message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a BingoFeature message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns BingoFeature
+                         */
+                        public static fromObject(object: { [k: string]: any }): s5g.game.proto.SlotResult.ColorBingo.BingoFeature;
+
+                        /**
+                         * Creates a plain object from a BingoFeature message. Also converts values to other types if specified.
+                         * @param message BingoFeature
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: s5g.game.proto.SlotResult.ColorBingo.BingoFeature, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this BingoFeature to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+
+                    /** Properties of a WheelFeature. */
+                    interface IWheelFeature {
+
+                        /** WheelFeature award_name */
+                        award_name?: (string|null);
+
+                        /** WheelFeature award_id */
+                        award_id?: (number|null);
+
+                        /** WheelFeature jackpot_wheel */
+                        jackpot_wheel?: (number|null);
+                    }
+
+                    /** Represents a WheelFeature. */
+                    class WheelFeature implements IWheelFeature {
+
+                        /**
+                         * Constructs a new WheelFeature.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: s5g.game.proto.SlotResult.ColorBingo.IWheelFeature);
+
+                        /** WheelFeature award_name. */
+                        public award_name: string;
+
+                        /** WheelFeature award_id. */
+                        public award_id: number;
+
+                        /** WheelFeature jackpot_wheel. */
+                        public jackpot_wheel: number;
+
+                        /**
+                         * Creates a new WheelFeature instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns WheelFeature instance
+                         */
+                        public static create(properties?: s5g.game.proto.SlotResult.ColorBingo.IWheelFeature): s5g.game.proto.SlotResult.ColorBingo.WheelFeature;
+
+                        /**
+                         * Encodes the specified WheelFeature message. Does not implicitly {@link s5g.game.proto.SlotResult.ColorBingo.WheelFeature.verify|verify} messages.
+                         * @param message WheelFeature message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: s5g.game.proto.SlotResult.ColorBingo.IWheelFeature, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified WheelFeature message, length delimited. Does not implicitly {@link s5g.game.proto.SlotResult.ColorBingo.WheelFeature.verify|verify} messages.
+                         * @param message WheelFeature message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: s5g.game.proto.SlotResult.ColorBingo.IWheelFeature, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a WheelFeature message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns WheelFeature
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.SlotResult.ColorBingo.WheelFeature;
+
+                        /**
+                         * Decodes a WheelFeature message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns WheelFeature
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.SlotResult.ColorBingo.WheelFeature;
+
+                        /**
+                         * Verifies a WheelFeature message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a WheelFeature message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns WheelFeature
+                         */
+                        public static fromObject(object: { [k: string]: any }): s5g.game.proto.SlotResult.ColorBingo.WheelFeature;
+
+                        /**
+                         * Creates a plain object from a WheelFeature message. Also converts values to other types if specified.
+                         * @param message WheelFeature
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: s5g.game.proto.SlotResult.ColorBingo.WheelFeature, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this WheelFeature to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
                 }
             }
 
