@@ -316,7 +316,7 @@ export class BaseDataManager {
 
     private parseLang(lang: string): string {
         let convertToSch = ["sch", "tch"];
-        let useOriginalLang = ["ind", "por", "tai", "vie", "in", "esp", "jp", "kor", "tur", "bd"];
+        let useOriginalLang = ["ind", "por", "tai", "vie", "in", "esp", "jp", "kor", "tur", "bd", "eng"];
         if (convertToSch.indexOf(lang) !== -1) {
             return "sch";
         }
