@@ -39,15 +39,15 @@
       "id": "f9941",
       "name": "spriteFrame",
       "userData": {
-        "trimType": "auto",
+        "trimType": "none",
         "trimThreshold": 1,
         "rotated": false,
         "offsetX": 0,
         "offsetY": 0,
         "trimX": 0,
-        "trimY": 2,
+        "trimY": 0,
         "width": 436,
-        "height": 82,
+        "height": 86,
         "rawWidth": 436,
         "rawHeight": 86,
         "borderTop": 0,
@@ -62,16 +62,16 @@
         "vertices": {
           "rawPosition": [
             -218,
-            -41,
+            -43,
             0,
             218,
-            -41,
+            -43,
             0,
             -218,
-            41,
+            43,
             0,
             218,
-            41,
+            43,
             0
           ],
           "indexes": [
@@ -84,32 +84,32 @@
           ],
           "uv": [
             0,
-            84,
+            86,
             436,
-            84,
+            86,
             0,
-            2,
+            0,
             436,
-            2
+            0
           ],
           "nuv": [
             0,
-            0.023255813953488372,
-            1,
-            0.023255813953488372,
             0,
-            0.9767441860465116,
             1,
-            0.9767441860465116
+            0,
+            0,
+            1,
+            1,
+            1
           ],
           "minPos": [
             -218,
-            -41,
+            -43,
             0
           ],
           "maxPos": [
             218,
-            41,
+            43,
             0
           ]
         },
