@@ -461,7 +461,12 @@ export class BaseDataManager {
         this.turboMode = mode;
     }
     public getTurboMode(): TurboMode {
-        return this.turboMode;
+        if (this.curModuleID != ModuleID.BS) {
+            return TurboMode.Normal;
+        }
+        else {
+            return this.turboMode;
+        }
     }
 
     /**

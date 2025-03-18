@@ -41,7 +41,7 @@ export class BaseSpinTask extends GameTask {
         if (BaseDataManager.getInstance().buyFs == true && BaseDataManager.getInstance().isTurboOn() == true) {
             BaseDataManager.getInstance().setTurboMode(TurboMode.Normal);
             BaseDataManager.getInstance().tempTurboMode = TurboMode.Normal;
-            SettingsPage1.setTurbo.emit(BaseDataManager.getInstance().getTurboMode());
+            SettingsPage1.setTurbo.emit(TurboMode.Normal);
 
             //購買幸運一擊強制取消Turbo, 但不跳通知
             // Notice.showMode.emit(BaseDataManager.getInstance().TurboMode);
