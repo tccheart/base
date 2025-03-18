@@ -26,18 +26,18 @@ export class ResultCall implements ISendMessage {
         msg.orientation = 1;
         msg.module_command = [];
         if (BaseDataManager.getInstance().curModuleID == "BS") {
-            let betCmd: s5g.math.proto.SetMultiBetCommand = new s5g.math.proto.SetMultiBetCommand();
-            betCmd.id = s5g.math.proto.ModuleCommandID.kSetMultiBet;
+            let betCmd: math.proto.SetMultiBetCommand = new math.proto.SetMultiBetCommand();
+            betCmd.id = math.proto.ModuleCommandID.kSetMultiBet;
             betCmd.MultiBetList = [BaseDataManager.getInstance().getPlayerAction(), 60];
-            let betCmdUint8 = s5g.math.proto.SetMultiBetCommand.encode(betCmd).finish();
+            let betCmdUint8 = math.proto.SetMultiBetCommand.encode(betCmd).finish();
             msg.module_command.push(betCmdUint8);
         }
 
         let SpinType = BaseDataManager.getInstance().buyFs ? 0 : 255;
-        let spinCmd: s5g.math.proto.SpinIndexCommand = new s5g.math.proto.SpinIndexCommand();
-        spinCmd.id = s5g.math.proto.ModuleCommandID.kSpinIndex;
+        let spinCmd: math.proto.SpinIndexCommand = new math.proto.SpinIndexCommand();
+        spinCmd.id = math.proto.ModuleCommandID.kSpinIndex;
         spinCmd.spin_idx = SpinType;
-        let spinCmdUint8 = s5g.math.proto.SpinIndexCommand.encode(spinCmd).finish();
+        let spinCmdUint8 = math.proto.SpinIndexCommand.encode(spinCmd).finish();
         msg.module_command.push(spinCmdUint8);
 
         BaseDataManager.getInstance().buyFs = false;

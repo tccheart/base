@@ -15,7 +15,7 @@
          * @exports s5g
          * @namespace
          */
-        var s5g = $root.s5g || {};
+        var s5g = {};
     
         s5g.game = (function() {
     
@@ -24,7 +24,7 @@
              * @memberof s5g
              * @namespace
              */
-            var game = s5g.game || {};
+            var game = {};
     
             game.proto = (function() {
     
@@ -33,12 +33,12 @@
                  * @memberof s5g.game
                  * @namespace
                  */
-                var proto = game.proto || {};
+                var proto = {};
     
                 /**
                  * EMSGID enum.
                  * @name s5g.game.proto.EMSGID
-                 * @enum {string}
+                 * @enum {number}
                  * @property {number} eLoginCall=100 eLoginCall value
                  * @property {number} eLoginRecall=101 eLoginRecall value
                  * @property {number} eConfigCall=102 eConfigCall value
@@ -92,7 +92,7 @@
                 /**
                  * ESTATEID enum.
                  * @name s5g.game.proto.ESTATEID
-                 * @enum {string}
+                 * @enum {number}
                  * @property {number} K_IDLE=0 K_IDLE value
                  * @property {number} K_SPIN=1 K_SPIN value
                  * @property {number} K_SPINSTOPING=2 K_SPINSTOPING value
@@ -357,7 +357,7 @@
                     /**
                      * Code enum.
                      * @name s5g.game.proto.Status.Code
-                     * @enum {string}
+                     * @enum {number}
                      * @property {number} kSuccess=0 kSuccess value
                      * @property {number} kInvalid=1 kInvalid value
                      * @property {number} kOffline=2 kOffline value
@@ -781,7 +781,7 @@
                         writer.uint32(/* id 2, wireType 2 =*/18).string(message.member_id);
                         writer.uint32(/* id 3, wireType 2 =*/26).string(message.password);
                         writer.uint32(/* id 4, wireType 2 =*/34).string(message.machine_id);
-                        if (message.token != null && message.hasOwnProperty("token"))
+                        if (message.token != null && Object.hasOwnProperty.call(message, "token"))
                             writer.uint32(/* id 5, wireType 2 =*/42).string(message.token);
                         return writer;
                     };
@@ -1150,7 +1150,7 @@
                             writer = $Writer.create();
                         writer.uint32(/* id 1, wireType 0 =*/8).int32(message.msgid);
                         writer.uint32(/* id 2, wireType 0 =*/16).int32(message.status_code);
-                        if (message.token != null && message.hasOwnProperty("token"))
+                        if (message.token != null && Object.hasOwnProperty.call(message, "token"))
                             writer.uint32(/* id 3, wireType 2 =*/26).string(message.token);
                         return writer;
                     };
@@ -1580,13 +1580,13 @@
                         writer.uint32(/* id 1, wireType 0 =*/8).int32(message.msgid);
                         writer.uint32(/* id 2, wireType 2 =*/18).string(message.token);
                         writer.uint32(/* id 3, wireType 2 =*/26).string(message.gameid);
-                        if (message.clear_power_cycle != null && message.hasOwnProperty("clear_power_cycle"))
+                        if (message.clear_power_cycle != null && Object.hasOwnProperty.call(message, "clear_power_cycle"))
                             writer.uint32(/* id 4, wireType 0 =*/32).bool(message.clear_power_cycle);
-                        if (message.version != null && message.hasOwnProperty("version"))
+                        if (message.version != null && Object.hasOwnProperty.call(message, "version"))
                             writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.version);
-                        if (message.game_version != null && message.hasOwnProperty("game_version"))
+                        if (message.game_version != null && Object.hasOwnProperty.call(message, "game_version"))
                             writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.game_version);
-                        if (message.subgame_id != null && message.hasOwnProperty("subgame_id"))
+                        if (message.subgame_id != null && Object.hasOwnProperty.call(message, "subgame_id"))
                             writer.uint32(/* id 7, wireType 0 =*/56).uint32(message.subgame_id);
                         return writer;
                     };
@@ -3211,33 +3211,33 @@
                     CommonDataInfo.encode = function encode(message, writer) {
                         if (!writer)
                             writer = $Writer.create();
-                        if (message.idata1 != null && message.hasOwnProperty("idata1"))
+                        if (message.idata1 != null && Object.hasOwnProperty.call(message, "idata1"))
                             writer.uint32(/* id 1, wireType 0 =*/8).int32(message.idata1);
-                        if (message.idata2 != null && message.hasOwnProperty("idata2"))
+                        if (message.idata2 != null && Object.hasOwnProperty.call(message, "idata2"))
                             writer.uint32(/* id 2, wireType 0 =*/16).int32(message.idata2);
-                        if (message.idata3 != null && message.hasOwnProperty("idata3"))
+                        if (message.idata3 != null && Object.hasOwnProperty.call(message, "idata3"))
                             writer.uint32(/* id 3, wireType 0 =*/24).int32(message.idata3);
-                        if (message.udata1 != null && message.hasOwnProperty("udata1"))
+                        if (message.udata1 != null && Object.hasOwnProperty.call(message, "udata1"))
                             writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.udata1);
-                        if (message.udata2 != null && message.hasOwnProperty("udata2"))
+                        if (message.udata2 != null && Object.hasOwnProperty.call(message, "udata2"))
                             writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.udata2);
-                        if (message.udata3 != null && message.hasOwnProperty("udata3"))
+                        if (message.udata3 != null && Object.hasOwnProperty.call(message, "udata3"))
                             writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.udata3);
-                        if (message.idata64 != null && message.hasOwnProperty("idata64"))
+                        if (message.idata64 != null && Object.hasOwnProperty.call(message, "idata64"))
                             writer.uint32(/* id 7, wireType 0 =*/56).int64(message.idata64);
-                        if (message.udata64 != null && message.hasOwnProperty("udata64"))
+                        if (message.udata64 != null && Object.hasOwnProperty.call(message, "udata64"))
                             writer.uint32(/* id 8, wireType 0 =*/64).uint64(message.udata64);
-                        if (message.i_data_list1 != null && message.hasOwnProperty("i_data_list1"))
+                        if (message.i_data_list1 != null && Object.hasOwnProperty.call(message, "i_data_list1"))
                             $root.s5g.game.proto.CommonDataInfo.IntDataList.encode(message.i_data_list1, writer.uint32(/* id 9, wireType 2 =*/74).fork()).ldelim();
-                        if (message.i_data_list2 != null && message.hasOwnProperty("i_data_list2"))
+                        if (message.i_data_list2 != null && Object.hasOwnProperty.call(message, "i_data_list2"))
                             $root.s5g.game.proto.CommonDataInfo.IntDataList.encode(message.i_data_list2, writer.uint32(/* id 10, wireType 2 =*/82).fork()).ldelim();
-                        if (message.u_data_list1 != null && message.hasOwnProperty("u_data_list1"))
+                        if (message.u_data_list1 != null && Object.hasOwnProperty.call(message, "u_data_list1"))
                             $root.s5g.game.proto.CommonDataInfo.UintDataList.encode(message.u_data_list1, writer.uint32(/* id 11, wireType 2 =*/90).fork()).ldelim();
-                        if (message.u_data_list2 != null && message.hasOwnProperty("u_data_list2"))
+                        if (message.u_data_list2 != null && Object.hasOwnProperty.call(message, "u_data_list2"))
                             $root.s5g.game.proto.CommonDataInfo.UintDataList.encode(message.u_data_list2, writer.uint32(/* id 12, wireType 2 =*/98).fork()).ldelim();
-                        if (message.multi_data_list1 != null && message.hasOwnProperty("multi_data_list1"))
+                        if (message.multi_data_list1 != null && Object.hasOwnProperty.call(message, "multi_data_list1"))
                             $root.s5g.game.proto.CommonDataInfo.MultiDataList.encode(message.multi_data_list1, writer.uint32(/* id 13, wireType 2 =*/106).fork()).ldelim();
-                        if (message.multi_data_list2 != null && message.hasOwnProperty("multi_data_list2"))
+                        if (message.multi_data_list2 != null && Object.hasOwnProperty.call(message, "multi_data_list2"))
                             $root.s5g.game.proto.CommonDataInfo.MultiDataList.encode(message.multi_data_list2, writer.uint32(/* id 14, wireType 2 =*/114).fork()).ldelim();
                         return writer;
                     };
@@ -5052,7 +5052,7 @@
                         if (message.win_line_group != null && message.win_line_group.length)
                             for (var i = 0; i < message.win_line_group.length; ++i)
                                 $root.s5g.game.proto.SlotResult.WinLine.encode(message.win_line_group[i], writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
-                        if (message.multiplier_alone != null && message.hasOwnProperty("multiplier_alone"))
+                        if (message.multiplier_alone != null && Object.hasOwnProperty.call(message, "multiplier_alone"))
                             writer.uint32(/* id 5, wireType 0 =*/40).int32(message.multiplier_alone);
                         if (message.mulitplier_pattern != null && message.mulitplier_pattern.length)
                             for (var i = 0; i < message.mulitplier_pattern.length; ++i)
@@ -5060,7 +5060,7 @@
                         if (message.random_syb_pattern != null && message.random_syb_pattern.length)
                             for (var i = 0; i < message.random_syb_pattern.length; ++i)
                                 writer.uint32(/* id 7, wireType 0 =*/56).int32(message.random_syb_pattern[i]);
-                        if (message.bonus_multiplier != null && message.hasOwnProperty("bonus_multiplier"))
+                        if (message.bonus_multiplier != null && Object.hasOwnProperty.call(message, "bonus_multiplier"))
                             writer.uint32(/* id 8, wireType 0 =*/64).int32(message.bonus_multiplier);
                         if (message.win_bonus_group != null && message.win_bonus_group.length)
                             for (var i = 0; i < message.win_bonus_group.length; ++i)
@@ -5080,13 +5080,13 @@
                         if (message.pay_of_scatter != null && message.pay_of_scatter.length)
                             for (var i = 0; i < message.pay_of_scatter.length; ++i)
                                 writer.uint32(/* id 14, wireType 0 =*/112).uint32(message.pay_of_scatter[i]);
-                        if (message.capture_award != null && message.hasOwnProperty("capture_award"))
+                        if (message.capture_award != null && Object.hasOwnProperty.call(message, "capture_award"))
                             writer.uint32(/* id 15, wireType 0 =*/120).uint32(message.capture_award);
-                        if (message.win_line_multiple != null && message.hasOwnProperty("win_line_multiple"))
+                        if (message.win_line_multiple != null && Object.hasOwnProperty.call(message, "win_line_multiple"))
                             writer.uint32(/* id 16, wireType 0 =*/128).uint32(message.win_line_multiple);
-                        if (message.mystery != null && message.hasOwnProperty("mystery"))
+                        if (message.mystery != null && Object.hasOwnProperty.call(message, "mystery"))
                             $root.s5g.game.proto.Mystery.encode(message.mystery, writer.uint32(/* id 17, wireType 2 =*/138).fork()).ldelim();
-                        if (message.jp != null && message.hasOwnProperty("jp"))
+                        if (message.jp != null && Object.hasOwnProperty.call(message, "jp"))
                             $root.s5g.game.proto.SlotResult.JPPay.encode(message.jp, writer.uint32(/* id 18, wireType 2 =*/146).fork()).ldelim();
                         if (message.overlap != null && message.overlap.length)
                             for (var i = 0; i < message.overlap.length; ++i)
@@ -5103,17 +5103,17 @@
                         if (message.pre_exp_wild != null && message.pre_exp_wild.length)
                             for (var i = 0; i < message.pre_exp_wild.length; ++i)
                                 writer.uint32(/* id 23, wireType 0 =*/184).bool(message.pre_exp_wild[i]);
-                        if (message.trigger_respin_times != null && message.hasOwnProperty("trigger_respin_times"))
+                        if (message.trigger_respin_times != null && Object.hasOwnProperty.call(message, "trigger_respin_times"))
                             writer.uint32(/* id 24, wireType 0 =*/192).int32(message.trigger_respin_times);
                         if (message.push_wild != null && message.push_wild.length)
                             for (var i = 0; i < message.push_wild.length; ++i)
                                 writer.uint32(/* id 25, wireType 0 =*/200).bool(message.push_wild[i]);
-                        if (message.typed_wild != null && message.hasOwnProperty("typed_wild"))
+                        if (message.typed_wild != null && Object.hasOwnProperty.call(message, "typed_wild"))
                             $root.s5g.game.proto.SlotResult.TypedWild.encode(message.typed_wild, writer.uint32(/* id 26, wireType 2 =*/210).fork()).ldelim();
                         if (message.sub_result != null && message.sub_result.length)
                             for (var i = 0; i < message.sub_result.length; ++i)
                                 $root.s5g.game.proto.SlotResult.SubResult.encode(message.sub_result[i], writer.uint32(/* id 27, wireType 2 =*/218).fork()).ldelim();
-                        if (message.icon_accumulate != null && message.hasOwnProperty("icon_accumulate"))
+                        if (message.icon_accumulate != null && Object.hasOwnProperty.call(message, "icon_accumulate"))
                             writer.uint32(/* id 28, wireType 0 =*/224).uint32(message.icon_accumulate);
                         if (message.scatter_type != null && message.scatter_type.length)
                             for (var i = 0; i < message.scatter_type.length; ++i)
@@ -5121,33 +5121,33 @@
                         if (message.pre_scatter_type != null && message.pre_scatter_type.length)
                             for (var i = 0; i < message.pre_scatter_type.length; ++i)
                                 writer.uint32(/* id 30, wireType 0 =*/240).int32(message.pre_scatter_type[i]);
-                        if (message.full_pay != null && message.hasOwnProperty("full_pay"))
+                        if (message.full_pay != null && Object.hasOwnProperty.call(message, "full_pay"))
                             writer.uint32(/* id 31, wireType 0 =*/248).uint32(message.full_pay);
-                        if (message.block_reel_index != null && message.hasOwnProperty("block_reel_index"))
+                        if (message.block_reel_index != null && Object.hasOwnProperty.call(message, "block_reel_index"))
                             writer.uint32(/* id 32, wireType 0 =*/256).uint32(message.block_reel_index);
                         if (message.trigger_super_scatter != null && message.trigger_super_scatter.length)
                             for (var i = 0; i < message.trigger_super_scatter.length; ++i)
                                 writer.uint32(/* id 33, wireType 0 =*/264).bool(message.trigger_super_scatter[i]);
-                        if (message.strip_index != null && message.hasOwnProperty("strip_index"))
+                        if (message.strip_index != null && Object.hasOwnProperty.call(message, "strip_index"))
                             writer.uint32(/* id 34, wireType 0 =*/272).uint32(message.strip_index);
                         if (message.cascade_result != null && message.cascade_result.length)
                             for (var i = 0; i < message.cascade_result.length; ++i)
                                 $root.s5g.game.proto.SlotResult.CascadeResult.encode(message.cascade_result[i], writer.uint32(/* id 35, wireType 2 =*/282).fork()).ldelim();
-                        if (message.random_bonus_times != null && message.hasOwnProperty("random_bonus_times"))
+                        if (message.random_bonus_times != null && Object.hasOwnProperty.call(message, "random_bonus_times"))
                             writer.uint32(/* id 36, wireType 0 =*/288).uint32(message.random_bonus_times);
                         if (message.bonus_multiplier_list != null && message.bonus_multiplier_list.length)
                             for (var i = 0; i < message.bonus_multiplier_list.length; ++i)
                                 writer.uint32(/* id 37, wireType 0 =*/296).uint32(message.bonus_multiplier_list[i]);
-                        if (message.bonus_multiplier_index != null && message.hasOwnProperty("bonus_multiplier_index"))
+                        if (message.bonus_multiplier_index != null && Object.hasOwnProperty.call(message, "bonus_multiplier_index"))
                             writer.uint32(/* id 38, wireType 0 =*/304).uint32(message.bonus_multiplier_index);
                         if (message.col_cascade_count != null && message.col_cascade_count.length)
                             for (var i = 0; i < message.col_cascade_count.length; ++i)
                                 writer.uint32(/* id 39, wireType 0 =*/312).uint32(message.col_cascade_count[i]);
-                        if (message.external_multiplier != null && message.hasOwnProperty("external_multiplier"))
+                        if (message.external_multiplier != null && Object.hasOwnProperty.call(message, "external_multiplier"))
                             writer.uint32(/* id 40, wireType 0 =*/320).uint32(message.external_multiplier);
-                        if (message.pre_no_win_acc != null && message.hasOwnProperty("pre_no_win_acc"))
+                        if (message.pre_no_win_acc != null && Object.hasOwnProperty.call(message, "pre_no_win_acc"))
                             writer.uint32(/* id 41, wireType 0 =*/328).uint32(message.pre_no_win_acc);
-                        if (message.no_win_acc != null && message.hasOwnProperty("no_win_acc"))
+                        if (message.no_win_acc != null && Object.hasOwnProperty.call(message, "no_win_acc"))
                             writer.uint32(/* id 42, wireType 0 =*/336).uint32(message.no_win_acc);
                         if (message.respin_types != null && message.respin_types.length)
                             for (var i = 0; i < message.respin_types.length; ++i)
@@ -5155,38 +5155,38 @@
                         if (message.respin_costs != null && message.respin_costs.length)
                             for (var i = 0; i < message.respin_costs.length; ++i)
                                 writer.uint32(/* id 44, wireType 0 =*/352).uint64(message.respin_costs[i]);
-                        if (message.jackpot_rng != null && message.hasOwnProperty("jackpot_rng"))
+                        if (message.jackpot_rng != null && Object.hasOwnProperty.call(message, "jackpot_rng"))
                             writer.uint32(/* id 45, wireType 0 =*/360).uint32(message.jackpot_rng);
-                        if (message.jackpot_type != null && message.hasOwnProperty("jackpot_type"))
+                        if (message.jackpot_type != null && Object.hasOwnProperty.call(message, "jackpot_type"))
                             writer.uint32(/* id 46, wireType 0 =*/368).uint32(message.jackpot_type);
                         if (message.capture_award_list != null && message.capture_award_list.length)
                             for (var i = 0; i < message.capture_award_list.length; ++i)
                                 writer.uint32(/* id 47, wireType 0 =*/376).uint32(message.capture_award_list[i]);
-                        if (message.capture_award_index != null && message.hasOwnProperty("capture_award_index"))
+                        if (message.capture_award_index != null && Object.hasOwnProperty.call(message, "capture_award_index"))
                             writer.uint32(/* id 48, wireType 0 =*/384).uint32(message.capture_award_index);
                         if (message.golden_scatter_flag != null && message.golden_scatter_flag.length)
                             for (var i = 0; i < message.golden_scatter_flag.length; ++i)
                                 writer.uint32(/* id 49, wireType 0 =*/392).bool(message.golden_scatter_flag[i]);
-                        if (message.full_symbol != null && message.hasOwnProperty("full_symbol"))
+                        if (message.full_symbol != null && Object.hasOwnProperty.call(message, "full_symbol"))
                             writer.uint32(/* id 50, wireType 0 =*/400).uint32(message.full_symbol);
                         if (message.pay_of_star != null && message.pay_of_star.length)
                             for (var i = 0; i < message.pay_of_star.length; ++i)
                                 writer.uint32(/* id 51, wireType 0 =*/408).uint32(message.pay_of_star[i]);
-                        if (message.collect_counter != null && message.hasOwnProperty("collect_counter"))
+                        if (message.collect_counter != null && Object.hasOwnProperty.call(message, "collect_counter"))
                             writer.uint32(/* id 52, wireType 0 =*/416).uint32(message.collect_counter);
-                        if (message.cur_collect_counter != null && message.hasOwnProperty("cur_collect_counter"))
+                        if (message.cur_collect_counter != null && Object.hasOwnProperty.call(message, "cur_collect_counter"))
                             writer.uint32(/* id 53, wireType 0 =*/424).uint32(message.cur_collect_counter);
                         if (message.upgrade_id != null && message.upgrade_id.length)
                             for (var i = 0; i < message.upgrade_id.length; ++i)
                                 writer.uint32(/* id 54, wireType 0 =*/432).uint32(message.upgrade_id[i]);
-                        if (message.change_symbol_id != null && message.hasOwnProperty("change_symbol_id"))
+                        if (message.change_symbol_id != null && Object.hasOwnProperty.call(message, "change_symbol_id"))
                             writer.uint32(/* id 55, wireType 0 =*/440).uint32(message.change_symbol_id);
                         if (message.full_symbol_pattern != null && message.full_symbol_pattern.length)
                             for (var i = 0; i < message.full_symbol_pattern.length; ++i)
                                 writer.uint32(/* id 56, wireType 0 =*/448).uint32(message.full_symbol_pattern[i]);
-                        if (message.avg_bet != null && message.hasOwnProperty("avg_bet"))
+                        if (message.avg_bet != null && Object.hasOwnProperty.call(message, "avg_bet"))
                             writer.uint32(/* id 57, wireType 0 =*/456).uint32(message.avg_bet);
-                        if (message.trigger_bonus_total_bet != null && message.hasOwnProperty("trigger_bonus_total_bet"))
+                        if (message.trigger_bonus_total_bet != null && Object.hasOwnProperty.call(message, "trigger_bonus_total_bet"))
                             writer.uint32(/* id 58, wireType 0 =*/464).uint32(message.trigger_bonus_total_bet);
                         if (message.respin_reels != null && message.respin_reels.length)
                             for (var i = 0; i < message.respin_reels.length; ++i)
@@ -5194,12 +5194,12 @@
                         if (message.cent_in_ask != null && message.cent_in_ask.length)
                             for (var i = 0; i < message.cent_in_ask.length; ++i)
                                 $root.s5g.game.proto.CentInAsk.encode(message.cent_in_ask[i], writer.uint32(/* id 60, wireType 2 =*/482).fork()).ldelim();
-                        if (message.next_strip_index != null && message.hasOwnProperty("next_strip_index"))
+                        if (message.next_strip_index != null && Object.hasOwnProperty.call(message, "next_strip_index"))
                             writer.uint32(/* id 61, wireType 0 =*/488).uint32(message.next_strip_index);
                         if (message.bonus_bet_list != null && message.bonus_bet_list.length)
                             for (var i = 0; i < message.bonus_bet_list.length; ++i)
                                 $root.s5g.game.proto.SlotResult.BonusBet.encode(message.bonus_bet_list[i], writer.uint32(/* id 62, wireType 2 =*/498).fork()).ldelim();
-                        if (message.last_player_opt_index != null && message.hasOwnProperty("last_player_opt_index"))
+                        if (message.last_player_opt_index != null && Object.hasOwnProperty.call(message, "last_player_opt_index"))
                             writer.uint32(/* id 63, wireType 0 =*/504).int32(message.last_player_opt_index);
                         if (message.cur_star_counts != null && message.cur_star_counts.length)
                             for (var i = 0; i < message.cur_star_counts.length; ++i)
@@ -5213,33 +5213,33 @@
                         if (message.cur_random_prize != null && message.cur_random_prize.length)
                             for (var i = 0; i < message.cur_random_prize.length; ++i)
                                 writer.uint32(/* id 67, wireType 0 =*/536).uint32(message.cur_random_prize[i]);
-                        if (message.pool_info != null && message.hasOwnProperty("pool_info"))
+                        if (message.pool_info != null && Object.hasOwnProperty.call(message, "pool_info"))
                             $root.s5g.game.proto.SlotResult.PoolInfo.encode(message.pool_info, writer.uint32(/* id 68, wireType 2 =*/546).fork()).ldelim();
                         if (message.crush_syb_pattern != null && message.crush_syb_pattern.length)
                             for (var i = 0; i < message.crush_syb_pattern.length; ++i)
                                 writer.uint32(/* id 69, wireType 0 =*/552).uint32(message.crush_syb_pattern[i]);
-                        if (message.bonus_symbol_pos != null && message.hasOwnProperty("bonus_symbol_pos"))
+                        if (message.bonus_symbol_pos != null && Object.hasOwnProperty.call(message, "bonus_symbol_pos"))
                             writer.uint32(/* id 70, wireType 0 =*/560).uint32(message.bonus_symbol_pos);
-                        if (message.arcade_mario_bar != null && message.hasOwnProperty("arcade_mario_bar"))
+                        if (message.arcade_mario_bar != null && Object.hasOwnProperty.call(message, "arcade_mario_bar"))
                             $root.s5g.game.proto.SlotResult.ArcadeMarioBar.encode(message.arcade_mario_bar, writer.uint32(/* id 71, wireType 2 =*/570).fork()).ldelim();
-                        if (message.race_game_data != null && message.hasOwnProperty("race_game_data"))
+                        if (message.race_game_data != null && Object.hasOwnProperty.call(message, "race_game_data"))
                             $root.s5g.game.proto.SlotResult.ArcadeRaceGame.encode(message.race_game_data, writer.uint32(/* id 72, wireType 2 =*/578).fork()).ldelim();
-                        if (message.coin_pusher_data != null && message.hasOwnProperty("coin_pusher_data"))
+                        if (message.coin_pusher_data != null && Object.hasOwnProperty.call(message, "coin_pusher_data"))
                             $root.s5g.game.proto.SlotResult.ArcadeCoinPusher.encode(message.coin_pusher_data, writer.uint32(/* id 73, wireType 2 =*/586).fork()).ldelim();
-                        if (message.arcade_monopoly != null && message.hasOwnProperty("arcade_monopoly"))
+                        if (message.arcade_monopoly != null && Object.hasOwnProperty.call(message, "arcade_monopoly"))
                             $root.s5g.game.proto.SlotResult.ArcadeMonopoly.encode(message.arcade_monopoly, writer.uint32(/* id 74, wireType 2 =*/594).fork()).ldelim();
-                        if (message.player_data != null && message.hasOwnProperty("player_data"))
+                        if (message.player_data != null && Object.hasOwnProperty.call(message, "player_data"))
                             $root.s5g.game.proto.PlayerData.encode(message.player_data, writer.uint32(/* id 75, wireType 2 =*/602).fork()).ldelim();
-                        if (message.village_infor != null && message.hasOwnProperty("village_infor"))
+                        if (message.village_infor != null && Object.hasOwnProperty.call(message, "village_infor"))
                             $root.s5g.game.proto.SlotResult.VillageInfor.encode(message.village_infor, writer.uint32(/* id 76, wireType 2 =*/610).fork()).ldelim();
-                        if (message.arcade_football != null && message.hasOwnProperty("arcade_football"))
+                        if (message.arcade_football != null && Object.hasOwnProperty.call(message, "arcade_football"))
                             $root.s5g.game.proto.SlotResult.ArcadeFootBall.encode(message.arcade_football, writer.uint32(/* id 77, wireType 2 =*/618).fork()).ldelim();
-                        if (message.arcade_tamagotchi != null && message.hasOwnProperty("arcade_tamagotchi"))
+                        if (message.arcade_tamagotchi != null && Object.hasOwnProperty.call(message, "arcade_tamagotchi"))
                             $root.s5g.game.proto.SlotResult.ArcadeTamagotchi.encode(message.arcade_tamagotchi, writer.uint32(/* id 78, wireType 2 =*/626).fork()).ldelim();
                         if (message.record_list != null && message.record_list.length)
                             for (var i = 0; i < message.record_list.length; ++i)
                                 $root.s5g.game.proto.SlotResult.RecordList.encode(message.record_list[i], writer.uint32(/* id 79, wireType 2 =*/634).fork()).ldelim();
-                        if (message.color_bingo != null && message.hasOwnProperty("color_bingo"))
+                        if (message.color_bingo != null && Object.hasOwnProperty.call(message, "color_bingo"))
                             $root.s5g.game.proto.SlotResult.ColorBingo.encode(message.color_bingo, writer.uint32(/* id 80, wireType 2 =*/642).fork()).ldelim();
                         return writer;
                     };
@@ -7190,7 +7190,7 @@
                                     writer.uint32(/* id 4, wireType 0 =*/32).int32(message.pos[i]);
                             writer.uint32(/* id 5, wireType 0 =*/40).int32(message.credit);
                             writer.uint32(/* id 6, wireType 0 =*/48).int32(message.multiplier);
-                            if (message.credit_long != null && message.hasOwnProperty("credit_long"))
+                            if (message.credit_long != null && Object.hasOwnProperty.call(message, "credit_long"))
                                 writer.uint32(/* id 7, wireType 0 =*/56).uint64(message.credit_long);
                             return writer;
                         };
@@ -7445,7 +7445,7 @@
                         /**
                          * WinLineType enum.
                          * @name s5g.game.proto.SlotResult.WinLine.WinLineType
-                         * @enum {string}
+                         * @enum {number}
                          * @property {number} kCommon=0 kCommon value
                          * @property {number} kXTotalBet=1 kXTotalBet value
                          * @property {number} kXTotalBetTrigger=2 kXTotalBetTrigger value
@@ -7768,7 +7768,7 @@
                                 writer = $Writer.create();
                             writer.uint32(/* id 1, wireType 0 =*/8).int32(message.symbol_id);
                             writer.uint32(/* id 2, wireType 0 =*/16).bool(message.is_golden);
-                            if (message.is_trig != null && message.hasOwnProperty("is_trig"))
+                            if (message.is_trig != null && Object.hasOwnProperty.call(message, "is_trig"))
                                 writer.uint32(/* id 3, wireType 0 =*/24).bool(message.is_trig);
                             return writer;
                         };
@@ -9297,11 +9297,11 @@
                         PoolInfo.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
-                            if (message.pool_level != null && message.hasOwnProperty("pool_level"))
+                            if (message.pool_level != null && Object.hasOwnProperty.call(message, "pool_level"))
                                 writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.pool_level);
-                            if (message.lost_pool_condition != null && message.hasOwnProperty("lost_pool_condition"))
+                            if (message.lost_pool_condition != null && Object.hasOwnProperty.call(message, "lost_pool_condition"))
                                 writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.lost_pool_condition);
-                            if (message.lost_pool_total != null && message.hasOwnProperty("lost_pool_total"))
+                            if (message.lost_pool_total != null && Object.hasOwnProperty.call(message, "lost_pool_total"))
                                 writer.uint32(/* id 3, wireType 0 =*/24).uint64(message.lost_pool_total);
                             return writer;
                         };
@@ -9548,7 +9548,7 @@
                             if (message.light_bonus_rng != null && message.light_bonus_rng.length)
                                 for (var i = 0; i < message.light_bonus_rng.length; ++i)
                                     writer.uint32(/* id 1, wireType 0 =*/8).int32(message.light_bonus_rng[i]);
-                            if (message.full_award != null && message.hasOwnProperty("full_award"))
+                            if (message.full_award != null && Object.hasOwnProperty.call(message, "full_award"))
                                 writer.uint32(/* id 2, wireType 0 =*/16).int32(message.full_award);
                             if (message.win_line_group != null && message.win_line_group.length)
                                 for (var i = 0; i < message.win_line_group.length; ++i)
@@ -12952,23 +12952,23 @@
                         VillageInfor.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
-                            if (message.player_id != null && message.hasOwnProperty("player_id"))
+                            if (message.player_id != null && Object.hasOwnProperty.call(message, "player_id"))
                                 writer.uint32(/* id 1, wireType 2 =*/10).string(message.player_id);
-                            if (message.player_level != null && message.hasOwnProperty("player_level"))
+                            if (message.player_level != null && Object.hasOwnProperty.call(message, "player_level"))
                                 writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.player_level);
-                            if (message.virtual_coin != null && message.hasOwnProperty("virtual_coin"))
+                            if (message.virtual_coin != null && Object.hasOwnProperty.call(message, "virtual_coin"))
                                 writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.virtual_coin);
-                            if (message.shield_value != null && message.hasOwnProperty("shield_value"))
+                            if (message.shield_value != null && Object.hasOwnProperty.call(message, "shield_value"))
                                 writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.shield_value);
-                            if (message.gain_coin != null && message.hasOwnProperty("gain_coin"))
+                            if (message.gain_coin != null && Object.hasOwnProperty.call(message, "gain_coin"))
                                 writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.gain_coin);
-                            if (message.steal_player_id != null && message.hasOwnProperty("steal_player_id"))
+                            if (message.steal_player_id != null && Object.hasOwnProperty.call(message, "steal_player_id"))
                                 writer.uint32(/* id 6, wireType 2 =*/50).string(message.steal_player_id);
-                            if (message.steal_gain_non_player_bet != null && message.hasOwnProperty("steal_gain_non_player_bet"))
+                            if (message.steal_gain_non_player_bet != null && Object.hasOwnProperty.call(message, "steal_gain_non_player_bet"))
                                 writer.uint32(/* id 7, wireType 0 =*/56).uint32(message.steal_gain_non_player_bet);
-                            if (message.is_get_shield != null && message.hasOwnProperty("is_get_shield"))
+                            if (message.is_get_shield != null && Object.hasOwnProperty.call(message, "is_get_shield"))
                                 writer.uint32(/* id 8, wireType 0 =*/64).bool(message.is_get_shield);
-                            if (message.fighter_value != null && message.hasOwnProperty("fighter_value"))
+                            if (message.fighter_value != null && Object.hasOwnProperty.call(message, "fighter_value"))
                                 writer.uint32(/* id 9, wireType 0 =*/72).uint32(message.fighter_value);
                             if (message.house_level != null && message.house_level.length)
                                 for (var i = 0; i < message.house_level.length; ++i)
@@ -12979,12 +12979,12 @@
                             if (message.house_repair_cost != null && message.house_repair_cost.length)
                                 for (var i = 0; i < message.house_repair_cost.length; ++i)
                                     writer.uint32(/* id 12, wireType 0 =*/96).uint32(message.house_repair_cost[i]);
-                            if (message.next_era_update != null && message.hasOwnProperty("next_era_update"))
+                            if (message.next_era_update != null && Object.hasOwnProperty.call(message, "next_era_update"))
                                 writer.uint32(/* id 13, wireType 0 =*/104).uint32(message.next_era_update);
                             if (message.attack_info != null && message.attack_info.length)
                                 for (var i = 0; i < message.attack_info.length; ++i)
                                     $root.s5g.game.proto.SlotResult.VillageInfor.AttackInfo.encode(message.attack_info[i], writer.uint32(/* id 14, wireType 2 =*/114).fork()).ldelim();
-                            if (message.steal_info != null && message.hasOwnProperty("steal_info"))
+                            if (message.steal_info != null && Object.hasOwnProperty.call(message, "steal_info"))
                                 $root.s5g.game.proto.SlotResult.VillageInfor.StealInfo.encode(message.steal_info, writer.uint32(/* id 15, wireType 2 =*/122).fork()).ldelim();
                             if (message.news_info != null && message.news_info.length)
                                 for (var i = 0; i < message.news_info.length; ++i)
@@ -13468,9 +13468,9 @@
                             AttackInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.id != null && message.hasOwnProperty("id"))
+                                if (message.id != null && Object.hasOwnProperty.call(message, "id"))
                                     writer.uint32(/* id 1, wireType 2 =*/10).string(message.id);
-                                if (message.level != null && message.hasOwnProperty("level"))
+                                if (message.level != null && Object.hasOwnProperty.call(message, "level"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.level);
                                 if (message.house_level != null && message.house_level.length)
                                     for (var i = 0; i < message.house_level.length; ++i)
@@ -13766,9 +13766,9 @@
                             StealInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.id != null && message.hasOwnProperty("id"))
+                                if (message.id != null && Object.hasOwnProperty.call(message, "id"))
                                     writer.uint32(/* id 1, wireType 2 =*/10).string(message.id);
-                                if (message.level != null && message.hasOwnProperty("level"))
+                                if (message.level != null && Object.hasOwnProperty.call(message, "level"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.level);
                                 if (message.dig_pay != null && message.dig_pay.length)
                                     for (var i = 0; i < message.dig_pay.length; ++i)
@@ -14062,13 +14062,13 @@
                             NewsInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.type != null && message.hasOwnProperty("type"))
+                                if (message.type != null && Object.hasOwnProperty.call(message, "type"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.type);
-                                if (message.id != null && message.hasOwnProperty("id"))
+                                if (message.id != null && Object.hasOwnProperty.call(message, "id"))
                                     writer.uint32(/* id 2, wireType 2 =*/18).string(message.id);
-                                if (message.pay != null && message.hasOwnProperty("pay"))
+                                if (message.pay != null && Object.hasOwnProperty.call(message, "pay"))
                                     writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.pay);
-                                if (message.game_time != null && message.hasOwnProperty("game_time"))
+                                if (message.game_time != null && Object.hasOwnProperty.call(message, "game_time"))
                                     writer.uint32(/* id 4, wireType 2 =*/34).string(message.game_time);
                                 return writer;
                             };
@@ -14350,17 +14350,17 @@
                             if (message.next_game_Combination != null && message.next_game_Combination.length)
                                 for (var i = 0; i < message.next_game_Combination.length; ++i)
                                     $root.s5g.game.proto.SlotResult.ArcadeFootBall.Combination.encode(message.next_game_Combination[i], writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
-                            if (message.arcad_unit != null && message.hasOwnProperty("arcad_unit"))
+                            if (message.arcad_unit != null && Object.hasOwnProperty.call(message, "arcad_unit"))
                                 writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.arcad_unit);
-                            if (message.bet_maximum != null && message.hasOwnProperty("bet_maximum"))
+                            if (message.bet_maximum != null && Object.hasOwnProperty.call(message, "bet_maximum"))
                                 writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.bet_maximum);
-                            if (message.bet_minimum != null && message.hasOwnProperty("bet_minimum"))
+                            if (message.bet_minimum != null && Object.hasOwnProperty.call(message, "bet_minimum"))
                                 writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.bet_minimum);
-                            if (message.video_url_prefix != null && message.hasOwnProperty("video_url_prefix"))
+                            if (message.video_url_prefix != null && Object.hasOwnProperty.call(message, "video_url_prefix"))
                                 writer.uint32(/* id 5, wireType 2 =*/42).string(message.video_url_prefix);
-                            if (message.video_url_foldername != null && message.hasOwnProperty("video_url_foldername"))
+                            if (message.video_url_foldername != null && Object.hasOwnProperty.call(message, "video_url_foldername"))
                                 writer.uint32(/* id 6, wireType 2 =*/50).string(message.video_url_foldername);
-                            if (message.win_pay != null && message.hasOwnProperty("win_pay"))
+                            if (message.win_pay != null && Object.hasOwnProperty.call(message, "win_pay"))
                                 writer.uint32(/* id 7, wireType 0 =*/56).uint32(message.win_pay);
                             return writer;
                         };
@@ -14694,21 +14694,21 @@
                             Combination.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.game_num != null && message.hasOwnProperty("game_num"))
+                                if (message.game_num != null && Object.hasOwnProperty.call(message, "game_num"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.game_num);
-                                if (message.home_id != null && message.hasOwnProperty("home_id"))
+                                if (message.home_id != null && Object.hasOwnProperty.call(message, "home_id"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.home_id);
-                                if (message.away_id != null && message.hasOwnProperty("away_id"))
+                                if (message.away_id != null && Object.hasOwnProperty.call(message, "away_id"))
                                     writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.away_id);
-                                if (message.home_name != null && message.hasOwnProperty("home_name"))
+                                if (message.home_name != null && Object.hasOwnProperty.call(message, "home_name"))
                                     writer.uint32(/* id 4, wireType 2 =*/34).string(message.home_name);
-                                if (message.away_name != null && message.hasOwnProperty("away_name"))
+                                if (message.away_name != null && Object.hasOwnProperty.call(message, "away_name"))
                                     writer.uint32(/* id 5, wireType 2 =*/42).string(message.away_name);
-                                if (message.home_odds != null && message.hasOwnProperty("home_odds"))
+                                if (message.home_odds != null && Object.hasOwnProperty.call(message, "home_odds"))
                                     writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.home_odds);
-                                if (message.away_odds != null && message.hasOwnProperty("away_odds"))
+                                if (message.away_odds != null && Object.hasOwnProperty.call(message, "away_odds"))
                                     writer.uint32(/* id 7, wireType 0 =*/56).uint32(message.away_odds);
-                                if (message.tie_odds != null && message.hasOwnProperty("tie_odds"))
+                                if (message.tie_odds != null && Object.hasOwnProperty.call(message, "tie_odds"))
                                     writer.uint32(/* id 8, wireType 0 =*/64).uint32(message.tie_odds);
                                 return writer;
                             };
@@ -15090,11 +15090,11 @@
                         ArcadeTamagotchi.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
-                            if (message.virtual_coin != null && message.hasOwnProperty("virtual_coin"))
+                            if (message.virtual_coin != null && Object.hasOwnProperty.call(message, "virtual_coin"))
                                 writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.virtual_coin);
-                            if (message.egg_amount != null && message.hasOwnProperty("egg_amount"))
+                            if (message.egg_amount != null && Object.hasOwnProperty.call(message, "egg_amount"))
                                 writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.egg_amount);
-                            if (message.food_amount != null && message.hasOwnProperty("food_amount"))
+                            if (message.food_amount != null && Object.hasOwnProperty.call(message, "food_amount"))
                                 writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.food_amount);
                             if (message.incubation_eggs_id != null && message.incubation_eggs_id.length)
                                 for (var i = 0; i < message.incubation_eggs_id.length; ++i)
@@ -15108,13 +15108,13 @@
                             if (message.Area_data != null && message.Area_data.length)
                                 for (var i = 0; i < message.Area_data.length; ++i)
                                     $root.s5g.game.proto.SlotResult.ArcadeTamagotchi.AreaInfo.encode(message.Area_data[i], writer.uint32(/* id 7, wireType 2 =*/58).fork()).ldelim();
-                            if (message.Favorability_data != null && message.hasOwnProperty("Favorability_data"))
+                            if (message.Favorability_data != null && Object.hasOwnProperty.call(message, "Favorability_data"))
                                 $root.s5g.game.proto.SlotResult.ArcadeTamagotchi.FavorabilityInfo.encode(message.Favorability_data, writer.uint32(/* id 8, wireType 2 =*/66).fork()).ldelim();
-                            if (message.Feed_return_data != null && message.hasOwnProperty("Feed_return_data"))
+                            if (message.Feed_return_data != null && Object.hasOwnProperty.call(message, "Feed_return_data"))
                                 $root.s5g.game.proto.SlotResult.ArcadeTamagotchi.FeedInfo.encode(message.Feed_return_data, writer.uint32(/* id 9, wireType 2 =*/74).fork()).ldelim();
-                            if (message.sell_dinosaur_pay != null && message.hasOwnProperty("sell_dinosaur_pay"))
+                            if (message.sell_dinosaur_pay != null && Object.hasOwnProperty.call(message, "sell_dinosaur_pay"))
                                 writer.uint32(/* id 10, wireType 0 =*/80).uint32(message.sell_dinosaur_pay);
-                            if (message.sub_game_data != null && message.hasOwnProperty("sub_game_data"))
+                            if (message.sub_game_data != null && Object.hasOwnProperty.call(message, "sub_game_data"))
                                 $root.s5g.game.proto.SlotResult.ArcadeTamagotchi.SubgameInfo.encode(message.sub_game_data, writer.uint32(/* id 11, wireType 2 =*/90).fork()).ldelim();
                             if (message.News_data != null && message.News_data.length)
                                 for (var i = 0; i < message.News_data.length; ++i)
@@ -15712,39 +15712,39 @@
                             DinosaurInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.id != null && message.hasOwnProperty("id"))
+                                if (message.id != null && Object.hasOwnProperty.call(message, "id"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.id);
-                                if (message.areaNO != null && message.hasOwnProperty("areaNO"))
+                                if (message.areaNO != null && Object.hasOwnProperty.call(message, "areaNO"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.areaNO);
-                                if (message.type != null && message.hasOwnProperty("type"))
+                                if (message.type != null && Object.hasOwnProperty.call(message, "type"))
                                     writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.type);
-                                if (message.star != null && message.hasOwnProperty("star"))
+                                if (message.star != null && Object.hasOwnProperty.call(message, "star"))
                                     writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.star);
-                                if (message.rarity != null && message.hasOwnProperty("rarity"))
+                                if (message.rarity != null && Object.hasOwnProperty.call(message, "rarity"))
                                     writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.rarity);
-                                if (message.rank != null && message.hasOwnProperty("rank"))
+                                if (message.rank != null && Object.hasOwnProperty.call(message, "rank"))
                                     writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.rank);
-                                if (message.price != null && message.hasOwnProperty("price"))
+                                if (message.price != null && Object.hasOwnProperty.call(message, "price"))
                                     writer.uint32(/* id 7, wireType 0 =*/56).uint32(message.price);
-                                if (message.satiation != null && message.hasOwnProperty("satiation"))
+                                if (message.satiation != null && Object.hasOwnProperty.call(message, "satiation"))
                                     writer.uint32(/* id 8, wireType 0 =*/64).uint32(message.satiation);
-                                if (message.satiation_max != null && message.hasOwnProperty("satiation_max"))
+                                if (message.satiation_max != null && Object.hasOwnProperty.call(message, "satiation_max"))
                                     writer.uint32(/* id 9, wireType 0 =*/72).uint32(message.satiation_max);
-                                if (message.favorability != null && message.hasOwnProperty("favorability"))
+                                if (message.favorability != null && Object.hasOwnProperty.call(message, "favorability"))
                                     writer.uint32(/* id 10, wireType 0 =*/80).uint32(message.favorability);
-                                if (message.favorability_max != null && message.hasOwnProperty("favorability_max"))
+                                if (message.favorability_max != null && Object.hasOwnProperty.call(message, "favorability_max"))
                                     writer.uint32(/* id 11, wireType 0 =*/88).uint32(message.favorability_max);
-                                if (message.get_sick != null && message.hasOwnProperty("get_sick"))
+                                if (message.get_sick != null && Object.hasOwnProperty.call(message, "get_sick"))
                                     writer.uint32(/* id 12, wireType 0 =*/96).bool(message.get_sick);
-                                if (message.get_dirty != null && message.hasOwnProperty("get_dirty"))
+                                if (message.get_dirty != null && Object.hasOwnProperty.call(message, "get_dirty"))
                                     writer.uint32(/* id 13, wireType 0 =*/104).bool(message.get_dirty);
-                                if (message.alive != null && message.hasOwnProperty("alive"))
+                                if (message.alive != null && Object.hasOwnProperty.call(message, "alive"))
                                     writer.uint32(/* id 14, wireType 0 =*/112).bool(message.alive);
-                                if (message.rise != null && message.hasOwnProperty("rise"))
+                                if (message.rise != null && Object.hasOwnProperty.call(message, "rise"))
                                     writer.uint32(/* id 15, wireType 0 =*/120).bool(message.rise);
-                                if (message.skin_type != null && message.hasOwnProperty("skin_type"))
+                                if (message.skin_type != null && Object.hasOwnProperty.call(message, "skin_type"))
                                     writer.uint32(/* id 16, wireType 0 =*/128).uint32(message.skin_type);
-                                if (message.remain_time != null && message.hasOwnProperty("remain_time"))
+                                if (message.remain_time != null && Object.hasOwnProperty.call(message, "remain_time"))
                                     writer.uint32(/* id 17, wireType 2 =*/138).string(message.remain_time);
                                 return writer;
                             };
@@ -16126,11 +16126,11 @@
                             AreaInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.area_opened != null && message.hasOwnProperty("area_opened"))
+                                if (message.area_opened != null && Object.hasOwnProperty.call(message, "area_opened"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).bool(message.area_opened);
-                                if (message.area_price != null && message.hasOwnProperty("area_price"))
+                                if (message.area_price != null && Object.hasOwnProperty.call(message, "area_price"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.area_price);
-                                if (message.use_scene_id != null && message.hasOwnProperty("use_scene_id"))
+                                if (message.use_scene_id != null && Object.hasOwnProperty.call(message, "use_scene_id"))
                                     writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.use_scene_id);
                                 return writer;
                             };
@@ -16376,15 +16376,15 @@
                             FavorabilityInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.id != null && message.hasOwnProperty("id"))
+                                if (message.id != null && Object.hasOwnProperty.call(message, "id"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.id);
-                                if (message.stage != null && message.hasOwnProperty("stage"))
+                                if (message.stage != null && Object.hasOwnProperty.call(message, "stage"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.stage);
-                                if (message.virtual_coin != null && message.hasOwnProperty("virtual_coin"))
+                                if (message.virtual_coin != null && Object.hasOwnProperty.call(message, "virtual_coin"))
                                     writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.virtual_coin);
-                                if (message.egg != null && message.hasOwnProperty("egg"))
+                                if (message.egg != null && Object.hasOwnProperty.call(message, "egg"))
                                     writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.egg);
-                                if (message.get_mode != null && message.hasOwnProperty("get_mode"))
+                                if (message.get_mode != null && Object.hasOwnProperty.call(message, "get_mode"))
                                     writer.uint32(/* id 5, wireType 0 =*/40).bool(message.get_mode);
                                 return writer;
                             };
@@ -16652,15 +16652,15 @@
                             FeedInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.satiation_add != null && message.hasOwnProperty("satiation_add"))
+                                if (message.satiation_add != null && Object.hasOwnProperty.call(message, "satiation_add"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.satiation_add);
-                                if (message.favorability_add != null && message.hasOwnProperty("favorability_add"))
+                                if (message.favorability_add != null && Object.hasOwnProperty.call(message, "favorability_add"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.favorability_add);
-                                if (message.fall_id != null && message.hasOwnProperty("fall_id"))
+                                if (message.fall_id != null && Object.hasOwnProperty.call(message, "fall_id"))
                                     writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.fall_id);
-                                if (message.egg != null && message.hasOwnProperty("egg"))
+                                if (message.egg != null && Object.hasOwnProperty.call(message, "egg"))
                                     writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.egg);
-                                if (message.pay != null && message.hasOwnProperty("pay"))
+                                if (message.pay != null && Object.hasOwnProperty.call(message, "pay"))
                                     writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.pay);
                                 return writer;
                             };
@@ -16946,19 +16946,19 @@
                             SubgameInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.game_type != null && message.hasOwnProperty("game_type"))
+                                if (message.game_type != null && Object.hasOwnProperty.call(message, "game_type"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.game_type);
-                                if (message.sub_game_type != null && message.hasOwnProperty("sub_game_type"))
+                                if (message.sub_game_type != null && Object.hasOwnProperty.call(message, "sub_game_type"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.sub_game_type);
-                                if (message.do_times != null && message.hasOwnProperty("do_times"))
+                                if (message.do_times != null && Object.hasOwnProperty.call(message, "do_times"))
                                     writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.do_times);
-                                if (message.go_to_optioncall != null && message.hasOwnProperty("go_to_optioncall"))
+                                if (message.go_to_optioncall != null && Object.hasOwnProperty.call(message, "go_to_optioncall"))
                                     writer.uint32(/* id 4, wireType 0 =*/32).bool(message.go_to_optioncall);
-                                if (message.pay != null && message.hasOwnProperty("pay"))
+                                if (message.pay != null && Object.hasOwnProperty.call(message, "pay"))
                                     writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.pay);
-                                if (message.favorability_gain != null && message.hasOwnProperty("favorability_gain"))
+                                if (message.favorability_gain != null && Object.hasOwnProperty.call(message, "favorability_gain"))
                                     writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.favorability_gain);
-                                if (message.virtual_coin_gain != null && message.hasOwnProperty("virtual_coin_gain"))
+                                if (message.virtual_coin_gain != null && Object.hasOwnProperty.call(message, "virtual_coin_gain"))
                                     writer.uint32(/* id 7, wireType 0 =*/56).uint32(message.virtual_coin_gain);
                                 return writer;
                             };
@@ -17230,11 +17230,11 @@
                             NewsInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.type != null && message.hasOwnProperty("type"))
+                                if (message.type != null && Object.hasOwnProperty.call(message, "type"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.type);
-                                if (message.id != null && message.hasOwnProperty("id"))
+                                if (message.id != null && Object.hasOwnProperty.call(message, "id"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.id);
-                                if (message.event_time != null && message.hasOwnProperty("event_time"))
+                                if (message.event_time != null && Object.hasOwnProperty.call(message, "event_time"))
                                     writer.uint32(/* id 3, wireType 2 =*/26).string(message.event_time);
                                 return writer;
                             };
@@ -17465,11 +17465,11 @@
                         RecordList.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
-                            if (message.type != null && message.hasOwnProperty("type"))
+                            if (message.type != null && Object.hasOwnProperty.call(message, "type"))
                                 writer.uint32(/* id 1, wireType 2 =*/10).string(message.type);
-                            if (message.amount != null && message.hasOwnProperty("amount"))
+                            if (message.amount != null && Object.hasOwnProperty.call(message, "amount"))
                                 writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.amount);
-                            if (message.game_time != null && message.hasOwnProperty("game_time"))
+                            if (message.game_time != null && Object.hasOwnProperty.call(message, "game_time"))
                                 writer.uint32(/* id 3, wireType 2 =*/26).string(message.game_time);
                             return writer;
                         };
@@ -17718,9 +17718,9 @@
                         ColorBingo.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
-                            if (message.bingo_feature != null && message.hasOwnProperty("bingo_feature"))
+                            if (message.bingo_feature != null && Object.hasOwnProperty.call(message, "bingo_feature"))
                                 $root.s5g.game.proto.SlotResult.ColorBingo.BingoFeature.encode(message.bingo_feature, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
-                            if (message.wheel_feature != null && message.hasOwnProperty("wheel_feature"))
+                            if (message.wheel_feature != null && Object.hasOwnProperty.call(message, "wheel_feature"))
                                 $root.s5g.game.proto.SlotResult.ColorBingo.WheelFeature.encode(message.wheel_feature, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
                             if (message.sub_result != null && message.sub_result.length)
                                 for (var i = 0; i < message.sub_result.length; ++i)
@@ -18271,7 +18271,7 @@
                                 if (message.symbol_pattern != null && message.symbol_pattern.length)
                                     for (var i = 0; i < message.symbol_pattern.length; ++i)
                                         $root.s5g.game.proto.SlotResult.ColorBingo.DataVec.encode(message.symbol_pattern[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
-                                if (message.multiplier != null && message.hasOwnProperty("multiplier"))
+                                if (message.multiplier != null && Object.hasOwnProperty.call(message, "multiplier"))
                                     writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.multiplier);
                                 return writer;
                             };
@@ -18625,7 +18625,7 @@
                                 if (message.jackpot_hit != null && message.jackpot_hit.length)
                                     for (var i = 0; i < message.jackpot_hit.length; ++i)
                                         writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.jackpot_hit[i]);
-                                if (message.ticket_multiplier != null && message.hasOwnProperty("ticket_multiplier"))
+                                if (message.ticket_multiplier != null && Object.hasOwnProperty.call(message, "ticket_multiplier"))
                                     writer.uint32(/* id 7, wireType 0 =*/56).uint32(message.ticket_multiplier);
                                 return writer;
                             };
@@ -19012,11 +19012,11 @@
                             WheelFeature.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.award_name != null && message.hasOwnProperty("award_name"))
+                                if (message.award_name != null && Object.hasOwnProperty.call(message, "award_name"))
                                     writer.uint32(/* id 1, wireType 2 =*/10).string(message.award_name);
-                                if (message.award_id != null && message.hasOwnProperty("award_id"))
+                                if (message.award_id != null && Object.hasOwnProperty.call(message, "award_id"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.award_id);
-                                if (message.jackpot_wheel != null && message.hasOwnProperty("jackpot_wheel"))
+                                if (message.jackpot_wheel != null && Object.hasOwnProperty.call(message, "jackpot_wheel"))
                                     writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.jackpot_wheel);
                                 return writer;
                             };
@@ -19370,12 +19370,12 @@
                         if (message.win_bonus_group != null && message.win_bonus_group.length)
                             for (var i = 0; i < message.win_bonus_group.length; ++i)
                                 $root.s5g.game.proto.WinBonus.encode(message.win_bonus_group[i], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
-                        if (message.times_choice != null && message.hasOwnProperty("times_choice"))
+                        if (message.times_choice != null && Object.hasOwnProperty.call(message, "times_choice"))
                             writer.uint32(/* id 3, wireType 0 =*/24).int32(message.times_choice);
                         if (message.times_options != null && message.times_options.length)
                             for (var i = 0; i < message.times_options.length; ++i)
                                 writer.uint32(/* id 4, wireType 0 =*/32).int32(message.times_options[i]);
-                        if (message.multiplier_choice != null && message.hasOwnProperty("multiplier_choice"))
+                        if (message.multiplier_choice != null && Object.hasOwnProperty.call(message, "multiplier_choice"))
                             writer.uint32(/* id 5, wireType 0 =*/40).int32(message.multiplier_choice);
                         if (message.multiplier_options != null && message.multiplier_options.length)
                             for (var i = 0; i < message.multiplier_options.length; ++i)
@@ -19386,16 +19386,16 @@
                         if (message.jp888_option != null && message.jp888_option.length)
                             for (var i = 0; i < message.jp888_option.length; ++i)
                                 writer.uint32(/* id 8, wireType 0 =*/64).int32(message.jp888_option[i]);
-                        if (message.win_option != null && message.hasOwnProperty("win_option"))
+                        if (message.win_option != null && Object.hasOwnProperty.call(message, "win_option"))
                             writer.uint32(/* id 9, wireType 0 =*/72).int32(message.win_option);
-                        if (message.pay != null && message.hasOwnProperty("pay"))
+                        if (message.pay != null && Object.hasOwnProperty.call(message, "pay"))
                             writer.uint32(/* id 10, wireType 0 =*/80).uint32(message.pay);
-                        if (message.jp888_progress != null && message.hasOwnProperty("jp888_progress"))
+                        if (message.jp888_progress != null && Object.hasOwnProperty.call(message, "jp888_progress"))
                             writer.uint32(/* id 11, wireType 0 =*/88).int32(message.jp888_progress);
                         if (message.money_meow_options != null && message.money_meow_options.length)
                             for (var i = 0; i < message.money_meow_options.length; ++i)
                                 writer.uint32(/* id 13, wireType 0 =*/104).int32(message.money_meow_options[i]);
-                        if (message.bonus_times != null && message.hasOwnProperty("bonus_times"))
+                        if (message.bonus_times != null && Object.hasOwnProperty.call(message, "bonus_times"))
                             writer.uint32(/* id 14, wireType 0 =*/112).uint32(message.bonus_times);
                         if (message.choice_order != null && message.choice_order.length)
                             for (var i = 0; i < message.choice_order.length; ++i)
@@ -19907,9 +19907,9 @@
                     BonusResult.encode = function encode(message, writer) {
                         if (!writer)
                             writer = $Writer.create();
-                        if (message.slot_result != null && message.hasOwnProperty("slot_result"))
+                        if (message.slot_result != null && Object.hasOwnProperty.call(message, "slot_result"))
                             $root.s5g.game.proto.SlotResult.encode(message.slot_result, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
-                        if (message.option_result != null && message.hasOwnProperty("option_result"))
+                        if (message.option_result != null && Object.hasOwnProperty.call(message, "option_result"))
                             $root.s5g.game.proto.OptionResult.encode(message.option_result, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
                         return writer;
                     };
@@ -20212,11 +20212,11 @@
                         if (message.bonus_times_counter != null && message.bonus_times_counter.length)
                             for (var i = 0; i < message.bonus_times_counter.length; ++i)
                                 $root.s5g.game.proto.BonusTimesCounter.encode(message.bonus_times_counter[i], writer.uint32(/* id 7, wireType 2 =*/58).fork()).ldelim();
-                        if (message.member_info != null && message.hasOwnProperty("member_info"))
+                        if (message.member_info != null && Object.hasOwnProperty.call(message, "member_info"))
                             $root.s5g.game.proto.MemberInfo.encode(message.member_info, writer.uint32(/* id 8, wireType 2 =*/66).fork()).ldelim();
-                        if (message.win_credit_long != null && message.hasOwnProperty("win_credit_long"))
+                        if (message.win_credit_long != null && Object.hasOwnProperty.call(message, "win_credit_long"))
                             writer.uint32(/* id 9, wireType 0 =*/72).uint64(message.win_credit_long);
-                        if (message.win_credit_long_without_rate != null && message.hasOwnProperty("win_credit_long_without_rate"))
+                        if (message.win_credit_long_without_rate != null && Object.hasOwnProperty.call(message, "win_credit_long_without_rate"))
                             writer.uint32(/* id 10, wireType 0 =*/80).uint64(message.win_credit_long_without_rate);
                         return writer;
                     };
@@ -22524,39 +22524,39 @@
                         if (message.rate_arr != null && message.rate_arr.length)
                             for (var i = 0; i < message.rate_arr.length; ++i)
                                 writer.uint32(/* id 5, wireType 0 =*/40).int32(message.rate_arr[i]);
-                        if (message.rate_default_index != null && message.hasOwnProperty("rate_default_index"))
+                        if (message.rate_default_index != null && Object.hasOwnProperty.call(message, "rate_default_index"))
                             writer.uint32(/* id 6, wireType 0 =*/48).int32(message.rate_default_index);
                         if (message.language_list != null && message.language_list.length)
                             for (var i = 0; i < message.language_list.length; ++i)
                                 writer.uint32(/* id 7, wireType 2 =*/58).string(message.language_list[i]);
-                        if (message.language_default_index != null && message.hasOwnProperty("language_default_index"))
+                        if (message.language_default_index != null && Object.hasOwnProperty.call(message, "language_default_index"))
                             writer.uint32(/* id 8, wireType 0 =*/64).int32(message.language_default_index);
-                        if (message.player_cent != null && message.hasOwnProperty("player_cent"))
+                        if (message.player_cent != null && Object.hasOwnProperty.call(message, "player_cent"))
                             writer.uint32(/* id 9, wireType 0 =*/72).uint64(message.player_cent);
                         if (message.last_rng != null && message.last_rng.length)
                             for (var i = 0; i < message.last_rng.length; ++i)
                                 writer.uint32(/* id 10, wireType 0 =*/80).int32(message.last_rng[i]);
-                        if (message.recover_data != null && message.hasOwnProperty("recover_data"))
+                        if (message.recover_data != null && Object.hasOwnProperty.call(message, "recover_data"))
                             $root.s5g.game.proto.RecoverData.encode(message.recover_data, writer.uint32(/* id 11, wireType 2 =*/90).fork()).ldelim();
                         if (message.bet_config_list != null && message.bet_config_list.length)
                             for (var i = 0; i < message.bet_config_list.length; ++i)
                                 $root.s5g.game.proto.BetConfig.encode(message.bet_config_list[i], writer.uint32(/* id 12, wireType 2 =*/98).fork()).ldelim();
-                        if (message.last_bs_result != null && message.hasOwnProperty("last_bs_result"))
+                        if (message.last_bs_result != null && Object.hasOwnProperty.call(message, "last_bs_result"))
                             $root.s5g.game.proto.SlotResult.encode(message.last_bs_result, writer.uint32(/* id 13, wireType 2 =*/106).fork()).ldelim();
-                        if (message.member_info != null && message.hasOwnProperty("member_info"))
+                        if (message.member_info != null && Object.hasOwnProperty.call(message, "member_info"))
                             $root.s5g.game.proto.MemberInfo.encode(message.member_info, writer.uint32(/* id 14, wireType 2 =*/114).fork()).ldelim();
                         if (message.local_jp_list != null && message.local_jp_list.length)
                             for (var i = 0; i < message.local_jp_list.length; ++i)
                                 $root.s5g.game.proto.LocalJackpot.encode(message.local_jp_list[i], writer.uint32(/* id 15, wireType 2 =*/122).fork()).ldelim();
-                        if (message.ps_reward_rules != null && message.hasOwnProperty("ps_reward_rules"))
+                        if (message.ps_reward_rules != null && Object.hasOwnProperty.call(message, "ps_reward_rules"))
                             $root.s5g.game.proto.PsRewardRules.encode(message.ps_reward_rules, writer.uint32(/* id 16, wireType 2 =*/130).fork()).ldelim();
-                        if (message.is_free_game != null && message.hasOwnProperty("is_free_game"))
+                        if (message.is_free_game != null && Object.hasOwnProperty.call(message, "is_free_game"))
                             writer.uint32(/* id 17, wireType 0 =*/136).bool(message.is_free_game);
-                        if (message.free_game_info != null && message.hasOwnProperty("free_game_info"))
+                        if (message.free_game_info != null && Object.hasOwnProperty.call(message, "free_game_info"))
                             $root.s5g.game.proto.ConfigRecall.FreeGameInfo.encode(message.free_game_info, writer.uint32(/* id 18, wireType 2 =*/146).fork()).ldelim();
-                        if (message.has_lobby_logged != null && message.hasOwnProperty("has_lobby_logged"))
+                        if (message.has_lobby_logged != null && Object.hasOwnProperty.call(message, "has_lobby_logged"))
                             writer.uint32(/* id 19, wireType 0 =*/152).bool(message.has_lobby_logged);
-                        if (message.accounting_unit != null && message.hasOwnProperty("accounting_unit"))
+                        if (message.accounting_unit != null && Object.hasOwnProperty.call(message, "accounting_unit"))
                             writer.uint32(/* id 20, wireType 0 =*/160).uint32(message.accounting_unit);
                         if (message.module_config != null && message.module_config.length)
                             for (var i = 0; i < message.module_config.length; ++i)
@@ -22576,27 +22576,27 @@
                         if (message.common_datas != null && message.common_datas.length)
                             for (var i = 0; i < message.common_datas.length; ++i)
                                 $root.s5g.game.proto.ConfigRecall.CommonDataList.encode(message.common_datas[i], writer.uint32(/* id 26, wireType 2 =*/210).fork()).ldelim();
-                        if (message.village_infor != null && message.hasOwnProperty("village_infor"))
+                        if (message.village_infor != null && Object.hasOwnProperty.call(message, "village_infor"))
                             $root.s5g.game.proto.ConfigRecall.VillageInfor.encode(message.village_infor, writer.uint32(/* id 27, wireType 2 =*/218).fork()).ldelim();
-                        if (message.arcade_football != null && message.hasOwnProperty("arcade_football"))
+                        if (message.arcade_football != null && Object.hasOwnProperty.call(message, "arcade_football"))
                             $root.s5g.game.proto.ConfigRecall.ArcadeFootBall.encode(message.arcade_football, writer.uint32(/* id 28, wireType 2 =*/226).fork()).ldelim();
-                        if (message.arcade_tamagotchi != null && message.hasOwnProperty("arcade_tamagotchi"))
+                        if (message.arcade_tamagotchi != null && Object.hasOwnProperty.call(message, "arcade_tamagotchi"))
                             $root.s5g.game.proto.ConfigRecall.ArcadeTamagotchi.encode(message.arcade_tamagotchi, writer.uint32(/* id 29, wireType 2 =*/234).fork()).ldelim();
-                        if (message.daily_receive != null && message.hasOwnProperty("daily_receive"))
+                        if (message.daily_receive != null && Object.hasOwnProperty.call(message, "daily_receive"))
                             $root.s5g.game.proto.ConfigRecall.DailyReceive.encode(message.daily_receive, writer.uint32(/* id 30, wireType 2 =*/242).fork()).ldelim();
                         if (message.record_list != null && message.record_list.length)
                             for (var i = 0; i < message.record_list.length; ++i)
                                 $root.s5g.game.proto.ConfigRecall.RecordList.encode(message.record_list[i], writer.uint32(/* id 31, wireType 2 =*/250).fork()).ldelim();
-                        if (message.common_data_info != null && message.hasOwnProperty("common_data_info"))
+                        if (message.common_data_info != null && Object.hasOwnProperty.call(message, "common_data_info"))
                             $root.s5g.game.proto.CommonDataInfo.encode(message.common_data_info, writer.uint32(/* id 32, wireType 2 =*/258).fork()).ldelim();
-                        if (message.ups_data != null && message.hasOwnProperty("ups_data"))
+                        if (message.ups_data != null && Object.hasOwnProperty.call(message, "ups_data"))
                             $root.s5g.game.proto.ConfigRecall.UPSdata.encode(message.ups_data, writer.uint32(/* id 33, wireType 2 =*/266).fork()).ldelim();
                         if (message.marquee_data != null && message.marquee_data.length)
                             for (var i = 0; i < message.marquee_data.length; ++i)
                                 $root.s5g.game.proto.ConfigRecall.MarqueeData.encode(message.marquee_data[i], writer.uint32(/* id 34, wireType 2 =*/274).fork()).ldelim();
-                        if (message.lucky_strike_block_rate != null && message.hasOwnProperty("lucky_strike_block_rate"))
+                        if (message.lucky_strike_block_rate != null && Object.hasOwnProperty.call(message, "lucky_strike_block_rate"))
                             writer.uint32(/* id 35, wireType 0 =*/280).uint32(message.lucky_strike_block_rate);
-                        if (message.law_min_bet != null && message.hasOwnProperty("law_min_bet"))
+                        if (message.law_min_bet != null && Object.hasOwnProperty.call(message, "law_min_bet"))
                             writer.uint32(/* id 36, wireType 0 =*/288).uint32(message.law_min_bet);
                         return writer;
                     };
@@ -23699,9 +23699,9 @@
                             if (!writer)
                                 writer = $Writer.create();
                             writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.total_times);
-                            if (message.played_times != null && message.hasOwnProperty("played_times"))
+                            if (message.played_times != null && Object.hasOwnProperty.call(message, "played_times"))
                                 writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.played_times);
-                            if (message.total_win != null && message.hasOwnProperty("total_win"))
+                            if (message.total_win != null && Object.hasOwnProperty.call(message, "total_win"))
                                 writer.uint32(/* id 3, wireType 0 =*/24).uint64(message.total_win);
                             return writer;
                         };
@@ -24685,19 +24685,19 @@
                         VillageInfor.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
-                            if (message.player_id != null && message.hasOwnProperty("player_id"))
+                            if (message.player_id != null && Object.hasOwnProperty.call(message, "player_id"))
                                 writer.uint32(/* id 1, wireType 2 =*/10).string(message.player_id);
-                            if (message.player_level != null && message.hasOwnProperty("player_level"))
+                            if (message.player_level != null && Object.hasOwnProperty.call(message, "player_level"))
                                 writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.player_level);
-                            if (message.virtual_coin != null && message.hasOwnProperty("virtual_coin"))
+                            if (message.virtual_coin != null && Object.hasOwnProperty.call(message, "virtual_coin"))
                                 writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.virtual_coin);
-                            if (message.shield_value != null && message.hasOwnProperty("shield_value"))
+                            if (message.shield_value != null && Object.hasOwnProperty.call(message, "shield_value"))
                                 writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.shield_value);
-                            if (message.steal_player_id != null && message.hasOwnProperty("steal_player_id"))
+                            if (message.steal_player_id != null && Object.hasOwnProperty.call(message, "steal_player_id"))
                                 writer.uint32(/* id 5, wireType 2 =*/42).string(message.steal_player_id);
-                            if (message.steal_gain_non_player_bet != null && message.hasOwnProperty("steal_gain_non_player_bet"))
+                            if (message.steal_gain_non_player_bet != null && Object.hasOwnProperty.call(message, "steal_gain_non_player_bet"))
                                 writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.steal_gain_non_player_bet);
-                            if (message.fighter_value != null && message.hasOwnProperty("fighter_value"))
+                            if (message.fighter_value != null && Object.hasOwnProperty.call(message, "fighter_value"))
                                 writer.uint32(/* id 7, wireType 0 =*/56).uint32(message.fighter_value);
                             if (message.house_level != null && message.house_level.length)
                                 for (var i = 0; i < message.house_level.length; ++i)
@@ -24708,12 +24708,12 @@
                             if (message.house_repair_cost != null && message.house_repair_cost.length)
                                 for (var i = 0; i < message.house_repair_cost.length; ++i)
                                     writer.uint32(/* id 10, wireType 0 =*/80).uint32(message.house_repair_cost[i]);
-                            if (message.next_era_update != null && message.hasOwnProperty("next_era_update"))
+                            if (message.next_era_update != null && Object.hasOwnProperty.call(message, "next_era_update"))
                                 writer.uint32(/* id 11, wireType 0 =*/88).uint32(message.next_era_update);
                             if (message.news_info != null && message.news_info.length)
                                 for (var i = 0; i < message.news_info.length; ++i)
                                     $root.s5g.game.proto.ConfigRecall.VillageInfor.NewsInfo.encode(message.news_info[i], writer.uint32(/* id 12, wireType 2 =*/98).fork()).ldelim();
-                            if (message.min_game_bet != null && message.hasOwnProperty("min_game_bet"))
+                            if (message.min_game_bet != null && Object.hasOwnProperty.call(message, "min_game_bet"))
                                 writer.uint32(/* id 13, wireType 0 =*/104).uint32(message.min_game_bet);
                             return writer;
                         };
@@ -25135,13 +25135,13 @@
                             NewsInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.type != null && message.hasOwnProperty("type"))
+                                if (message.type != null && Object.hasOwnProperty.call(message, "type"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.type);
-                                if (message.id != null && message.hasOwnProperty("id"))
+                                if (message.id != null && Object.hasOwnProperty.call(message, "id"))
                                     writer.uint32(/* id 2, wireType 2 =*/18).string(message.id);
-                                if (message.pay != null && message.hasOwnProperty("pay"))
+                                if (message.pay != null && Object.hasOwnProperty.call(message, "pay"))
                                     writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.pay);
-                                if (message.game_time != null && message.hasOwnProperty("game_time"))
+                                if (message.game_time != null && Object.hasOwnProperty.call(message, "game_time"))
                                     writer.uint32(/* id 4, wireType 2 =*/34).string(message.game_time);
                                 return writer;
                             };
@@ -25406,11 +25406,11 @@
                             if (message.game_Combination != null && message.game_Combination.length)
                                 for (var i = 0; i < message.game_Combination.length; ++i)
                                     $root.s5g.game.proto.ConfigRecall.ArcadeFootBall.Combination.encode(message.game_Combination[i], writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
-                            if (message.arcad_unit != null && message.hasOwnProperty("arcad_unit"))
+                            if (message.arcad_unit != null && Object.hasOwnProperty.call(message, "arcad_unit"))
                                 writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.arcad_unit);
-                            if (message.bet_maximum != null && message.hasOwnProperty("bet_maximum"))
+                            if (message.bet_maximum != null && Object.hasOwnProperty.call(message, "bet_maximum"))
                                 writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.bet_maximum);
-                            if (message.bet_minimum != null && message.hasOwnProperty("bet_minimum"))
+                            if (message.bet_minimum != null && Object.hasOwnProperty.call(message, "bet_minimum"))
                                 writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.bet_minimum);
                             if (message.bet_list != null && message.bet_list.length)
                                 for (var i = 0; i < message.bet_list.length; ++i)
@@ -25745,21 +25745,21 @@
                             Combination.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.game_num != null && message.hasOwnProperty("game_num"))
+                                if (message.game_num != null && Object.hasOwnProperty.call(message, "game_num"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.game_num);
-                                if (message.home_id != null && message.hasOwnProperty("home_id"))
+                                if (message.home_id != null && Object.hasOwnProperty.call(message, "home_id"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.home_id);
-                                if (message.away_id != null && message.hasOwnProperty("away_id"))
+                                if (message.away_id != null && Object.hasOwnProperty.call(message, "away_id"))
                                     writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.away_id);
-                                if (message.home_name != null && message.hasOwnProperty("home_name"))
+                                if (message.home_name != null && Object.hasOwnProperty.call(message, "home_name"))
                                     writer.uint32(/* id 4, wireType 2 =*/34).string(message.home_name);
-                                if (message.away_name != null && message.hasOwnProperty("away_name"))
+                                if (message.away_name != null && Object.hasOwnProperty.call(message, "away_name"))
                                     writer.uint32(/* id 5, wireType 2 =*/42).string(message.away_name);
-                                if (message.home_odds != null && message.hasOwnProperty("home_odds"))
+                                if (message.home_odds != null && Object.hasOwnProperty.call(message, "home_odds"))
                                     writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.home_odds);
-                                if (message.away_odds != null && message.hasOwnProperty("away_odds"))
+                                if (message.away_odds != null && Object.hasOwnProperty.call(message, "away_odds"))
                                     writer.uint32(/* id 7, wireType 0 =*/56).uint32(message.away_odds);
-                                if (message.tie_odds != null && message.hasOwnProperty("tie_odds"))
+                                if (message.tie_odds != null && Object.hasOwnProperty.call(message, "tie_odds"))
                                     writer.uint32(/* id 8, wireType 0 =*/64).uint32(message.tie_odds);
                                 return writer;
                             };
@@ -26161,13 +26161,13 @@
                         ArcadeTamagotchi.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
-                            if (message.player_id != null && message.hasOwnProperty("player_id"))
+                            if (message.player_id != null && Object.hasOwnProperty.call(message, "player_id"))
                                 writer.uint32(/* id 1, wireType 2 =*/10).string(message.player_id);
-                            if (message.virtual_coin != null && message.hasOwnProperty("virtual_coin"))
+                            if (message.virtual_coin != null && Object.hasOwnProperty.call(message, "virtual_coin"))
                                 writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.virtual_coin);
-                            if (message.egg_amount != null && message.hasOwnProperty("egg_amount"))
+                            if (message.egg_amount != null && Object.hasOwnProperty.call(message, "egg_amount"))
                                 writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.egg_amount);
-                            if (message.food_amount != null && message.hasOwnProperty("food_amount"))
+                            if (message.food_amount != null && Object.hasOwnProperty.call(message, "food_amount"))
                                 writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.food_amount);
                             if (message.Dinosaurs_data != null && message.Dinosaurs_data.length)
                                 for (var i = 0; i < message.Dinosaurs_data.length; ++i)
@@ -26190,11 +26190,11 @@
                             if (message.Dead_data != null && message.Dead_data.length)
                                 for (var i = 0; i < message.Dead_data.length; ++i)
                                     $root.s5g.game.proto.ConfigRecall.ArcadeTamagotchi.DinosaurInfo.encode(message.Dead_data[i], writer.uint32(/* id 11, wireType 2 =*/90).fork()).ldelim();
-                            if (message.isDaily_show != null && message.hasOwnProperty("isDaily_show"))
+                            if (message.isDaily_show != null && Object.hasOwnProperty.call(message, "isDaily_show"))
                                 writer.uint32(/* id 12, wireType 0 =*/96).bool(message.isDaily_show);
-                            if (message.feed_price != null && message.hasOwnProperty("feed_price"))
+                            if (message.feed_price != null && Object.hasOwnProperty.call(message, "feed_price"))
                                 writer.uint32(/* id 13, wireType 0 =*/104).uint32(message.feed_price);
-                            if (message.resurrection_price != null && message.hasOwnProperty("resurrection_price"))
+                            if (message.resurrection_price != null && Object.hasOwnProperty.call(message, "resurrection_price"))
                                 writer.uint32(/* id 14, wireType 0 =*/112).uint32(message.resurrection_price);
                             if (message.bet_list != null && message.bet_list.length)
                                 for (var i = 0; i < message.bet_list.length; ++i)
@@ -26834,39 +26834,39 @@
                             DinosaurInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.id != null && message.hasOwnProperty("id"))
+                                if (message.id != null && Object.hasOwnProperty.call(message, "id"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.id);
-                                if (message.areaNO != null && message.hasOwnProperty("areaNO"))
+                                if (message.areaNO != null && Object.hasOwnProperty.call(message, "areaNO"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.areaNO);
-                                if (message.type != null && message.hasOwnProperty("type"))
+                                if (message.type != null && Object.hasOwnProperty.call(message, "type"))
                                     writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.type);
-                                if (message.star != null && message.hasOwnProperty("star"))
+                                if (message.star != null && Object.hasOwnProperty.call(message, "star"))
                                     writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.star);
-                                if (message.rarity != null && message.hasOwnProperty("rarity"))
+                                if (message.rarity != null && Object.hasOwnProperty.call(message, "rarity"))
                                     writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.rarity);
-                                if (message.rank != null && message.hasOwnProperty("rank"))
+                                if (message.rank != null && Object.hasOwnProperty.call(message, "rank"))
                                     writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.rank);
-                                if (message.price != null && message.hasOwnProperty("price"))
+                                if (message.price != null && Object.hasOwnProperty.call(message, "price"))
                                     writer.uint32(/* id 7, wireType 0 =*/56).uint32(message.price);
-                                if (message.satiation != null && message.hasOwnProperty("satiation"))
+                                if (message.satiation != null && Object.hasOwnProperty.call(message, "satiation"))
                                     writer.uint32(/* id 8, wireType 0 =*/64).uint32(message.satiation);
-                                if (message.satiation_max != null && message.hasOwnProperty("satiation_max"))
+                                if (message.satiation_max != null && Object.hasOwnProperty.call(message, "satiation_max"))
                                     writer.uint32(/* id 9, wireType 0 =*/72).uint32(message.satiation_max);
-                                if (message.favorability != null && message.hasOwnProperty("favorability"))
+                                if (message.favorability != null && Object.hasOwnProperty.call(message, "favorability"))
                                     writer.uint32(/* id 10, wireType 0 =*/80).uint32(message.favorability);
-                                if (message.favorability_max != null && message.hasOwnProperty("favorability_max"))
+                                if (message.favorability_max != null && Object.hasOwnProperty.call(message, "favorability_max"))
                                     writer.uint32(/* id 11, wireType 0 =*/88).uint32(message.favorability_max);
-                                if (message.get_sick != null && message.hasOwnProperty("get_sick"))
+                                if (message.get_sick != null && Object.hasOwnProperty.call(message, "get_sick"))
                                     writer.uint32(/* id 12, wireType 0 =*/96).bool(message.get_sick);
-                                if (message.get_dirty != null && message.hasOwnProperty("get_dirty"))
+                                if (message.get_dirty != null && Object.hasOwnProperty.call(message, "get_dirty"))
                                     writer.uint32(/* id 13, wireType 0 =*/104).bool(message.get_dirty);
-                                if (message.alive != null && message.hasOwnProperty("alive"))
+                                if (message.alive != null && Object.hasOwnProperty.call(message, "alive"))
                                     writer.uint32(/* id 14, wireType 0 =*/112).bool(message.alive);
-                                if (message.rise != null && message.hasOwnProperty("rise"))
+                                if (message.rise != null && Object.hasOwnProperty.call(message, "rise"))
                                     writer.uint32(/* id 15, wireType 0 =*/120).bool(message.rise);
-                                if (message.skin_type != null && message.hasOwnProperty("skin_type"))
+                                if (message.skin_type != null && Object.hasOwnProperty.call(message, "skin_type"))
                                     writer.uint32(/* id 16, wireType 0 =*/128).uint32(message.skin_type);
-                                if (message.remain_time != null && message.hasOwnProperty("remain_time"))
+                                if (message.remain_time != null && Object.hasOwnProperty.call(message, "remain_time"))
                                     writer.uint32(/* id 17, wireType 2 =*/138).string(message.remain_time);
                                 return writer;
                             };
@@ -27248,11 +27248,11 @@
                             AreaInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.area_opened != null && message.hasOwnProperty("area_opened"))
+                                if (message.area_opened != null && Object.hasOwnProperty.call(message, "area_opened"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).bool(message.area_opened);
-                                if (message.area_price != null && message.hasOwnProperty("area_price"))
+                                if (message.area_price != null && Object.hasOwnProperty.call(message, "area_price"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.area_price);
-                                if (message.use_scene_id != null && message.hasOwnProperty("use_scene_id"))
+                                if (message.use_scene_id != null && Object.hasOwnProperty.call(message, "use_scene_id"))
                                     writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.use_scene_id);
                                 return writer;
                             };
@@ -27507,17 +27507,17 @@
                             SceneInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.scene_opened != null && message.hasOwnProperty("scene_opened"))
+                                if (message.scene_opened != null && Object.hasOwnProperty.call(message, "scene_opened"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).bool(message.scene_opened);
-                                if (message.scene_price != null && message.hasOwnProperty("scene_price"))
+                                if (message.scene_price != null && Object.hasOwnProperty.call(message, "scene_price"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.scene_price);
-                                if (message.building1_opened != null && message.hasOwnProperty("building1_opened"))
+                                if (message.building1_opened != null && Object.hasOwnProperty.call(message, "building1_opened"))
                                     writer.uint32(/* id 3, wireType 0 =*/24).bool(message.building1_opened);
-                                if (message.building1_price != null && message.hasOwnProperty("building1_price"))
+                                if (message.building1_price != null && Object.hasOwnProperty.call(message, "building1_price"))
                                     writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.building1_price);
-                                if (message.building2_opened != null && message.hasOwnProperty("building2_opened"))
+                                if (message.building2_opened != null && Object.hasOwnProperty.call(message, "building2_opened"))
                                     writer.uint32(/* id 5, wireType 0 =*/40).bool(message.building2_opened);
-                                if (message.building2_price != null && message.hasOwnProperty("building2_price"))
+                                if (message.building2_price != null && Object.hasOwnProperty.call(message, "building2_price"))
                                     writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.building2_price);
                                 return writer;
                             };
@@ -27798,11 +27798,11 @@
                             FavorabilityInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.id != null && message.hasOwnProperty("id"))
+                                if (message.id != null && Object.hasOwnProperty.call(message, "id"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.id);
-                                if (message.favorability != null && message.hasOwnProperty("favorability"))
+                                if (message.favorability != null && Object.hasOwnProperty.call(message, "favorability"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.favorability);
-                                if (message.favorability_max != null && message.hasOwnProperty("favorability_max"))
+                                if (message.favorability_max != null && Object.hasOwnProperty.call(message, "favorability_max"))
                                     writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.favorability_max);
                                 if (message.reward != null && message.reward.length)
                                     for (var i = 0; i < message.reward.length; ++i)
@@ -28098,11 +28098,11 @@
                             NewsInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.type != null && message.hasOwnProperty("type"))
+                                if (message.type != null && Object.hasOwnProperty.call(message, "type"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.type);
-                                if (message.id != null && message.hasOwnProperty("id"))
+                                if (message.id != null && Object.hasOwnProperty.call(message, "id"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.id);
-                                if (message.event_time != null && message.hasOwnProperty("event_time"))
+                                if (message.event_time != null && Object.hasOwnProperty.call(message, "event_time"))
                                     writer.uint32(/* id 3, wireType 2 =*/26).string(message.event_time);
                                 return writer;
                             };
@@ -28354,7 +28354,7 @@
                         DailyReceive.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
-                            if (message.daily_type != null && message.hasOwnProperty("daily_type"))
+                            if (message.daily_type != null && Object.hasOwnProperty.call(message, "daily_type"))
                                 writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.daily_type);
                             if (message.award_type != null && message.award_type.length)
                                 for (var i = 0; i < message.award_type.length; ++i)
@@ -28365,7 +28365,7 @@
                             if (message.award_received != null && message.award_received.length)
                                 for (var i = 0; i < message.award_received.length; ++i)
                                     writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.award_received[i]);
-                            if (message.remaining_time != null && message.hasOwnProperty("remaining_time"))
+                            if (message.remaining_time != null && Object.hasOwnProperty.call(message, "remaining_time"))
                                 writer.uint32(/* id 5, wireType 2 =*/42).string(message.remaining_time);
                             return writer;
                         };
@@ -28669,11 +28669,11 @@
                         RecordList.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
-                            if (message.type != null && message.hasOwnProperty("type"))
+                            if (message.type != null && Object.hasOwnProperty.call(message, "type"))
                                 writer.uint32(/* id 1, wireType 2 =*/10).string(message.type);
-                            if (message.amount != null && message.hasOwnProperty("amount"))
+                            if (message.amount != null && Object.hasOwnProperty.call(message, "amount"))
                                 writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.amount);
-                            if (message.game_time != null && message.hasOwnProperty("game_time"))
+                            if (message.game_time != null && Object.hasOwnProperty.call(message, "game_time"))
                                 writer.uint32(/* id 3, wireType 2 =*/26).string(message.game_time);
                             return writer;
                         };
@@ -28946,21 +28946,21 @@
                         UPSdata.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
-                            if (message.upscoin_cent != null && message.hasOwnProperty("upscoin_cent"))
+                            if (message.upscoin_cent != null && Object.hasOwnProperty.call(message, "upscoin_cent"))
                                 writer.uint32(/* id 1, wireType 0 =*/8).uint64(message.upscoin_cent);
-                            if (message.ups_switch != null && message.hasOwnProperty("ups_switch"))
+                            if (message.ups_switch != null && Object.hasOwnProperty.call(message, "ups_switch"))
                                 writer.uint32(/* id 2, wireType 0 =*/16).bool(message.ups_switch);
-                            if (message.threshold != null && message.hasOwnProperty("threshold"))
+                            if (message.threshold != null && Object.hasOwnProperty.call(message, "threshold"))
                                 writer.uint32(/* id 3, wireType 0 =*/24).uint64(message.threshold);
-                            if (message.coin_in != null && message.hasOwnProperty("coin_in"))
+                            if (message.coin_in != null && Object.hasOwnProperty.call(message, "coin_in"))
                                 writer.uint32(/* id 4, wireType 0 =*/32).uint64(message.coin_in);
-                            if (message.is_transfer != null && message.hasOwnProperty("is_transfer"))
+                            if (message.is_transfer != null && Object.hasOwnProperty.call(message, "is_transfer"))
                                 writer.uint32(/* id 5, wireType 0 =*/40).bool(message.is_transfer);
-                            if (message.transfer_cent != null && message.hasOwnProperty("transfer_cent"))
+                            if (message.transfer_cent != null && Object.hasOwnProperty.call(message, "transfer_cent"))
                                 writer.uint32(/* id 6, wireType 0 =*/48).uint64(message.transfer_cent);
-                            if (message.remain_time != null && message.hasOwnProperty("remain_time"))
+                            if (message.remain_time != null && Object.hasOwnProperty.call(message, "remain_time"))
                                 writer.uint32(/* id 7, wireType 2 =*/58).string(message.remain_time);
-                            if (message.overage_type != null && message.hasOwnProperty("overage_type"))
+                            if (message.overage_type != null && Object.hasOwnProperty.call(message, "overage_type"))
                                 writer.uint32(/* id 8, wireType 0 =*/64).uint32(message.overage_type);
                             return writer;
                         };
@@ -29326,17 +29326,17 @@
                         MarqueeData.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
-                            if (message.type != null && message.hasOwnProperty("type"))
+                            if (message.type != null && Object.hasOwnProperty.call(message, "type"))
                                 writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.type);
-                            if (message.level != null && message.hasOwnProperty("level"))
+                            if (message.level != null && Object.hasOwnProperty.call(message, "level"))
                                 writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.level);
-                            if (message.data1 != null && message.hasOwnProperty("data1"))
+                            if (message.data1 != null && Object.hasOwnProperty.call(message, "data1"))
                                 writer.uint32(/* id 3, wireType 2 =*/26).string(message.data1);
-                            if (message.data2 != null && message.hasOwnProperty("data2"))
+                            if (message.data2 != null && Object.hasOwnProperty.call(message, "data2"))
                                 writer.uint32(/* id 4, wireType 2 =*/34).string(message.data2);
-                            if (message.show_time != null && message.hasOwnProperty("show_time"))
+                            if (message.show_time != null && Object.hasOwnProperty.call(message, "show_time"))
                                 writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.show_time);
-                            if (message.delay_time != null && message.hasOwnProperty("delay_time"))
+                            if (message.delay_time != null && Object.hasOwnProperty.call(message, "delay_time"))
                                 writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.delay_time);
                             return writer;
                         };
@@ -31084,7 +31084,7 @@
                         if (message.module_command != null && message.module_command.length)
                             for (var i = 0; i < message.module_command.length; ++i)
                                 writer.uint32(/* id 7, wireType 2 =*/58).bytes(message.module_command[i]);
-                        if (message.orientation != null && message.hasOwnProperty("orientation"))
+                        if (message.orientation != null && Object.hasOwnProperty.call(message, "orientation"))
                             writer.uint32(/* id 8, wireType 0 =*/64).int32(message.orientation);
                         return writer;
                     };
@@ -31579,24 +31579,24 @@
                             writer = $Writer.create();
                         writer.uint32(/* id 1, wireType 0 =*/8).int32(message.msgid);
                         writer.uint32(/* id 2, wireType 0 =*/16).int32(message.status_code);
-                        if (message.result != null && message.hasOwnProperty("result"))
+                        if (message.result != null && Object.hasOwnProperty.call(message, "result"))
                             $root.s5g.game.proto.SlotResult.encode(message.result, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
-                        if (message.player_cent != null && message.hasOwnProperty("player_cent"))
+                        if (message.player_cent != null && Object.hasOwnProperty.call(message, "player_cent"))
                             writer.uint32(/* id 4, wireType 0 =*/32).uint64(message.player_cent);
-                        if (message.next_module != null && message.hasOwnProperty("next_module"))
+                        if (message.next_module != null && Object.hasOwnProperty.call(message, "next_module"))
                             writer.uint32(/* id 5, wireType 2 =*/42).string(message.next_module);
-                        if (message.cur_module_play_times != null && message.hasOwnProperty("cur_module_play_times"))
+                        if (message.cur_module_play_times != null && Object.hasOwnProperty.call(message, "cur_module_play_times"))
                             writer.uint32(/* id 6, wireType 0 =*/48).int32(message.cur_module_play_times);
-                        if (message.cur_module_total_times != null && message.hasOwnProperty("cur_module_total_times"))
+                        if (message.cur_module_total_times != null && Object.hasOwnProperty.call(message, "cur_module_total_times"))
                             writer.uint32(/* id 7, wireType 0 =*/56).int32(message.cur_module_total_times);
-                        if (message.member_info != null && message.hasOwnProperty("member_info"))
+                        if (message.member_info != null && Object.hasOwnProperty.call(message, "member_info"))
                             $root.s5g.game.proto.MemberInfo.encode(message.member_info, writer.uint32(/* id 8, wireType 2 =*/66).fork()).ldelim();
-                        if (message.ups_data != null && message.hasOwnProperty("ups_data"))
+                        if (message.ups_data != null && Object.hasOwnProperty.call(message, "ups_data"))
                             $root.s5g.game.proto.ResultRecall.UPSdata.encode(message.ups_data, writer.uint32(/* id 9, wireType 2 =*/74).fork()).ldelim();
                         if (message.marquee_data != null && message.marquee_data.length)
                             for (var i = 0; i < message.marquee_data.length; ++i)
                                 $root.s5g.game.proto.ResultRecall.MarqueeData.encode(message.marquee_data[i], writer.uint32(/* id 10, wireType 2 =*/82).fork()).ldelim();
-                        if (message.accounting_sn != null && message.hasOwnProperty("accounting_sn"))
+                        if (message.accounting_sn != null && Object.hasOwnProperty.call(message, "accounting_sn"))
                             writer.uint32(/* id 11, wireType 0 =*/88).uint64(message.accounting_sn);
                         return writer;
                     };
@@ -32171,19 +32171,19 @@
                         UPSdata.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
-                            if (message.upscoin_cent != null && message.hasOwnProperty("upscoin_cent"))
+                            if (message.upscoin_cent != null && Object.hasOwnProperty.call(message, "upscoin_cent"))
                                 writer.uint32(/* id 1, wireType 0 =*/8).uint64(message.upscoin_cent);
-                            if (message.ups_switch != null && message.hasOwnProperty("ups_switch"))
+                            if (message.ups_switch != null && Object.hasOwnProperty.call(message, "ups_switch"))
                                 writer.uint32(/* id 2, wireType 0 =*/16).bool(message.ups_switch);
-                            if (message.threshold != null && message.hasOwnProperty("threshold"))
+                            if (message.threshold != null && Object.hasOwnProperty.call(message, "threshold"))
                                 writer.uint32(/* id 3, wireType 0 =*/24).uint64(message.threshold);
-                            if (message.coin_in != null && message.hasOwnProperty("coin_in"))
+                            if (message.coin_in != null && Object.hasOwnProperty.call(message, "coin_in"))
                                 writer.uint32(/* id 4, wireType 0 =*/32).uint64(message.coin_in);
-                            if (message.is_transfer != null && message.hasOwnProperty("is_transfer"))
+                            if (message.is_transfer != null && Object.hasOwnProperty.call(message, "is_transfer"))
                                 writer.uint32(/* id 5, wireType 0 =*/40).bool(message.is_transfer);
-                            if (message.transfer_cent != null && message.hasOwnProperty("transfer_cent"))
+                            if (message.transfer_cent != null && Object.hasOwnProperty.call(message, "transfer_cent"))
                                 writer.uint32(/* id 6, wireType 0 =*/48).uint64(message.transfer_cent);
-                            if (message.remain_time != null && message.hasOwnProperty("remain_time"))
+                            if (message.remain_time != null && Object.hasOwnProperty.call(message, "remain_time"))
                                 writer.uint32(/* id 7, wireType 2 =*/58).string(message.remain_time);
                             return writer;
                         };
@@ -32538,17 +32538,17 @@
                         MarqueeData.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
-                            if (message.type != null && message.hasOwnProperty("type"))
+                            if (message.type != null && Object.hasOwnProperty.call(message, "type"))
                                 writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.type);
-                            if (message.level != null && message.hasOwnProperty("level"))
+                            if (message.level != null && Object.hasOwnProperty.call(message, "level"))
                                 writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.level);
-                            if (message.data1 != null && message.hasOwnProperty("data1"))
+                            if (message.data1 != null && Object.hasOwnProperty.call(message, "data1"))
                                 writer.uint32(/* id 3, wireType 2 =*/26).string(message.data1);
-                            if (message.data2 != null && message.hasOwnProperty("data2"))
+                            if (message.data2 != null && Object.hasOwnProperty.call(message, "data2"))
                                 writer.uint32(/* id 4, wireType 2 =*/34).string(message.data2);
-                            if (message.show_time != null && message.hasOwnProperty("show_time"))
+                            if (message.show_time != null && Object.hasOwnProperty.call(message, "show_time"))
                                 writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.show_time);
-                            if (message.delay_time != null && message.hasOwnProperty("delay_time"))
+                            if (message.delay_time != null && Object.hasOwnProperty.call(message, "delay_time"))
                                 writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.delay_time);
                             return writer;
                         };
@@ -32741,7 +32741,7 @@
                 /**
                  * OPTION_MODE enum.
                  * @name s5g.game.proto.OPTION_MODE
-                 * @enum {string}
+                 * @enum {number}
                  * @property {number} eGetSpins=1 eGetSpins value
                  * @property {number} eGetMultiplier=2 eGetMultiplier value
                  * @property {number} eGetSpinandMultiplier=3 eGetSpinandMultiplier value
@@ -33460,7 +33460,7 @@
                             writer = $Writer.create();
                         writer.uint32(/* id 1, wireType 0 =*/8).int32(message.msgid);
                         writer.uint32(/* id 2, wireType 0 =*/16).int32(message.status_code);
-                        if (message.player_opt_index != null && message.hasOwnProperty("player_opt_index"))
+                        if (message.player_opt_index != null && Object.hasOwnProperty.call(message, "player_opt_index"))
                             writer.uint32(/* id 3, wireType 0 =*/24).int32(message.player_opt_index);
                         if (message.multiplier != null && message.multiplier.length)
                             for (var i = 0; i < message.multiplier.length; ++i)
@@ -33468,7 +33468,7 @@
                         if (message.earn_times != null && message.earn_times.length)
                             for (var i = 0; i < message.earn_times.length; ++i)
                                 writer.uint32(/* id 5, wireType 0 =*/40).int32(message.earn_times[i]);
-                        if (message.win_nextmodule != null && message.hasOwnProperty("win_nextmodule"))
+                        if (message.win_nextmodule != null && Object.hasOwnProperty.call(message, "win_nextmodule"))
                             writer.uint32(/* id 6, wireType 2 =*/50).string(message.win_nextmodule);
                         if (message.lock_pattern != null && message.lock_pattern.length)
                             for (var i = 0; i < message.lock_pattern.length; ++i)
@@ -33476,33 +33476,33 @@
                         if (message.jp888_option != null && message.jp888_option.length)
                             for (var i = 0; i < message.jp888_option.length; ++i)
                                 writer.uint32(/* id 8, wireType 0 =*/64).int32(message.jp888_option[i]);
-                        if (message.win_option != null && message.hasOwnProperty("win_option"))
+                        if (message.win_option != null && Object.hasOwnProperty.call(message, "win_option"))
                             writer.uint32(/* id 9, wireType 0 =*/72).int32(message.win_option);
-                        if (message.pay != null && message.hasOwnProperty("pay"))
+                        if (message.pay != null && Object.hasOwnProperty.call(message, "pay"))
                             writer.uint32(/* id 10, wireType 0 =*/80).uint32(message.pay);
-                        if (message.trigger_index != null && message.hasOwnProperty("trigger_index"))
+                        if (message.trigger_index != null && Object.hasOwnProperty.call(message, "trigger_index"))
                             writer.uint32(/* id 11, wireType 0 =*/88).uint32(message.trigger_index);
                         if (message.money_meow_options != null && message.money_meow_options.length)
                             for (var i = 0; i < message.money_meow_options.length; ++i)
                                 writer.uint32(/* id 12, wireType 0 =*/96).int32(message.money_meow_options[i]);
-                        if (message.bonus_times != null && message.hasOwnProperty("bonus_times"))
+                        if (message.bonus_times != null && Object.hasOwnProperty.call(message, "bonus_times"))
                             writer.uint32(/* id 13, wireType 0 =*/104).uint32(message.bonus_times);
                         if (message.options != null && message.options.length)
                             for (var i = 0; i < message.options.length; ++i)
                                 $root.s5g.game.proto.OptionRecall.Option.encode(message.options[i], writer.uint32(/* id 14, wireType 2 =*/114).fork()).ldelim();
-                        if (message.attack_level != null && message.hasOwnProperty("attack_level"))
+                        if (message.attack_level != null && Object.hasOwnProperty.call(message, "attack_level"))
                             writer.uint32(/* id 15, wireType 0 =*/120).uint32(message.attack_level);
-                        if (message.get_shield != null && message.hasOwnProperty("get_shield"))
+                        if (message.get_shield != null && Object.hasOwnProperty.call(message, "get_shield"))
                             writer.uint32(/* id 16, wireType 0 =*/128).bool(message.get_shield);
-                        if (message.gain_coin != null && message.hasOwnProperty("gain_coin"))
+                        if (message.gain_coin != null && Object.hasOwnProperty.call(message, "gain_coin"))
                             writer.uint32(/* id 17, wireType 0 =*/136).uint32(message.gain_coin);
-                        if (message.arcade_tamagotchi != null && message.hasOwnProperty("arcade_tamagotchi"))
+                        if (message.arcade_tamagotchi != null && Object.hasOwnProperty.call(message, "arcade_tamagotchi"))
                             $root.s5g.game.proto.OptionRecall.ArcadeTamagotchi.encode(message.arcade_tamagotchi, writer.uint32(/* id 18, wireType 2 =*/146).fork()).ldelim();
-                        if (message.player_cent != null && message.hasOwnProperty("player_cent"))
+                        if (message.player_cent != null && Object.hasOwnProperty.call(message, "player_cent"))
                             writer.uint32(/* id 19, wireType 0 =*/152).uint64(message.player_cent);
-                        if (message.common_data_info != null && message.hasOwnProperty("common_data_info"))
+                        if (message.common_data_info != null && Object.hasOwnProperty.call(message, "common_data_info"))
                             $root.s5g.game.proto.CommonDataInfo.encode(message.common_data_info, writer.uint32(/* id 20, wireType 2 =*/162).fork()).ldelim();
-                        if (message.ups_data != null && message.hasOwnProperty("ups_data"))
+                        if (message.ups_data != null && Object.hasOwnProperty.call(message, "ups_data"))
                             $root.s5g.game.proto.OptionRecall.UPSdata.encode(message.ups_data, writer.uint32(/* id 21, wireType 2 =*/170).fork()).ldelim();
                         return writer;
                     };
@@ -34225,7 +34225,7 @@
                             if (!writer)
                                 writer = $Writer.create();
                             writer.uint32(/* id 1, wireType 0 =*/8).int32(message.item);
-                            if (message.value != null && message.hasOwnProperty("value"))
+                            if (message.value != null && Object.hasOwnProperty.call(message, "value"))
                                 writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.value);
                             return writer;
                         };
@@ -34482,12 +34482,12 @@
                         ArcadeTamagotchi.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
-                            if (message.virtual_coin != null && message.hasOwnProperty("virtual_coin"))
+                            if (message.virtual_coin != null && Object.hasOwnProperty.call(message, "virtual_coin"))
                                 writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.virtual_coin);
                             if (message.Dinosaurs_data != null && message.Dinosaurs_data.length)
                                 for (var i = 0; i < message.Dinosaurs_data.length; ++i)
                                     $root.s5g.game.proto.OptionRecall.ArcadeTamagotchi.DinosaurInfo.encode(message.Dinosaurs_data[i], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
-                            if (message.sub_game_data != null && message.hasOwnProperty("sub_game_data"))
+                            if (message.sub_game_data != null && Object.hasOwnProperty.call(message, "sub_game_data"))
                                 $root.s5g.game.proto.OptionRecall.ArcadeTamagotchi.SubgameInfo.encode(message.sub_game_data, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
                             if (message.News_data != null && message.News_data.length)
                                 for (var i = 0; i < message.News_data.length; ++i)
@@ -34495,9 +34495,9 @@
                             if (message.Dead_data != null && message.Dead_data.length)
                                 for (var i = 0; i < message.Dead_data.length; ++i)
                                     $root.s5g.game.proto.OptionRecall.ArcadeTamagotchi.DinosaurInfo.encode(message.Dead_data[i], writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
-                            if (message.is_reach_VC_max != null && message.hasOwnProperty("is_reach_VC_max"))
+                            if (message.is_reach_VC_max != null && Object.hasOwnProperty.call(message, "is_reach_VC_max"))
                                 writer.uint32(/* id 6, wireType 0 =*/48).bool(message.is_reach_VC_max);
-                            if (message.food_amount != null && message.hasOwnProperty("food_amount"))
+                            if (message.food_amount != null && Object.hasOwnProperty.call(message, "food_amount"))
                                 writer.uint32(/* id 7, wireType 0 =*/56).uint32(message.food_amount);
                             return writer;
                         };
@@ -34956,39 +34956,39 @@
                             DinosaurInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.id != null && message.hasOwnProperty("id"))
+                                if (message.id != null && Object.hasOwnProperty.call(message, "id"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.id);
-                                if (message.areaNO != null && message.hasOwnProperty("areaNO"))
+                                if (message.areaNO != null && Object.hasOwnProperty.call(message, "areaNO"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.areaNO);
-                                if (message.type != null && message.hasOwnProperty("type"))
+                                if (message.type != null && Object.hasOwnProperty.call(message, "type"))
                                     writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.type);
-                                if (message.star != null && message.hasOwnProperty("star"))
+                                if (message.star != null && Object.hasOwnProperty.call(message, "star"))
                                     writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.star);
-                                if (message.rarity != null && message.hasOwnProperty("rarity"))
+                                if (message.rarity != null && Object.hasOwnProperty.call(message, "rarity"))
                                     writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.rarity);
-                                if (message.rank != null && message.hasOwnProperty("rank"))
+                                if (message.rank != null && Object.hasOwnProperty.call(message, "rank"))
                                     writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.rank);
-                                if (message.price != null && message.hasOwnProperty("price"))
+                                if (message.price != null && Object.hasOwnProperty.call(message, "price"))
                                     writer.uint32(/* id 7, wireType 0 =*/56).uint32(message.price);
-                                if (message.satiation != null && message.hasOwnProperty("satiation"))
+                                if (message.satiation != null && Object.hasOwnProperty.call(message, "satiation"))
                                     writer.uint32(/* id 8, wireType 0 =*/64).uint32(message.satiation);
-                                if (message.satiation_max != null && message.hasOwnProperty("satiation_max"))
+                                if (message.satiation_max != null && Object.hasOwnProperty.call(message, "satiation_max"))
                                     writer.uint32(/* id 9, wireType 0 =*/72).uint32(message.satiation_max);
-                                if (message.favorability != null && message.hasOwnProperty("favorability"))
+                                if (message.favorability != null && Object.hasOwnProperty.call(message, "favorability"))
                                     writer.uint32(/* id 10, wireType 0 =*/80).uint32(message.favorability);
-                                if (message.favorability_max != null && message.hasOwnProperty("favorability_max"))
+                                if (message.favorability_max != null && Object.hasOwnProperty.call(message, "favorability_max"))
                                     writer.uint32(/* id 11, wireType 0 =*/88).uint32(message.favorability_max);
-                                if (message.get_sick != null && message.hasOwnProperty("get_sick"))
+                                if (message.get_sick != null && Object.hasOwnProperty.call(message, "get_sick"))
                                     writer.uint32(/* id 12, wireType 0 =*/96).bool(message.get_sick);
-                                if (message.get_dirty != null && message.hasOwnProperty("get_dirty"))
+                                if (message.get_dirty != null && Object.hasOwnProperty.call(message, "get_dirty"))
                                     writer.uint32(/* id 13, wireType 0 =*/104).bool(message.get_dirty);
-                                if (message.alive != null && message.hasOwnProperty("alive"))
+                                if (message.alive != null && Object.hasOwnProperty.call(message, "alive"))
                                     writer.uint32(/* id 14, wireType 0 =*/112).bool(message.alive);
-                                if (message.rise != null && message.hasOwnProperty("rise"))
+                                if (message.rise != null && Object.hasOwnProperty.call(message, "rise"))
                                     writer.uint32(/* id 15, wireType 0 =*/120).bool(message.rise);
-                                if (message.skin_type != null && message.hasOwnProperty("skin_type"))
+                                if (message.skin_type != null && Object.hasOwnProperty.call(message, "skin_type"))
                                     writer.uint32(/* id 16, wireType 0 =*/128).uint32(message.skin_type);
-                                if (message.remain_time != null && message.hasOwnProperty("remain_time"))
+                                if (message.remain_time != null && Object.hasOwnProperty.call(message, "remain_time"))
                                     writer.uint32(/* id 17, wireType 2 =*/138).string(message.remain_time);
                                 return writer;
                             };
@@ -35435,17 +35435,17 @@
                             SubgameInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.game_type != null && message.hasOwnProperty("game_type"))
+                                if (message.game_type != null && Object.hasOwnProperty.call(message, "game_type"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.game_type);
-                                if (message.already_times != null && message.hasOwnProperty("already_times"))
+                                if (message.already_times != null && Object.hasOwnProperty.call(message, "already_times"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.already_times);
-                                if (message.pay != null && message.hasOwnProperty("pay"))
+                                if (message.pay != null && Object.hasOwnProperty.call(message, "pay"))
                                     writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.pay);
-                                if (message.favorability_gain != null && message.hasOwnProperty("favorability_gain"))
+                                if (message.favorability_gain != null && Object.hasOwnProperty.call(message, "favorability_gain"))
                                     writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.favorability_gain);
-                                if (message.virtual_coin_gain != null && message.hasOwnProperty("virtual_coin_gain"))
+                                if (message.virtual_coin_gain != null && Object.hasOwnProperty.call(message, "virtual_coin_gain"))
                                     writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.virtual_coin_gain);
-                                if (message.food_gain != null && message.hasOwnProperty("food_gain"))
+                                if (message.food_gain != null && Object.hasOwnProperty.call(message, "food_gain"))
                                     writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.food_gain);
                                 if (message.select_pos_array != null && message.select_pos_array.length)
                                     for (var i = 0; i < message.select_pos_array.length; ++i)
@@ -35453,9 +35453,9 @@
                                 if (message.select_pay_array != null && message.select_pay_array.length)
                                     for (var i = 0; i < message.select_pay_array.length; ++i)
                                         writer.uint32(/* id 8, wireType 0 =*/64).uint32(message.select_pay_array[i]);
-                                if (message.is_game_over != null && message.hasOwnProperty("is_game_over"))
+                                if (message.is_game_over != null && Object.hasOwnProperty.call(message, "is_game_over"))
                                     writer.uint32(/* id 9, wireType 0 =*/72).bool(message.is_game_over);
-                                if (message.step_type != null && message.hasOwnProperty("step_type"))
+                                if (message.step_type != null && Object.hasOwnProperty.call(message, "step_type"))
                                     writer.uint32(/* id 10, wireType 0 =*/80).uint32(message.step_type);
                                 return writer;
                             };
@@ -35800,11 +35800,11 @@
                             NewsInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.type != null && message.hasOwnProperty("type"))
+                                if (message.type != null && Object.hasOwnProperty.call(message, "type"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.type);
-                                if (message.id != null && message.hasOwnProperty("id"))
+                                if (message.id != null && Object.hasOwnProperty.call(message, "id"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.id);
-                                if (message.event_time != null && message.hasOwnProperty("event_time"))
+                                if (message.event_time != null && Object.hasOwnProperty.call(message, "event_time"))
                                     writer.uint32(/* id 3, wireType 2 =*/26).string(message.event_time);
                                 return writer;
                             };
@@ -36071,19 +36071,19 @@
                         UPSdata.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
-                            if (message.upscoin_cent != null && message.hasOwnProperty("upscoin_cent"))
+                            if (message.upscoin_cent != null && Object.hasOwnProperty.call(message, "upscoin_cent"))
                                 writer.uint32(/* id 1, wireType 0 =*/8).uint64(message.upscoin_cent);
-                            if (message.ups_switch != null && message.hasOwnProperty("ups_switch"))
+                            if (message.ups_switch != null && Object.hasOwnProperty.call(message, "ups_switch"))
                                 writer.uint32(/* id 2, wireType 0 =*/16).bool(message.ups_switch);
-                            if (message.threshold != null && message.hasOwnProperty("threshold"))
+                            if (message.threshold != null && Object.hasOwnProperty.call(message, "threshold"))
                                 writer.uint32(/* id 3, wireType 0 =*/24).uint64(message.threshold);
-                            if (message.coin_in != null && message.hasOwnProperty("coin_in"))
+                            if (message.coin_in != null && Object.hasOwnProperty.call(message, "coin_in"))
                                 writer.uint32(/* id 4, wireType 0 =*/32).uint64(message.coin_in);
-                            if (message.is_transfer != null && message.hasOwnProperty("is_transfer"))
+                            if (message.is_transfer != null && Object.hasOwnProperty.call(message, "is_transfer"))
                                 writer.uint32(/* id 5, wireType 0 =*/40).bool(message.is_transfer);
-                            if (message.transfer_cent != null && message.hasOwnProperty("transfer_cent"))
+                            if (message.transfer_cent != null && Object.hasOwnProperty.call(message, "transfer_cent"))
                                 writer.uint32(/* id 6, wireType 0 =*/48).uint64(message.transfer_cent);
-                            if (message.remain_time != null && message.hasOwnProperty("remain_time"))
+                            if (message.remain_time != null && Object.hasOwnProperty.call(message, "remain_time"))
                                 writer.uint32(/* id 7, wireType 2 =*/58).string(message.remain_time);
                             return writer;
                         };
@@ -38463,9 +38463,9 @@
                             writer = $Writer.create();
                         writer.uint32(/* id 1, wireType 0 =*/8).int32(message.msgid);
                         writer.uint32(/* id 2, wireType 2 =*/18).string(message.token);
-                        if (message.target_index != null && message.hasOwnProperty("target_index"))
+                        if (message.target_index != null && Object.hasOwnProperty.call(message, "target_index"))
                             writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.target_index);
-                        if (message.target_value != null && message.hasOwnProperty("target_value"))
+                        if (message.target_value != null && Object.hasOwnProperty.call(message, "target_value"))
                             writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.target_value);
                         return writer;
                     };
@@ -38858,16 +38858,16 @@
                             writer = $Writer.create();
                         writer.uint32(/* id 1, wireType 0 =*/8).int32(message.msgid);
                         writer.uint32(/* id 2, wireType 0 =*/16).int32(message.status_code);
-                        if (message.arcade_football != null && message.hasOwnProperty("arcade_football"))
+                        if (message.arcade_football != null && Object.hasOwnProperty.call(message, "arcade_football"))
                             $root.s5g.game.proto.DataRecall.ArcadeFootBall.encode(message.arcade_football, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
-                        if (message.arcade_tamagotchi != null && message.hasOwnProperty("arcade_tamagotchi"))
+                        if (message.arcade_tamagotchi != null && Object.hasOwnProperty.call(message, "arcade_tamagotchi"))
                             $root.s5g.game.proto.DataRecall.ArcadeTamagotchi.encode(message.arcade_tamagotchi, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
                         if (message.record_list != null && message.record_list.length)
                             for (var i = 0; i < message.record_list.length; ++i)
                                 $root.s5g.game.proto.DataRecall.RecordList.encode(message.record_list[i], writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
-                        if (message.player_cent != null && message.hasOwnProperty("player_cent"))
+                        if (message.player_cent != null && Object.hasOwnProperty.call(message, "player_cent"))
                             writer.uint32(/* id 6, wireType 0 =*/48).uint64(message.player_cent);
-                        if (message.ups_data != null && message.hasOwnProperty("ups_data"))
+                        if (message.ups_data != null && Object.hasOwnProperty.call(message, "ups_data"))
                             $root.s5g.game.proto.DataRecall.UPSdata.encode(message.ups_data, writer.uint32(/* id 7, wireType 2 =*/58).fork()).ldelim();
                         return writer;
                     };
@@ -39361,11 +39361,11 @@
                             if (message.new_game_Combination != null && message.new_game_Combination.length)
                                 for (var i = 0; i < message.new_game_Combination.length; ++i)
                                     $root.s5g.game.proto.DataRecall.ArcadeFootBall.Combination.encode(message.new_game_Combination[i], writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
-                            if (message.arcad_unit != null && message.hasOwnProperty("arcad_unit"))
+                            if (message.arcad_unit != null && Object.hasOwnProperty.call(message, "arcad_unit"))
                                 writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.arcad_unit);
-                            if (message.bet_maximum != null && message.hasOwnProperty("bet_maximum"))
+                            if (message.bet_maximum != null && Object.hasOwnProperty.call(message, "bet_maximum"))
                                 writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.bet_maximum);
-                            if (message.bet_minimum != null && message.hasOwnProperty("bet_minimum"))
+                            if (message.bet_minimum != null && Object.hasOwnProperty.call(message, "bet_minimum"))
                                 writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.bet_minimum);
                             return writer;
                         };
@@ -39666,21 +39666,21 @@
                             Combination.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.game_num != null && message.hasOwnProperty("game_num"))
+                                if (message.game_num != null && Object.hasOwnProperty.call(message, "game_num"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.game_num);
-                                if (message.home_id != null && message.hasOwnProperty("home_id"))
+                                if (message.home_id != null && Object.hasOwnProperty.call(message, "home_id"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.home_id);
-                                if (message.away_id != null && message.hasOwnProperty("away_id"))
+                                if (message.away_id != null && Object.hasOwnProperty.call(message, "away_id"))
                                     writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.away_id);
-                                if (message.home_name != null && message.hasOwnProperty("home_name"))
+                                if (message.home_name != null && Object.hasOwnProperty.call(message, "home_name"))
                                     writer.uint32(/* id 4, wireType 2 =*/34).string(message.home_name);
-                                if (message.away_name != null && message.hasOwnProperty("away_name"))
+                                if (message.away_name != null && Object.hasOwnProperty.call(message, "away_name"))
                                     writer.uint32(/* id 5, wireType 2 =*/42).string(message.away_name);
-                                if (message.home_odds != null && message.hasOwnProperty("home_odds"))
+                                if (message.home_odds != null && Object.hasOwnProperty.call(message, "home_odds"))
                                     writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.home_odds);
-                                if (message.away_odds != null && message.hasOwnProperty("away_odds"))
+                                if (message.away_odds != null && Object.hasOwnProperty.call(message, "away_odds"))
                                     writer.uint32(/* id 7, wireType 0 =*/56).uint32(message.away_odds);
-                                if (message.tie_odds != null && message.hasOwnProperty("tie_odds"))
+                                if (message.tie_odds != null && Object.hasOwnProperty.call(message, "tie_odds"))
                                     writer.uint32(/* id 8, wireType 0 =*/64).uint32(message.tie_odds);
                                 return writer;
                             };
@@ -39998,7 +39998,7 @@
                         ArcadeTamagotchi.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
-                            if (message.virtual_coin != null && message.hasOwnProperty("virtual_coin"))
+                            if (message.virtual_coin != null && Object.hasOwnProperty.call(message, "virtual_coin"))
                                 writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.virtual_coin);
                             if (message.Dinosaurs_data != null && message.Dinosaurs_data.length)
                                 for (var i = 0; i < message.Dinosaurs_data.length; ++i)
@@ -40493,39 +40493,39 @@
                             DinosaurInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.id != null && message.hasOwnProperty("id"))
+                                if (message.id != null && Object.hasOwnProperty.call(message, "id"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.id);
-                                if (message.areaNO != null && message.hasOwnProperty("areaNO"))
+                                if (message.areaNO != null && Object.hasOwnProperty.call(message, "areaNO"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.areaNO);
-                                if (message.type != null && message.hasOwnProperty("type"))
+                                if (message.type != null && Object.hasOwnProperty.call(message, "type"))
                                     writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.type);
-                                if (message.star != null && message.hasOwnProperty("star"))
+                                if (message.star != null && Object.hasOwnProperty.call(message, "star"))
                                     writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.star);
-                                if (message.rarity != null && message.hasOwnProperty("rarity"))
+                                if (message.rarity != null && Object.hasOwnProperty.call(message, "rarity"))
                                     writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.rarity);
-                                if (message.rank != null && message.hasOwnProperty("rank"))
+                                if (message.rank != null && Object.hasOwnProperty.call(message, "rank"))
                                     writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.rank);
-                                if (message.price != null && message.hasOwnProperty("price"))
+                                if (message.price != null && Object.hasOwnProperty.call(message, "price"))
                                     writer.uint32(/* id 7, wireType 0 =*/56).uint32(message.price);
-                                if (message.satiation != null && message.hasOwnProperty("satiation"))
+                                if (message.satiation != null && Object.hasOwnProperty.call(message, "satiation"))
                                     writer.uint32(/* id 8, wireType 0 =*/64).uint32(message.satiation);
-                                if (message.satiation_max != null && message.hasOwnProperty("satiation_max"))
+                                if (message.satiation_max != null && Object.hasOwnProperty.call(message, "satiation_max"))
                                     writer.uint32(/* id 9, wireType 0 =*/72).uint32(message.satiation_max);
-                                if (message.favorability != null && message.hasOwnProperty("favorability"))
+                                if (message.favorability != null && Object.hasOwnProperty.call(message, "favorability"))
                                     writer.uint32(/* id 10, wireType 0 =*/80).uint32(message.favorability);
-                                if (message.favorability_max != null && message.hasOwnProperty("favorability_max"))
+                                if (message.favorability_max != null && Object.hasOwnProperty.call(message, "favorability_max"))
                                     writer.uint32(/* id 11, wireType 0 =*/88).uint32(message.favorability_max);
-                                if (message.get_sick != null && message.hasOwnProperty("get_sick"))
+                                if (message.get_sick != null && Object.hasOwnProperty.call(message, "get_sick"))
                                     writer.uint32(/* id 12, wireType 0 =*/96).bool(message.get_sick);
-                                if (message.get_dirty != null && message.hasOwnProperty("get_dirty"))
+                                if (message.get_dirty != null && Object.hasOwnProperty.call(message, "get_dirty"))
                                     writer.uint32(/* id 13, wireType 0 =*/104).bool(message.get_dirty);
-                                if (message.alive != null && message.hasOwnProperty("alive"))
+                                if (message.alive != null && Object.hasOwnProperty.call(message, "alive"))
                                     writer.uint32(/* id 14, wireType 0 =*/112).bool(message.alive);
-                                if (message.rise != null && message.hasOwnProperty("rise"))
+                                if (message.rise != null && Object.hasOwnProperty.call(message, "rise"))
                                     writer.uint32(/* id 15, wireType 0 =*/120).bool(message.rise);
-                                if (message.skin_type != null && message.hasOwnProperty("skin_type"))
+                                if (message.skin_type != null && Object.hasOwnProperty.call(message, "skin_type"))
                                     writer.uint32(/* id 16, wireType 0 =*/128).uint32(message.skin_type);
-                                if (message.remain_time != null && message.hasOwnProperty("remain_time"))
+                                if (message.remain_time != null && Object.hasOwnProperty.call(message, "remain_time"))
                                     writer.uint32(/* id 17, wireType 2 =*/138).string(message.remain_time);
                                 return writer;
                             };
@@ -40934,17 +40934,17 @@
                             SceneInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.scene_opened != null && message.hasOwnProperty("scene_opened"))
+                                if (message.scene_opened != null && Object.hasOwnProperty.call(message, "scene_opened"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).bool(message.scene_opened);
-                                if (message.scene_price != null && message.hasOwnProperty("scene_price"))
+                                if (message.scene_price != null && Object.hasOwnProperty.call(message, "scene_price"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.scene_price);
-                                if (message.building1_opened != null && message.hasOwnProperty("building1_opened"))
+                                if (message.building1_opened != null && Object.hasOwnProperty.call(message, "building1_opened"))
                                     writer.uint32(/* id 3, wireType 0 =*/24).bool(message.building1_opened);
-                                if (message.building1_price != null && message.hasOwnProperty("building1_price"))
+                                if (message.building1_price != null && Object.hasOwnProperty.call(message, "building1_price"))
                                     writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.building1_price);
-                                if (message.building2_opened != null && message.hasOwnProperty("building2_opened"))
+                                if (message.building2_opened != null && Object.hasOwnProperty.call(message, "building2_opened"))
                                     writer.uint32(/* id 5, wireType 0 =*/40).bool(message.building2_opened);
-                                if (message.building2_price != null && message.hasOwnProperty("building2_price"))
+                                if (message.building2_price != null && Object.hasOwnProperty.call(message, "building2_price"))
                                     writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.building2_price);
                                 return writer;
                             };
@@ -41205,11 +41205,11 @@
                             AreaInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.area_opened != null && message.hasOwnProperty("area_opened"))
+                                if (message.area_opened != null && Object.hasOwnProperty.call(message, "area_opened"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).bool(message.area_opened);
-                                if (message.area_price != null && message.hasOwnProperty("area_price"))
+                                if (message.area_price != null && Object.hasOwnProperty.call(message, "area_price"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.area_price);
-                                if (message.use_scene_id != null && message.hasOwnProperty("use_scene_id"))
+                                if (message.use_scene_id != null && Object.hasOwnProperty.call(message, "use_scene_id"))
                                     writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.use_scene_id);
                                 return writer;
                             };
@@ -41437,11 +41437,11 @@
                             NewsInfo.encode = function encode(message, writer) {
                                 if (!writer)
                                     writer = $Writer.create();
-                                if (message.type != null && message.hasOwnProperty("type"))
+                                if (message.type != null && Object.hasOwnProperty.call(message, "type"))
                                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.type);
-                                if (message.id != null && message.hasOwnProperty("id"))
+                                if (message.id != null && Object.hasOwnProperty.call(message, "id"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.id);
-                                if (message.event_time != null && message.hasOwnProperty("event_time"))
+                                if (message.event_time != null && Object.hasOwnProperty.call(message, "event_time"))
                                     writer.uint32(/* id 3, wireType 2 =*/26).string(message.event_time);
                                 return writer;
                             };
@@ -41672,11 +41672,11 @@
                         RecordList.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
-                            if (message.type != null && message.hasOwnProperty("type"))
+                            if (message.type != null && Object.hasOwnProperty.call(message, "type"))
                                 writer.uint32(/* id 1, wireType 2 =*/10).string(message.type);
-                            if (message.amount != null && message.hasOwnProperty("amount"))
+                            if (message.amount != null && Object.hasOwnProperty.call(message, "amount"))
                                 writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.amount);
-                            if (message.game_time != null && message.hasOwnProperty("game_time"))
+                            if (message.game_time != null && Object.hasOwnProperty.call(message, "game_time"))
                                 writer.uint32(/* id 3, wireType 2 =*/26).string(message.game_time);
                             return writer;
                         };
@@ -41940,19 +41940,19 @@
                         UPSdata.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
-                            if (message.upscoin_cent != null && message.hasOwnProperty("upscoin_cent"))
+                            if (message.upscoin_cent != null && Object.hasOwnProperty.call(message, "upscoin_cent"))
                                 writer.uint32(/* id 1, wireType 0 =*/8).uint64(message.upscoin_cent);
-                            if (message.ups_switch != null && message.hasOwnProperty("ups_switch"))
+                            if (message.ups_switch != null && Object.hasOwnProperty.call(message, "ups_switch"))
                                 writer.uint32(/* id 2, wireType 0 =*/16).bool(message.ups_switch);
-                            if (message.threshold != null && message.hasOwnProperty("threshold"))
+                            if (message.threshold != null && Object.hasOwnProperty.call(message, "threshold"))
                                 writer.uint32(/* id 3, wireType 0 =*/24).uint64(message.threshold);
-                            if (message.coin_in != null && message.hasOwnProperty("coin_in"))
+                            if (message.coin_in != null && Object.hasOwnProperty.call(message, "coin_in"))
                                 writer.uint32(/* id 4, wireType 0 =*/32).uint64(message.coin_in);
-                            if (message.is_transfer != null && message.hasOwnProperty("is_transfer"))
+                            if (message.is_transfer != null && Object.hasOwnProperty.call(message, "is_transfer"))
                                 writer.uint32(/* id 5, wireType 0 =*/40).bool(message.is_transfer);
-                            if (message.transfer_cent != null && message.hasOwnProperty("transfer_cent"))
+                            if (message.transfer_cent != null && Object.hasOwnProperty.call(message, "transfer_cent"))
                                 writer.uint32(/* id 6, wireType 0 =*/48).uint64(message.transfer_cent);
-                            if (message.remain_time != null && message.hasOwnProperty("remain_time"))
+                            if (message.remain_time != null && Object.hasOwnProperty.call(message, "remain_time"))
                                 writer.uint32(/* id 7, wireType 2 =*/58).string(message.remain_time);
                             return writer;
                         };
@@ -42212,7 +42212,7 @@
                 /**
                  * ECENTINTYPE enum.
                  * @name s5g.game.proto.ECENTINTYPE
-                 * @enum {string}
+                 * @enum {number}
                  * @property {number} eGeneral=0 eGeneral value
                  * @property {number} eJackpot=1 eJackpot value
                  * @property {number} eLuckyDraw=2 eLuckyDraw value
@@ -42332,9 +42332,9 @@
                         writer.uint32(/* id 2, wireType 0 =*/16).int32(message.type);
                         writer.uint32(/* id 3, wireType 0 =*/24).uint64(message.tid);
                         writer.uint32(/* id 4, wireType 0 =*/32).uint64(message.cent);
-                        if (message.pool_id != null && message.hasOwnProperty("pool_id"))
+                        if (message.pool_id != null && Object.hasOwnProperty.call(message, "pool_id"))
                             writer.uint32(/* id 5, wireType 0 =*/40).int32(message.pool_id);
-                        if (message.ticket != null && message.hasOwnProperty("ticket"))
+                        if (message.ticket != null && Object.hasOwnProperty.call(message, "ticket"))
                             writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.ticket);
                         return writer;
                     };
@@ -43167,7 +43167,7 @@
                         writer.uint32(/* id 2, wireType 2 =*/18).string(message.name);
                         writer.uint32(/* id 3, wireType 0 =*/24).uint64(message.current_cent);
                         writer.uint32(/* id 4, wireType 0 =*/32).bool(message.enable);
-                        if (message.max_cent != null && message.hasOwnProperty("max_cent"))
+                        if (message.max_cent != null && Object.hasOwnProperty.call(message, "max_cent"))
                             writer.uint32(/* id 5, wireType 0 =*/40).uint64(message.max_cent);
                         return writer;
                     };
@@ -43477,15 +43477,15 @@
                         if (!writer)
                             writer = $Writer.create();
                         writer.uint32(/* id 1, wireType 0 =*/8).bool(message.enable);
-                        if (message.begin_time != null && message.hasOwnProperty("begin_time"))
+                        if (message.begin_time != null && Object.hasOwnProperty.call(message, "begin_time"))
                             writer.uint32(/* id 2, wireType 0 =*/16).uint64(message.begin_time);
-                        if (message.end_time != null && message.hasOwnProperty("end_time"))
+                        if (message.end_time != null && Object.hasOwnProperty.call(message, "end_time"))
                             writer.uint32(/* id 3, wireType 0 =*/24).uint64(message.end_time);
-                        if (message.server_time != null && message.hasOwnProperty("server_time"))
+                        if (message.server_time != null && Object.hasOwnProperty.call(message, "server_time"))
                             writer.uint32(/* id 4, wireType 0 =*/32).uint64(message.server_time);
-                        if (message.max_round != null && message.hasOwnProperty("max_round"))
+                        if (message.max_round != null && Object.hasOwnProperty.call(message, "max_round"))
                             writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.max_round);
-                        if (message.cur_round != null && message.hasOwnProperty("cur_round"))
+                        if (message.cur_round != null && Object.hasOwnProperty.call(message, "cur_round"))
                             writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.cur_round);
                         return writer;
                     };
@@ -43813,9 +43813,9 @@
                             for (var i = 0; i < message.pool_list.length; ++i)
                                 $root.s5g.game.proto.Pool.encode(message.pool_list[i], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
                         writer.uint32(/* id 3, wireType 0 =*/24).int32(message.status_code);
-                        if (message.type != null && message.hasOwnProperty("type"))
+                        if (message.type != null && Object.hasOwnProperty.call(message, "type"))
                             writer.uint32(/* id 4, wireType 0 =*/32).int32(message.type);
-                        if (message.lucky_draw_config != null && message.hasOwnProperty("lucky_draw_config"))
+                        if (message.lucky_draw_config != null && Object.hasOwnProperty.call(message, "lucky_draw_config"))
                             $root.s5g.game.proto.LuckyDrawConfig.encode(message.lucky_draw_config, writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
                         return writer;
                     };
@@ -44278,7 +44278,7 @@
                             writer = $Writer.create();
                         writer.uint32(/* id 1, wireType 0 =*/8).int32(message.msgid);
                         writer.uint32(/* id 2, wireType 0 =*/16).int32(message.type);
-                        if (message.pool_id != null && message.hasOwnProperty("pool_id"))
+                        if (message.pool_id != null && Object.hasOwnProperty.call(message, "pool_id"))
                             writer.uint32(/* id 3, wireType 0 =*/24).int32(message.pool_id);
                         return writer;
                     };
@@ -44547,7 +44547,7 @@
                     /**
                      * Type enum.
                      * @name s5g.game.proto.JackpotNotify.Type
-                     * @enum {string}
+                     * @enum {number}
                      * @property {number} kNearlyReached=0 kNearlyReached value
                      */
                     JackpotNotify.Type = (function() {
@@ -44690,7 +44690,7 @@
                         if (!writer)
                             writer = $Writer.create();
                         writer.uint32(/* id 1, wireType 0 =*/8).int32(message.type);
-                        if (message.level != null && message.hasOwnProperty("level"))
+                        if (message.level != null && Object.hasOwnProperty.call(message, "level"))
                             writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.level);
                         if (message.total != null && message.total.length)
                             for (var i = 0; i < message.total.length; ++i)
@@ -44698,15 +44698,15 @@
                         if (message.cur_wins != null && message.cur_wins.length)
                             for (var i = 0; i < message.cur_wins.length; ++i)
                                 $root.s5g.game.proto.MemberInfo.Medal.encode(message.cur_wins[i], writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
-                        if (message.ps_coin != null && message.hasOwnProperty("ps_coin"))
+                        if (message.ps_coin != null && Object.hasOwnProperty.call(message, "ps_coin"))
                             writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.ps_coin);
-                        if (message.expire_time != null && message.hasOwnProperty("expire_time"))
+                        if (message.expire_time != null && Object.hasOwnProperty.call(message, "expire_time"))
                             writer.uint32(/* id 6, wireType 0 =*/48).uint64(message.expire_time);
-                        if (message.server_time != null && message.hasOwnProperty("server_time"))
+                        if (message.server_time != null && Object.hasOwnProperty.call(message, "server_time"))
                             writer.uint32(/* id 7, wireType 0 =*/56).uint64(message.server_time);
-                        if (message.ps_coin_sum != null && message.hasOwnProperty("ps_coin_sum"))
+                        if (message.ps_coin_sum != null && Object.hasOwnProperty.call(message, "ps_coin_sum"))
                             writer.uint32(/* id 8, wireType 0 =*/64).uint32(message.ps_coin_sum);
-                        if (message.is_reached_cap != null && message.hasOwnProperty("is_reached_cap"))
+                        if (message.is_reached_cap != null && Object.hasOwnProperty.call(message, "is_reached_cap"))
                             writer.uint32(/* id 9, wireType 0 =*/72).bool(message.is_reached_cap);
                         return writer;
                     };
@@ -45243,7 +45243,7 @@
                         /**
                          * Code enum.
                          * @name s5g.game.proto.MemberInfo.Medal.Code
-                         * @enum {string}
+                         * @enum {number}
                          * @property {number} kBrown=0 kBrown value
                          * @property {number} kSilver=1 kSilver value
                          * @property {number} kGold=2 kGold value
@@ -45262,7 +45262,7 @@
                     /**
                      * Level enum.
                      * @name s5g.game.proto.MemberInfo.Level
-                     * @enum {string}
+                     * @enum {number}
                      * @property {number} kSilver=0 kSilver value
                      * @property {number} kGold=1 kGold value
                      * @property {number} kRuby=2 kRuby value
@@ -45280,7 +45280,7 @@
                     /**
                      * Type enum.
                      * @name s5g.game.proto.MemberInfo.Type
-                     * @enum {string}
+                     * @enum {number}
                      * @property {number} kGameEnd=0 kGameEnd value
                      * @property {number} kTimeout=1 kTimeout value
                      * @property {number} kConfig=2 kConfig value
