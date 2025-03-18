@@ -1,4 +1,3 @@
-import { BUILD } from "cc/env";
 import { BaseConst } from "../constant/BaseConst";
 import { SocketManager } from "../socket/SocketManager";
 import { Auto, BigWinType, CreditMode, DigitMode, FeatureBuyType, ModuleID, playAction, StripTable, TurboMode, UrlParam } from "../types/BaseType";
@@ -127,6 +126,11 @@ export class BaseDataManager {
     /**輪帶索引 */
     public rng: number[] = [];
 
+    /**登入帳號 */
+    public account: string;
+    /**登入密碼 */
+    public password: string;
+
 
     /**
      * 
@@ -142,6 +146,8 @@ export class BaseDataManager {
         this.defaultLang = config.lang;
         this.defaultSocketUrl = config.socketUrl;
         this.useAPI = config.useAPI;
+        this.account = config.account || "guest";
+        this.password = config.password || "1234";
         this.SPIN_LATE = APIManager.getInstance().getSpinLate();
 
         this.parseUrlParams();
