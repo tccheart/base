@@ -1,4 +1,4 @@
-import { _decorator, assetManager, Button, Component, director, EventKeyboard, find, game, input, Input, instantiate, JavaScript, KeyCode, Label, macro, Mask, Node, Prefab, screen, Sprite, SpriteFrame, sys, UITransform, View } from 'cc';
+import { _decorator, assetManager, Button, Component, director, EventKeyboard, game, input, Input, instantiate, JavaScript, KeyCode, Label, macro, Mask, Node, Prefab, screen, Sprite, SpriteFrame, sys, UITransform, View } from 'cc';
 import { BaseConst } from '../../script/constant/BaseConst';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
 import { BaseEvent } from '../../script/main/BaseEvent';
@@ -194,9 +194,7 @@ export class LoadingScene extends Component {
         logger("[LoadingScene] bundle 讀取完成!");
 
         let dir: string = BaseDataManager.getInstance().urlParam.lang + '/' + BaseConst.DIR_LOADING;
-        BundleLoader.onLoaded(BaseConst.BUNDLE_LANGUAGE, dir, (langRes: any) => {
-            this.node.getChildByPath("Loader/LoadBg").getComponent(Sprite).spriteFrame = langRes['loading_bg_01'];
-
+        BundleLoader.onLoaded(BaseConst.BUNDLE_BASE_LANGUAGE, dir, (langRes: any) => {
             let bannerIdx = Math.floor(Math.random() * 5);
             this.node.getChildByPath("Loader/StartBefore/Banner").getComponent(Sprite).spriteFrame = langRes[`loading_banner_0${bannerIdx}`]
 
@@ -204,11 +202,18 @@ export class LoadingScene extends Component {
             this.node.getChildByPath("Loader/StartBefore/LoadingText").getComponent(UITransform).setAnchorPoint(1, 0.5);
             this.node.getChildByPath("Loader/StartBefore/LoadingText").setPosition(10, -433);
         })
+        BundleLoader.onLoaded(BaseConst.BUNDLE_LANGUAGE, dir, (langRes: any) => {
+            this.node.getChildByPath("Loader/LoadBg").getComponent(Sprite).spriteFrame = langRes['loading_bg_01'];
+        })
 
         //await等待資源讀取完成再跑後續流程 ==================================================
-        const loader = new BundleLoader();
-        loader.add(BaseConst.BUNDLE_LANGUAGE, BaseDataManager.getInstance().urlParam.lang + '/' + BaseConst.DIR_LOADING, SpriteFrame);
-        await loader.load(true);
+        const baseLoadingLoader = new BundleLoader();
+        baseLoadingLoader.add(BaseConst.BUNDLE_BASE_LANGUAGE, BaseDataManager.getInstance().urlParam.lang + '/' + BaseConst.DIR_LOADING, SpriteFrame);
+        await baseLoadingLoader.load(true);
+
+        const gameLoadingLoader = new BundleLoader();
+        gameLoadingLoader.add(BaseConst.BUNDLE_LANGUAGE, BaseDataManager.getInstance().urlParam.lang + '/' + BaseConst.DIR_LOADING, SpriteFrame);
+        await gameLoadingLoader.load(true);
 
         //不走API版本
         if (BaseDataManager.getInstance().useAPI === false) {
