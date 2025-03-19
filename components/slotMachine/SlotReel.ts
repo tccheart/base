@@ -1,4 +1,5 @@
 import { _decorator, Component, instantiate, Node, UIOpacity, Vec3 } from 'cc';
+import { Symbol } from 'db://assets/game/script/components/Symbol';
 import { BaseSymbol } from './BaseSymbol';
 import { SlotReelConfig } from './SlotType';
 const { ccclass, property } = _decorator;
@@ -76,6 +77,7 @@ export class SlotReel extends Component {
             this.posList.push(posNode);
             let symbol = instantiate(config.symbolPrefab).getComponent(BaseSymbol);
             symbol.posIndex = idx;
+            symbol.node.getComponent(Symbol).setGrid({ col: reelIndex, row: idx });
             this.symbolList.push(symbol);
             this.node.addChild(symbol.node);
             symbol.node.setPosition(posNode.getPosition(symbol.node.position));
@@ -355,6 +357,12 @@ export class SlotReel extends Component {
 
     public toggleDir(): void {
         this.config.direction = this.config.direction == 1 ? -1 : 1;
+    }
+
+    public setPerspective(perspective: boolean): void {
+        this.symbolList.forEach((symbol, idx) => {
+            symbol.node.getComponent(Symbol).setPerspective(perspective);
+        }, this);
     }
 }
 

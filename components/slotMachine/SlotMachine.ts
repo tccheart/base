@@ -184,6 +184,14 @@ export class SlotMachine extends Component {
             }, this.reelInterval * 1000 * i)
         }
     }
+
+    private perspective: boolean = true;
+    public switchPerspective(): void {
+        this.perspective = !this.perspective;
+        for (let i = 0; i < this.reelList.length; i++) {
+            this.reelList[i].setPerspective(this.perspective);
+        }
+    }
 }
 
 enum SlotMachineState {
