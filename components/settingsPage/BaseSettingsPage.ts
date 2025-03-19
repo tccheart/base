@@ -1,4 +1,4 @@
-import { _decorator, Button, Component, tween, Vec3 } from 'cc';
+import { _decorator, Button, Component, tween, UIOpacity, Vec3 } from 'cc';
 const { ccclass, property } = _decorator;
 
 /**
@@ -22,10 +22,17 @@ export class BaseSettingsPage extends Component {
         tween()
             .target(this.node)
             .to(0.25, {
-                position: this.showPos
+                position: this.showPos,
             })
             .call(() => {
                 this.setButtonEnabled(true);
+            })
+            .start();
+
+        tween()
+            .target(this.node.getComponent(UIOpacity))
+            .to(0.25, {
+                opacity: 255
             })
             .start();
     }
@@ -38,6 +45,13 @@ export class BaseSettingsPage extends Component {
             .to(0.25, { position: this.hidePos })
             .call(() => {
                 this.node.active = false;
+            })
+            .start();
+
+        tween()
+            .target(this.node.getComponent(UIOpacity))
+            .to(0.25, {
+                opacity: 0
             })
             .start();
     }
