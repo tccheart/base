@@ -153,8 +153,8 @@ export class BaseDataManager {
         this.parseUrlParams();
 
         //測試用token
-        if (this.useAPI === false && config.token) {
-            this.urlParam.accessToken = config.token;
+        if (this.useAPI === false) {
+            this.urlParam.accessToken = config.token || "";
         }
 
         if (!this.fmtCent) {
