@@ -8,6 +8,8 @@ import { SocketManager } from "../../../base/script/socket/SocketManager";
 import { GameTask } from "../../../base/script/tasks/GameTask";
 import { AutoPlayMode, SpinButtonState, TurboMode } from "../../../base/script/types/BaseType";
 import { logger } from "../../../base/script/utils/Utils";
+import { BaseConst } from "../constant/BaseConst";
+import { TimeoutManager } from "../utils/TimeoutManager";
 /**
  * 共用開始轉動流程(成功送出Spin請求)
  */
@@ -20,10 +22,11 @@ export class BaseSpinTask extends GameTask {
 
         AudioManager.getInstance().play(AudioKey.SpinClick);
 
-        // AudioController
+        TimeoutManager.getInstance().remove(BaseConst.TIMEOUT_IDLE_MUTE.key);
         if (AudioManager.getInstance().isPlaying(AudioKey.BsMusic) === false &&
             AudioManager.getInstance().isPlaying(AudioKey.FsMusic) === false) {
-            AudioManager.getInstance().play(AudioKey.BsMusic);
+            //一秒淡入BS背景音樂
+            AudioManager.getInstance().play(AudioKey.BsMusic, 1);
         }
 
         InfoBar.setEnabled.emit(false);

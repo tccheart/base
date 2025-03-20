@@ -4,6 +4,7 @@
 export enum AudioKey {
     BsMusic = "BsMusic",
     FsMusic = "FsMusic",
+    CheckBonus = "CheckBonus",
 
     SpinLoop = "SpinLoop",
     SlowMotion = "SlowMotion",
