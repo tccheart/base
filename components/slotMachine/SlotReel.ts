@@ -236,7 +236,7 @@ export class SlotReel extends Component {
 
         this.symbolList.forEach((symbol, idx) => {
             //這次update要走的步數刷新posIndex
-            symbol.posIndex = this.getPosIdx(symbol.posIndex + this.config.direction * step);
+            symbol.setPosIndex(this.getPosIdx(symbol.posIndex + this.config.direction * step));
             symbol.node.setSiblingIndex(symbol.posIndex);//由上至下,深度排序
             symbol.getComponent(UIOpacity).opacity = (symbol.posIndex === this.symbolList.length - 1) ? 0 : 255;
 
@@ -248,12 +248,13 @@ export class SlotReel extends Component {
             let nextPos: Vec3 = nextNode.getPosition();
             let newX: number = (curPos.x + (nextPos.x - curPos.x) * curveValue);
             let newY: number = (curPos.y + (nextPos.y - curPos.y) * curveValue);
-            symbol.node.setPosition(new Vec3(newX, newY, 1));
+            let newZ: number = (curPos.z + (nextPos.z - curPos.z) * curveValue);
+            symbol.node.setPosition(new Vec3(newX, newY, newZ));
 
             //縮放
             let curScale = curNode.getScale();
             let nextScale = nextNode.getScale();
-            symbol.node.setScale(new Vec3((curScale.x + (nextScale.x - curScale.x) * curveValue), (curScale.y + (nextScale.y - curScale.y) * curveValue), 1));
+            symbol.node.setScale(new Vec3((curScale.x + (nextScale.x - curScale.x) * curveValue), (curScale.y + (nextScale.y - curScale.y) * curveValue), (curScale.z + (nextScale.z - curScale.z) * curveValue)));
 
 
             //只對posIdx為0的塞新的symbol
@@ -345,13 +346,15 @@ export class SlotReel extends Component {
             newPos = this.posList[this.getPosIdx(symbol.posIndex + this.config.direction)].getPosition();
             let curveX: number = oldPos.x + (newPos.x - oldPos.x) * ratio;
             let curveY: number = oldPos.y + (newPos.y - oldPos.y) * ratio;
+            let curveZ: number = oldPos.z + (newPos.z - oldPos.z) * ratio;
 
             let oldScale = this.posList[this.getPosIdx(symbol.posIndex)].getScale();
             let newScale = this.posList[this.getPosIdx(symbol.posIndex + this.config.direction)].getScale();
             let curveScaleX: number = oldScale.x + (newScale.x - oldScale.x) * ratio;
             let curveScaleY: number = oldScale.y + (newScale.y - oldScale.y) * ratio;
-            symbol.node.setPosition(new Vec3(curveX, curveY, 1));
-            symbol.node.setScale(new Vec3(curveScaleX, curveScaleY, 1));
+            let curveScaleZ: number = oldScale.z + (newScale.z - oldScale.z) * ratio;
+            symbol.node.setPosition(new Vec3(curveX, curveY, curveZ));
+            symbol.node.setScale(new Vec3(curveScaleX, curveScaleY, curveScaleZ));
         });
     }
 

@@ -15,15 +15,9 @@ export class BaseSymbol extends Component {
     /**對應pos節點索引 */
     public posIndex: number = 0;
 
-    protected grid: Grid = { col: 0, row: 0 }
+    /**盤面欄列位置 */
+    protected grid: Grid = { col: 0, row: 0 };
 
-    public setGrid(grid: Grid) {
-        this.grid = grid;
-    }
-
-    public getGird(): Grid {
-        return this.grid;
-    }
     /**
      * 設定圖示ID
      * @param newSymbolID 
@@ -38,6 +32,19 @@ export class BaseSymbol extends Component {
      */
     public setState(state: number): void {
         //override
+    }
+
+    public setGrid(grid: Grid): void {
+        this.grid = grid;
+        this.node.name = `symbol_${grid.col}_${grid.row}`;
+    }
+
+    public getGrid(): Grid {
+        return this.grid;
+    }
+
+    public setPosIndex(index: number): void {
+        this.posIndex = index;
     }
 }
 
