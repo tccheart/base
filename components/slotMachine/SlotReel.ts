@@ -77,7 +77,7 @@ export class SlotReel extends Component {
             this.posList.push(posNode);
             let symbol = instantiate(config.symbolPrefab).getComponent(BaseSymbol);
             symbol.posIndex = idx;
-            symbol.node.getComponent(Symbol).setGrid({ col: reelIndex, row: idx });
+            symbol.setGrid({ col: reelIndex, row: idx });
             this.symbolList.push(symbol);
             this.node.addChild(symbol.node);
             symbol.node.setPosition(posNode.getPosition(symbol.node.position));

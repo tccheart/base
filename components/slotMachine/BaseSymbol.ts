@@ -1,4 +1,5 @@
 import { _decorator, Component } from 'cc';
+import { Grid } from '../../script/types/BaseType';
 
 const { ccclass, property } = _decorator;
 
@@ -14,6 +15,15 @@ export class BaseSymbol extends Component {
     /**對應pos節點索引 */
     public posIndex: number = 0;
 
+    protected grid: Grid = { col: 0, row: 0 }
+
+    public setGrid(grid: Grid) {
+        this.grid = grid;
+    }
+
+    public getGird(): Grid {
+        return this.grid;
+    }
     /**
      * 設定圖示ID
      * @param newSymbolID 
