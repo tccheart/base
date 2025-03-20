@@ -59,11 +59,13 @@ export class BaseSettingsPage extends Component {
     protected show(): void {
         this.node.setPosition(this.showPos);
         this.node.active = true;
+        this.node.getComponent(UIOpacity).opacity = 255;
     }
 
     protected hide(): void {
         this.node.setPosition(this.hidePos);
         this.node.active = false;
+        this.node.getComponent(UIOpacity).opacity = 0;
     }
 
 
