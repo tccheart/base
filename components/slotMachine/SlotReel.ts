@@ -1,5 +1,4 @@
 import { _decorator, Component, instantiate, Node, UIOpacity, Vec3 } from 'cc';
-import { Symbol } from 'db://assets/game/script/components/Symbol';
 import { BaseSymbol } from './BaseSymbol';
 import { SlotReelConfig } from './SlotType';
 const { ccclass, property } = _decorator;
@@ -95,7 +94,7 @@ export class SlotReel extends Component {
     public setupStripAndRng(strip: number[], rng: number): void {
         this.setStrip(strip);
 
-        this.currentRng = (rng - 1 + this.strip.length) % this.strip.length;
+        this.currentRng = (rng + this.strip.length) % this.strip.length;
         this.symbolList.forEach((symbol, idx) => {
             let stripIdx = (this.currentRng - this.config.keepRow + symbol.posIndex + this.strip.length) % this.strip.length;
             symbol.setSymbolID(this.strip[stripIdx]);
@@ -264,74 +263,6 @@ export class SlotReel extends Component {
                 symbol.setSymbolID(this.strip[stripIdx]);
             }
         });
-
-
-        /*
-        //走完一格
-        if (this.time >= maxX) {
-            this.symbolList.forEach((symbol, idx) => {
-                symbol.posIndex = this.getPosIdx(symbol.posIndex + this.config.direction);
-                symbol.getComponent(UIOpacity).opacity = (symbol.posIndex === this.symbolList.length - 1) ? 0 : 255;
-                let correctPos = this.posList[symbol.posIndex].getPosition();
-                let correctScale = this.posList[symbol.posIndex].getScale();
-                symbol.node.setPosition(correctPos);
-                symbol.node.setScale(correctScale);
-                symbol.node.setSiblingIndex(symbol.posIndex);//由上至下,深度排序
-
-                //只對posIdx為0的塞新的symbol
-                if (symbol.posIndex === 0) {
-                    this.currentRng = (this.currentRng - (this.config.direction * 1) + this.strip.length) % this.strip.length;//下一顆新圖示輪帶索引
-                    let stripIdx = (this.currentRng - (this.config.direction * this.config.keepRow) + this.strip.length) % this.strip.length;//轉換成拿來換圖的那一顆索引
-                    symbol.setSymbolID(this.strip[stripIdx]);
-                }
-            });
-
-            //啟動
-            if (this.reelState === ReelState.BEGIN) {
-                this.node.emit(SlotReel.BEGIN_COMPLETE, this.reelIndex);
-                this.reelState = ReelState.LOOP;
-                this.currentSpeed = this.config.loopTime;
-                this.symbolList.forEach((symbol, idx) => {
-                    symbol.setState(1);
-                })
-            }
-            //循環
-            else if (this.reelState === ReelState.LOOP) {
-                //已要求停止 & 距離小於保留顆數(最後走N步)
-                let lastCount: number = this.config.keepRow + this.config.viewRow;
-                let remainCount: number = SlotReel.firstReelCount - this.currentCount;
-                if (this.requestStop && remainCount === lastCount) {
-                    //開始替換最終輪帶
-                    if (this.config.direction > 0) {
-                        this.currentRng = (this.finalRng + lastCount + this.strip.length) % this.strip.length;
-                    }
-                    else if (this.config.direction < 0) {
-                        this.currentRng = (this.finalRng - lastCount + 1 + this.strip.length) % this.strip.length;
-                    }
-                }
-                //TODO:走幾格還沒弄得很清楚, 需要再優化
-                //準備剎車
-                else if (this.requestStop && remainCount <= 1) {
-                    this.reelState = ReelState.END;
-                    this.currentSpeed = this.config.endTIme;
-                    //還原一般狀態
-                    this.symbolList.forEach((symbol, idx) => {
-                        symbol.setState(0);
-                    })
-                }
-            }
-            //煞車
-            else if (this.reelState === ReelState.END) {
-                this.reelState = ReelState.IDLE;
-                this.currentSpeed = -1;
-                //全部圖示不透明
-                this.symbolList.forEach((symbol, idx) => {
-                    // symbol.getComponent(UIOpacity).opacity = 255;
-                })
-                this.node.emit(SlotReel.STOP_COMPLETE, this.reelIndex);
-            }
-        }
-            */
     }
 
     /**
@@ -360,12 +291,6 @@ export class SlotReel extends Component {
 
     public toggleDir(): void {
         this.config.direction = this.config.direction == 1 ? -1 : 1;
-    }
-
-    public setPerspective(perspective: boolean): void {
-        this.symbolList.forEach((symbol, idx) => {
-            symbol.node.getComponent(Symbol).setPerspective(perspective);
-        }, this);
     }
 }
 

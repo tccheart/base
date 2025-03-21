@@ -112,7 +112,6 @@ export class SlotMachine extends Component {
      * @param rngList 
      */
     public setupStripTableAndRng(stripTable: number[][], rngList: number[]): void {
-        rngList = [3, 3, 3, 2, 3];
         for (let i = 0; i < this.reelList.length; i++) {
             this.reelList[i].setupStripAndRng(stripTable[i], rngList[i]);
         }
@@ -182,14 +181,6 @@ export class SlotMachine extends Component {
             setTimeout(() => {
                 this.reelList[i].stop(rngList[i]);
             }, this.reelInterval * 1000 * i)
-        }
-    }
-
-    private perspective: boolean = true;
-    public switchPerspective(): void {
-        this.perspective = !this.perspective;
-        for (let i = 0; i < this.reelList.length; i++) {
-            this.reelList[i].setPerspective(this.perspective);
         }
     }
 }
