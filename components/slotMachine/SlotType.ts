@@ -14,7 +14,7 @@ export class SlotReelConfig {
     /**循環時間 */
     loopTime: number = 10;
     /**結尾時間 */
-    endTIme: number = 1;
+    endTime: number = 1;
     /**畫面列數 */
     viewRow: number = 3;
     /**保留列數 */
@@ -23,4 +23,9 @@ export class SlotReelConfig {
     spinTime: number = 10;
     /**方向 */
     direction: number = 1;
+}
+
+export enum SymbolState {
+    Normal = 0,
+    Blur = 1
 }

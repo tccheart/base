@@ -1,5 +1,6 @@
 import { _decorator, Component } from 'cc';
 import { Grid } from '../../script/types/BaseType';
+import { SymbolState } from './SlotType';
 
 const { ccclass, property } = _decorator;
 
@@ -22,7 +23,7 @@ export class BaseSymbol extends Component {
      * 設定圖示ID
      * @param newSymbolID 
      */
-    public setSymbolID(newSymbolID: number): void {
+    public setSymbolID(newSymbolID: number, stripIdx?: number): void {
         //override
     }
 
@@ -30,7 +31,7 @@ export class BaseSymbol extends Component {
      * 設定圖示狀態
      * @param newSymbolID 
      */
-    public setState(state: number): void {
+    public setState(state: SymbolState): void {
         //override
     }
 

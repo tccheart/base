@@ -88,7 +88,7 @@ export class SlotMachine extends Component {
         config.beginTime = this.beginCurveTime;
         config.loopTime = this.loopCurveTime;
         config.loopTime = this.loopCurveTime;
-        config.endTIme = this.endCurveTime;
+        config.endTime = this.endCurveTime;
         config.viewRow = this.viewRow;
         config.keepRow = this.keepRow;
         config.spinTime = this.spinTime;
@@ -142,6 +142,10 @@ export class SlotMachine extends Component {
         }
     }
 
+    public test(evt, data): void {
+        console.log(evt, data);
+        this.stop([parseInt(data)])
+    }
     /**
      * 要求停輪
      * @param rngList 
