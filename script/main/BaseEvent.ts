@@ -17,6 +17,9 @@ export class BaseEvent {
     /**讀取畫面關閉,開始遊戲 */
     public static startGame: XEvent = new XEvent();
 
+    /**點擊開始 */
+    public static clickStart: XEvent = new XEvent();
+
     /**點擊SPIN */
     public static clickSpin: XEvent1<boolean> = new XEvent1();
 

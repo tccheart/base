@@ -1,4 +1,4 @@
-import { _decorator, assetManager, Button, Component, director, EventKeyboard, game, input, Input, instantiate, JavaScript, KeyCode, Label, macro, Mask, Node, Prefab, screen, Sprite, SpriteFrame, sys, UITransform, View } from 'cc';
+import { _decorator, assetManager, Component, director, EventKeyboard, game, input, Input, instantiate, JavaScript, KeyCode, Label, macro, Mask, Node, Prefab, screen, Sprite, SpriteFrame, sys, UITransform, View } from 'cc';
 import { BaseConst } from '../../script/constant/BaseConst';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
 import { BaseEvent } from '../../script/main/BaseEvent';
@@ -8,6 +8,7 @@ import { ErrorCode, ErrorManager } from '../../script/utils/ErrorManager';
 import { TimeoutManager } from '../../script/utils/TimeoutManager';
 import { logger } from '../../script/utils/Utils';
 import { Notice } from '../notice/Notice';
+import { BaseStartButton } from './BaseStartButton';
 
 const { ccclass, property } = _decorator;
 @ccclass('LoadingScene')
@@ -31,7 +32,7 @@ export class LoadingScene extends Component {
     private Loader: Node = null;
 
     /**開始遊戲按鈕(就算沒讀取完成也允許點擊) */
-    private startBtnNode: Node = null;
+    private startBtn: BaseStartButton = null;
     private BtnMask: Node = null;
     private BtnMask_r: Node = null;
     private BtnMaskWake: boolean = false;
@@ -85,10 +86,10 @@ export class LoadingScene extends Component {
         this.BtnMask = this.node.getChildByPath("Loader/StartGame");
         this.BtnMask_r = this.node.getChildByPath("Loader/StartGame/StartGame_r/");
 
-        this.startBtnNode = instantiate(this.btnPrefab);
-        this.startBtnNode.on(Button.EventType.CLICK, this.onClickStartGame, this);
-        this.startBtnNode.getComponent(Button).enabled = false;
-        this.BtnMask_r.addChild(this.startBtnNode);
+        this.startBtn = instantiate(this.btnPrefab).getComponent(BaseStartButton);
+        this.BtnMask_r.getChildByName("Node").addChild(this.startBtn.node);
+        this.startBtn.setEnabled(false);
+        BaseEvent.clickStart.on(this.onClickStartGame, this);
 
         this.loadNum = this.node.getChildByPath("Loader/StartBefore/BarNum");
         this.loadNum.getComponent(Label).string = "1%";
@@ -346,11 +347,11 @@ export class LoadingScene extends Component {
                 this.BtnMaskWake = false;
                 this.BtnMask.getComponent(Mask).enabled = false;
                 this.BtnMask_r.getComponent(Mask).enabled = false;
-                this.startBtnNode.getComponent(Button).enabled = true;
+                this.startBtn.setEnabled(true);
             }
             this.BtnMask.setPosition((235 - this.BtnMaskPos), -398 + 12 * ((Math.floor(this.BtnMaskPos / 12) % 2)));
             this.BtnMask_r.setPosition((235 - this.BtnMaskPos) * (-2), 12 * ((Math.floor(this.BtnMaskPos / 12) % 2)) * (-2));
-            this.startBtnNode.setPosition((235 - this.BtnMaskPos), 12 * ((Math.floor(this.BtnMaskPos / 12) % 2)));
+            this.startBtn.node.setPosition((235 - this.BtnMaskPos), 12 * ((Math.floor(this.BtnMaskPos / 12) % 2)));
         }
     }
 
@@ -405,6 +406,9 @@ export class LoadingScene extends Component {
         this.Loader.active = false;
 
         this.FakeLoad.active = false;
+
+        BaseEvent.clickStart.off(this);
+
 
         BaseEvent.startGame.emit();
     }
