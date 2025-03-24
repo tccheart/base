@@ -100,6 +100,16 @@ export class LoadingScene extends Component {
         this.widthBg = this.node.getChildByPath("WidthBg");
         this.widthBg.getComponent(Sprite).spriteFrame = this.bgDesktop;
 
+        //是否使用logo
+        let useLogo: boolean = APIManager.getInstance().getLoadingLogoEnabled();
+        this.node.getChildByPath('FakeLoad/S5GLoading/TxtLoading').active = !useLogo;
+        this.node.getChildByPath('FakeLoad/S5GLoading/LogoLoading').active = useLogo;
+        this.node.getChildByPath('Loader/AdBg/TxtBg').active = !useLogo;
+        this.node.getChildByPath('Loader/AdBg/LogoBg').active = useLogo;
+        this.node.getChildByPath('Loader/StartBefore/LoadingBar').setPosition(-360, useLogo ? 0 : -50);
+        this.node.getChildByPath('GameHistory/S5GLoading/TxtLoading').active = !useLogo;
+        this.node.getChildByPath('GameHistory/S5GLoading/LogoLoading').active = useLogo;
+
         //監聽強制關閉loading
         BaseEvent.initMessageComplete.on(() => {
             this.isInitMessageComplete = true;
