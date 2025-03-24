@@ -155,4 +155,8 @@ export class APIManager {
     public getHistorySnEnabled(): boolean {
         return (this.psAPI && this.psAPI.hostInfo.history_sn_enabled !== undefined) ? this.psAPI.hostInfo.history_sn_enabled : false;
     }
+
+    public getLoadingLogoEnabled(): boolean {
+        return (this.psAPI && this.psAPI.hostInfo.loading_logo_enable !== undefined) ? this.psAPI.hostInfo.loading_logo_enable : false;
+    }
 }
