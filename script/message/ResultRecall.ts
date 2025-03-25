@@ -23,7 +23,6 @@ export class ResultRecall implements IReceiveMessage {
         //收到回應移除timeout
         TimeoutManager.getInstance().remove(BaseConst.TIMEOUT_RESULT_RECALL.key);
         //要求Spin結果失敗
-        message.status_code = s5g.game.proto.Status.Code.kNoEnoughCredit
         if (message.status_code !== s5g.game.proto.Status.Code.kSuccess) {
             if (message.status_code == s5g.game.proto.Status.Code.kNoEnoughCredit) {
                 let cent = Utils.convertToLong(message.player_cent);
