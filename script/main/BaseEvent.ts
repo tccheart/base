@@ -23,6 +23,9 @@ export class BaseEvent {
     /**點擊SPIN */
     public static clickSpin: XEvent1<boolean> = new XEvent1();
 
+    /**SPIN結果是否成功(失敗回idle) */
+    public static spinResult: XEvent1<boolean> = new XEvent1();
+
     /**購買功能 */
     public static buyFeature: XEvent = new XEvent();
     /**廣播是否可看見購買功能 */

@@ -56,6 +56,15 @@ export class BaseSpinTask extends GameTask {
             BaseDataManager.getInstance().auto.stopAuto();
         }
 
+        //監聽spin是否成功,
+        BaseEvent.spinResult.once((success) => {
+            //失敗要回idle
+            if (!success) {
+                this.childSpinFailed();
+            }
+
+            this.finish();
+        }, this);
         if (BaseDataManager.getInstance().isBS() === true) {
             BaseDataManager.getInstance().setState(s5g.game.proto.ESTATEID.K_SPIN);
             SocketManager.getInstance().sendMessage(s5g.game.proto.EMSGID.eResultCall);
@@ -67,7 +76,6 @@ export class BaseSpinTask extends GameTask {
 
         this.childExecute();
 
-        this.finish();
 
     }
     update(deltaTime: number): void {
@@ -77,4 +85,9 @@ export class BaseSpinTask extends GameTask {
     protected childExecute(): void {
         //由子類別覆寫, 處理閒置狀態額外需要的動作
     }
+
+    protected childSpinFailed(): void {
+        //由子類別覆寫, 處理閒置狀態額外需要的動作
+    }
+
 }
