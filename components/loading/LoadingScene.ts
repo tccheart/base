@@ -101,15 +101,10 @@ export class LoadingScene extends Component {
         this.widthBg = this.node.getChildByPath("WidthBg");
         this.widthBg.getComponent(Sprite).spriteFrame = this.bgDesktop;
 
-        //是否使用logo
-        let useLogo: boolean = APIManager.getInstance().getLoadingLogoEnabled();
-        this.node.getChildByPath('FakeLoad/S5GLoading/TxtLoading').active = !useLogo;
-        this.node.getChildByPath('FakeLoad/S5GLoading/LogoLoading').active = useLogo;
-        this.node.getChildByPath('Loader/AdBg/TxtBg').active = !useLogo;
-        this.node.getChildByPath('Loader/AdBg/LogoBg').active = useLogo;
-        this.node.getChildByPath('Loader/StartBefore/LoadingBar').setPosition(-360, useLogo ? 0 : -50);
-        this.node.getChildByPath('GameHistory/S5GLoading/TxtLoading').active = !useLogo;
-        this.node.getChildByPath('GameHistory/S5GLoading/LogoLoading').active = useLogo;
+        //logo先關, 等確定能開再開啟
+        this.node.getChildByPath('FakeLoad/S5GLoading').active = false;
+        this.node.getChildByPath('Loader/AdBg').active = false;
+        this.node.getChildByPath('Loader/StartBefore').active = false;
 
         //監聽強制關閉loading
         BaseEvent.initMessageComplete.on(() => {
@@ -258,6 +253,20 @@ export class LoadingScene extends Component {
     }
 
     loadGame() {
+        //是否使用logo
+        let useLogo: boolean = APIManager.getInstance().getLoadingLogoEnabled();
+        this.node.getChildByPath('FakeLoad/S5GLoading').active = true;
+        this.node.getChildByPath('Loader/AdBg').active = true;
+        this.node.getChildByPath('Loader/StartBefore').active = true;
+
+        this.node.getChildByPath('FakeLoad/S5GLoading/TxtLoading').active = !useLogo;
+        this.node.getChildByPath('FakeLoad/S5GLoading/LogoLoading').active = useLogo;
+        this.node.getChildByPath('Loader/AdBg/TxtBg').active = !useLogo;
+        this.node.getChildByPath('Loader/AdBg/LogoBg').active = useLogo;
+        this.node.getChildByPath('Loader/StartBefore/LoadingBar').setPosition(-360, useLogo ? 0 : -50);
+        this.node.getChildByPath('GameHistory/S5GLoading/TxtLoading').active = !useLogo;
+        this.node.getChildByPath('GameHistory/S5GLoading/LogoLoading').active = useLogo;
+
         this.schedule(this.updateFakeLoad);
 
         let scene = "main";
