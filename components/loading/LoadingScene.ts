@@ -349,8 +349,8 @@ export class LoadingScene extends Component {
 
     // ope side = 12px
     update(deltaTime: number) {
-        this.BtnMaskPos = this.BtnMaskPos + 360 * (deltaTime / 1.2);
         if (this.BtnMaskWake == true) {
+            this.BtnMaskPos = this.BtnMaskPos + 360 * (deltaTime / 1.2);
             if (this.BtnMaskPos >= 360) {
                 this.BtnMaskPos = 360;
                 this.BtnMaskWake = false;
