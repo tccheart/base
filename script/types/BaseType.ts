@@ -102,6 +102,7 @@ export type HelpTextData = {
     color: string,
     position: Vec2,
     Anchor: Vec2,
+    align: Vec2,
     page: number
 }
 
