@@ -50,11 +50,6 @@ export class BaseSymbol extends Component {
         this.posIndex = index;
     }
 
-    public copyDataFrom(symbol: BaseSymbol) {
-        this.symbolID = symbol.symbolID;
-        this.posIndex = symbol.posIndex;
-    }
-
     public copyPositionAndScaleFrom(node: Node): void {
         this.node.setPosition(node.getPosition());
         this.node.setScale(node.getScale());
@@ -62,6 +57,17 @@ export class BaseSymbol extends Component {
 
     public getPosIndex(): number {
         return this.posIndex;
+    }
+
+    public showWin(): void {
+        //override
+    }
+    public explode(): void {
+        //override
+    }
+
+    public randomSymbol(): void {
+        //override
     }
 }
 

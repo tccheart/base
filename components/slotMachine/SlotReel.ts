@@ -84,9 +84,6 @@ export class SlotReel extends Component {
             idx++;
             posNode = this.node.getChildByName(`NodePos${idx}`);
         }
-
-        this.setupStripAndRng(JSON.parse('[7,2,6,11,9,11,2,4,10,8,10,11,1,11,10,9,9,3,11,8,11,5,3,1,5,7,10,8,6,11,11,2,5,3,3,3,1,5,6,11,3,8,7,11,2,6,10,11,9,10,11,7,6,5,3,10,9,5,11,8,11,10,9,6,11,3,4,3,8,10,7,4,4,9,12,3,9,5,8,10,9,6,5,3,7,5,1,4,9,2,10,11,11,5,6,11,4,6,4,4,7,10,5,6,8,10,9,7,8,10,9,11,6,6,5,9,4,7,1,10,2,7,10,4,4,11,11,11,10,8,11,11,11,7,8,6,2,10,11,11,11,6,11,9,4,3,11,9,10,11,2,8,3,9,6,8,3,10,8,6,10,1,9,10,2,2,9,9,6,3,5,5,10,7,7,11,11,7,8,11,9,2,8,11,4,4,2,7,10,8,6,5,8,9,10,7,11,4,8,7,1,9,8,10,11,9,8,10,6,8,4,9,5,2,10,11,9,5,3,3,9,10,10,8,5,11,6,6,11,5,7,8,2,4,11,11,12,9,9,5,5,7,9,6,8,4,9,11,7,7,7,10,3,4,8,8,4,10,3,7,9,8,8,6,10,11,1,4,7,11,6,7,7,10,2,12,11,4,9,10,6,8,11,11,10,10,11,6,7,11,11,4,10,3,6,11,10,4,8,7,9,3,3,3,10,4,11,5,11,7,10,9,10,1,7,7,3,6,4,10,11,6,5,7,3,3,9,5,4,9,10,6,11,3,6,12,6,11,3,10,6,8,9,2,7,5,5,9,10,6,7,9,4,10,2,6,6,9,5,8,10,9,2,7,4,4,10,8,9,9,11,11,4,6,8,9,8,8,10,10,9,9,1,11,8,6,7,3,3,9,5,8,7,10,11,1,6,8,8,7,7,3,8,8,2,9,7,8,11,9,8,11,6,6,7,9,10,5,8,7,1,6,2,7,9,9,9,9,10,12,11,7,7,9,9,11,6,1,10,5,8,11,11,7,6,10,10,5,5,2,11,8,4,6,11,9,9,7,8,5,9,1,4,4,2,7,10,11,9,5,12,8,9,5,6,5,5,11,11,10,7,12,11,6,4,5,10,7,7,7,5,6,9,8,10,2,5,8,12,9,9,4,10,9,10,6,6,11,9,5,2,2,9,5,4,7,8,2,4,4,12,6,5,10,10,11,11,9,4,5]')
-            , 0);
     }
 
     /**
@@ -98,9 +95,9 @@ export class SlotReel extends Component {
 
         this.setStrip(strip);
 
-        this.currentRng = (rng + this.strip.length) % this.strip.length;
+        this.currentRng = this.getRng(rng);
         this.symbolList.forEach((symbol, idx) => {
-            let stripIdx = (this.currentRng - this.config.keepRow + symbol.getPosIndex() + this.strip.length) % this.strip.length;
+            let stripIdx = this.getRng(this.currentRng - this.config.keepRow + symbol.getPosIndex());
             symbol.setSymbolID(this.strip[stripIdx], stripIdx);
         })
     }
@@ -125,8 +122,12 @@ export class SlotReel extends Component {
         this.requestStop = false;
         this.reelState = ReelState.BEGIN;
         this.symbolList.forEach((symbol, idx) => {
+            this.debug(`${this.reelIndex}, symbol ${idx} posIndex ${symbol.symbolID}`);
             let hidePos: number = this.config.direction > 0 ? this.posList.length - 1 : 0;
             symbol.getComponent(UIOpacity).opacity = (symbol.getPosIndex() === hidePos) ? 0 : 255;
+            if (symbol.symbolID == -1) {
+                symbol.randomSymbol();
+            }
             symbol.drop = false;
         });
         this.time = 0;
@@ -139,14 +140,13 @@ export class SlotReel extends Component {
      */
     public stop(rng: number): void {
         this.requestStop = true;
-        this.finalRng = (rng - 1 + this.strip.length) % this.strip.length;
+        this.finalRng = this.getRng(rng - 1);
         if (this.reelIndex === 0) {
             SlotReel.firstReelCount = this.config.spinTime;
         }
     }
 
     public update(deltaTime: number): void {
-
         //累積時間
         this.time += deltaTime;
         //閒置
@@ -230,7 +230,6 @@ export class SlotReel extends Component {
         }
         else {
             let curveValue = this.getCurveValue(this.time);
-            this.debug(curveValue);
             this.updateSymbols(0, curveValue);
 
         }
@@ -245,7 +244,7 @@ export class SlotReel extends Component {
         if (this.curSpinTime >= this.config.spinTime && this.requestStop) {
             //開始替換最終輪帶
             let lastCount: number = this.config.keepRow + this.config.viewRow;
-            this.setCurrentRng((this.finalRng + lastCount + this.strip.length) % this.strip.length);
+            this.setCurrentRng(this.finalRng + lastCount);
             this.reelState = ReelState.STOPPING;
         }
         //繼續loop
@@ -267,7 +266,7 @@ export class SlotReel extends Component {
     private updateStoppingState(): void {
 
         //到達終點
-        if (this.currentRng === this.finalRng + this.config.direction) {
+        if (this.currentRng === this.getRng(this.finalRng + this.config.direction)) {
             this.reelState = ReelState.END;
         }
         //繼續loop
@@ -298,11 +297,14 @@ export class SlotReel extends Component {
         }
     }
 
+    private getRng(value: number): number {
+        return (value + this.strip.length) % this.strip.length
+    }
     private setCurrentRng(rng: number): void {
-        this.currentRng = rng;
+        this.currentRng = this.getRng(rng);
 
         let symbol = this.symbolList.find(symbol => symbol.getPosIndex() === 0);
-        let symbol0Rng = (this.currentRng - (this.config.direction * this.config.keepRow) + this.strip.length) % this.strip.length;//轉換成拿來換圖的那一顆索引
+        let symbol0Rng = this.getRng(this.currentRng - (this.config.direction * this.config.keepRow));//轉換成拿來換圖的那一顆索引
         symbol.setSymbolID(this.strip[symbol0Rng], symbol0Rng);
     }
 
@@ -356,7 +358,7 @@ export class SlotReel extends Component {
             let from: BaseSymbol;
             //表示此格已空, 要從上方尋找掉落
             if (current.drop == true) {
-                console.log(`${this.reelIndex} 位置 ${toPos} 已空`)
+                this.debug(`${this.reelIndex} 位置 ${toPos} 已空`)
 
 
                 //從上方開始找可用的掉落物件(實心)
@@ -385,20 +387,20 @@ export class SlotReel extends Component {
                 }
 
                 //把空的向上移動
-                current.copyDataFrom(from);
-                console.log(`target 拿 ${from.getPosIndex()} 來補`);
+                current.setPosIndex(from.getPosIndex());
+                this.debug(`target 拿 ${from.getPosIndex()} 來補`);
                 current.copyPositionAndScaleFrom(this.posList[current.getPosIndex()]);
 
                 //先校正回掉落前的位置, 再開始掉落
                 from.drop = true;
                 from.setPosIndex(toPos);
                 // from.copyPositionAndScaleFrom(this.posList[fromPos]);
-                if (i >= 5 && i <= 9) {
-                    from.setSymbolID(toMap[i - 5]);
+                if (i >= this.config.keepRow && i <= (this.config.keepRow + this.config.viewRow - 1)) {
+                    from.setSymbolID(toMap[i - this.config.keepRow]);
                 }
 
                 tween(from.node)
-                    .to(0.5, {
+                    .to(0.1, {
                         position: this.posList[toPos].getPosition(),
                         scale: this.posList[toPos].getScale()
                     })
@@ -406,6 +408,9 @@ export class SlotReel extends Component {
                         from.drop = false;
                         dropCount--;
                         if (dropCount <= 0) {
+                            this.symbolList.forEach((v) => {
+                                v.drop = false;
+                            }, this);
                             this.node.emit(SlotReel.DROP_COMPLETE, this.reelIndex);
                         }
 
@@ -425,21 +430,34 @@ export class SlotReel extends Component {
     }
 
     public explode(pos: number[]): void {
-
-        console.log(pos);
         let explodeRow = [];
         pos.forEach((v) => {
             let grid = Utils.posToGrid(v);
-            explodeRow.push(grid.row + 5);
+            explodeRow.push(grid.row + this.config.keepRow);
         });
 
         this.symbolList.forEach((symbol) => {
             let posIdx = symbol.getPosIndex();
             if (explodeRow.indexOf(posIdx) !== -1) {
-                console.log(`explode ${this.reelIndex} 第 ${posIdx} 格`);
-                symbol.node.getComponent(UIOpacity).opacity = 0;
                 symbol.drop = true;
-                symbol.setSymbolID(0);
+                symbol.setSymbolID(-1);
+                symbol.explode();
+            }
+        }, this);
+    }
+
+    public showWin(pos: number[]): void {
+
+        let winRow = [];
+        pos.forEach((v) => {
+            let grid = Utils.posToGrid(v);
+            winRow.push(grid.row + this.config.keepRow);
+        });
+
+        this.symbolList.forEach((symbol) => {
+            let posIdx = symbol.getPosIndex();
+            if (winRow.indexOf(posIdx) !== -1) {
+                symbol.showWin();
             }
         }, this);
     }

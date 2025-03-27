@@ -222,6 +222,19 @@ export class SlotMachine extends Component {
             this.reelList[i].explode(reelErase);
         }
     }
+
+    public showWinLine(winPos: number[]): void {
+        for (let i = 0; i < this.reelList.length; i++) {
+            let reelWin: number[] = [];
+            winPos.forEach((p, idx) => {
+                let grid = Utils.posToGrid(p);
+                if (grid.col == i) {
+                    reelWin.push(p);
+                }
+            })
+            this.reelList[i].showWin(reelWin);
+        }
+    }
 }
 
 enum SlotMachineState {
