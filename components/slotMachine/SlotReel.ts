@@ -1,4 +1,5 @@
-import { _decorator, Component, instantiate, Node, UIOpacity, Vec3 } from 'cc';
+import { _decorator, Component, instantiate, Node, tween, UIOpacity, Vec3 } from 'cc';
+import { Utils } from '../../script/utils/Utils';
 import { BaseSymbol } from './BaseSymbol';
 import { SlotReelConfig, SymbolState } from './SlotType';
 const { ccclass, property } = _decorator;
@@ -14,6 +15,8 @@ export class SlotReel extends Component {
     public static BEGIN_COMPLETE: string = "BEGIN_COMPLETE";
     /**停止完成 */
     public static STOP_COMPLETE: string = "STOP_COMPLETE";
+    /**掉落完成 */
+    public static DROP_COMPLETE: string = "DROP_COMPLETE";
 
     /**第一軸走的顆數,後面的軸要停輪時至少要走到相等顆數才能停, 否則有可能後面的軸先停 */
     public static firstReelCount: number = 20;
@@ -47,7 +50,6 @@ export class SlotReel extends Component {
     /**loop持續時間 */
     private curSpinTime = 0;
 
-
     /**
      * 設置輪帶
      * @param strip 
@@ -73,10 +75,10 @@ export class SlotReel extends Component {
             posNode.removeAllChildren();
             this.posList.push(posNode);
             let symbol = instantiate(config.symbolPrefab).getComponent(BaseSymbol);
-            symbol.posIndex = idx;
+            this.node.addChild(symbol.node);
+            symbol.setPosIndex(idx);
             symbol.setGrid({ col: reelIndex, row: idx });
             this.symbolList.push(symbol);
-            this.node.addChild(symbol.node);
             symbol.node.setPosition(posNode.getPosition(symbol.node.position));
             symbol.node.setScale(posNode.getScale(symbol.node.scale));
             idx++;
@@ -98,7 +100,7 @@ export class SlotReel extends Component {
 
         this.currentRng = (rng + this.strip.length) % this.strip.length;
         this.symbolList.forEach((symbol, idx) => {
-            let stripIdx = (this.currentRng - this.config.keepRow + symbol.posIndex + this.strip.length) % this.strip.length;
+            let stripIdx = (this.currentRng - this.config.keepRow + symbol.getPosIndex() + this.strip.length) % this.strip.length;
             symbol.setSymbolID(this.strip[stripIdx], stripIdx);
         })
     }
@@ -124,7 +126,8 @@ export class SlotReel extends Component {
         this.reelState = ReelState.BEGIN;
         this.symbolList.forEach((symbol, idx) => {
             let hidePos: number = this.config.direction > 0 ? this.posList.length - 1 : 0;
-            symbol.getComponent(UIOpacity).opacity = (symbol.posIndex === hidePos) ? 0 : 255;
+            symbol.getComponent(UIOpacity).opacity = (symbol.getPosIndex() === hidePos) ? 0 : 255;
+            symbol.drop = false;
         });
         this.time = 0;
         this.curSpinTime = 0;
@@ -136,7 +139,7 @@ export class SlotReel extends Component {
      */
     public stop(rng: number): void {
         this.requestStop = true;
-        this.finalRng = rng;
+        this.finalRng = (rng - 1 + this.strip.length) % this.strip.length;
         if (this.reelIndex === 0) {
             SlotReel.firstReelCount = this.config.spinTime;
         }
@@ -148,28 +151,27 @@ export class SlotReel extends Component {
         this.time += deltaTime;
         //閒置
         if (this.reelState === ReelState.IDLE) {
-            console.log("IDLE");
         }
         //啟動
         else if (this.reelState === ReelState.BEGIN) {
-            console.log("BEGIN");
+            this.debug("BEGIN");
             this.updateBeginState();
         }
         //循環(線性)
         else if (this.reelState === ReelState.LOOP) {
-            console.log("LOOP");
+            this.debug("LOOP");
             //累積spin時間
             this.curSpinTime += deltaTime;
             this.updateLoopState();
         }
         //最後N顆(線性)
         else if (this.reelState === ReelState.STOPPING) {
-            console.log("STOPPING");
+            this.debug("STOPPING");
             this.updateStoppingState();
         }
         //煞車
         else if (this.reelState === ReelState.END) {
-            console.log("END");
+            this.debug("END");
             this.updateEndState();
         }
 
@@ -228,7 +230,7 @@ export class SlotReel extends Component {
         }
         else {
             let curveValue = this.getCurveValue(this.time);
-            console.log(curveValue);
+            this.debug(curveValue);
             this.updateSymbols(0, curveValue);
 
         }
@@ -299,7 +301,7 @@ export class SlotReel extends Component {
     private setCurrentRng(rng: number): void {
         this.currentRng = rng;
 
-        let symbol = this.symbolList.find(symbol => symbol.posIndex === 0);
+        let symbol = this.symbolList.find(symbol => symbol.getPosIndex() === 0);
         let symbol0Rng = (this.currentRng - (this.config.direction * this.config.keepRow) + this.strip.length) % this.strip.length;//轉換成拿來換圖的那一顆索引
         symbol.setSymbolID(this.strip[symbol0Rng], symbol0Rng);
     }
@@ -307,12 +309,12 @@ export class SlotReel extends Component {
     private updateSymbols(step: number, ratio: number): void {
         this.symbolList.forEach((symbol, idx) => {
             //這次update要走的步數刷新posIndex
-            symbol.setPosIndex(this.getPosIdx(symbol.posIndex + this.config.direction * step));
-            symbol.node.setSiblingIndex(symbol.posIndex);//由上至下,深度排序
-            symbol.getComponent(UIOpacity).opacity = (symbol.posIndex === this.symbolList.length - 1) ? 0 : 255;
+            symbol.setPosIndex(this.getPosIdx(symbol.getPosIndex() + this.config.direction * step));
+            symbol.node.setSiblingIndex(symbol.getPosIndex());//由上至下,深度排序
+            symbol.getComponent(UIOpacity).opacity = (symbol.getPosIndex() === this.symbolList.length - 1) ? 0 : 255;
 
-            let curNode = this.posList[this.getPosIdx(symbol.posIndex)];
-            let nextNode = this.posList[this.getPosIdx(symbol.posIndex + this.config.direction)];
+            let curNode = this.posList[this.getPosIdx(symbol.getPosIndex())];
+            let nextNode = this.posList[this.getPosIdx(symbol.getPosIndex() + this.config.direction)];
 
             //座標
             symbol.node.setPosition(this.interpolate(curNode.getPosition(), nextNode.getPosition(), ratio));
@@ -334,6 +336,112 @@ export class SlotReel extends Component {
 
     public toggleDir(): void {
         this.config.direction = this.config.direction == 1 ? -1 : 1;
+    }
+
+    private debug(data: any): void {
+        // console.warn(data);
+    }
+
+    public drop(toMap: number[]): void {
+
+        let dropCount: number = 0;
+        //由下往上, 檢查可見的5格(4~0)
+        let len = this.symbolList.length;
+        for (let i = len - 1; i > 0; i--) {
+
+            let toPos = i;
+            let fromPos: number;
+
+            let current: BaseSymbol = this.findSymbolByPosIndex(toPos);
+            let from: BaseSymbol;
+            //表示此格已空, 要從上方尋找掉落
+            if (current.drop == true) {
+                console.log(`${this.reelIndex} 位置 ${toPos} 已空`)
+
+
+                //從上方開始找可用的掉落物件(實心)
+                fromPos = toPos - 1;
+                let tmpPos = fromPos;
+                while (true) {
+                    from = this.findSymbolByPosIndex(tmpPos);
+                    if (!from) {
+                        //全部都空了
+                        break;
+                    }
+                    //繼續找
+                    else if (from.drop) {
+                        tmpPos = tmpPos - 1;
+                    }
+                    //找到可用
+                    else {
+                        //計算要掉落個數
+                        dropCount++;
+                        break;
+                    }
+                }
+
+                if (!from) {
+                    continue;
+                }
+
+                //把空的向上移動
+                current.copyDataFrom(from);
+                console.log(`target 拿 ${from.getPosIndex()} 來補`);
+                current.copyPositionAndScaleFrom(this.posList[current.getPosIndex()]);
+
+                //先校正回掉落前的位置, 再開始掉落
+                from.drop = true;
+                from.setPosIndex(toPos);
+                // from.copyPositionAndScaleFrom(this.posList[fromPos]);
+                if (i >= 5 && i <= 9) {
+                    from.setSymbolID(toMap[i - 5]);
+                }
+
+                tween(from.node)
+                    .to(0.5, {
+                        position: this.posList[toPos].getPosition(),
+                        scale: this.posList[toPos].getScale()
+                    })
+                    .call(() => {
+                        from.drop = false;
+                        dropCount--;
+                        if (dropCount <= 0) {
+                            this.node.emit(SlotReel.DROP_COMPLETE, this.reelIndex);
+                        }
+
+                    })
+                    .start();
+            }
+        }
+
+        //沒有要掉落
+        if (dropCount <= 0) {
+            this.node.emit(SlotReel.DROP_COMPLETE, this.reelIndex);
+        }
+    }
+
+    private findSymbolByPosIndex(posIndex: number): BaseSymbol {
+        return this.symbolList.find(symbol => symbol.getPosIndex() == posIndex);
+    }
+
+    public explode(pos: number[]): void {
+
+        console.log(pos);
+        let explodeRow = [];
+        pos.forEach((v) => {
+            let grid = Utils.posToGrid(v);
+            explodeRow.push(grid.row + 5);
+        });
+
+        this.symbolList.forEach((symbol) => {
+            let posIdx = symbol.getPosIndex();
+            if (explodeRow.indexOf(posIdx) !== -1) {
+                console.log(`explode ${this.reelIndex} 第 ${posIdx} 格`);
+                symbol.node.getComponent(UIOpacity).opacity = 0;
+                symbol.drop = true;
+                symbol.setSymbolID(0);
+            }
+        }, this);
     }
 }
 

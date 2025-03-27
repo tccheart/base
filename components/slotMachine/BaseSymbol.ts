@@ -1,4 +1,4 @@
-import { _decorator, Component } from 'cc';
+import { _decorator, Component, Node } from 'cc';
 import { Grid } from '../../script/types/BaseType';
 import { SymbolState } from './SlotType';
 
@@ -14,10 +14,12 @@ export class BaseSymbol extends Component {
     public symbolID = 0;
 
     /**對應pos節點索引 */
-    public posIndex: number = 0;
+    protected posIndex: number = 0;
 
     /**盤面欄列位置 */
     protected grid: Grid = { col: 0, row: 0 };
+
+    public drop: boolean = false;
 
     /**
      * 設定圖示ID
@@ -46,6 +48,20 @@ export class BaseSymbol extends Component {
 
     public setPosIndex(index: number): void {
         this.posIndex = index;
+    }
+
+    public copyDataFrom(symbol: BaseSymbol) {
+        this.symbolID = symbol.symbolID;
+        this.posIndex = symbol.posIndex;
+    }
+
+    public copyPositionAndScaleFrom(node: Node): void {
+        this.node.setPosition(node.getPosition());
+        this.node.setScale(node.getScale());
+    }
+
+    public getPosIndex(): number {
+        return this.posIndex;
     }
 }
 

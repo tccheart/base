@@ -2,6 +2,7 @@ import { _decorator, Component } from 'cc';
 
 import { CCFloat, CCInteger, Prefab, RealCurve } from 'cc';
 import { XEvent } from 'db://assets/base/script/utils/XEvent';
+import { Utils } from '../../script/utils/Utils';
 import { SlotReel } from './SlotReel';
 import { SlotReelConfig } from './SlotType';
 const { ccclass, property } = _decorator;
@@ -64,6 +65,8 @@ export class SlotMachine extends Component {
 
     /**老虎機轉動完成 */
     public static stopComplete: XEvent = new XEvent();
+    /**老虎機掉落完成 */
+    public static dropComplete: XEvent = new XEvent();
 
     /**軸清單 */
     private reelList: SlotReel[] = [];
@@ -151,6 +154,7 @@ export class SlotMachine extends Component {
      * @param rngList 
      */
     public stop(rngList: number[]): void {
+        console.log("要求停輪", rngList);
         this.requestStop = true;
         this.finalRngList = rngList;
 
@@ -174,7 +178,7 @@ export class SlotMachine extends Component {
     public realStop(rngList: number[]): void {
         let count: number = this.reelList.length;
         for (let i = 0; i < this.reelList.length; i++) {
-            this.reelList[i].node.on(SlotReel.STOP_COMPLETE, (idx: number) => {
+            this.reelList[i].node.once(SlotReel.STOP_COMPLETE, (idx: number) => {
                 count -= 1;
                 if (count <= 0) {
                     this.state = SlotMachineState.IDLE;
@@ -185,6 +189,37 @@ export class SlotMachine extends Component {
             setTimeout(() => {
                 this.reelList[i].stop(rngList[i]);
             }, this.reelInterval * 1000 * i)
+        }
+    }
+
+    public drop(allToReel: number[][]): void {
+        let count: number = this.reelList.length;
+        for (let i = 0; i < this.reelList.length; i++) {
+            this.reelList[i].node.on(SlotReel.DROP_COMPLETE, (idx: number) => {
+                count -= 1;
+                if (count <= 0) {
+                    SlotMachine.dropComplete.emit();
+                }
+            }, this);
+
+            this.reelList[i].drop(allToReel[i]);
+        }
+    }
+
+    /**
+     * 消去
+     * @param winPos 
+     */
+    public explode(winPos: number[]): void {
+        for (let i = 0; i < this.reelList.length; i++) {
+            let reelErase: number[] = [];
+            winPos.forEach((p, idx) => {
+                let grid = Utils.posToGrid(p);
+                if (grid.col == i) {
+                    reelErase.push(p);
+                }
+            })
+            this.reelList[i].explode(reelErase);
         }
     }
 }
