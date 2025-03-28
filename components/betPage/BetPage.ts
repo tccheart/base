@@ -100,6 +100,7 @@ export class BetPage extends Component {
         this.container.getChildByPath("MaxBetAnm/BetCheck").on(Button.EventType.CLICK, () => {
             BaseDataManager.getInstance().bet.setTotalIndex(this.ScrollIndex.getTotal());
             this.onClickClose();
+            AudioManager.getInstance().play(AudioKey.CheckClick);
             BetPage.onBetCheck.emit();
         }, this);
 
@@ -238,6 +239,7 @@ export class BetPage extends Component {
      */
     private onClickClose(): void {
         this.node.active = false;
+        AudioManager.getInstance().play(AudioKey.BtnClick);
         BetPage.onHide.emit();
     }
 
@@ -252,8 +254,7 @@ export class BetPage extends Component {
             this.container.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).addAnimation(0, 'hit', true);
         }
         else if (event.type == "touch-end") {
-            AudioManager.getInstance().stop(AudioKey.MaxBet);
-            AudioManager.getInstance().play(AudioKey.MaxBet);
+            AudioManager.getInstance().play(AudioKey.FestBet);
 
             this.container.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).clearTrack(1);
             this.container.getChildByPath("MaxBetAnm").getComponent(sp.Skeleton).addAnimation(1, 'begin', false);
@@ -296,7 +297,7 @@ export class BetPage extends Component {
                     }
                     else if (idx == index) {
                         if (e.getComponent(Label).fontSize != 40) {
-                            AudioManager.getInstance().play(AudioKey.BtnClick2);
+                            AudioManager.getInstance().play(AudioKey.BetClick);
                         }
                         e.getComponent(Label).fontSize = 40;
                         e.getComponent(Label).color = this.ScrollColor.Bet_1;
@@ -337,7 +338,7 @@ export class BetPage extends Component {
                     }
                     else if (idx == index) {
                         if (e.getComponent(Label).fontSize != 40) {
-                            AudioManager.getInstance().play(AudioKey.BtnClick2);
+                            AudioManager.getInstance().play(AudioKey.BetClick);
                         }
                         e.getComponent(Label).fontSize = 40;
                         e.getComponent(Label).color = this.ScrollColor.Bet_1;
@@ -379,7 +380,7 @@ export class BetPage extends Component {
                     }
                     else if (idx == index) {
                         if (e.getComponent(Label).fontSize != 40) {
-                            AudioManager.getInstance().play(AudioKey.BtnClick2);
+                            AudioManager.getInstance().play(AudioKey.BetClick);
                         }
                         e.getComponent(Label).fontSize = 40;
                         e.getComponent(Label).color = this.ScrollColor.Total_1;
@@ -435,7 +436,7 @@ export class BetPage extends Component {
             }
         }
         else if (event.type == "touch-end" || event.type == "touch-cancel") {
-            AudioManager.getInstance().play(AudioKey.BtnClick2);
+            AudioManager.getInstance().play(AudioKey.BetClick);
             if (event.target.getPosition().y > 0) {
                 if (event.target._name.indexOf("R") > -1) {
                     this.ScrollIndex.setRate(this.ScrollIndex.getRate() - 1);

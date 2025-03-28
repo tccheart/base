@@ -7,7 +7,6 @@ import { InfoBar } from "../../components/infoBar/InfoBar";
 import { Notice } from "../../components/notice/Notice";
 import { SettingsPage1 } from "../../components/settingsPage/SettingsPage1";
 import { SettingsPage2 } from "../../components/settingsPage/SettingsPage2";
-import { AudioKey } from "../audio/AudioKey";
 import { AudioManager } from "../audio/AudioManager";
 import { BaseDataManager } from "../main/BaseDataManager";
 import { BaseEvent } from "../main/BaseEvent";
@@ -69,12 +68,10 @@ export class UIManager {
         //下注介面 ======================================================
         //確認按鈕
         BetPage.onBetCheck.on(() => {
-            AudioManager.getInstance().play(AudioKey.BetCheck);
             this.refreshBet();
         }, this);
         //下注面板關閉
         BetPage.onHide.on(() => {
-            AudioManager.getInstance().play(AudioKey.BtnClick2);
             BaseDataManager.getInstance().isMenuOn = false;
             InfoBar.moveToTop.emit();
         }, this);
@@ -111,7 +108,7 @@ export class UIManager {
     private onClickTurbo(): void {
         if (BaseDataManager.getInstance().isMenuOn == true) return;
         if (BaseDataManager.getInstance().isBS() === false) return;
-        AudioManager.getInstance().play(AudioKey.TurboClick);
+
         let newTurboMode;
         switch (BaseDataManager.getInstance().tempTurboMode) {
             case TurboMode.Normal:
@@ -145,7 +142,6 @@ export class UIManager {
     private onClickLess(): void {
         if (BaseDataManager.getInstance().isMenuOn == true) return;
         if (BaseDataManager.getInstance().curState != s5g.game.proto.ESTATEID.K_IDLE) return;
-        AudioManager.getInstance().play(AudioKey.BtnClick2);
         BaseDataManager.getInstance().bet.less();
         this.refreshBet();
     }
@@ -157,7 +153,6 @@ export class UIManager {
     private onClickPlus(): void {
         if (BaseDataManager.getInstance().isMenuOn == true) return;
         if (BaseDataManager.getInstance().curState != s5g.game.proto.ESTATEID.K_IDLE) return;
-        AudioManager.getInstance().play(AudioKey.BtnClick2);
         BaseDataManager.getInstance().bet.plus();
         this.refreshBet();
     }
@@ -179,9 +174,6 @@ export class UIManager {
         if (BaseDataManager.getInstance().isIdle()) {
             BaseEvent.clickSpin.emit(false);
         }
-        else {
-            AudioManager.getInstance().play(AudioKey.BtnClick);
-        }
     }
 
     /**
@@ -193,13 +185,12 @@ export class UIManager {
 
         //停止自動
         if (BaseDataManager.getInstance().auto.isAutoPlay() == true) {
-            AudioManager.getInstance().play(AudioKey.BtnClick2);
+
             BaseDataManager.getInstance().auto.stopAuto();
         }
         //開啟自動面板
         else if (BaseDataManager.getInstance().isIdle() &&
             BaseDataManager.getInstance().auto.isAutoPlay() == false) {
-            AudioManager.getInstance().play(AudioKey.BtnClick);
 
             //下注不足
             if (BaseDataManager.getInstance().bet.getCurTotal() < BaseDataManager.getInstance().lawMinBet) {
@@ -228,8 +219,6 @@ export class UIManager {
         if (BaseDataManager.getInstance().isMenuOn == true) return;
         if (BaseDataManager.getInstance().auto.isAutoPlay() == true) return;
         if (BaseDataManager.getInstance().isIdle() === false) return;
-
-        AudioManager.getInstance().play(AudioKey.BtnClick2);
         if (page === 0) {
             this.currentSettingPage = 0;
             SettingsPage1.fadeIn.emit();

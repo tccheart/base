@@ -20,8 +20,6 @@ export class BaseSpinTask extends GameTask {
     execute(): void {
         logger("==========================================新局開始==========================================");
 
-        AudioManager.getInstance().play(AudioKey.SpinClick);
-
         TimeoutManager.getInstance().remove(BaseConst.TIMEOUT_IDLE_MUTE.key);
         if (AudioManager.getInstance().isPlaying(AudioKey.BsMusic) === false &&
             AudioManager.getInstance().isPlaying(AudioKey.FsMusic) === false) {
@@ -33,7 +31,9 @@ export class BaseSpinTask extends GameTask {
 
         BaseEvent.buyFeatureEnabled.emit(false);
 
-        SettingsPage1.setSpinState.emit(SpinButtonState.Start);
+        SettingsPage1.setSpinState.emit(SpinButtonState.Loop);
+        AudioManager.getInstance().play(AudioKey.SpinLoop);
+
 
         SettingsPage1.setEnabled.emit(false);
         SettingsPage1.lessEnabled.emit(false);
@@ -58,6 +58,10 @@ export class BaseSpinTask extends GameTask {
 
         //監聽spin是否成功,
         BaseEvent.spinResult.once((success) => {
+
+            //收到結果就停止loop音效
+            AudioManager.getInstance().stop(AudioKey.SpinLoop);
+
             //失敗要回idle
             if (!success) {
                 this.childSpinFailed();

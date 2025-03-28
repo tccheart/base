@@ -2,58 +2,74 @@
  * 共用音樂音效Key
  */
 export enum AudioKey {
+
+    /**Button ******************************/
+
+    /**玩家按下除spin外的任何按鈕時播放 */
+    BtnClick = "BtnClick",
+    /**點擊spin按鈕 */
+    SpinClick = "SpinClick",
+    /**spin按鈕旋轉中 */
+    SpinLoop = "SpinLoop",
+    /**點擊閃電模式 */
+    TurboClick = "TurboClick",
+    /**押注頁面箭頭按鈕 */
+    BetClick = "BetClick",
+    /**押注確認按鈕 */
+    CheckClick = "CheckClick",
+    /**最大押注按鈕 */
+    FestBet = "FestBet",
+
+    /**ScStop */
+    ScStop = "ScStop",
+    SlowMotion = "SlowMotion",
+    SlowMotion2 = "SlowMotion2",
+
+    /**BS */
     BsMusic = "BsMusic",
-    FsMusic = "FsMusic",
+    Trigger = "Trigger",
     CheckBonus = "CheckBonus",
 
-    SpinLoop = "SpinLoop",
-    SlowMotion = "SlowMotion",
-    ScStop = "ScStop",
+    /**FS */
+    FsMusic = "FsMusic",
+    Retrigger = "Retrigger",
+
     ReelStop = "ReelStop",
+
+    /** Spread *****************************/
     SparkB = "SparkB",
     SparkC = "SparkC",
 
-    /**Feature Buy */
+    /**Feature Buy ******************************/
     Open = "Open",
     Close = "Close",
     Trans = "Trans",
     Buy = "Buy",
 
-    BtnClick = "BtnClick",
-    BtnClick2 = "BtnClick2",
-    SpinClick = "SpinClick",
-    TurboClick = "TurboClick",
-    MaxBet = "MaxBet",
-    BetCheck = "BetCheck",
+    /**WinBar *****************************/
+    WinBar1 = "WinBar1",
+    WinBar2 = "WinBar2",
+    LevelUpA = "LevelUpA",
+    LevelUpB = "LevelUpB",
+    LevelUpC = "LevelUpC",
 
-    /**WinBar */
-    WinBarEndA = "WinBarEndA",
-    WinBarEndB = "WinBarEndB",
+    /**BigWin ******************************/
+    /**大獎背景音 */
+    Win = "Win",
+    /**大獎背景音結束 */
+    WinEnd = "WinEnd",
+    /**SuperWin 等級音效 */
+    SuperWin = "SuperWin",
+    /**MegaWin 等級音效 */
+    MegaWin = "MegaWin",
+    /**BigWin 等級音效 */
+    BigWin = "BigWin",
+    /**大獎跑分 */
+    WinRolling = "WinRolling",
+    /**大獎跑分結束 */
+    WinRollingEnd = "WinRollingEnd",
 
-    /**BigWin */
-    Base = "Base",
-    Super = "Super",
-    Mega = "Mega",
-    Big = "Big",
-    End = "End",
-    Vox_no_FX = "Vox_no_FX",
-
-    Loop = "Loop",
-    LevelUp = "LevelUp",
-
-    /**Multi Light */
-    Light_A = "Light_A",
-    Light_B = "Light_B",
-    Light_C = "Light_C",
-
-    /**Num */
-    Num_Max = "Num_Max",
-    Num_1000 = "Num_1000",
-    Num_200 = "Num_200",
-    Num_100 = "Num_100",
-    Num_50 = "Num_50",
-
-    /**Symbol */
-    Ex1 = "Ex1",
+    /**Symbol *****************************/
+    Expend = "Expend",
     Explo = "Explo",
 }

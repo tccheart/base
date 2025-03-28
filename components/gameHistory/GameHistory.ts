@@ -1,4 +1,6 @@
 import { _decorator, Button, Color, Component, Node, WebView } from 'cc';
+import { AudioKey } from '../../script/audio/AudioKey';
+import { AudioManager } from '../../script/audio/AudioManager';
 import { XEvent, XEvent1 } from '../../script/utils/XEvent';
 const { ccclass, property } = _decorator;
 
@@ -31,6 +33,7 @@ export class GameHistory extends Component {
         }, this);
 
         this.node.getChildByName("Back").on(Button.EventType.CLICK, () => {
+            AudioManager.getInstance().play(AudioKey.BtnClick);
             this.node.active = false;
             this.webView.getComponent(WebView).url = "";
             GameHistory.onHide.emit();

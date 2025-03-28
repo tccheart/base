@@ -46,7 +46,7 @@ export class AutoPage extends Component {
 
         //自動(關閉)
         this.container.getChildByPath("Btn_Close").on(Button.EventType.CLICK, () => {
-            AudioManager.getInstance().play(AudioKey.BtnClick2);
+            AudioManager.getInstance().play(AudioKey.BtnClick);
             this.onClose();
         }, this);
         //自動(底板上)

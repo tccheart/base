@@ -1,6 +1,8 @@
 import { _decorator, Button, Color, Component, Label, Node, Rect, Sprite, tween, Tween, Vec3 } from 'cc';
 import { BaseEvent } from 'db://assets/base/script/main/BaseEvent';
 import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
+import { AudioKey } from '../../script/audio/AudioKey';
+import { AudioManager } from '../../script/audio/AudioManager';
 import { BaseConst } from '../../script/constant/BaseConst';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
 import { BundleLoader } from '../../script/main/BundleLoader';
@@ -130,9 +132,11 @@ export class InfoBar extends Component {
         }, this);
 
         this.Win.on(Button.EventType.CLICK, () => {
+            AudioManager.getInstance().play(AudioKey.BtnClick);
             InfoBar.clickWin.emit();
         }, this);
         this.Bet.on(Button.EventType.CLICK, () => {
+            AudioManager.getInstance().play(AudioKey.BtnClick);
             InfoBar.clickBet.emit();
         }, this);
 

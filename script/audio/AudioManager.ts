@@ -54,6 +54,7 @@ export class AudioManager {
      * @param duration 花幾秒音量到1
      */
     public play(key: string, duration?: number): void {
+        console.log(`AudioManager播放 = ${key}`);
         let source = this.getAudioSource(key);
         if (source) {
             source.play();
@@ -65,6 +66,9 @@ export class AudioManager {
             else {
                 source.volume = 1 * this.systemVolume;
             }
+        }
+        else {
+            logger(`AudioManager找不到對應的key = ${key}`);
         }
     }
 
@@ -115,10 +119,20 @@ export class AudioManager {
         return false;
     }
 
-    public edit(key: string, volume?: number): void {
+    public edit(key: string, volume?: number, duration?: number): void {
         let source = this.getAudioSource(key);
         if (source) {
-            source.volume = volume;
+            //時間編輯
+            if (duration) {
+                tween(source)
+                    .to(duration, { volume: volume * this.systemVolume })
+                    .start();
+            }
+            //直接編輯
+            else {
+                source.volume = volume;
+            }
+
         }
     }
 

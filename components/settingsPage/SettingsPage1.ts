@@ -3,6 +3,8 @@ import { BaseDataManager } from 'db://assets/base/script/main/BaseDataManager';
 import { AutoPlayMode, SpinButtonState, TurboMode } from 'db://assets/base/script/types/BaseType';
 import { Utils } from 'db://assets/base/script/utils/Utils';
 import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
+import { AudioKey } from '../../script/audio/AudioKey';
+import { AudioManager } from '../../script/audio/AudioManager';
 import { BaseEvent } from '../../script/main/BaseEvent';
 import { BaseSettingsPage } from './BaseSettingsPage';
 const { ccclass, property } = _decorator;
@@ -75,11 +77,13 @@ export class SettingsPage1 extends BaseSettingsPage {
 
     private onTouchPlus(): void {
         this.buttonDirection = 1;
+        AudioManager.getInstance().play(AudioKey.BetClick);
         SettingsPage1.clickPlus.emit();
         this.scheduleOnce(this.startPress, this.betDelay);
     }
     private onTouchLess(): void {
         this.buttonDirection = -1;
+        AudioManager.getInstance().play(AudioKey.BetClick);
         SettingsPage1.clickLess.emit();
         this.scheduleOnce(this.startPress, this.betDelay);
     }
@@ -126,9 +130,11 @@ export class SettingsPage1 extends BaseSettingsPage {
         this.spinBtn.setSiblingIndex(0);
 
         this.node.getChildByPath("TurboBtn").on(Button.EventType.CLICK, () => {
+            AudioManager.getInstance().play(AudioKey.TurboClick);
             SettingsPage1.clickTurbo.emit();
         }, this);
         this.spinBtn.on(Button.EventType.CLICK, () => {
+            AudioManager.getInstance().play(AudioKey.SpinClick);
             SettingsPage1.clickSpin.emit();
         }, this);
 
@@ -138,6 +144,7 @@ export class SettingsPage1 extends BaseSettingsPage {
         this.AutoBtn.getComponent(Button).node.on("touch-cancel", this.onTouchAuto, this);
 
         this.node.getChildByPath("MenuButton/Click").on(Button.EventType.CLICK, () => {
+            AudioManager.getInstance().play(AudioKey.BtnClick);
             SettingsPage1.clickMenu.emit();
         }, this);
 
@@ -269,6 +276,7 @@ export class SettingsPage1 extends BaseSettingsPage {
             this.AutoBtn.getChildByName("AutoAnm").getComponent(sp.Skeleton).addAnimation(0, 'hit', true);
         }
         else if (event.type == "touch-end") {
+            AudioManager.getInstance().play(AudioKey.BtnClick);
             SettingsPage1.clickAuto.emit();
         }
         else if (event.type == "touch-cancel") {
@@ -323,20 +331,22 @@ export class SettingsPage1 extends BaseSettingsPage {
     }
 
     private setSpinState(state) {
+
+        AudioManager.getInstance().stop(AudioKey.SpinLoop);
         switch (state) {
             case SpinButtonState.Idle: //idle
                 this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).clearTracks();
                 this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setToSetupPose();
-                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(0, SpinAnimation.idle, true);
+                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setAnimation(0, SpinAnimation.idle, true);
                 break;
-            case SpinButtonState.Start:  //start
+            case SpinButtonState.Loop:  //start
                 this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(1, SpinAnimation.begin, false);
                 this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(2, SpinAnimation.loop, true);
                 break;
             case SpinButtonState.Win:  //win
                 this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).clearTracks();
                 this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setToSetupPose();
-                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(0, SpinAnimation.disabled, true);
+                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setAnimation(0, SpinAnimation.disabled, true);
                 break;
             case SpinButtonState.Auto:  //auto
                 this.spinBtn.getChildByName("SpinAnmAuto").active = true;
@@ -355,7 +365,7 @@ export class SettingsPage1 extends BaseSettingsPage {
             case SpinButtonState.Disabled:  //disabled
                 this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).clearTracks();
                 this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setToSetupPose();
-                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(0, SpinAnimation.disabled, true);
+                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setAnimation(0, SpinAnimation.disabled, true);
                 break;
             default:
                 break

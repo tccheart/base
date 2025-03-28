@@ -29,7 +29,7 @@ export enum ModuleID {
  */
 export enum SpinButtonState {
     Idle = 0,
-    Start,
+    Loop,
     Win,
     Auto,
     Disabled
