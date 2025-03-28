@@ -1,4 +1,4 @@
-import { _decorator, assetManager, Component, director, EventKeyboard, game, input, Input, instantiate, JavaScript, KeyCode, Label, macro, Mask, Node, Prefab, screen, Sprite, SpriteFrame, sys, UITransform, View } from 'cc';
+import { _decorator, Component, director, EventKeyboard, game, input, Input, instantiate, KeyCode, Label, macro, Mask, Node, Prefab, screen, Sprite, SpriteFrame, sys, UITransform, View } from 'cc';
 import { BaseConst } from '../../script/constant/BaseConst';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
 import { BaseEvent } from '../../script/main/BaseEvent';
@@ -226,17 +226,29 @@ export class LoadingScene extends Component {
             this.loadGame();
             return;
         }
-
         //API版本
-        assetManager.loadRemote<JavaScript>("./bootstrap.min.js", (err) => {
-            if (err) {
-                alert('Error : ' + err);
-                return;
+        else {
+            (function () {
+                var param = {};
+                window.location.search.replace(/([^?=&]+)(=([^&]*))?/g, (a, b, e, d) => {
+                    param[b] = d//存到map
+                    return a;// Return the original string
+                });
+                (function (a) {
+                    var b = document.createElement("script");
+                    b.src = a;
+                    b.async = !0;
+                    document.getElementsByTagName("head")[0].appendChild(b)
+                }
+                )(function () {
+                    var a = param.hasOwnProperty("origin") ? decodeURIComponent(param['origin']) : "";
+                    return "" == a ? location.protocol + "//" + location.hostname : a
+                }() + "/Scripts/api-bootstrap.min.js")
             }
-
+            )();
             //不斷嘗試, 直到window.hostInitialize被掛上
             this.tryLoadAPI();
-        });
+        }
     }
 
     private tryLoadAPI() {
