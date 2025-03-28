@@ -59,6 +59,14 @@ export class LoadingScene extends Component {
     /**loading是否已關閉 */
     private isHideLoading: boolean = false;
 
+    /**DEMO */
+    private demoConfig: any = {
+        "sch": "试玩",
+        "tai": "สาธิต",
+        "eng": "Demo",
+    };
+    private demoLabel: Label;
+
     /**
      * 
      */
@@ -105,6 +113,9 @@ export class LoadingScene extends Component {
         this.node.getChildByPath('FakeLoad/S5GLoading').active = false;
         this.node.getChildByPath('Loader/AdBg').active = false;
         this.node.getChildByPath('Loader/StartBefore').active = false;
+
+        this.demoLabel = this.node.getChildByName('DemoLabel').getComponent(Label);
+        this.demoLabel.node.active = false;
 
         //監聽強制關閉loading
         BaseEvent.initMessageComplete.on(() => {
@@ -278,6 +289,10 @@ export class LoadingScene extends Component {
         this.node.getChildByPath('Loader/StartBefore/LoadingBar').setPosition(-360, useLogo ? 0 : -50);
         this.node.getChildByPath('GameHistory/S5GLoading/TxtLoading').active = !useLogo;
         this.node.getChildByPath('GameHistory/S5GLoading/LogoLoading').active = useLogo;
+
+        //是否DEMO
+        this.demoLabel.node.active = BaseDataManager.getInstance().isDemoMode();
+        this.demoLabel.string = this.demoConfig[BaseDataManager.getInstance().urlParam.lang] || "DEMO";
 
         this.schedule(this.updateFakeLoad);
 

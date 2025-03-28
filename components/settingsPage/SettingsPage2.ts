@@ -3,6 +3,7 @@ import { APIManager } from 'db://assets/base/script/utils/APIManager';
 import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
 import { AudioKey } from '../../script/audio/AudioKey';
 import { AudioManager } from '../../script/audio/AudioManager';
+import { BaseDataManager } from '../../script/main/BaseDataManager';
 import { BaseSettingsPage } from './BaseSettingsPage';
 const { ccclass, property } = _decorator;
 
@@ -42,17 +43,22 @@ export class SettingsPage2 extends BaseSettingsPage {
             AudioManager.getInstance().play(AudioKey.BtnClick);
             SettingsPage2.clickCancel.emit();
         }, this);
+
         this.node.getChildByPath("SetBlock").on(Button.EventType.CLICK, () => {
             SettingsPage2.clickCancel.emit();
         }, this);
+
         this.node.getChildByPath("HistoryButton").on(Button.EventType.CLICK, () => {
             AudioManager.getInstance().play(AudioKey.BtnClick);
             SettingsPage2.clickHistory.emit();
         }, this);
+        this.node.getChildByPath("HistoryButton").active = BaseDataManager.getInstance().isDemoMode() === false;
+
         this.node.getChildByPath("HelpButton").on(Button.EventType.CLICK, () => {
             AudioManager.getInstance().play(AudioKey.BtnClick);
             SettingsPage2.clickHelp.emit();
         }, this);
+
         this.node.getChildByPath("HomeButton").on(Button.EventType.CLICK, () => {
             AudioManager.getInstance().play(AudioKey.BtnClick);
             SettingsPage2.clickHome.emit();
