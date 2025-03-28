@@ -279,21 +279,6 @@ export class BaseDataManager {
         return bigWinLevel;
     }
 
-    /**
-     * 取得大獎演示跑分速度
-     * @param type 
-     * @returns 
-     */
-    public getBigWinTypeRollingSpeed(type: BigWinType): number {
-        let end = BaseConst.BIG_WIN_CONFIG.Range[type];
-        let begin = BaseConst.BIG_WIN_CONFIG.Range[type - 1] ?? 0;
-        //X倍分數在Y秒內平均跑完
-        let result = ((end - begin) * this.bet.getCurBetXCurLine()) / BaseConst.BIG_WIN_CONFIG.Time[type];
-        return result;
-    }
-
-
-
     public isIdle(): boolean {
         return this.curState === s5g.game.proto.ESTATEID.K_IDLE;
     }

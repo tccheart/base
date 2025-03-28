@@ -12,7 +12,7 @@ export class BaseConst {
         FPS: 50,
         DelaTime: 0.025,
         Range: [15, 30, 50, 100, 200],
-        Time: [4, 4, 7, 4, 4, 3]
+        Time: [5, 5, 5, 5, 5, 5]
     };
 
     /**Banner中獎等級倍數 */
@@ -26,6 +26,8 @@ export class BaseConst {
 
     /**自動轉間隔秒數(中獎) */
     public static DEF_AUTOPLAY_IDLE_TIME_WIN: number = 1;
+    /**BIGWIN等級表演時間 */
+    public static BIG_WIN_LEVEL_TIME: number = 5;
 
     /**讀取畫面逾時設定(2分鐘) */
     public static TIMEOUT_LOADING: Timeout = { key: "Loading", seconds: 120 };
