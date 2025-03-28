@@ -98,7 +98,7 @@ export class BetPage extends Component {
         })
 
         this.container.getChildByPath("MaxBetAnm/BetCheck").on(Button.EventType.CLICK, () => {
-            BaseDataManager.getInstance().bet.setTotalIndex(this.ScrollIndex.getTotal());
+            BaseDataManager.getInstance().bet.setTotalIndexByRateAndBet(this.ScrollIndex.getRate(), this.ScrollIndex.getBet());
             this.onClickClose();
             AudioManager.getInstance().play(AudioKey.CheckClick);
             BetPage.onBetCheck.emit();
@@ -218,7 +218,8 @@ export class BetPage extends Component {
      * 面板開啟
      */
     private onShow(): void {
-        this.ScrollIndex.setTotal(BaseDataManager.getInstance().bet.getTotalIndex());
+        this.ScrollIndex.setRate(BaseDataManager.getInstance().bet.getRateIdx());
+        this.ScrollIndex.setBet(BaseDataManager.getInstance().bet.getBetIdx());
 
         this.refreshContent();
 

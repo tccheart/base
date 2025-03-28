@@ -23,8 +23,10 @@ export class BetData {
     /**外部只能透過改TotalIndex來控制其他index */
     private TotalIndex: number = 0;
 
-    public setTotalIndex(index: number): void {
+    private setTotalIndex(index: number): void {
         this.TotalIndex = index;
+
+        //SetTotal可以順便設定betIdx、rateIdx, 但設rateIdx, betIdx時不可以被total強制設定
         this.betIdx = this.TotalArrayX[this.TotalIndex][0];
         this.rateIdx = this.TotalArrayX[this.TotalIndex][1];
     }
@@ -32,6 +34,10 @@ export class BetData {
     public setTotalIndexByRateAndBet(rateIdx: number, betIdx: number): void {
         let value = this.betList[betIdx] * this.rateList[rateIdx] * this.lineList[0];
         this.setTotalIndex(this.TotalArray.indexOf(value));
+
+        //SetTotal可以順便設定betIdx、rateIdx, 但設rateIdx, betIdx時不可以被total強制設定
+        this.betIdx = betIdx;
+        this.rateIdx = rateIdx;
     }
 
     public getTotalIndex(): number {
