@@ -37,7 +37,11 @@ export class AudioManager {
      * @param clip 
      */
     public register(key: string, path: string): void {
-        let source = this.audioNode.getChildByPath(path).getComponent(AudioSource);
+        let node = this.audioNode.getChildByPath(path);
+        if (!node) {
+            logger(`AudioManager找不到對應的節點 = ${path}`);
+        }
+        let source = node.getComponent(AudioSource);
         if (this.soundMap.has(key)) {
             logger(`AudioManager已經有對應的key = ${key}`);
         }
