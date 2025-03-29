@@ -9,10 +9,7 @@ export class BaseConst {
 
     /**五層大獎表演定義 */
     public static BIG_WIN_CONFIG = {
-        FPS: 50,
-        DelaTime: 0.025,
         Range: [15, 30, 50, 100, 200],
-        Time: [5, 5, 5, 5, 5, 5]
     };
 
     /**Banner中獎等級倍數 */
