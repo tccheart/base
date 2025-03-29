@@ -445,6 +445,8 @@ export class LoadingScene extends Component {
 
         BaseEvent.clickStart.off(this);
 
+        //進入遊戲隱藏版本號
+        this.GameVersion.active = false;
 
         BaseEvent.startGame.emit();
     }
