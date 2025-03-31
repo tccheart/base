@@ -106,7 +106,7 @@ export class AudioManager {
         this.isMute = mute;
         this.systemVolume = mute ? 0 : 1;
         this.soundMap.forEach((value, key) => {
-            value.volume = this.systemVolume;
+            value.volume = value.volume * this.systemVolume;
         });
     }
 
@@ -136,7 +136,7 @@ export class AudioManager {
             }
             //直接編輯
             else {
-                source.volume = volume;
+                source.volume = volume * this.systemVolume;
             }
 
         }
