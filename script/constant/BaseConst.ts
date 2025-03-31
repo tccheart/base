@@ -25,6 +25,8 @@ export class BaseConst {
     public static DEF_AUTOPLAY_IDLE_TIME_WIN: number = 1;
     /**BIGWIN等級表演時間 */
     public static BIG_WIN_LEVEL_TIME: number = 5;
+    /**BIGWIN等級表演時間 */
+    public static TOTAL_WIN_SCROLL_TIME: number = 1;
 
     /**讀取畫面逾時設定(2分鐘) */
     public static TIMEOUT_LOADING: Timeout = { key: "Loading", seconds: 120 };

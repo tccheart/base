@@ -21,10 +21,18 @@ export class BaseSpinTask extends GameTask {
         logger("==========================================新局開始==========================================");
 
         TimeoutManager.getInstance().remove(BaseConst.TIMEOUT_IDLE_MUTE.key);
-        if (AudioManager.getInstance().isPlaying(AudioKey.BsMusic) === false &&
-            AudioManager.getInstance().isPlaying(AudioKey.FsMusic) === false) {
-            //一秒淡入BS背景音樂
-            AudioManager.getInstance().play(AudioKey.BsMusic, 1);
+        if (AudioManager.getInstance().isPlaying(AudioKey.FsMusic) === false) {
+            //沒在播放的話才從頭淡入
+            if (AudioManager.getInstance().isPlaying(AudioKey.BsMusic) === false) {
+                //一秒淡入BS背景音樂
+                AudioManager.getInstance().play(AudioKey.BsMusic, 1, 1);
+            }
+            //正在播放的話直接編輯音量
+            else {
+                AudioManager.getInstance().edit(AudioKey.BsMusic, 1);
+
+            }
+
         }
 
         InfoBar.setEnabled.emit(false);

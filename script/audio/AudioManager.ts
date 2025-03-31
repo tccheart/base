@@ -1,4 +1,4 @@
-import { AudioSource, Node, tween } from "cc";
+import { AudioSource, Node, tween, Tween } from "cc";
 import { logger } from "../utils/Utils";
 
 /**
@@ -53,18 +53,20 @@ export class AudioManager {
      * @param key 
      * @param duration 花幾秒音量到1
      */
-    public play(key: string, duration?: number): void {
+    public play(key: string, volume: number = 1, duration?: number): void {
         console.log(`AudioManager播放 = ${key}`);
         let source = this.getAudioSource(key);
         if (source) {
+            //要先清空動畫, 否則其他正在跑的tween會衝突
+            Tween.stopAllByTarget(source);
             source.play();
 
             if (duration) {
                 source.volume = 0;
-                tween(source).to(duration, { volume: 1 * this.systemVolume }).start();
+                tween(source).to(duration, { volume: volume * this.systemVolume }).start();
             }
             else {
-                source.volume = 1 * this.systemVolume;
+                source.volume = volume * this.systemVolume;
             }
         }
         else {
@@ -80,6 +82,8 @@ export class AudioManager {
     public stop(key: string, duration?: number): void {
         let source = this.getAudioSource(key);
         if (source) {
+            //要先清空動畫, 否則其他正在跑的tween會衝突
+            Tween.stopAllByTarget(source);
             //時間停
             if (duration) {
                 tween(source)
@@ -122,6 +126,8 @@ export class AudioManager {
     public edit(key: string, volume?: number, duration?: number): void {
         let source = this.getAudioSource(key);
         if (source) {
+            //要先清空動畫, 否則其他正在跑的tween會衝突
+            Tween.stopAllByTarget(source);
             //時間編輯
             if (duration) {
                 tween(source)
