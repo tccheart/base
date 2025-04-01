@@ -346,7 +346,7 @@ export class SettingsPage1 extends BaseSettingsPage {
             case SpinButtonState.Win:  //win
                 this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).clearTracks();
                 this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setToSetupPose();
-                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setAnimation(0, SpinAnimation.disabled, true);
+                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setAnimation(0, SpinAnimation.money, true);
                 break;
             case SpinButtonState.Auto:  //auto
                 this.spinBtn.getChildByName("SpinAnmAuto").active = true;
