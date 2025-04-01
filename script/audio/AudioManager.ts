@@ -54,7 +54,6 @@ export class AudioManager {
      * @param duration 花幾秒音量到1
      */
     public play(key: string, volume: number = 1, duration?: number): void {
-        console.log(`AudioManager播放 = ${key}`);
         let source = this.getAudioSource(key);
         if (source) {
             //要先清空動畫, 否則其他正在跑的tween會衝突
