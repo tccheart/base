@@ -8,7 +8,7 @@ import { ErrorCode, ErrorManager } from '../../script/utils/ErrorManager';
 import { TimeoutManager } from '../../script/utils/TimeoutManager';
 import { logger } from '../../script/utils/Utils';
 import { Notice } from '../notice/Notice';
-import { BaseStartButton } from './BaseStartButton';
+import { BaseGameLoading } from './BaseGameLoading';
 
 const { ccclass, property } = _decorator;
 @ccclass('LoadingScene')
@@ -20,8 +20,9 @@ export class LoadingScene extends Component {
     @property({ type: SpriteFrame, tooltip: "遊戲模糊底圖" })
     public blurBg: SpriteFrame = null;
 
-    @property({ type: Prefab, tooltip: "開始按鈕Prefab" })
-    public btnPrefab: Prefab = null;
+    @property({ type: Prefab, tooltip: "底圖Prefab" })
+    public gameLoadingPrefab: Prefab = null;
+    private gameLoading: BaseGameLoading;
 
     private loadMaskDown: Node = null;
     private loadMaskUp: Node = null;
@@ -32,9 +33,6 @@ export class LoadingScene extends Component {
     private Loader: Node = null;
 
     /**開始遊戲按鈕(就算沒讀取完成也允許點擊) */
-    private startBtn: BaseStartButton = null;
-    private BtnMask: Node = null;
-    private BtnMask_r: Node = null;
     private BtnMaskWake: boolean = false;
 
     /**版本號 */
@@ -42,8 +40,6 @@ export class LoadingScene extends Component {
 
     /**第二層讀取(模糊遊戲畫面) */
     private FakeLoad: Node = null;
-
-    private BtnMaskPos = 0;
 
     private _fakeupdate = 1;
     private _fakedelaytime = 8;
@@ -91,12 +87,10 @@ export class LoadingScene extends Component {
         this.loadMaskDown = this.node.getChildByPath("Loader/StartBefore/LoadingBar/MaskDown");
         this.loadMaskUp = this.node.getChildByPath("Loader/StartBefore/LoadingBar/MaskUp");
 
-        this.BtnMask = this.node.getChildByPath("Loader/StartGame");
-        this.BtnMask_r = this.node.getChildByPath("Loader/StartGame/StartGame_r/");
+        let gameLoadingNode = instantiate(this.gameLoadingPrefab);
+        this.node.getChildByPath("Loader/LoadBg").addChild(gameLoadingNode);
+        this.gameLoading = gameLoadingNode.getComponent(BaseGameLoading);
 
-        this.startBtn = instantiate(this.btnPrefab).getComponent(BaseStartButton);
-        this.BtnMask_r.getChildByName("Node").addChild(this.startBtn.node);
-        this.startBtn.setEnabled(false);
         BaseEvent.clickStart.on(this.onClickStartGame, this);
 
         this.loadNum = this.node.getChildByPath("Loader/StartBefore/BarNum");
@@ -218,9 +212,6 @@ export class LoadingScene extends Component {
             this.node.getChildByPath("Loader/StartBefore/LoadingText").getComponent(Sprite).spriteFrame = langRes['loading_text'];
             this.node.getChildByPath("Loader/StartBefore/LoadingText").getComponent(UITransform).setAnchorPoint(1, 0.5);
             this.node.getChildByPath("Loader/StartBefore/LoadingText").setPosition(10, -433);
-        })
-        BundleLoader.onLoaded(BaseConst.BUNDLE_LANGUAGE, dir, (langRes: any) => {
-            this.node.getChildByPath("Loader/LoadBg").getComponent(Sprite).spriteFrame = langRes['loading_bg_01'];
         })
 
         //await等待資源讀取完成再跑後續流程 ==================================================
@@ -371,24 +362,9 @@ export class LoadingScene extends Component {
         //通知開始遊戲
         BaseEvent.showStartBtn.emit();
 
-        this.BtnMaskWake = true;
-    }
+        this.gameLoading.showButton();
 
-    // ope side = 12px
-    update(deltaTime: number) {
-        if (this.BtnMaskWake == true) {
-            this.BtnMaskPos = this.BtnMaskPos + 360 * (deltaTime / 1.2);
-            if (this.BtnMaskPos >= 360) {
-                this.BtnMaskPos = 360;
-                this.BtnMaskWake = false;
-                this.BtnMask.getComponent(Mask).enabled = false;
-                this.BtnMask_r.getComponent(Mask).enabled = false;
-                this.startBtn.setEnabled(true);
-            }
-            this.BtnMask.setPosition((235 - this.BtnMaskPos), -398 + 12 * ((Math.floor(this.BtnMaskPos / 12) % 2)));
-            this.BtnMask_r.setPosition((235 - this.BtnMaskPos) * (-2), 12 * ((Math.floor(this.BtnMaskPos / 12) % 2)) * (-2));
-            this.startBtn.node.setPosition((235 - this.BtnMaskPos), 12 * ((Math.floor(this.BtnMaskPos / 12) % 2)));
-        }
+        this.BtnMaskWake = true;
     }
 
     /**
