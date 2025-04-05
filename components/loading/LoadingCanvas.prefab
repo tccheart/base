@@ -1814,7 +1814,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": 800,
+      "y": 0,
       "z": 0
     },
     "_lrot": {
@@ -1854,12 +1854,12 @@
     "_contentSize": {
       "__type__": "cc.Size",
       "width": 720,
-      "height": 1450
+      "height": 1600
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
       "x": 0.5,
-      "y": 1
+      "y": 0.5
     },
     "_id": ""
   },
@@ -7948,8 +7948,7 @@
     },
     "bgDesktop": null,
     "blurBg": null,
-    "bgPrefab": null,
-    "btnPrefab": null,
+    "gameLoadingPrefab": null,
     "_id": ""
   },
   {
