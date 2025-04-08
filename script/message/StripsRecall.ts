@@ -1,4 +1,6 @@
 import { BaseEvent } from "db://assets/base/script/main/BaseEvent";
+import { SettingsPage1 } from "../../components/settingsPage/SettingsPage1";
+import { AudioManager } from "../audio/AudioManager";
 import { BaseDataManager } from "../main/BaseDataManager";
 import { IReceiveMessage } from "../socket/SocketManager";
 import { ModuleID, StripTable } from "../types/BaseType";
@@ -67,7 +69,17 @@ export class StripsRecall implements IReceiveMessage {
             BaseDataManager.getInstance().stripTables.push(stripTable);
         }
 
-        //通知初始化封包完成
+        //共用UI初始化 ----------------------------------------------
+        SettingsPage1.lessEnabled.emit(BaseDataManager.getInstance().bet.getLessEnabled());
+        SettingsPage1.setMute.emit(AudioManager.getInstance().getIsMute());
+
+        BaseEvent.refreshCredit.emit(BaseDataManager.getInstance().playerCent);
+        BaseEvent.refreshWin.emit(0);
+
+        BaseEvent.buyFeatureVisible.emit(BaseDataManager.getInstance().isFeatureBuyEnabled());
+
+        //通知初始化封包完成 ----------------------------------------------
         BaseEvent.initMessageComplete.emit();
+
     }
 }
