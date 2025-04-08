@@ -40,8 +40,6 @@ export class ResultCall implements ISendMessage {
         let spinCmdUint8 = math.proto.SpinIndexCommand.encode(spinCmd).finish();
         msg.module_command.push(spinCmdUint8);
 
-        BaseDataManager.getInstance().buyFs = false;
-
         return s5g.game.proto.ResultCall.encode(msg).finish();
     }
 }

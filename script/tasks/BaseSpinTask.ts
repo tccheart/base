@@ -67,6 +67,9 @@ export class BaseSpinTask extends GameTask {
         //監聽spin是否成功,
         BaseEvent.spinResult.once((success) => {
 
+            //還原幸運一擊
+            BaseDataManager.getInstance().buyFs = false;
+
             //收到結果就停止loop音效
             AudioManager.getInstance().stop(AudioKey.SpinLoop);
 
