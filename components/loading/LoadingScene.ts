@@ -424,6 +424,9 @@ export class LoadingScene extends Component {
         //進入遊戲隱藏版本號
         this.GameVersion.active = false;
 
-        BaseEvent.startGame.emit();
+        //task會在首次update執行, 太早發出會導致task收不到, 目前先延遲一幀啟動
+        this.scheduleOnce(() => {
+            BaseEvent.startGame.emit();
+        }, 0);
     }
 }
