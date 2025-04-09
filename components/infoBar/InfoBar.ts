@@ -25,6 +25,9 @@ export class InfoBar extends Component {
 
     public static setEnabled: XEvent1<boolean> = new XEvent1();
 
+    /**是否顯示背景 */
+    public static setBlackBg: XEvent1<boolean> = new XEvent1();
+
     /**餘額 */
     private Credit: Node = null;
     private CreditCCy: Node = null;
@@ -165,6 +168,10 @@ export class InfoBar extends Component {
                 this.Win.getChildByName("WinCurrency").active = false;
             }
         });
+
+        InfoBar.setBlackBg.on((enabled) => {
+            this.node.getChildByPath("Container/BlackBg").active = enabled;
+        }, this);
     }
 
     start() {
