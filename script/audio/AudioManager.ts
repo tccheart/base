@@ -74,6 +74,17 @@ export class AudioManager {
     }
 
     /**
+     * 新增一次性播放功能(避免截斷)
+     * @param key 
+     * @param volume 
+     */
+    public playOneShot(key: string, volume: number = 1): void {
+        let target = this.getAudioSource(key);
+        let source = new AudioSource();
+        source.playOneShot(target.clip, volume * this.systemVolume);
+    }
+
+    /**
      * 停止
      * @param key 
      * @param duration 花幾秒音樂到0
