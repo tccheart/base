@@ -80,6 +80,7 @@ export class StripsRecall implements IReceiveMessage {
 
         //通知初始化封包完成 ----------------------------------------------
         BaseEvent.initMessageComplete.emit();
+        BaseEvent.hideLoading.emit();
 
     }
 }

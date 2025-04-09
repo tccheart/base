@@ -112,7 +112,7 @@ export class LoadingScene extends Component {
         this.demoLabel.node.active = false;
 
         //監聽強制關閉loading
-        BaseEvent.initMessageComplete.on(() => {
+        BaseEvent.hideLoading.on(() => {
             this.isInitMessageComplete = true;
             //如果是狀態回復要強制關閉loading, 直接設定對應flag
             this.tryHideLoading(BaseDataManager.getInstance().recoverData !== null);
