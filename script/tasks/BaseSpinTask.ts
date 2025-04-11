@@ -13,9 +13,9 @@ import { TimeoutManager } from "../utils/TimeoutManager";
 /**
  * 共用開始轉動流程(成功送出Spin請求)
  */
-export class BaseSpinTask extends GameTask {
+export abstract class BaseSpinTask extends GameTask {
 
-    protected name: string = "SpinTask";
+    protected name: string = "BaseSpinTask";
 
     execute(): void {
         logger("==========================================新局開始==========================================");
@@ -101,8 +101,7 @@ export class BaseSpinTask extends GameTask {
         //由子類別覆寫, 處理閒置狀態額外需要的動作
     }
 
-    protected childSpinFailed(): void {
-        //由子類別覆寫, 處理閒置狀態額外需要的動作
-    }
+    /**子類別實現Spin失敗 */
+    abstract childSpinFailed(): void;
 
 }
