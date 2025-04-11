@@ -222,6 +222,8 @@ export class UrlParam {
     public return_target: string;
     /**遊戲模式 */
     public playMode: string;
+    /**正規語系 */
+    public langCode: string;
 }
 
 /**

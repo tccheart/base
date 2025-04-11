@@ -208,7 +208,7 @@ export class BaseDataManager {
         this.urlParam.return_target = this.getUrlParam("return_target");
         this.urlParam.playMode = this.getUrlParam("pm");
         this.urlParam.accessToken = this.getUrlParam("access_token");
-        this.urlParam.subID = parseInt(this.getUrlParam("subid"));
+        this.urlParam.langCode = this.getUrlParam("lc");
     }
 
     /**

@@ -1,3 +1,4 @@
+import { BaseDataManager } from "../main/BaseDataManager";
 
 export class APIManager {
     private static instance: APIManager;
@@ -131,6 +132,23 @@ export class APIManager {
             url += `&count=20`
             url += `&page=1`
             url += `&uid=${this.getURLParameter("uid")}`;
+        }
+        return url;
+    }
+
+    public getGameHelpUrl(): string {
+        let url = '';
+        if (this.psAPI) {
+            url += "https://platform-dev.5gg.win/#/game_info";
+            url += `?lang=${BaseDataManager.getInstance().urlParam.langCode}`
+            url += `&game_id=${this.psAPI.hostInfo.game_id}`
+            url += `&timestamp=${new Date().getTime()}`
+        }
+        else {
+            url += "https://platform-dev.5gg.win/#/game_info";
+            url += `?lang=zh-CN`
+            url += `&game_id=S5G-H5-99943`
+            url += `&timestamp=${new Date().getTime()}`
         }
         return url;
     }
