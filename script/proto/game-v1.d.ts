@@ -6559,6 +6559,12 @@ export namespace s5g {
 
                         /** WheelFeature jackpot_wheel */
                         jackpot_wheel?: (number|null);
+
+                        /** WheelFeature wheel_rng */
+                        wheel_rng?: (number[]|null);
+
+                        /** WheelFeature award_pay */
+                        award_pay?: (number|null);
                     }
 
                     /** Represents a WheelFeature. */
@@ -6578,6 +6584,12 @@ export namespace s5g {
 
                         /** WheelFeature jackpot_wheel. */
                         public jackpot_wheel: number;
+
+                        /** WheelFeature wheel_rng. */
+                        public wheel_rng: number[];
+
+                        /** WheelFeature award_pay. */
+                        public award_pay: number;
 
                         /**
                          * Creates a new WheelFeature instance using the specified properties.
@@ -10863,9 +10875,6 @@ export namespace s5g {
 
                 /** ResultRecall marquee_data */
                 marquee_data?: (s5g.game.proto.ResultRecall.IMarqueeData[]|null);
-
-                /** ResultRecall accounting_sn */
-                accounting_sn?: (number|Long|null);
             }
 
             /** Represents a ResultRecall. */
@@ -10906,9 +10915,6 @@ export namespace s5g {
 
                 /** ResultRecall marquee_data. */
                 public marquee_data: s5g.game.proto.ResultRecall.IMarqueeData[];
-
-                /** ResultRecall accounting_sn. */
-                public accounting_sn: (number|Long);
 
                 /**
                  * Creates a new ResultRecall instance using the specified properties.
