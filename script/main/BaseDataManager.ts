@@ -403,6 +403,31 @@ export class BaseDataManager {
         return this.featureBuyMultipleList[BaseDataManager.getInstance().featureBuyType];
     }
 
+    /**
+     * 幸運一擊金額為N個Bet
+     * @returns 
+     */
+    public getFeatureBuyNumOfCost(): number {
+        return this.getCurFeatureBuyMultiple() / this.bet.getLineAt(0);
+    }
+    /**
+     * 取得幸運一擊最大購買金額
+     */
+    public getFeatureBuyMaxBet(): number {
+        let lk = this.luckyStrikeBlockRate;
+        let max = this.bet.getMaxTotal();
+        let numCost = this.getFeatureBuyNumOfCost();
+        let len = this.bet.getTotalLength();
+        let featureBuyLimit = (lk * max) / numCost;
+        let totalIdx: number = 0;
+        for (let i = 0; i < len; i++) {
+            if (this.bet.getTotalAt(i) <= featureBuyLimit) {
+                totalIdx = i;
+            }
+        }
+        return this.numberToFloor(this.bet.getTotalAt(totalIdx));
+    }
+
     public isDemoMode(): boolean {
         return BaseDataManager.getInstance().urlParam.playMode == '1';
     }
