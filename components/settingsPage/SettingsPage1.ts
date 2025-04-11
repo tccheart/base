@@ -134,7 +134,6 @@ export class SettingsPage1 extends BaseSettingsPage {
             SettingsPage1.clickTurbo.emit();
         }, this);
         this.spinBtn.on(Button.EventType.CLICK, () => {
-            AudioManager.getInstance().play(AudioKey.SpinClick);
             SettingsPage1.clickSpin.emit();
         }, this);
 

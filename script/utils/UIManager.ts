@@ -7,6 +7,7 @@ import { InfoBar } from "../../components/infoBar/InfoBar";
 import { Notice } from "../../components/notice/Notice";
 import { SettingsPage1 } from "../../components/settingsPage/SettingsPage1";
 import { SettingsPage2 } from "../../components/settingsPage/SettingsPage2";
+import { AudioKey } from "../audio/AudioKey";
 import { AudioManager } from "../audio/AudioManager";
 import { BaseDataManager } from "../main/BaseDataManager";
 import { BaseEvent } from "../main/BaseEvent";
@@ -172,6 +173,7 @@ export class UIManager {
             return;
         }
         if (BaseDataManager.getInstance().isIdle()) {
+            AudioManager.getInstance().play(AudioKey.SpinClick);
             BaseEvent.clickSpin.emit(false);
         }
     }
