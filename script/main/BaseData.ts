@@ -29,4 +29,6 @@ export class BaseData {
     REEL_GAP_X = 0;
     /**軸Y間隔 */
     REEL_GAP_Y = 0;
+    /**BigWin倍數定義 */
+    BIG_WIN_MULTIPLE: number[] = [15, 30, 50, 100, 200]
 }

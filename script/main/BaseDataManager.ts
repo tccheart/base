@@ -271,8 +271,8 @@ export class BaseDataManager {
     public getBigWinTypeByValue(value: number): BigWinType {
         let bigWinLevel: BigWinType = BigWinType.non;
         let multiple: number = this.getWinMultipleByValue(value);
-        for (let i = 0; i < BaseConst.BIG_WIN_CONFIG.Range.length; i++) {
-            if (multiple > BaseConst.BIG_WIN_CONFIG.Range[i]) {
+        for (let i = 0; i < this.data.BIG_WIN_MULTIPLE.length; i++) {
+            if (multiple > this.data.BIG_WIN_MULTIPLE[i]) {
                 bigWinLevel = i;
             }
         }

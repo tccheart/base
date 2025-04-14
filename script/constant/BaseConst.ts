@@ -7,11 +7,6 @@ export class BaseConst {
     /**後端最大盤面欄數 */
     public static MAP_MAX_COLUMN = 8;
 
-    /**五層大獎表演定義 */
-    public static BIG_WIN_CONFIG = {
-        Range: [15, 30, 50, 100, 200],
-    };
-
     /**Banner中獎等級倍數 */
     public static BANNER_WIN_RANGE: number[] = [0, 5, 10];
 
