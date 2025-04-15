@@ -30,5 +30,10 @@ export class BaseData {
     /**軸Y間隔 */
     REEL_GAP_Y = 0;
     /**BigWin倍數定義 */
-    BIG_WIN_MULTIPLE: number[] = [15, 30, 50, 100, 200]
+    BIG_WIN_MULTIPLE: number[] = [15, 30, 50, 100, 200];
+
+    /**回傳GameHelp資料給WebView */
+    public getGameHelpPayload() {
+        //override
+    }
 }
