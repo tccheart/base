@@ -9,11 +9,11 @@
   "subMetas": {},
   "userData": {
     "isPlugin": true,
-    "dependencies": [
-      "549d665c-0c2c-4e36-b08b-64967209f0da"
-    ],
     "loadPluginInWeb": true,
     "loadPluginInNative": true,
-    "loadPluginInEditor": true
+    "loadPluginInEditor": true,
+    "dependencies": [
+      "549d665c-0c2c-4e36-b08b-64967209f0da"
+    ]
   }
 }
