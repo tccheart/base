@@ -147,7 +147,7 @@ export class APIManager {
         else {
             url += "https://platform-dev.5gg.win/#/game_info";
             url += `?lang=zh-CN`
-            url += `&game_id=${BaseDataManager.getInstance().gameID}`
+            url += `&game_id=S5G-H5-99943`
             url += `&timestamp=${new Date().getTime()}`
         }
         return url;
