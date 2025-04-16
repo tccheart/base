@@ -53,11 +53,16 @@ export class AudioManager {
      * @param key 
      * @param duration 花幾秒音量到1
      */
-    public play(key: string, volume: number = 1, duration?: number): void {
+    public play(key: string, volume: number = 1, duration?: number, callback?: Function): void {
         let source = this.getAudioSource(key);
         if (source) {
             //要先清空動畫, 否則其他正在跑的tween會衝突
             Tween.stopAllByTarget(source);
+            if (callback) {
+                source.node.once(AudioSource.EventType.ENDED, () => {
+                    callback();
+                }, source);
+            }
             source.play();
 
             if (duration) {
