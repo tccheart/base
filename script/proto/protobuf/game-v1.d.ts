@@ -1808,6 +1808,9 @@ export namespace s5g {
 
                 /** SlotResult color_bingo */
                 color_bingo?: (s5g.game.proto.SlotResult.IColorBingo|null);
+
+                /** SlotResult mega_ace */
+                mega_ace?: (s5g.game.proto.SlotResult.IMegaAce|null);
             }
 
             /** Represents a SlotResult. */
@@ -2058,6 +2061,9 @@ export namespace s5g {
 
                 /** SlotResult color_bingo. */
                 public color_bingo?: (s5g.game.proto.SlotResult.IColorBingo|null);
+
+                /** SlotResult mega_ace. */
+                public mega_ace?: (s5g.game.proto.SlotResult.IMegaAce|null);
 
                 /**
                  * Creates a new SlotResult instance using the specified properties.
@@ -6657,6 +6663,195 @@ export namespace s5g {
 
                         /**
                          * Converts this WheelFeature to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+                }
+
+                /** Properties of a MegaAce. */
+                interface IMegaAce {
+
+                    /** MegaAce card_pattern */
+                    card_pattern?: (s5g.game.proto.SlotResult.MegaAce.ICardPattern[]|null);
+                }
+
+                /** Represents a MegaAce. */
+                class MegaAce implements IMegaAce {
+
+                    /**
+                     * Constructs a new MegaAce.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: s5g.game.proto.SlotResult.IMegaAce);
+
+                    /** MegaAce card_pattern. */
+                    public card_pattern: s5g.game.proto.SlotResult.MegaAce.ICardPattern[];
+
+                    /**
+                     * Creates a new MegaAce instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns MegaAce instance
+                     */
+                    public static create(properties?: s5g.game.proto.SlotResult.IMegaAce): s5g.game.proto.SlotResult.MegaAce;
+
+                    /**
+                     * Encodes the specified MegaAce message. Does not implicitly {@link s5g.game.proto.SlotResult.MegaAce.verify|verify} messages.
+                     * @param message MegaAce message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: s5g.game.proto.SlotResult.IMegaAce, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified MegaAce message, length delimited. Does not implicitly {@link s5g.game.proto.SlotResult.MegaAce.verify|verify} messages.
+                     * @param message MegaAce message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: s5g.game.proto.SlotResult.IMegaAce, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a MegaAce message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns MegaAce
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.SlotResult.MegaAce;
+
+                    /**
+                     * Decodes a MegaAce message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns MegaAce
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.SlotResult.MegaAce;
+
+                    /**
+                     * Verifies a MegaAce message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a MegaAce message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns MegaAce
+                     */
+                    public static fromObject(object: { [k: string]: any }): s5g.game.proto.SlotResult.MegaAce;
+
+                    /**
+                     * Creates a plain object from a MegaAce message. Also converts values to other types if specified.
+                     * @param message MegaAce
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: s5g.game.proto.SlotResult.MegaAce, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this MegaAce to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace MegaAce {
+
+                    /** Properties of a CardPattern. */
+                    interface ICardPattern {
+
+                        /** CardPattern is_golden */
+                        is_golden?: (number[]|null);
+
+                        /** CardPattern card_suit */
+                        card_suit?: (number[]|null);
+                    }
+
+                    /** Represents a CardPattern. */
+                    class CardPattern implements ICardPattern {
+
+                        /**
+                         * Constructs a new CardPattern.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: s5g.game.proto.SlotResult.MegaAce.ICardPattern);
+
+                        /** CardPattern is_golden. */
+                        public is_golden: number[];
+
+                        /** CardPattern card_suit. */
+                        public card_suit: number[];
+
+                        /**
+                         * Creates a new CardPattern instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns CardPattern instance
+                         */
+                        public static create(properties?: s5g.game.proto.SlotResult.MegaAce.ICardPattern): s5g.game.proto.SlotResult.MegaAce.CardPattern;
+
+                        /**
+                         * Encodes the specified CardPattern message. Does not implicitly {@link s5g.game.proto.SlotResult.MegaAce.CardPattern.verify|verify} messages.
+                         * @param message CardPattern message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: s5g.game.proto.SlotResult.MegaAce.ICardPattern, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified CardPattern message, length delimited. Does not implicitly {@link s5g.game.proto.SlotResult.MegaAce.CardPattern.verify|verify} messages.
+                         * @param message CardPattern message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: s5g.game.proto.SlotResult.MegaAce.ICardPattern, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a CardPattern message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns CardPattern
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.SlotResult.MegaAce.CardPattern;
+
+                        /**
+                         * Decodes a CardPattern message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns CardPattern
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.SlotResult.MegaAce.CardPattern;
+
+                        /**
+                         * Verifies a CardPattern message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a CardPattern message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns CardPattern
+                         */
+                        public static fromObject(object: { [k: string]: any }): s5g.game.proto.SlotResult.MegaAce.CardPattern;
+
+                        /**
+                         * Creates a plain object from a CardPattern message. Also converts values to other types if specified.
+                         * @param message CardPattern
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: s5g.game.proto.SlotResult.MegaAce.CardPattern, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this CardPattern to JSON.
                          * @returns JSON object
                          */
                         public toJSON(): { [k: string]: any };
