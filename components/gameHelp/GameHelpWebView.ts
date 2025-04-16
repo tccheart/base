@@ -38,7 +38,7 @@ export class GameHelpWebView extends Component {
         }, this);
 
         this.webViewNode = this.node.getChildByPath("WebView");
-        this.webViewNode.setPosition(-1999, -1999);
+        // this.webViewNode.setPosition(-1999, -1999);
 
         // this.webViewNode.getComponent(UITransform).setContentSize(0, 0);
 
