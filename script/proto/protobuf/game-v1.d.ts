@@ -6769,6 +6769,9 @@ export namespace s5g {
 
                         /** CardPattern card_suit */
                         card_suit?: (number[]|null);
+
+                        /** CardPattern spread_action */
+                        spread_action?: (number[]|null);
                     }
 
                     /** Represents a CardPattern. */
@@ -6785,6 +6788,9 @@ export namespace s5g {
 
                         /** CardPattern card_suit. */
                         public card_suit: number[];
+
+                        /** CardPattern spread_action. */
+                        public spread_action: number[];
 
                         /**
                          * Creates a new CardPattern instance using the specified properties.
