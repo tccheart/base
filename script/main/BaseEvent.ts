@@ -52,6 +52,8 @@ export class BaseEvent {
     /**停止自動轉通知 */
     public static onStopAuto: XEvent = new XEvent();
 
+    /**Config回應 */
+    public static onConfigRecall: XEvent1<s5g.game.proto.ConfigRecall> = new XEvent1();
     /**結果回應 */
     public static onResultRecall: XEvent1<s5g.game.proto.ResultRecall> = new XEvent1();
 

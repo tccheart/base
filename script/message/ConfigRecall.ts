@@ -1,5 +1,6 @@
 import { BaseDataManager } from "db://assets/base/script/main/BaseDataManager";
 import { ErrorCode, ErrorManager } from "db://assets/base/script/utils/ErrorManager";
+import { BaseEvent } from "../main/BaseEvent";
 import { IReceiveMessage, SocketManager } from "../socket/SocketManager";
 import { logger, Utils } from "../utils/Utils";
 
@@ -62,6 +63,9 @@ export class ConfigRecall implements IReceiveMessage {
         if (message.recover_data) {
             BaseDataManager.getInstance().recoverData = message.recover_data;
         }
+
+        //傳送SPIN結果
+        BaseEvent.onConfigRecall.emit(message);
 
         SocketManager.getInstance().sendMessage(s5g.game.proto.EMSGID.eStripsCall);
 
