@@ -7,7 +7,7 @@ import { BaseEvent } from "../../../base/script/main/BaseEvent";
 import { SocketManager } from "../../../base/script/socket/SocketManager";
 import { GameTask } from "../../../base/script/tasks/GameTask";
 import { AutoPlayMode, SpinButtonState, TurboMode } from "../../../base/script/types/BaseType";
-import { logger } from "../../../base/script/utils/Utils";
+import { logger } from "../utils/XUtils";
 import { BaseConst } from "../constant/BaseConst";
 import { TimeoutManager } from "../utils/TimeoutManager";
 /**

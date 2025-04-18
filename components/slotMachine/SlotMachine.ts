@@ -2,7 +2,7 @@ import { _decorator, Component } from 'cc';
 
 import { CCFloat, CCInteger, Prefab, RealCurve } from 'cc';
 import { XEvent } from 'db://assets/base/script/utils/XEvent';
-import { Utils } from '../../script/utils/Utils';
+import { XUtils } from '../../script/utils/XUtils';
 import { SlotReel } from './SlotReel';
 import { SlotReelConfig } from './SlotType';
 const { ccclass, property } = _decorator;
@@ -214,7 +214,7 @@ export class SlotMachine extends Component {
         for (let i = 0; i < this.reelList.length; i++) {
             let reelErase: number[] = [];
             winPos.forEach((p, idx) => {
-                let grid = Utils.posToGrid(p);
+                let grid = XUtils.posToGrid(p);
                 if (grid.col == i) {
                     reelErase.push(p);
                 }
@@ -227,7 +227,7 @@ export class SlotMachine extends Component {
         for (let i = 0; i < this.reelList.length; i++) {
             let reelWin: number[] = [];
             winPos.forEach((p, idx) => {
-                let grid = Utils.posToGrid(p);
+                let grid = XUtils.posToGrid(p);
                 if (grid.col == i) {
                     reelWin.push(p);
                 }

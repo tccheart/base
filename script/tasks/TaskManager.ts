@@ -1,4 +1,4 @@
-import { logger } from "../utils/Utils";
+import { logger } from "../utils/XUtils";
 import { XEvent1 } from "../utils/XEvent";
 import { GameTask } from "./GameTask";
 

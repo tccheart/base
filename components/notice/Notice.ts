@@ -4,6 +4,7 @@ import { BaseConst } from '../../script/constant/BaseConst';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
 import { BundleLoader } from '../../script/main/BundleLoader';
 import { TurboMode } from '../../script/types/BaseType';
+import { XUtils } from '../../script/utils/XUtils';
 const { ccclass, property } = _decorator;
 
 /**
@@ -67,7 +68,7 @@ export class Notice extends Component {
             this.node.getChildByPath("InfoBg").active = false;
             this.node.getChildByPath("InfoNoBalance").active = false;
             this.node.getChildByPath("BetBlock").active = true;
-            this.node.getChildByPath("BetBlock/Label").getComponent(Label).string = this.spinMinText.replace("#1", BaseDataManager.getInstance().NumberToCentString(v1)).replace("#2", BaseDataManager.getInstance().NumberToCentString(v2));
+            this.node.getChildByPath("BetBlock/Label").getComponent(Label).string = this.spinMinText.replace("#1", XUtils.NumberToCentString(v1)).replace("#2", XUtils.NumberToCentString(v2));
         }, this);
 
         //切換模式

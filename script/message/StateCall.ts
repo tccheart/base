@@ -1,4 +1,4 @@
-import { logger } from "db://assets/base/script/utils/Utils";
+import { logger } from "db://assets/base/script/utils/XUtils";
 import { BaseDataManager } from "../main/BaseDataManager";
 import { ISendMessage } from "../socket/SocketManager";
 

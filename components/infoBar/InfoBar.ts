@@ -6,6 +6,7 @@ import { AudioManager } from '../../script/audio/AudioManager';
 import { BaseConst } from '../../script/constant/BaseConst';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
 import { BundleLoader } from '../../script/main/BundleLoader';
+import { XUtils } from '../../script/utils/XUtils';
 import { TextAdjust } from '../TextAdjust';
 const { ccclass, property } = _decorator;
 
@@ -62,14 +63,14 @@ export class InfoBar extends Component {
 
         //刷新餘額
         BaseEvent.refreshCredit.on((value: number) => {
-            this.Credit.getComponent(Label).string = BaseDataManager.getInstance().NumberToCentString(value);
+            this.Credit.getComponent(Label).string = XUtils.NumberToCentString(value);
         }, this);
 
         //刷新下注
         BaseEvent.refreshBet.on((value: number) => {
             const betNode = this.Bet.getChildByName("Bet");
             Tween.stopAllByTarget(betNode);
-            let newBet = BaseDataManager.getInstance().NumberToCentString(value);
+            let newBet = XUtils.NumberToCentString(value);
             let oldBet = betNode.getComponent(Label).string;
             //資料有異動才跳動
             if (newBet != oldBet) {
@@ -83,7 +84,7 @@ export class InfoBar extends Component {
 
         //刷新獲得
         BaseEvent.refreshWin.on((value: number) => {
-            this.Win.getChildByName("Win").getComponent(Label).string = BaseDataManager.getInstance().NumberToCentString(value);
+            this.Win.getChildByName("Win").getComponent(Label).string = XUtils.NumberToCentString(value);
         }, this);
 
         //設定是否可用

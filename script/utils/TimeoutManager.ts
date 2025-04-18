@@ -1,4 +1,4 @@
-import { logger } from "./Utils";
+import { logger } from "./XUtils";
 
 /**
  * 逾時處理器

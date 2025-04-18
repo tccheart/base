@@ -1,5 +1,5 @@
 import { AudioSource, Node, tween, Tween } from "cc";
-import { logger } from "../utils/Utils";
+import { logger } from "../utils/XUtils";
 
 /**
  * 遊戲音樂音效管理

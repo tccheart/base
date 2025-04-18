@@ -5,7 +5,7 @@ import { Grid, SpreadObject } from "../types/BaseType";
 /**
  * 共用工具方法類
  */
-export class Utils {
+export class XUtils {
 
     /**
      * 轉換Long
@@ -131,7 +131,7 @@ export class Utils {
     }
 
     public static scheduleOnce(callback: (dt?: number) => void, delay: number, scope: any) {
-        Utils.schedule(callback, scope, 0, 0, delay);
+        XUtils.schedule(callback, scope, 0, 0, delay);
     }
     public static schedule(callback: (dt?: number) => void, scope: any, interval: number, repeat?: number, delay?: number) {
         Scheduler.enableForTarget(scope);
@@ -232,6 +232,57 @@ export class Utils {
      */
     public static uniq(list: any[]) {
         return Array.from(new Set(list));
+    }
+
+    public static converToKMB(value: number): string {
+        return '';
+    }
+
+
+    /**數字格式化物件 */
+    private static fmtCent: Intl.NumberFormat;
+    /**數字格式化物件(不保留小數) */
+    private static fmtCentNoDigit: Intl.NumberFormat;
+
+    /**
+     * 初始化
+     * @param currency 
+     * @param locale 
+     */
+    public static initFormat(currency: string, locale: string): void {
+        this.fmtCent = new Intl.NumberFormat(locale, {
+            style: "decimal", // 可選：currency（貨幣）、percent（百分比）或單純數字
+            currency: currency,   // 貨幣類型，如 "USD", "EUR"
+            minimumFractionDigits: 2, // 最小小數位數
+            maximumFractionDigits: 2  // 最大小數位數
+        });
+        this.fmtCentNoDigit = new Intl.NumberFormat(locale, {
+            style: "decimal", // 可選：currency（貨幣）、percent（百分比）或單純數字
+            currency: currency,   // 貨幣類型，如 "USD", "EUR"
+            minimumFractionDigits: 0, // 最小小數位數
+            maximumFractionDigits: 2  // 最大小數位數
+        });
+    }
+
+
+    /**
+     * 測試網址 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat
+     * locale決定千分位用","或"."
+     * @param value 
+     * @param 是否保留小數
+     * @returns 帶入資料會以除100後格式化顯示 ex:123456 = 1,234.56
+     */
+    public static NumberToCentString(value: number, keepDigit: boolean = true): string {
+        if (keepDigit) {
+            return XUtils.fmtCent.format(XUtils.numberToFloor(value));
+        }
+        else {
+            return XUtils.fmtCentNoDigit.format(XUtils.numberToFloor(value));
+        }
+    }
+
+    public static numberToFloor(value: number): number {
+        return Math.floor(value * 100) / 10000;
     }
 }
 

@@ -1,6 +1,6 @@
 import { IReceiveMessage, SocketManager } from "../socket/SocketManager";
 import { ErrorCode, ErrorManager } from "../utils/ErrorManager";
-import { logger } from "../utils/Utils";
+import { logger } from "../utils/XUtils";
 
 export class LoginRecall implements IReceiveMessage {
     msgid: s5g.game.proto.EMSGID = s5g.game.proto.EMSGID.eLoginRecall;

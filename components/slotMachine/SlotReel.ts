@@ -1,5 +1,5 @@
 import { _decorator, Component, instantiate, Node, tween, UIOpacity, Vec3 } from 'cc';
-import { Utils } from '../../script/utils/Utils';
+import { XUtils } from '../../script/utils/XUtils';
 import { BaseSymbol } from './BaseSymbol';
 import { SlotReelConfig, SymbolState } from './SlotType';
 const { ccclass, property } = _decorator;
@@ -432,7 +432,7 @@ export class SlotReel extends Component {
     public explode(pos: number[]): void {
         let explodeRow = [];
         pos.forEach((v) => {
-            let grid = Utils.posToGrid(v);
+            let grid = XUtils.posToGrid(v);
             explodeRow.push(grid.row + this.config.keepRow);
         });
 
@@ -450,7 +450,7 @@ export class SlotReel extends Component {
 
         let winRow = [];
         pos.forEach((v) => {
-            let grid = Utils.posToGrid(v);
+            let grid = XUtils.posToGrid(v);
             winRow.push(grid.row + this.config.keepRow);
         });
 

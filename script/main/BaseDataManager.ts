@@ -4,7 +4,7 @@ import { SocketManager } from "../socket/SocketManager";
 import { Auto, BigWinType, CreditMode, DigitMode, FeatureBuyType, ModuleID, playAction, StripTable, TurboMode, UrlParam } from "../types/BaseType";
 import { APIManager } from "../utils/APIManager";
 import { ErrorCode, ErrorManager } from "../utils/ErrorManager";
-import { Utils } from "../utils/Utils";
+import { XUtils } from "../utils/XUtils";
 import { BaseData } from "./BaseData";
 import { BetData } from "./BetData";
 
@@ -102,11 +102,6 @@ export class BaseDataManager {
     /**自動轉資料 */
     public auto: Auto = new Auto();
 
-    /**數字格式化物件 */
-    private fmtCent: Intl.NumberFormat;
-    /**數字格式化物件(不保留小數) */
-    private fmtCentNoDigit: Intl.NumberFormat;
-
     //TODO:不明
     public isMenuOn = false;
     //TODO:不明
@@ -158,22 +153,9 @@ export class BaseDataManager {
             this.urlParam.accessToken = config.token || "";
         }
 
-        if (!this.fmtCent) {
-            let currency = this.creditMode == CreditMode.Dollar ? "USD" : "EUR";
-            let locale = this.digitMode == DigitMode.COMMA ? "vi-VN" : "en-US";
-            this.fmtCent = new Intl.NumberFormat(locale, {
-                style: "decimal", // 可選：currency（貨幣）、percent（百分比）或單純數字
-                currency: currency,   // 貨幣類型，如 "USD", "EUR"
-                minimumFractionDigits: 2, // 最小小數位數
-                maximumFractionDigits: 2  // 最大小數位數
-            });
-            this.fmtCentNoDigit = new Intl.NumberFormat(locale, {
-                style: "decimal", // 可選：currency（貨幣）、percent（百分比）或單純數字
-                currency: currency,   // 貨幣類型，如 "USD", "EUR"
-                minimumFractionDigits: 0, // 最小小數位數
-                maximumFractionDigits: 2  // 最大小數位數
-            });
-        }
+        let currency = this.creditMode == CreditMode.Dollar ? "USD" : "EUR";
+        let locale = this.digitMode == DigitMode.COMMA ? "vi-VN" : "en-US";
+        XUtils.initFormat(currency, locale);
     }
 
     /**
@@ -363,7 +345,7 @@ export class BaseDataManager {
     }
 
     public getMapIndex(idx: number): number {
-        return Utils.getMapIndex(idx, this.getData().REEL_ROW);
+        return XUtils.getMapIndex(idx, this.getData().REEL_ROW);
     }
 
     /**
@@ -430,31 +412,11 @@ export class BaseDataManager {
                 totalIdx = i;
             }
         }
-        return this.numberToFloor(this.bet.getTotalAt(totalIdx));
+        return XUtils.numberToFloor(this.bet.getTotalAt(totalIdx));
     }
 
     public isDemoMode(): boolean {
         return this.urlParam.playMode == '1';
-    }
-
-
-    /**
-     * 測試網址 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat
-     * locale決定千分位用","或"."
-     * @param value 
-     * @param 是否保留小數
-     * @returns 帶入資料會以除100後格式化顯示 ex:123456 = 1,234.56
-     */
-    public NumberToCentString(value: number, keepDigit: boolean = true): string {
-        if (keepDigit) {
-            return this.fmtCent.format(this.numberToFloor(value));
-        }
-        else {
-            return this.fmtCentNoDigit.format(this.numberToFloor(value));
-        }
-    }
-    public numberToFloor(value: number): number {
-        return Math.floor(value * 100) / 10000;
     }
 
     //TODO:太多地方用, 還不確定明確用途, 暫時保留

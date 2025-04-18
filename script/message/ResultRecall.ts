@@ -8,7 +8,7 @@ import { IReceiveMessage } from "../socket/SocketManager";
 import { ModuleID } from "../types/BaseType";
 import { ErrorCode, ErrorManager } from "../utils/ErrorManager";
 import { TimeoutManager } from "../utils/TimeoutManager";
-import { Utils } from "../utils/Utils";
+import { XUtils } from "../utils/XUtils";
 
 /**
  * Spin結果回傳
@@ -25,7 +25,7 @@ export class ResultRecall implements IReceiveMessage {
         //要求Spin結果失敗
         if (message.status_code !== s5g.game.proto.Status.Code.kSuccess) {
             if (message.status_code == s5g.game.proto.Status.Code.kNoEnoughCredit) {
-                let cent = Utils.convertToLong(message.player_cent);
+                let cent = XUtils.convertToLong(message.player_cent);
                 BaseDataManager.getInstance().playerCent = cent;
                 BaseEvent.refreshCredit.emit(cent);
                 BaseEvent.refreshWin.emit(0);
@@ -45,7 +45,7 @@ export class ResultRecall implements IReceiveMessage {
 
 
         //是否通過溢位檢查(FS每一轉為0不能用)
-        let cent = Utils.convertToLong(message.player_cent);
+        let cent = XUtils.convertToLong(message.player_cent);
         if (BaseDataManager.getInstance().TestOverFlow(cent) == true && cent > 0) {
             BaseDataManager.getInstance().playerCent = cent;
             BaseEvent.refreshCredit.emit(BaseDataManager.getInstance().playerCent);

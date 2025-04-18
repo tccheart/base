@@ -6,7 +6,7 @@ import { BundleLoader } from '../../script/main/BundleLoader';
 import { APIManager } from '../../script/utils/APIManager';
 import { ErrorCode, ErrorManager } from '../../script/utils/ErrorManager';
 import { TimeoutManager } from '../../script/utils/TimeoutManager';
-import { logger } from '../../script/utils/Utils';
+import { logger } from '../../script/utils/XUtils';
 import { Notice } from '../notice/Notice';
 import { BaseGameLoading } from './BaseGameLoading';
 

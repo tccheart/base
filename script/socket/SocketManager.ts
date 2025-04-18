@@ -1,4 +1,4 @@
-import { logger } from "../utils/Utils";
+import { logger } from "../utils/XUtils";
 import { ISocket } from "./ISocket";
 import { SocketEvent } from "./SocketEvent";
 

@@ -2,7 +2,7 @@ import { BaseDataManager } from "db://assets/base/script/main/BaseDataManager";
 import { ErrorCode, ErrorManager } from "db://assets/base/script/utils/ErrorManager";
 import { BaseEvent } from "../main/BaseEvent";
 import { IReceiveMessage, SocketManager } from "../socket/SocketManager";
-import { logger, Utils } from "../utils/Utils";
+import { logger, XUtils } from "../utils/XUtils";
 
 export class ConfigRecall implements IReceiveMessage {
     msgid: s5g.game.proto.EMSGID = s5g.game.proto.EMSGID.eConfigRecall;
@@ -37,7 +37,7 @@ export class ConfigRecall implements IReceiveMessage {
         BaseDataManager.getInstance().rng = message.last_rng;
 
         if (message.player_cent) {
-            let cent = Utils.convertToLong(message.player_cent);
+            let cent = XUtils.convertToLong(message.player_cent);
             if (BaseDataManager.getInstance().TestOverFlow(cent) == true) {
                 BaseDataManager.getInstance().playerCent = cent;
             }
