@@ -234,8 +234,35 @@ export class XUtils {
         return Array.from(new Set(list));
     }
 
-    public static converToKMB(value: number): string {
-        return '';
+    /**
+     * 轉換為KMB格式
+     * @param value 
+     * @param digit 顯示小數位數(預設1)
+     * @returns 
+     */
+    public static convertToKMB(value: number, digit: number = 1): string {
+
+        let result: string;
+        //B
+        if (value >= 100_000_000) {
+            value = XUtils.floorToDecimal(value / 100_000_000, 1);
+            result = this.fmtCentNoDigit.format(value) + 'B';
+        }
+        //M
+        else if (value >= 1_000_000) {
+            value = XUtils.floorToDecimal(value / 1_000_000, digit);
+            result = this.fmtCentNoDigit.format(value) + 'M';
+        }
+        //K
+        else if (value >= 1_000) {
+            value = XUtils.floorToDecimal(value / 1_000, digit);
+            result = this.fmtCentNoDigit.format(value) + 'K';
+        }
+        else {
+            result = this.fmtCentNoDigit.format(value);
+        }
+
+        return result;
     }
 
 
@@ -284,6 +311,17 @@ export class XUtils {
     public static numberToFloor(value: number): number {
         return Math.floor(value * 100) / 10000;
     }
+
+    /**
+     * 無條件捨去至小數N位
+     * @param val 
+     * @param decimalPlaces 
+     * @returns 
+     */
+    public static floorToDecimal(val: number, decimalPlaces: number): number {
+        const factor = Math.pow(10, decimalPlaces);
+        return Math.floor(val * factor) / factor;
+    };
 }
 
 export function logger(str: string) {
