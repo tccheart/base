@@ -1,8 +1,6 @@
 import { director, Scheduler, sp } from "cc";
 import { BaseConst } from "../constant/BaseConst";
 import { Grid, SpreadObject } from "../types/BaseType";
-import { random } from "cc";
-import { randomRangeInt } from "cc";
 
 /**
  * 共用工具方法類
@@ -65,52 +63,6 @@ export class Utils {
         let idx = row * maxCol + col;
         return idx;
     }
-
-    public static FontMap = {
-        '0': 'AB',
-        '1': 'CD',
-        '2': 'EF',
-        '3': 'GH',
-        '4': 'IJ',
-        '5': 'KL',
-        '6': 'MN',
-        '7': 'OP',
-        '8': 'QR',
-        '9': 'ST',
-        '.': 'U',
-        ',': 'V'
-    }
-
-    public static SpriteNumberInNumber(num: any) {
-        let NumberString = num.toString();
-        let ReturnString = "";
-        for (let i = 0; i < NumberString.length; i++) {
-            ReturnString += Utils.FontMap[NumberString[i]];
-        }
-        return ReturnString;
-    };
-
-    private static FontMapMult = {
-        '0': 'A',
-        '1': 'B',
-        '2': 'C',
-        '3': 'D',
-        '4': 'E',
-        '5': 'F',
-        '6': 'G',
-        '7': 'H',
-        '8': 'I',
-        '9': 'J'
-    }
-
-    public static SpriteNumberInNumberMult(num: number) {
-        let NumberString = num.toString();
-        let ReturnString = "";
-        for (let i = 0; i < NumberString.length; i++) {
-            ReturnString += Utils.FontMapMult[NumberString[i]];
-        }
-        return ReturnString;
-    };
 
     /**
      * 切割文字

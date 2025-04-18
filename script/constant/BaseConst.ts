@@ -38,3 +38,8 @@ export class BaseConst {
 
     public static DIR_LOADING: string = "loading";
 }
+
+export enum BaseFont {
+    /**一般數字 ['0123456789|2', '.,|1'] */
+    number = "number",
+}

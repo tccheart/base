@@ -1,11 +1,12 @@
 import { _decorator, Button, Color, Input, instantiate, Label, Node, Prefab, sp, Sprite, SpriteFrame } from 'cc';
 import { BaseDataManager } from 'db://assets/base/script/main/BaseDataManager';
 import { AutoPlayMode, SpinButtonState, TurboMode } from 'db://assets/base/script/types/BaseType';
-import { Utils } from 'db://assets/base/script/utils/Utils';
 import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
 import { AudioKey } from '../../script/audio/AudioKey';
 import { AudioManager } from '../../script/audio/AudioManager';
+import { BaseFont } from '../../script/constant/BaseConst';
 import { BaseEvent } from '../../script/main/BaseEvent';
+import { FontManager } from '../../script/utils/FontManager';
 import { BaseSettingsPage } from './BaseSettingsPage';
 const { ccclass, property } = _decorator;
 
@@ -244,7 +245,7 @@ export class SettingsPage1 extends BaseSettingsPage {
         SettingsPage1.setSpinState.on(this.setSpinState, this);
 
         SettingsPage1.setSpinNum.on((value) => {
-            this.spinBtn.getChildByName("SpinNum").getComponent(Label).string = Utils.SpriteNumberInNumber(value);
+            this.spinBtn.getChildByName("SpinNum").getComponent(Label).string = FontManager.getInstance().convertToAsciiString(BaseFont.number, value.toString());
         }, this);
 
         SettingsPage1.fadeIn.on(this.fadeIn, this);
@@ -356,7 +357,7 @@ export class SettingsPage1 extends BaseSettingsPage {
                 }
                 else if (BaseDataManager.getInstance().auto.mode == AutoPlayMode.num) {
                     this.spinBtn.getChildByName("SpinAnmAuto").getComponent(sp.Skeleton).addAnimation(0, 'auto', true);
-                    this.spinBtn.getChildByName("SpinNum").getComponent(Label).string = Utils.SpriteNumberInNumber(BaseDataManager.getInstance().auto.num);
+                    this.spinBtn.getChildByName("SpinNum").getComponent(Label).string = FontManager.getInstance().convertToAsciiString(BaseFont.number, BaseDataManager.getInstance().auto.num.toString());
                     this.spinBtn.getChildByName("SpinNum").active = true;
                 }
                 this.spinBtn.getChildByName("SpinAnm").active = false;
