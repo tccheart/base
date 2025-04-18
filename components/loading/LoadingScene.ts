@@ -73,8 +73,6 @@ export class LoadingScene extends Component {
             screen.autoFullScreen(null, null);
         }
 
-        BaseDataManager.getInstance().hasLoading = true;
-
         //在一開始就帶入(用localhost判斷是否要用api)
         BaseDataManager.getInstance().init(window['gameConfig']);
 

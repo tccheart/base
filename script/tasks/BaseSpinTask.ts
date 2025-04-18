@@ -69,6 +69,7 @@ export abstract class BaseSpinTask extends GameTask {
 
             //還原幸運一擊
             BaseDataManager.getInstance().buyFs = false;
+            BaseDataManager.getInstance().featureBuyType = 0;
 
             //收到結果就停止loop音效
             AudioManager.getInstance().stop(AudioKey.SpinLoop);

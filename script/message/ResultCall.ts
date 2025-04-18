@@ -33,10 +33,9 @@ export class ResultCall implements ISendMessage {
             msg.module_command.push(betCmdUint8);
         }
 
-        let SpinType = BaseDataManager.getInstance().buyFs ? 0 : 255;
         let spinCmd: math.proto.SpinIndexCommand = new math.proto.SpinIndexCommand();
         spinCmd.id = math.proto.ModuleCommandID.kSpinIndex;
-        spinCmd.spin_idx = SpinType;
+        spinCmd.spin_idx = BaseDataManager.getInstance().buyFs ? BaseDataManager.getInstance().featureBuyType : 255;
         let spinCmdUint8 = math.proto.SpinIndexCommand.encode(spinCmd).finish();
         msg.module_command.push(spinCmdUint8);
 

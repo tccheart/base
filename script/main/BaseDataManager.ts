@@ -72,8 +72,8 @@ export class BaseDataManager {
     /**是否購買FS */
     public buyFs: boolean = false;
 
-    /**是否有loading畫面 */
-    public hasLoading: boolean = false;
+    /**幸運一擊購買類型(一般狀況為0) */
+    public featureBuyType = 0;
 
     /**遊戲總贏分(BS表示一轉總得分, FS表示N轉總得分) */
     public winTotal: number = 0;
@@ -111,9 +111,6 @@ export class BaseDataManager {
     public isMenuOn = false;
     //TODO:不明
     public isPayTable = false;
-
-    /**幸運一擊購買類型(一般狀況為0) */
-    public featureBuyType = 0;
 
     /**是否收到結果才轉動 */
     public SPIN_LATE: boolean = false;
@@ -366,7 +363,7 @@ export class BaseDataManager {
     }
 
     public getMapIndex(idx: number): number {
-        return Utils.getMapIndex(idx, BaseDataManager.getInstance().getData().REEL_ROW);
+        return Utils.getMapIndex(idx, this.getData().REEL_ROW);
     }
 
     /**
@@ -376,10 +373,10 @@ export class BaseDataManager {
     public setFeatureBuyMultipleList(data: number[] | number): void {
         //一律存為陣列
         if (Array.isArray(data)) {
-            BaseDataManager.getInstance().featureBuyMultipleList = data.sort();
+            this.featureBuyMultipleList = data.sort();
         }
         else {
-            BaseDataManager.getInstance().featureBuyMultipleList = [data];
+            this.featureBuyMultipleList = [data];
         }
 
     }
@@ -399,12 +396,16 @@ export class BaseDataManager {
         return this.getCurFeatureBuyMultiple() * this.bet.getCurRateXCurBet();
     }
 
+    public getFeatureBuyCostAt(type: number): number {
+        return this.featureBuyMultipleList[type] * this.bet.getCurRateXCurBet();
+    }
+
     /**
      * 取得目前幸運一擊購買倍率(幸運一擊允許N個Bet)
      * @returns 
      */
     public getCurFeatureBuyMultiple(): number {
-        return this.featureBuyMultipleList[BaseDataManager.getInstance().featureBuyType];
+        return this.featureBuyMultipleList[this.featureBuyType];
     }
 
     /**
@@ -433,7 +434,7 @@ export class BaseDataManager {
     }
 
     public isDemoMode(): boolean {
-        return BaseDataManager.getInstance().urlParam.playMode == '1';
+        return this.urlParam.playMode == '1';
     }
 
 
@@ -517,5 +518,41 @@ export class BaseDataManager {
             }
         }
         return map;
+    }
+
+
+
+    private ascii: string = "ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
+    private fontMap: { [key: string]: { [key: string]: string } } = {};
+
+    /**
+     * 註冊labelAtlas
+     * @param fontName 
+     * @param fontSetting 字串陣列,依圖片順序設定字串|ascii長度(ex:"012|2" 表示0,1,2對應的ascii長度為2)
+     */
+    public registerFont(fontName: string, fontSetting: string[]) {
+        let map: { [key: string]: string } = {}
+        let asciiIdx: number = 0;
+        fontSetting.forEach((setting, settingIdx) => {
+            let settingData = setting.split('|');
+            let content = settingData[0];
+            let len = parseInt(settingData[1]);
+            let contentList = content.split('');
+            contentList.forEach((content, index) => {
+                map[content] = this.ascii.substring(asciiIdx, asciiIdx + len);
+                asciiIdx += len;
+            }, this);
+
+        });
+        this.fontMap[fontName] = map;
+    }
+    public convertToAsciiString(fontName: string, str: string): string {
+        let strList = str.split('');
+        let result = '';
+        let map = this.fontMap[fontName];
+        strList.forEach((str, index) => {
+            result += map[str];
+        })
+        return result;
     }
 }
