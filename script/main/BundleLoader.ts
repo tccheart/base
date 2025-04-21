@@ -10,6 +10,9 @@ export class BundleLoader {
 
     private taskList: LoadTask[] = [];
 
+    /**已經讀取完成的bundle資源 */
+    private static bundleResMap: Map<string, any> = new Map();
+
     /**
      * 註冊讀取完成通知
      * @param bundle 
@@ -18,10 +21,18 @@ export class BundleLoader {
      */
     public static onLoaded(bundle: string, dir: string, callback: (assets: any) => void): void {
         let key = bundle + '/' + dir;
-        if (!BundleLoader.eventMap.has(key)) {
-            BundleLoader.eventMap.set(key, []);
+
+        //已經讀取完畢
+        if (BundleLoader.bundleResMap.has(key)) {
+            callback(BundleLoader.bundleResMap.get(key));
         }
-        BundleLoader.eventMap.get(key).push(callback);
+        //還沒讀取完畢
+        else {
+            if (!BundleLoader.eventMap.has(key)) {
+                BundleLoader.eventMap.set(key, []);
+            }
+            BundleLoader.eventMap.get(key).push(callback);
+        }
     }
 
     public add(bundle: string, dir: string, type: any): void {
@@ -67,6 +78,7 @@ export class BundleLoader {
                                 callback(langRes);
                             })
                         }
+                        BundleLoader.bundleResMap.set(key, langRes);
                         BundleLoader.eventMap.delete(key);
                         res();
                     }
