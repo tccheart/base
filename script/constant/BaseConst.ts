@@ -37,6 +37,22 @@ export class BaseConst {
     public static BUNDLE_LANGUAGE: string = "language";
 
     public static DIR_LOADING: string = "loading";
+
+    /**
+     * 跑分隨機值
+     * @param t 
+     * @returns 
+     */
+    public static noisyEasing(t: number): number {
+        // 加一點正向亂數，但不能超過1，也不能比t小
+        const noise = Math.random() * 0.01; // 隨機減少最多 0.1
+        if (t < 0.9) {
+            return t - t * noise;
+        }
+        else {
+            return t;
+        }
+    }
 }
 
 export enum BaseFont {
