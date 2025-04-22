@@ -289,6 +289,8 @@ export class SlotReel extends Component {
 
         if (this.time >= this.config.endTime) {
             this.reelState = ReelState.IDLE;
+            this.setSymbolState(SymbolState.Normal);
+
             this.updateSymbols(1, 0);
             this.node.emit(SlotReel.STOP_COMPLETE, this.reelIndex);
         }
