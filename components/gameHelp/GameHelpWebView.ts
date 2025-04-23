@@ -1,4 +1,4 @@
-import { _decorator, Button, Component, Node, WebView } from 'cc';
+import { _decorator, Button, Component, Label, Node, sys, WebView } from 'cc';
 import { Notice } from 'db://assets/base/components/notice/Notice';
 import { SettingsPage2 } from 'db://assets/base/components/settingsPage/SettingsPage2';
 import { AudioKey } from 'db://assets/base/script/audio/AudioKey';
@@ -17,6 +17,11 @@ export class GameHelpWebView extends Component {
     private webview: WebView;
 
     onLoad() {
+
+        let version = this.node.getChildByName("Version");
+        version.getComponent(Label).string = APIManager.getInstance().getVersion();
+        version.active = sys.isMobile;
+
         let btn = this.node.getChildByPath("Button");
 
         //點擊關閉

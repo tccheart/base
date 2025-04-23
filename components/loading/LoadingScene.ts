@@ -420,7 +420,7 @@ export class LoadingScene extends Component {
         BaseEvent.clickStart.off(this);
 
         //進入遊戲隱藏版本號
-        this.GameVersion.active = false;
+        this.GameVersion.active = sys.isMobile === false;
 
         //task會在首次update執行, 太早發出會導致task收不到, 目前先延遲一幀啟動
         this.scheduleOnce(() => {
