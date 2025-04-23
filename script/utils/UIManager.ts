@@ -29,16 +29,18 @@ export class UIManager {
         }
         return UIManager.instance;
     }
-
     /**
      * 初始化
      */
     public initialize(): void {
-        //SPACE等同Spin按鈕
-        BaseEvent.keyDown.on((keyCode: KeyCode) => {
-            if (keyCode == KeyCode.SPACE || keyCode == KeyCode.ENTER) {
-                this.onClickSpin();
-            }
+        //遊戲開始再加入鍵盤監聽
+        BaseEvent.startGame.once(() => {
+            //SPACE等同Spin按鈕
+            BaseEvent.keyDown.on((keyCode: KeyCode) => {
+                if (keyCode == KeyCode.SPACE || keyCode == KeyCode.ENTER) {
+                    this.onClickSpin();
+                }
+            }, this);
         }, this);
 
         //操作介面一 ======================================================
