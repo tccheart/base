@@ -139,16 +139,15 @@ export class APIManager {
     public getGameHelpUrl(): string {
         let url = '';
         if (this.psAPI) {
-            url += "https://platform-dev.5gg.win/#/game_info";
+            url = this.psAPI.hostInfo.history_url;
+            url = (!url || url == "") ? `${this.psAPI.origin}/GameHelp/GameInfo/` : url
             url += `?lang=${BaseDataManager.getInstance().urlParam.langCode}`
             url += `&game_id=${this.psAPI.hostInfo.game_id}`
-            url += `&timestamp=${new Date().getTime()}`
         }
         else {
             url += "https://platform-dev.5gg.win/#/game_info";
             url += `?lang=zh-CN`
             url += `&game_id=${BaseDataManager.getInstance().gameID}`
-            url += `&timestamp=${new Date().getTime()}`
         }
         return url;
     }
