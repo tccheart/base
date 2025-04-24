@@ -39,15 +39,15 @@
       "id": "f9941",
       "name": "spriteFrame",
       "userData": {
-        "trimType": "auto",
+        "trimType": "none",
         "trimThreshold": 1,
         "rotated": false,
         "offsetX": 0,
-        "offsetY": -1.5,
+        "offsetY": 0,
         "trimX": 0,
-        "trimY": 3,
+        "trimY": 0,
         "width": 572,
-        "height": 77,
+        "height": 80,
         "rawWidth": 572,
         "rawHeight": 80,
         "borderTop": 0,
@@ -62,16 +62,16 @@
         "vertices": {
           "rawPosition": [
             -286,
-            -38.5,
+            -40,
             0,
             286,
-            -38.5,
+            -40,
             0,
             -286,
-            38.5,
+            40,
             0,
             286,
-            38.5,
+            40,
             0
           ],
           "indexes": [
@@ -84,9 +84,9 @@
           ],
           "uv": [
             0,
-            77,
+            80,
             572,
-            77,
+            80,
             0,
             0,
             572,
@@ -98,18 +98,18 @@
             1,
             0,
             0,
-            0.9625,
             1,
-            0.9625
+            1,
+            1
           ],
           "minPos": [
             -286,
-            -38.5,
+            -40,
             0
           ],
           "maxPos": [
             286,
-            38.5,
+            40,
             0
           ]
         },
@@ -129,6 +129,10 @@
     "type": "sprite-frame",
     "fixAlphaTransparencyArtifacts": true,
     "hasAlpha": true,
-    "redirect": "6f95b21f-e2e5-47d6-b185-888ac087cfe7@f9941"
+    "redirect": "6f95b21f-e2e5-47d6-b185-888ac087cfe7@f9941",
+    "compressSettings": {
+      "useCompressTexture": true,
+      "presetId": "69Jb0bOnVIsbv9KvKNUcBi"
+    }
   }
 }
