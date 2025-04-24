@@ -237,15 +237,15 @@ export class XUtils {
     /**
      * 轉換為KMB格式
      * @param value 
-     * @param digit 顯示小數位數(預設1)
+     * @param digit 顯示小數位數(預設0)
      * @returns 
      */
-    public static convertToKMB(value: number, digit: number = 1): string {
+    public static convertToKMB(value: number, digit: number = 0): string {
 
         let result: string;
         //B
         if (value >= 100_000_000) {
-            value = XUtils.floorToDecimal(value / 100_000_000, 1);
+            value = XUtils.floorToDecimal(value / 100_000_000, digit);
             result = this.fmtCentNoDigit.format(value) + 'B';
         }
         //M
