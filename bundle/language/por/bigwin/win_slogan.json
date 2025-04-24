@@ -1,0 +1,151 @@
+{
+"skeleton": { "hash": "9ouLm+NIPFfk1kNAm3KnPpJLRLA", "spine": "3.7.94", "width": 0, "height": 0 },
+"bones": [
+	{ "name": "root" },
+	{ "name": "win_slogan", "parent": "root", "x": 360, "y": 834.5 }
+],
+"slots": [
+	{ "name": "win_slogan", "bone": "win_slogan" }
+],
+"skins": {
+	"default": {},
+	"01": {
+		"win_slogan": {
+			"win_slogan": { "name": "01", "x": -0.04, "y": -136.5, "width": 682, "height": 72 }
+		}
+	},
+	"02": {
+		"win_slogan": {
+			"win_slogan": { "name": "02", "x": -0.04, "y": -136.5, "width": 682, "height": 72 }
+		}
+	},
+	"03": {
+		"win_slogan": {
+			"win_slogan": { "name": "03", "x": -0.04, "y": -136.5, "width": 682, "height": 72 }
+		}
+	},
+	"04": {
+		"win_slogan": {
+			"win_slogan": { "name": "04", "x": -0.04, "y": -136.5, "width": 682, "height": 72 }
+		}
+	},
+	"05": {
+		"win_slogan": {
+			"win_slogan": { "name": "05", "x": -0.04, "y": -136.5, "width": 682, "height": 72 }
+		}
+	},
+	"06": {
+		"win_slogan": {
+			"win_slogan": { "name": "06", "x": -0.04, "y": -136.5, "width": 682, "height": 72 }
+		}
+	}
+},
+"animations": {
+	"begin": {
+		"slots": {
+			"win_slogan": {
+				"color": [
+					{ "time": 0, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 0.3333,
+						"color": "ffffff00",
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1, "color": "ffffffff" }
+				],
+				"attachment": [
+					{ "time": 0.3333, "name": "win_slogan" }
+				]
+			}
+		}
+	},
+	"end": {
+		"slots": {
+			"win_slogan": {
+				"color": [
+					{
+						"time": 0.1667,
+						"color": "ffffffff",
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 0.8333, "color": "ffffff00" }
+				]
+			}
+		}
+	},
+	"loop": {
+		"slots": {
+			"win_slogan": {
+				"color": [
+					{
+						"time": 0,
+						"color": "ffffffff",
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{
+						"time": 0.4333,
+						"color": "ffffff81",
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{
+						"time": 0.8333,
+						"color": "ffffffff",
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{
+						"time": 1.2667,
+						"color": "ffffff81",
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 1.6667, "color": "ffffffff" }
+				],
+				"attachment": [
+					{ "time": 0, "name": "win_slogan" }
+				]
+			}
+		}
+	},
+	"result": {
+		"slots": {
+			"win_slogan": {
+				"color": [
+					{
+						"time": 0,
+						"color": "ffffffff",
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{
+						"time": 0.1333,
+						"color": "ffffff81",
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 0.5, "color": "ffffffff" }
+				],
+				"attachment": [
+					{ "time": 0, "name": "win_slogan" }
+				]
+			}
+		},
+		"bones": {
+			"win_slogan": {
+				"scale": [
+					{
+						"time": 0,
+						"x": 1,
+						"y": 1,
+						"curve": [ 0.07, 0.78, 0.75, 1 ]
+					},
+					{
+						"time": 0.1333,
+						"x": 1.15,
+						"y": 1.15,
+						"curve": [ 0.25, 0, 0.75, 1 ]
+					},
+					{ "time": 0.3333, "x": 1, "y": 1, "curve": "stepped" },
+					{ "time": 1.6667, "x": 1, "y": 1 }
+				]
+			}
+		}
+	}
+}
+}

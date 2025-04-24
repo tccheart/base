@@ -23,6 +23,11 @@ export class BaseConst {
     /**BIGWIN等級表演時間 */
     public static TOTAL_WIN_SCROLL_TIME: number = 1;
 
+    /**BigWin 文字淡出時間 */
+    public static BIG_WIN_FADE_OUT_DURATION: number = 0.5;
+    /**BigWin End 播放完畢後等待時間 */
+    public static BIG_WIN_END_DELAY: number = 2;
+
     /**讀取畫面逾時設定(2分鐘) */
     public static TIMEOUT_LOADING: Timeout = { key: "Loading", seconds: 120 };
     /**待機5秒後靜音 */

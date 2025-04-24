@@ -3,7 +3,7 @@ import { XEvent, XEvent1, XEvent2 } from 'db://assets/base/script/utils/XEvent';
 import { BaseConst } from '../../script/constant/BaseConst';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
 import { BundleLoader } from '../../script/main/BundleLoader';
-import { TurboMode } from '../../script/types/BaseType';
+import { BaseLangBundleDir, TurboMode } from '../../script/types/BaseType';
 import { XUtils } from '../../script/utils/XUtils';
 const { ccclass, property } = _decorator;
 
@@ -108,7 +108,7 @@ export class Notice extends Component {
             }
         }, this);
 
-        BundleLoader.onLoaded(BaseConst.BUNDLE_BASE_LANGUAGE, BaseDataManager.getInstance().urlParam.lang + '/ui3.0', (langRes: any) => {
+        BundleLoader.onLoaded(BaseConst.BUNDLE_BASE_LANGUAGE, `${BaseDataManager.getInstance().urlParam.lang}/${BaseLangBundleDir.ui3_0}`, (langRes: any) => {
             //多語系資源讀取完成後, 就不再使用系統字
             this.label.node.active = false;
 

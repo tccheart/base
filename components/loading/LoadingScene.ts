@@ -3,6 +3,7 @@ import { BaseConst } from '../../script/constant/BaseConst';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
 import { BaseEvent } from '../../script/main/BaseEvent';
 import { BundleLoader } from '../../script/main/BundleLoader';
+import { BaseLangBundleDir } from '../../script/types/BaseType';
 import { APIManager } from '../../script/utils/APIManager';
 import { ErrorCode, ErrorManager } from '../../script/utils/ErrorManager';
 import { TimeoutManager } from '../../script/utils/TimeoutManager';
@@ -202,8 +203,7 @@ export class LoadingScene extends Component {
 
         logger("[LoadingScene] bundle 讀取完成!");
 
-        let dir: string = BaseDataManager.getInstance().urlParam.lang + '/' + BaseConst.DIR_LOADING;
-        BundleLoader.onLoaded(BaseConst.BUNDLE_BASE_LANGUAGE, dir, (langRes: any) => {
+        BundleLoader.onLoaded(BaseConst.BUNDLE_BASE_LANGUAGE, `${BaseDataManager.getInstance().urlParam.lang}/${BaseLangBundleDir.loading}`, (langRes: any) => {
             let bannerIdx = Math.floor(Math.random() * 5);
             this.node.getChildByPath("Loader/StartBefore/Banner").getComponent(Sprite).spriteFrame = langRes[`loading_banner_0${bannerIdx}`]
 
@@ -214,7 +214,7 @@ export class LoadingScene extends Component {
 
         //await等待資源讀取完成再跑後續流程 ==================================================
         const baseLoadingLoader = new BundleLoader();
-        baseLoadingLoader.add(BaseConst.BUNDLE_BASE_LANGUAGE, BaseDataManager.getInstance().urlParam.lang + '/' + BaseConst.DIR_LOADING, SpriteFrame);
+        baseLoadingLoader.add(BaseConst.BUNDLE_BASE_LANGUAGE, `${BaseDataManager.getInstance().urlParam.lang}/${BaseLangBundleDir.loading}`, SpriteFrame);
         await baseLoadingLoader.load(true);
 
         const gameLoadingLoader = new BundleLoader();

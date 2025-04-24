@@ -1,0 +1,104 @@
+
+win_title.png
+size: 1740,964
+format: RGBA4444
+filter: Linear,Linear
+repeat: none
+big win
+  rotate: false
+  xy: 1244, 275
+  size: 492, 154
+  orig: 722, 232
+  offset: 110, 13
+  index: -1
+big win_light_00
+  rotate: true
+  xy: 848, 269
+  size: 690, 232
+  orig: 722, 232
+  offset: 16, 0
+  index: -1
+effect_1_00
+  rotate: false
+  xy: 1115, 11
+  size: 256, 256
+  orig: 256, 256
+  offset: 0, 0
+  index: -1
+flare3_00
+  rotate: false
+  xy: 726, 2
+  size: 387, 256
+  orig: 387, 256
+  offset: 0, 0
+  index: -1
+glow
+  rotate: false
+  xy: 1082, 269
+  size: 160, 160
+  orig: 200, 200
+  offset: 20, 20
+  index: -1
+mega win
+  rotate: false
+  xy: 1082, 804
+  size: 636, 155
+  orig: 722, 232
+  offset: 44, 12
+  index: -1
+mega win_light_00
+  rotate: true
+  xy: 2, 237
+  size: 722, 232
+  orig: 722, 232
+  offset: 0, 0
+  index: -1
+particle2
+  rotate: true
+  xy: 1373, 66
+  size: 207, 115
+  orig: 208, 167
+  offset: 0, 6
+  index: -1
+super win
+  rotate: false
+  xy: 1082, 635
+  size: 628, 167
+  orig: 722, 232
+  offset: 48, 5
+  index: -1
+super win_light_00
+  rotate: false
+  xy: 2, 3
+  size: 722, 232
+  orig: 722, 232
+  offset: 0, 0
+  index: -1
+ultimate win
+  rotate: false
+  xy: 1115, 431
+  size: 575, 202
+  orig: 722, 232
+  offset: 75, 20
+  index: -1
+ultimate win_light_00
+  rotate: true
+  xy: 236, 237
+  size: 722, 232
+  orig: 722, 232
+  offset: 0, 0
+  index: -1
+ultra win
+  rotate: true
+  xy: 704, 260
+  size: 699, 142
+  orig: 722, 232
+  offset: 12, 15
+  index: -1
+ultra win_light_00
+  rotate: true
+  xy: 470, 237
+  size: 722, 232
+  orig: 722, 232
+  offset: 0, 0
+  index: -1

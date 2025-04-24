@@ -1,0 +1,48 @@
+
+win_slogan.png
+size: 540,108
+format: RGBA4444
+filter: Linear,Linear
+repeat: none
+01
+  rotate: false
+  xy: 2, 2
+  size: 193, 50
+  orig: 682, 72
+  offset: 245, 8
+  index: -1
+02
+  rotate: false
+  xy: 197, 55
+  size: 193, 50
+  orig: 682, 72
+  offset: 245, 8
+  index: -1
+03
+  rotate: false
+  xy: 392, 54
+  size: 145, 51
+  orig: 682, 72
+  offset: 268, 7
+  index: -1
+04
+  rotate: false
+  xy: 197, 2
+  size: 192, 51
+  orig: 682, 72
+  offset: 245, 7
+  index: -1
+05
+  rotate: false
+  xy: 391, 2
+  size: 98, 50
+  orig: 682, 72
+  offset: 292, 7
+  index: -1
+06
+  rotate: false
+  xy: 2, 54
+  size: 193, 51
+  orig: 682, 72
+  offset: 244, 7
+  index: -1

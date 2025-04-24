@@ -5,6 +5,7 @@ import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
 import { AudioKey } from '../../script/audio/AudioKey';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
 import { BundleLoader } from '../../script/main/BundleLoader';
+import { BaseLangBundleDir } from '../../script/types/BaseType';
 const { ccclass, property } = _decorator;
 
 /**
@@ -25,7 +26,7 @@ export class AutoPage extends Component {
      * 
      */
     onLoad() {
-        BundleLoader.onLoaded(BaseConst.BUNDLE_BASE_LANGUAGE, BaseDataManager.getInstance().urlParam.lang + '/ui3.0', (LngRes: any) => {
+        BundleLoader.onLoaded(BaseConst.BUNDLE_BASE_LANGUAGE, `${BaseDataManager.getInstance().urlParam.lang}/${BaseLangBundleDir.ui3_0}`, (LngRes: any) => {
             this.container.getChildByPath("Title").getComponent(Sprite).spriteFrame = LngRes['auto_title'];
 
             let button;

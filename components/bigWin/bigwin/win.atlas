@@ -1,0 +1,426 @@
+
+win.png
+size: 1844,1052
+format: RGBA4444
+filter: Linear,Linear
+repeat: none
+bg_light_all_01
+  rotate: false
+  xy: 2, 189
+  size: 774, 861
+  orig: 774, 861
+  offset: 0, 0
+  index: -1
+bg_light_all_02
+  rotate: false
+  xy: 778, 210
+  size: 286, 285
+  orig: 286, 285
+  offset: 0, 0
+  index: -1
+chips_01
+  rotate: true
+  xy: 1528, 180
+  size: 84, 94
+  orig: 84, 94
+  offset: 0, 0
+  index: -1
+chips_02
+  rotate: false
+  xy: 1566, 2
+  size: 57, 52
+  orig: 57, 52
+  offset: 0, 0
+  index: -1
+chips_03
+  rotate: true
+  xy: 1624, 174
+  size: 90, 82
+  orig: 90, 82
+  offset: 0, 0
+  index: -1
+chips_04
+  rotate: true
+  xy: 1515, 2
+  size: 75, 49
+  orig: 75, 49
+  offset: 0, 0
+  index: -1
+chips_05
+  rotate: true
+  xy: 1768, 317
+  size: 95, 74
+  orig: 95, 74
+  offset: 0, 0
+  index: -1
+coin_01
+  rotate: false
+  xy: 1681, 414
+  size: 89, 115
+  orig: 89, 115
+  offset: 0, 0
+  index: -1
+coin_02
+  rotate: false
+  xy: 1292, 37
+  size: 61, 96
+  orig: 61, 96
+  offset: 0, 0
+  index: -1
+coin_03
+  rotate: true
+  xy: 1355, 15
+  size: 54, 80
+  orig: 54, 80
+  offset: 0, 0
+  index: -1
+coin_04
+  rotate: false
+  xy: 1770, 570
+  size: 68, 83
+  orig: 68, 83
+  offset: 0, 0
+  index: -1
+coin_05
+  rotate: true
+  xy: 1066, 3
+  size: 119, 127
+  orig: 119, 127
+  offset: 0, 0
+  index: -1
+coin_06
+  rotate: false
+  xy: 1729, 43
+  size: 54, 55
+  orig: 54, 55
+  offset: 0, 0
+  index: -1
+coin_07
+  rotate: false
+  xy: 1755, 818
+  size: 87, 70
+  orig: 87, 70
+  offset: 0, 0
+  index: -1
+coin_08
+  rotate: true
+  xy: 1355, 71
+  size: 94, 80
+  orig: 94, 80
+  offset: 0, 0
+  index: -1
+coin_09
+  rotate: false
+  xy: 1433, 173
+  size: 93, 96
+  orig: 93, 96
+  offset: 0, 0
+  index: -1
+coin_10
+  rotate: false
+  xy: 1337, 167
+  size: 94, 102
+  orig: 94, 102
+  offset: 0, 0
+  index: -1
+coin_11
+  rotate: true
+  xy: 1596, 117
+  size: 55, 63
+  orig: 55, 63
+  offset: 0, 0
+  index: -1
+coin_12
+  rotate: false
+  xy: 1695, 312
+  size: 71, 100
+  orig: 71, 100
+  offset: 0, 0
+  index: -1
+coin_13
+  rotate: true
+  xy: 1534, 266
+  size: 121, 159
+  orig: 121, 159
+  offset: 0, 0
+  index: -1
+coin_14
+  rotate: false
+  xy: 1195, 27
+  size: 95, 106
+  orig: 121, 174
+  offset: 0, 43
+  index: -1
+coin_f
+  rotate: false
+  xy: 1186, 385
+  size: 166, 166
+  orig: 166, 166
+  offset: 0, 0
+  index: -1
+coin_side1
+  rotate: false
+  xy: 1795, 655
+  size: 19, 161
+  orig: 154, 170
+  offset: 70, 3
+  index: -1
+coin_side2
+  rotate: false
+  xy: 1755, 658
+  size: 38, 158
+  orig: 154, 170
+  offset: 51, 7
+  index: -1
+crown_blur_000
+  rotate: true
+  xy: 1066, 302
+  size: 193, 118
+  orig: 195, 124
+  offset: 2, 6
+  index: -1
+crown_blur_02
+  rotate: false
+  xy: 1377, 531
+  size: 195, 124
+  orig: 195, 124
+  offset: 0, 0
+  index: -1
+crown_green_000
+  rotate: false
+  xy: 1186, 289
+  size: 169, 94
+  orig: 194, 124
+  offset: 12, 16
+  index: -1
+crown_green_01
+  rotate: false
+  xy: 1574, 531
+  size: 194, 124
+  orig: 194, 124
+  offset: 0, 0
+  index: -1
+crown_red_000
+  rotate: true
+  xy: 920, 8
+  size: 200, 144
+  orig: 220, 160
+  offset: 15, 16
+  index: -1
+crown_red_03
+  rotate: false
+  xy: 1155, 553
+  size: 220, 160
+  orig: 220, 160
+  offset: 0, 0
+  index: -1
+dark
+  rotate: false
+  xy: 1755, 890
+  size: 72, 160
+  orig: 72, 160
+  offset: 0, 0
+  index: -1
+ribbon_01
+  rotate: false
+  xy: 2, 20
+  size: 601, 167
+  orig: 601, 167
+  offset: 0, 0
+  index: -1
+ribbon_02
+  rotate: false
+  xy: 778, 883
+  size: 598, 167
+  orig: 598, 167
+  offset: 0, 0
+  index: -1
+ribbon_03
+  rotate: false
+  xy: 778, 715
+  size: 598, 166
+  orig: 598, 166
+  offset: 0, 0
+  index: -1
+shield_01
+  rotate: false
+  xy: 1378, 657
+  size: 375, 175
+  orig: 375, 175
+  offset: 0, 0
+  index: -1
+shield_02
+  rotate: false
+  xy: 1378, 834
+  size: 375, 216
+  orig: 375, 216
+  offset: 0, 0
+  index: -1
+shield_03
+  rotate: false
+  xy: 778, 497
+  size: 375, 216
+  orig: 375, 216
+  offset: 0, 0
+  index: -1
+shine_star_g
+  rotate: false
+  xy: 1184, 135
+  size: 151, 152
+  orig: 153, 154
+  offset: 1, 1
+  index: -1
+shine_vfx_01
+  rotate: true
+  xy: 1772, 416
+  size: 73, 69
+  orig: 73, 69
+  offset: 0, 0
+  index: -1
+star_01
+  rotate: false
+  xy: 1708, 161
+  size: 69, 69
+  orig: 69, 69
+  offset: 0, 0
+  index: -1
+star_02
+  rotate: false
+  xy: 1596, 56
+  size: 59, 59
+  orig: 59, 59
+  offset: 0, 0
+  index: -1
+star_03
+  rotate: false
+  xy: 1657, 56
+  size: 58, 59
+  orig: 58, 59
+  offset: 0, 0
+  index: -1
+star_04
+  rotate: true
+  xy: 1625, 3
+  size: 51, 50
+  orig: 51, 50
+  offset: 0, 0
+  index: -1
+star_05
+  rotate: false
+  xy: 1785, 54
+  size: 49, 49
+  orig: 49, 49
+  offset: 0, 0
+  index: -1
+star_06
+  rotate: false
+  xy: 1717, 100
+  size: 59, 59
+  orig: 59, 59
+  offset: 0, 0
+  index: -1
+star_07
+  rotate: false
+  xy: 1437, 79
+  size: 85, 92
+  orig: 85, 92
+  offset: 0, 0
+  index: -1
+star_08
+  rotate: true
+  xy: 1708, 232
+  size: 78, 76
+  orig: 78, 76
+  offset: 0, 0
+  index: -1
+star_09
+  rotate: true
+  xy: 1437, 2
+  size: 75, 76
+  orig: 75, 76
+  offset: 0, 0
+  index: -1
+star_10
+  rotate: false
+  xy: 1786, 259
+  size: 56, 56
+  orig: 56, 56
+  offset: 0, 0
+  index: -1
+star_11
+  rotate: false
+  xy: 1779, 105
+  size: 63, 61
+  orig: 63, 61
+  offset: 0, 0
+  index: -1
+star_12
+  rotate: false
+  xy: 1528, 112
+  size: 66, 66
+  orig: 66, 66
+  offset: 0, 0
+  index: -1
+star_13
+  rotate: false
+  xy: 1779, 168
+  size: 63, 62
+  orig: 63, 62
+  offset: 0, 0
+  index: -1
+star_14
+  rotate: true
+  xy: 1772, 491
+  size: 77, 68
+  orig: 77, 68
+  offset: 0, 0
+  index: -1
+star_vfx_01
+  rotate: false
+  xy: 1677, 3
+  size: 50, 51
+  orig: 50, 51
+  offset: 0, 0
+  index: -1
+trumpet_l_01_1
+  rotate: false
+  xy: 1354, 389
+  size: 162, 140
+  orig: 162, 140
+  offset: 0, 0
+  index: -1
+trumpet_l_01_2
+  rotate: true
+  xy: 1066, 124
+  size: 176, 116
+  orig: 176, 116
+  offset: 0, 0
+  index: -1
+trumpet_r_01_1
+  rotate: false
+  xy: 1518, 389
+  size: 161, 140
+  orig: 161, 140
+  offset: 0, 0
+  index: -1
+trumpet_r_01_2
+  rotate: false
+  xy: 1357, 271
+  size: 175, 116
+  orig: 175, 116
+  offset: 0, 0
+  index: -1
+wheat_l
+  rotate: false
+  xy: 763, 2
+  size: 155, 185
+  orig: 155, 185
+  offset: 0, 0
+  index: -1
+wheat_r
+  rotate: false
+  xy: 605, 2
+  size: 156, 185
+  orig: 156, 185
+  offset: 0, 0
+  index: -1

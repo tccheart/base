@@ -260,3 +260,20 @@ export type Timeout = {
     /**逾時秒數 */
     seconds: number;
 }
+
+/**
+ * 共用bundle資料
+ */
+export enum BaseLangBundleDir {
+    bigWin = "bigwin",
+    ui3_0 = "ui3.0",
+    loading = "loading",
+}
+
+/**
+ * 共用Animation
+ */
+export enum BaseAnimationName {
+    fadeInOpacity = "fadeInOpacity",
+    fadeOutOpacity = "fadeOutOpacity",
+}

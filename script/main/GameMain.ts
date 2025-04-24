@@ -15,6 +15,7 @@ import { StripsRecall } from '../message/StripsRecall';
 import { SocketEvent } from "../socket/SocketEvent";
 import { SocketManager } from "../socket/SocketManager";
 import { TaskManager } from "../tasks/TaskManager";
+import { BaseLangBundleDir } from '../types/BaseType';
 import { ErrorCode, ErrorManager } from '../utils/ErrorManager';
 import { UIManager } from '../utils/UIManager';
 import { BaseDataManager } from "./BaseDataManager";
@@ -67,7 +68,7 @@ export class GameMain extends Component {
         this.languageLader = new BundleLoader();
 
         let lang: string = BaseDataManager.getInstance().urlParam.lang;
-        this.loadLanguage(BaseConst.BUNDLE_BASE_LANGUAGE, `${lang}/ui3.0`, SpriteFrame);
+        this.loadLanguage(BaseConst.BUNDLE_BASE_LANGUAGE, `${lang}/${BaseLangBundleDir.ui3_0}`, SpriteFrame);
         this.loadLanguage(BaseConst.BUNDLE_BASE_CURRENCY, "", SpriteFrame);
 
         this.childOnLoad();

@@ -1,7 +1,7 @@
 import { _decorator, Button, Color, Component, EventHandler, instantiate, Label, Node, ScrollView, sp, Sprite, UITransform } from 'cc';
 import { AudioManager } from 'db://assets/base/script/audio/AudioManager';
 import { BaseDataManager } from 'db://assets/base/script/main/BaseDataManager';
-import { CreditMode, ScrollEventType } from 'db://assets/base/script/types/BaseType';
+import { BaseLangBundleDir, CreditMode, ScrollEventType } from 'db://assets/base/script/types/BaseType';
 import { XEvent } from 'db://assets/base/script/utils/XEvent';
 import { AudioKey } from '../../script/audio/AudioKey';
 import { BaseConst } from '../../script/constant/BaseConst';
@@ -47,7 +47,7 @@ export class BetPage extends Component {
      * 
      */
     onLoad() {
-        BundleLoader.onLoaded(BaseConst.BUNDLE_BASE_LANGUAGE, BaseDataManager.getInstance().urlParam.lang + '/ui3.0', (langRes: any) => {
+        BundleLoader.onLoaded(BaseConst.BUNDLE_BASE_LANGUAGE, `${BaseDataManager.getInstance().urlParam.lang}/${BaseLangBundleDir.ui3_0}`, (langRes: any) => {
             this.container.getChildByPath("ScrollBg/text1").getComponent(Sprite).spriteFrame = langRes['bet_title'];
             this.container.getChildByPath("ScrollBg/text2").getComponent(Sprite).spriteFrame = langRes['bet_title_1'];
             this.container.getChildByPath("MaxBetAnm/MaxBetTxt").getComponent(Sprite).spriteFrame = langRes['maxBet'];
