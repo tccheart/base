@@ -240,36 +240,38 @@ export class XUtils {
      * @param digit 顯示小數位數(預設0)
      * @returns 
      */
-    public static convertToKMB(value: number, digit: number = 0): string {
+    public static convertToKMB(value: number, digit: number = 1): string {
 
         let result: string;
         //B
         if (value >= 100_000_000) {
             value = XUtils.floorToDecimal(value / 100_000_000, digit);
-            result = this.fmtCentNoDigit.format(value) + 'B';
+            result = this.fmtKMB.format(value) + 'B';
         }
         //M
         else if (value >= 1_000_000) {
             value = XUtils.floorToDecimal(value / 1_000_000, digit);
-            result = this.fmtCentNoDigit.format(value) + 'M';
+            result = this.fmtKMB.format(value) + 'M';
         }
         //K
         else if (value >= 1_000) {
             value = XUtils.floorToDecimal(value / 1_000, digit);
-            result = this.fmtCentNoDigit.format(value) + 'K';
+            result = this.fmtKMB.format(value) + 'K';
         }
         else {
-            result = this.fmtCentNoDigit.format(value);
+            result = this.fmtKMB.format(value);
         }
 
         return result;
     }
 
 
-    /**數字格式化物件 */
+    /**數字格式化物件(小數位數2-2) */
     private static fmtCent: Intl.NumberFormat;
-    /**數字格式化物件(不保留小數) */
+    /**數字格式化物件(小數位數0-2) */
     private static fmtCentNoDigit: Intl.NumberFormat;
+    /**KMB格式化物件(小數位數0-1) */
+    private static fmtKMB: Intl.NumberFormat;
 
     /**
      * 初始化
@@ -289,6 +291,12 @@ export class XUtils {
             minimumFractionDigits: 0, // 最小小數位數
             maximumFractionDigits: 2  // 最大小數位數
         });
+        this.fmtKMB = new Intl.NumberFormat(locale, {
+            style: "decimal", // 可選：currency（貨幣）、percent（百分比）或單純數字
+            currency: currency,   // 貨幣類型，如 "USD", "EUR"
+            minimumFractionDigits: 0, // 最小小數位數
+            maximumFractionDigits: 1  // 最大小數位數
+        });
     }
 
 
@@ -301,10 +309,10 @@ export class XUtils {
      */
     public static NumberToCentString(value: number, keepDigit: boolean = true): string {
         if (keepDigit) {
-            return XUtils.fmtCent.format(XUtils.numberToFloor(value));
+            return this.format(XUtils.numberToFloor(value));
         }
         else {
-            return XUtils.fmtCentNoDigit.format(XUtils.numberToFloor(value));
+            return this.format(XUtils.numberToFloor(value));
         }
     }
 
@@ -322,6 +330,21 @@ export class XUtils {
         const factor = Math.pow(10, decimalPlaces);
         return Math.floor(val * factor) / factor;
     };
+
+    /**
+     * 格式化
+     * @param value 
+     * @param keepDigit 
+     * @returns 
+     */
+    public static format(value: number, keepDigit: boolean = true): string {
+        if (keepDigit) {
+            return XUtils.fmtCent.format(value);
+        }
+        else {
+            return XUtils.fmtCentNoDigit.format(value);
+        }
+    }
 }
 
 export function logger(str: string) {
