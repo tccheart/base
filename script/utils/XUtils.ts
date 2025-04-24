@@ -308,12 +308,7 @@ export class XUtils {
      * @returns 帶入資料會以除100後格式化顯示 ex:123456 = 1,234.56
      */
     public static NumberToCentString(value: number, keepDigit: boolean = true): string {
-        if (keepDigit) {
-            return this.format(XUtils.numberToFloor(value));
-        }
-        else {
-            return this.format(XUtils.numberToFloor(value));
-        }
+        return this.format(XUtils.numberToFloor(value), keepDigit);
     }
 
     public static numberToFloor(value: number): number {
