@@ -16,6 +16,8 @@ export class GameHelpWebView extends Component {
     private webViewNode: Node = null;
     private webview: WebView;
 
+    private loading: Node = null;
+
     onLoad() {
 
         let version = this.node.getChildByName("Version");
@@ -23,6 +25,8 @@ export class GameHelpWebView extends Component {
         version.active = sys.isMobile;
 
         let btn = this.node.getChildByPath("Button");
+
+        this.loading = this.node.getChildByName("S5GLoading");
 
         //點擊關閉
         btn.on(Button.EventType.CLICK, () => {
@@ -56,6 +60,8 @@ export class GameHelpWebView extends Component {
 
         //來自vue要求
         window.addEventListener("message", (e) => {
+
+            this.loading.active = false;
             let request = JSON.parse(e.data);
 
             let response = {
@@ -74,6 +80,7 @@ export class GameHelpWebView extends Component {
      */
     public onShow(): void {
         this.node.active = true;
+        this.loading.active = true;
         //讀取完成
         this.webViewNode.once(WebView.EventType.LOADED, () => {
 
