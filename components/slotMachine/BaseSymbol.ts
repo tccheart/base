@@ -69,6 +69,10 @@ export class BaseSymbol extends Component {
     public randomSymbol(): void {
         //override
     }
+
+    public hit(): void {
+        //override
+    }
 }
 
 

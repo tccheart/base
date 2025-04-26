@@ -290,7 +290,9 @@ export class SlotReel extends Component {
         if (this.time >= this.config.endTime) {
             this.reelState = ReelState.IDLE;
             this.setSymbolState(SymbolState.Normal);
-
+            this.symbolList.forEach((symbol, idx) => {
+                symbol.hit();
+            })
             this.updateSymbols(1, 0);
             this.node.emit(SlotReel.STOP_COMPLETE, this.reelIndex);
         }
@@ -408,6 +410,7 @@ export class SlotReel extends Component {
                     })
                     .call(() => {
                         from.drop = false;
+                        from.hit();
                         dropCount--;
                         if (dropCount <= 0) {
                             this.symbolList.forEach((v) => {
