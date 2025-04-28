@@ -135,6 +135,7 @@ export class BaseDataManager {
         //API版本(有query資料)
         if (window.location.search) {
             this.gameID = /.{3}-.{2}-\d{5}/.exec(window.location.pathname)[0];
+            this.useAPI = true;
             this.parseUrlParams();
         }
         //preview, build版
