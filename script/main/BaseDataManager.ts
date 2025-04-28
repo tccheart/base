@@ -132,18 +132,17 @@ export class BaseDataManager {
         }
         this.initialize = true;
 
-        //API版本(有query資料)
-        if (window.location.search) {
+        this.parseUrlParams();
+
+        //API版本(有token資料)
+        if (this.urlParam.accessToken) {
             this.gameID = /.{3}-.{2}-\d{5}/.exec(window.location.pathname)[0];
             this.useAPI = true;
             this.account = "guest";
             this.password = "1234";
-            this.parseUrlParams();
         }
         //preview, build版
         else {
-            this.parseUrlParams();
-
             this.gameID = config.gameID;
             this.urlParam.lang = config.lang;
             this.defaultSocketUrl = config.socketUrl;
