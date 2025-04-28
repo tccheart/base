@@ -136,6 +136,8 @@ export class BaseDataManager {
         if (window.location.search) {
             this.gameID = /.{3}-.{2}-\d{5}/.exec(window.location.pathname)[0];
             this.useAPI = true;
+            this.account = "guest";
+            this.password = "1234";
             this.parseUrlParams();
         }
         //preview, build版
