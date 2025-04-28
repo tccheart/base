@@ -116,7 +116,7 @@ export class SlotMachine extends Component {
      */
     public setupStripTableAndRng(stripTable: number[][], rngList: number[]): void {
         for (let i = 0; i < this.reelList.length; i++) {
-            this.reelList[i].setupStripAndRng(stripTable[i], rngList[i] || 0);//沒有lastRng就預設塞0
+            this.reelList[i].setupStripAndRng(stripTable[i], rngList[i]);
         }
     }
 
