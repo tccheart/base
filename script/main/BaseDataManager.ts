@@ -1,4 +1,3 @@
-import { EDITOR } from "cc/env";
 import { BaseConst } from "../constant/BaseConst";
 import { SocketManager } from "../socket/SocketManager";
 import { Auto, BigWinType, CreditMode, DigitMode, FeatureBuyType, ModuleID, playAction, StripTable, TurboMode, UrlParam } from "../types/BaseType";
@@ -53,9 +52,6 @@ export class BaseDataManager {
 
     /**遊戲ID */
     public gameID: string;
-
-    /**預設語系(但網址語系優先) */
-    public defaultLang: string;
 
     /**預設socket網址(但API優先) */
     public defaultSocketUrl: string;
@@ -135,22 +131,24 @@ export class BaseDataManager {
             return;
         }
         this.initialize = true;
-        this.gameID = config.gameID;
-        this.defaultLang = config.lang;
-        this.defaultSocketUrl = config.socketUrl;
-        this.useAPI = config.useAPI;
-        if (EDITOR) {
-            this.useAPI = false;
+
+        //API版本(有query資料)
+        if (window.location.search) {
+            this.gameID = /.{3}-.{2}-\d{5}/.exec(window.location.pathname)[0];
+            this.parseUrlParams();
         }
-        this.account = config.account || "guest";
-        this.password = config.password || "1234";
-        this.SPIN_LATE = APIManager.getInstance().getSpinLate();
+        //preview, build版
+        else {
+            this.parseUrlParams();
 
-        this.parseUrlParams();
-
-        //測試用token
-        if (this.useAPI === false) {
+            this.gameID = config.gameID;
+            this.urlParam.lang = config.lang;
+            this.defaultSocketUrl = config.socketUrl;
+            this.useAPI = false;
             this.urlParam.accessToken = config.token || "";
+            this.account = config.account || "guest";
+            this.password = config.password || "1234";
+            this.SPIN_LATE = true;
         }
 
         let currency = this.creditMode == CreditMode.Dollar ? "USD" : "EUR";
@@ -185,7 +183,7 @@ export class BaseDataManager {
 
         this.creditMode = this.parseCreditMode(this.getUrlParam("sm"));
         this.digitMode = this.parseDigitMode(this.getUrlParam("sm"));
-        this.urlParam.lang = this.parseLang(this.getUrlParam("lang")) || this.defaultLang;
+        this.urlParam.lang = this.parseLang(this.getUrlParam("lang"));
         this.urlParam.currency = this.getUrlParam("ccy").toUpperCase() || "USD";
         this.urlParam.return_url = this.getUrlParam("return_url");
         this.urlParam.return_target = this.getUrlParam("return_target");
