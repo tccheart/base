@@ -135,18 +135,22 @@ export class APIManager {
         }
         return url;
     }
-
+    
+    /**
+     * 目前同GameHistory都先帶前端語系key(sch)給後端, 等舊系統移除後, 再調整為標準語系key(zh-CN)
+     * @returns 
+     */
     public getGameHelpUrl(): string {
         let url = '';
         if (this.psAPI) {
             url = this.psAPI.hostInfo.history_url;
             url = (!url || url == "") ? `${this.psAPI.origin}/GameHelp/GameInfo/` : url
-            url += `?lang=${BaseDataManager.getInstance().urlParam.langCode}`
+            url += `&lang=${this.psAPI.hostInfo.lang}`
             url += `&game_id=${this.psAPI.hostInfo.game_id}`
         }
         else {
             url += "https://platform-dev.5gg.win/#/game_info";
-            url += `?lang=zh-CN`
+            url += `?lang=sch`
             url += `&game_id=${BaseDataManager.getInstance().gameID}`
         }
         return url;
