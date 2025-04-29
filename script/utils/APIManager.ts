@@ -145,7 +145,7 @@ export class APIManager {
         if (this.psAPI) {
             url = this.psAPI.hostInfo.history_url;
             url = (!url || url == "") ? `${this.psAPI.origin}/GameHelp/GameInfo/` : url
-            url += `&lang=${this.psAPI.hostInfo.lang}`
+            url += `?lang=${this.psAPI.hostInfo.lang}`
             url += `&game_id=${this.psAPI.hostInfo.game_id}`
         }
         else {
