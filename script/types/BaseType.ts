@@ -277,3 +277,26 @@ export enum BaseAnimationName {
     fadeInOpacity = "fadeInOpacity",
     fadeOutOpacity = "fadeOutOpacity",
 }
+
+/**
+ * 語系代號
+ */
+export enum BaseLang {
+    sch = "sch",
+    tch = "tch",
+    ind = "ind",
+    por = "por",
+    tai = "tai",
+    vie = "vie",
+    in = "in",
+    esp = "esp",
+    jp = "jp",
+    kor = "kor",
+    tur = "tur",
+    bd = "bd",
+    eng = "eng",
+}
+
+export type BaseLangSetting = {
+    demoStr: string
+}

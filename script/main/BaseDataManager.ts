@@ -1,6 +1,6 @@
 import { BaseConst } from "../constant/BaseConst";
 import { SocketManager } from "../socket/SocketManager";
-import { Auto, BigWinType, CreditMode, DigitMode, FeatureBuyType, ModuleID, playAction, StripTable, TurboMode, UrlParam } from "../types/BaseType";
+import { Auto, BaseLang, BaseLangSetting, BigWinType, CreditMode, DigitMode, FeatureBuyType, ModuleID, playAction, StripTable, TurboMode, UrlParam } from "../types/BaseType";
 import { APIManager } from "../utils/APIManager";
 import { ErrorCode, ErrorManager } from "../utils/ErrorManager";
 import { XUtils } from "../utils/XUtils";
@@ -120,6 +120,27 @@ export class BaseDataManager {
     /**登入密碼 */
     public password: string;
 
+    /**各語系設定檔 */
+    public allLangSettings: Map<string, BaseLangSetting> = new Map([
+        [BaseLang.bd, { demoStr: "DEMO" }],
+        [BaseLang.sch, { demoStr: "试玩" }],
+        [BaseLang.tai, { demoStr: "สาธิต" }],
+        [BaseLang.ind, { demoStr: "DEMO" }],
+        [BaseLang.por, { demoStr: "DEMO" }],
+        [BaseLang.vie, { demoStr: "試玩" }],
+        [BaseLang.in, { demoStr: "DEMO" }],
+        [BaseLang.esp, { demoStr: "DEMO" }],
+        [BaseLang.jp, { demoStr: "DEMO" }],
+        [BaseLang.kor, { demoStr: "DEMO" }],
+        [BaseLang.tur, { demoStr: "DEMO" }],
+        [BaseLang.eng, { demoStr: "DEMO" }],
+        [BaseLang.tch, { demoStr: "DEMO" }],
+    ]);
+
+    public getLangSetting(): BaseLangSetting {
+        return this.allLangSettings.get(this.urlParam.lang);
+    }
+
 
     /**
      * 
@@ -183,6 +204,7 @@ export class BaseDataManager {
             this.urlParamMap.set(param[0], param[1]);
         }
 
+        //sm(0:小數點表示法, 1:逗號表示法, 2:彩金表示法)
         this.creditMode = this.parseCreditMode(this.getUrlParam("sm"));
         this.digitMode = this.parseDigitMode(this.getUrlParam("sm"));
         this.urlParam.lang = this.parseLang(this.getUrlParam("lang"));

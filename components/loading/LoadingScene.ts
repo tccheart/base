@@ -56,12 +56,6 @@ export class LoadingScene extends Component {
     /**loading是否已關閉 */
     private isHideLoading: boolean = false;
 
-    /**DEMO */
-    private demoConfig: any = {
-        "sch": "试玩",
-        "tai": "สาธิต",
-        "eng": "Demo",
-    };
     private demoLabel: Label;
 
     /**
@@ -281,8 +275,7 @@ export class LoadingScene extends Component {
 
         //是否DEMO
         this.demoLabel.node.active = BaseDataManager.getInstance().isDemoMode();
-        this.demoLabel.string = this.demoConfig[BaseDataManager.getInstance().urlParam.lang] || "DEMO";
-
+        this.demoLabel.string = BaseDataManager.getInstance().getLangSetting().demoStr;
         this.schedule(this.updateFakeLoad);
 
         let scene = "main";
