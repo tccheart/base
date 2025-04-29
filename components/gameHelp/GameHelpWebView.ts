@@ -61,8 +61,20 @@ export class GameHelpWebView extends Component {
         //來自vue要求
         window.addEventListener("message", (e) => {
 
+            let request;
+            try {
+                request = JSON.parse(e.data);
+            }
+            catch (error) {
+                //無法解析json
+                return;
+            }
+
+            if (!request || request.type !== 'GET_INFO_VALUE') {
+                return;
+            }
+
             this.loading.active = false;
-            let request = JSON.parse(e.data);
 
             let response = {
                 type: 'RESPONSE_DATA',
