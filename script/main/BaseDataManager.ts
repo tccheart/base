@@ -207,7 +207,7 @@ export class BaseDataManager {
         //sm(0:小數點表示法, 1:逗號表示法, 2:彩金表示法)
         this.creditMode = this.parseCreditMode(this.getUrlParam("sm"));
         this.digitMode = this.parseDigitMode(this.getUrlParam("sm"));
-        this.urlParam.lang = this.parseLang(this.getUrlParam("lang"));
+        this.urlParam.lang = this.getUrlParam("lang");
         this.urlParam.currency = this.getUrlParam("ccy").toUpperCase() || "USD";
         this.urlParam.return_url = this.getUrlParam("return_url");
         this.urlParam.return_target = this.getUrlParam("return_target");
@@ -308,20 +308,6 @@ export class BaseDataManager {
             mode = DigitMode.DOT;
         }
         return mode;
-    }
-
-    private parseLang(lang: string): string {
-        let convertToSch = ["sch", "tch"];
-        let useOriginalLang = ["ind", "por", "tai", "vie", "in", "esp", "jp", "kor", "tur", "bd", "eng"];
-        if (convertToSch.indexOf(lang) !== -1) {
-            return "sch";
-        }
-        else if (useOriginalLang.indexOf(lang) != -1) {
-            return lang;
-        }
-        else {
-            return "";
-        }
     }
 
     /**
