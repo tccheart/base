@@ -1,4 +1,4 @@
-import { director, Scheduler, sp } from "cc";
+import { Animation, AnimationState, director, Node, Scheduler, sp } from "cc";
 import { BaseConst } from "../constant/BaseConst";
 import { Grid, SpreadObject } from "../types/BaseType";
 
@@ -340,6 +340,63 @@ export class XUtils {
             return XUtils.fmtCentNoDigit.format(value);
         }
     }
+
+    /**
+     * 播放Animation
+     * @param node 
+     * @param clipName 
+     * @param durationInSeconds 
+     * @param onFinished 
+     * @returns 
+     */
+    public static playAnimation(
+        node: Node,
+        clipName: string,
+        durationInSeconds: number,
+        onFinished?: () => void
+    ): void {
+        const anim = node.getComponent(Animation);
+        if (!anim) {
+            console.warn(`Animation component not found on node: ${node.name}`);
+            return;
+        }
+
+        let state = anim.getState(clipName);
+
+        if (!state) {
+            const clip = anim.clips.find(c => c.name === clipName);
+            if (!clip) {
+                console.warn(`AnimationClip "${clipName}" not found on node: ${node.name}`);
+                return;
+            }
+            state = anim.createState(clip);
+        }
+
+        // 換算 speed
+        const originalDuration = state.duration;
+        if (originalDuration === 0) {
+            console.warn(`AnimationClip "${clipName}" has zero duration.`);
+            return;
+        }
+
+        const speed = originalDuration / durationInSeconds;
+        state.speed = speed;
+
+        // 移除先前綁定的完成事件，避免多次觸發
+        anim.off(Animation.EventType.FINISHED);
+
+        if (onFinished) {
+            anim.once(Animation.EventType.FINISHED, (type: string, finishedState: AnimationState) => {
+                if (finishedState.name === clipName) {
+                    onFinished();
+                }
+            });
+        }
+
+        state.play();
+    }
+
+
 }
 
 export function logger(str: string) {
