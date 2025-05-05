@@ -224,6 +224,8 @@ export class UrlParam {
     public playMode: string;
     /**正規語系 */
     public langCode: string;
+    /**是否為新架構(新架構才有此參數) */
+    public isNewGameServer: boolean;
 }
 
 /**

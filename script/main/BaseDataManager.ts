@@ -214,6 +214,7 @@ export class BaseDataManager {
         this.urlParam.playMode = this.getUrlParam("pm");
         this.urlParam.accessToken = this.getUrlParam("access_token");
         this.urlParam.langCode = this.getUrlParam("lc");
+        this.urlParam.isNewGameServer = parseInt(this.getUrlParam("ngf")) === 1;
     }
 
     /**

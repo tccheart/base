@@ -135,19 +135,28 @@ export class APIManager {
         }
         return url;
     }
-    
+
     /**
      * 目前同GameHistory都先帶前端語系key(sch)給後端, 等舊系統移除後, 再調整為標準語系key(zh-CN)
      * @returns 
      */
     public getGameHelpUrl(): string {
         let url = '';
+        //線上
         if (this.psAPI) {
-            url = this.psAPI.hostInfo.history_url;
-            url = (!url || url == "") ? `${this.psAPI.origin}/GameHelp/GameInfo/` : url
-            url += `?lang=${this.psAPI.hostInfo.lang}`
-            url += `&game_id=${this.psAPI.hostInfo.game_id}`
+            //新架構
+            if (BaseDataManager.getInstance().urlParam.isNewGameServer) {
+                url = this.psAPI.hostInfo.history_url;
+                url = (!url || url == "") ? `${this.psAPI.origin}/GameHelp/GameInfo/` : url
+                url += `?lang=${this.psAPI.hostInfo.lang}`
+                url += `&game_id=${this.psAPI.hostInfo.game_id}`
+            }
+            //舊架構
+            else {
+                url = `${this.psAPI.origin}/gamehistory/GameHelp/GameInfo?lang=${this.psAPI.hostInfo.lang}&game_id=${this.psAPI.hostInfo.game_id}`
+            }
         }
+        //本地
         else {
             url += "https://platform-dev.5gg.win/#/game_info";
             url += `?lang=sch`
