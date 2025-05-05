@@ -1,4 +1,4 @@
-import { _decorator, Animation, Button, Color, Component, Label, randomRangeInt, sp, tween, Tween } from 'cc';
+import { _decorator, Animation, Button, Color, Component, Label, sp, Sprite, SpriteFrame, tween, Tween } from 'cc';
 import { AudioKey } from 'db://assets/base/script/audio/AudioKey';
 import { BaseConst, BaseFont } from 'db://assets/base/script/constant/BaseConst';
 import { BundleLoader } from 'db://assets/base/script/main/BundleLoader';
@@ -34,9 +34,12 @@ export class BasicBigWin extends Component {
     private nullSpine: sp.Skeleton;
 
     /**語系標題動畫(BigWin,MegaWin...) */
-    private titleSpine: sp.Skeleton;
+    private title: Sprite;
     /**語系副標題動畫(大富大貴...) */
-    private sloganSpine: sp.Skeleton;
+    private slogan: Sprite;
+
+    private titleList: SpriteFrame[] = [];
+    private sloganList: SpriteFrame[] = [];
 
     /**五階獎項參數 */
     private bigWinConfig: BigWinConfig[] = [
@@ -110,13 +113,23 @@ export class BasicBigWin extends Component {
 
         this.label = this.nullSpine.node.getChildByPath("ValueSlot/Label").getComponent(Label);
 
-        this.sloganSpine = this.node.getChildByName("SloganSpine").getComponent(sp.Skeleton);
-        this.titleSpine = this.node.getChildByName("TitleSpine").getComponent(sp.Skeleton);
+        this.slogan = this.node.getChildByPath("NullSpine/SloganSlot/Sprite").getComponent(Sprite);
+        this.title = this.node.getChildByPath("NullSpine/TitleSlot/Sprite").getComponent(Sprite);
 
         let lang: string = BaseDataManager.getInstance().urlParam.lang;
         BundleLoader.onLoaded(BaseConst.BUNDLE_BASE_LANGUAGE, `${lang}/${BaseLangBundleDir.bigWin}`, (langRes: any) => {
-            this.sloganSpine.skeletonData = langRes['win_slogan'];
-            this.titleSpine.skeletonData = langRes['win_title'];
+
+            let idx = 1;
+            while (langRes[`winTitle${idx}`]) {
+                this.titleList.push(langRes[`winTitle${idx}`]);
+                idx++;
+            }
+
+            idx = 1;
+            while (langRes[`winSlogan${idx}`]) {
+                this.sloganList.push(langRes[`winSlogan${idx}`]);
+                idx++;
+            }
         });
 
         this.node.active = false;
@@ -220,15 +233,11 @@ export class BasicBigWin extends Component {
         this.winSpine.setToSetupPose();
 
         //title
-        this.titleSpine.clearTracks();
-        this.titleSpine.setToSetupPose();
-        this.titleSpine.setSkin(config.titleSkin);
+        this.title.spriteFrame = this.titleList[config.titleIdx];
 
         //slogan
-        this.sloganSpine.clearTracks();
-        this.sloganSpine.setToSetupPose();
-        this.sloganSpine.setSkin(`0${randomRangeInt(1, 7)}`);//01-06
-        this.sloganSpine.node.active = config.hasSlogan;
+        this.slogan.spriteFrame = XUtils.getRandomFromList(this.sloganList);
+        this.slogan.node.active = config.hasSlogan;
 
         //SUPER以下演示彈跳, ULTRA,ULTIMATE只換Skin
         if (type <= BigWinType.super) {
@@ -238,20 +247,11 @@ export class BasicBigWin extends Component {
             this.winSpine.addAnimation(0, config.begin, false);
             this.winSpine.addAnimation(0, config.loop, true);
 
-            this.titleSpine.addAnimation(0, TitleAnimation.begin, false);
-            this.titleSpine.addAnimation(0, TitleAnimation.loop, true);
-
-            this.sloganSpine.addAnimation(0, SloganAnimation.begin, false);
-            this.sloganSpine.addAnimation(0, SloganAnimation.loop, true);
         }
         else {
             this.nullSpine.setAnimation(1, NullAnimation.loop, false);
 
             this.winSpine.setAnimation(0, config.loop, true);
-
-            this.titleSpine.setAnimation(0, TitleAnimation.loop, true);
-
-            this.sloganSpine.setAnimation(0, SloganAnimation.loop, true);
         }
     }
 
