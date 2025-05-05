@@ -154,7 +154,7 @@ export class APIManager {
             //舊架構
             else {
                 let code = BaseDataManager.getInstance().urlParam.langCode;
-                code = code == 'po-PR' ? 'pt-PR' : code;
+                code = code == 'po-BR' ? 'pt-BR' : code;
                 url = `${this.psAPI.origin}/gamehistory/GameHelp/GameInfo?lang=${code}&game_id=${this.psAPI.hostInfo.game_id}`
             }
         }
