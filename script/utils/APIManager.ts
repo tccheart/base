@@ -153,7 +153,9 @@ export class APIManager {
             }
             //舊架構
             else {
-                url = `${this.psAPI.origin}/gamehistory/GameHelp/GameInfo?lang=${this.psAPI.hostInfo.lang}&game_id=${this.psAPI.hostInfo.game_id}`
+                let code = BaseDataManager.getInstance().urlParam.langCode;
+                code = code == 'po-PR' ? 'pt-PR' : code;
+                url = `${this.psAPI.origin}/gamehistory/GameHelp/GameInfo?lang=${code}&game_id=${this.psAPI.hostInfo.game_id}`
             }
         }
         //本地
