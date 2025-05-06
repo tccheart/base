@@ -39,15 +39,15 @@
       "id": "f9941",
       "name": "spriteFrame",
       "userData": {
-        "trimType": "auto",
+        "trimType": "none",
         "trimThreshold": 1,
         "rotated": false,
-        "offsetX": 3.5,
+        "offsetX": 0,
         "offsetY": 0,
-        "trimX": 299,
-        "trimY": 12,
-        "width": 129,
-        "height": 36,
+        "trimX": 0,
+        "trimY": 0,
+        "width": 720,
+        "height": 60,
         "rawWidth": 720,
         "rawHeight": 60,
         "borderTop": 0,
@@ -61,17 +61,17 @@
         "meshType": 0,
         "vertices": {
           "rawPosition": [
-            -64.5,
-            -18,
+            -360,
+            -30,
             0,
-            64.5,
-            -18,
+            360,
+            -30,
             0,
-            -64.5,
-            18,
+            -360,
+            30,
             0,
-            64.5,
-            18,
+            360,
+            30,
             0
           ],
           "indexes": [
@@ -83,33 +83,33 @@
             3
           ],
           "uv": [
-            299,
-            48,
-            428,
-            48,
-            299,
-            12,
-            428,
-            12
+            0,
+            60,
+            720,
+            60,
+            0,
+            0,
+            720,
+            0
           ],
           "nuv": [
-            0.4152777777777778,
-            0.2,
-            0.5944444444444444,
-            0.2,
-            0.4152777777777778,
-            0.8,
-            0.5944444444444444,
-            0.8
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
           ],
           "minPos": [
-            -64.5,
-            -18,
+            -360,
+            -30,
             0
           ],
           "maxPos": [
-            64.5,
-            18,
+            360,
+            30,
             0
           ]
         },
@@ -129,6 +129,10 @@
     "type": "sprite-frame",
     "fixAlphaTransparencyArtifacts": true,
     "hasAlpha": true,
-    "redirect": "4fb49ff1-4f58-40b7-a7e0-79da4b4f263d@f9941"
+    "redirect": "4fb49ff1-4f58-40b7-a7e0-79da4b4f263d@f9941",
+    "compressSettings": {
+      "useCompressTexture": true,
+      "presetId": "69Jb0bOnVIsbv9KvKNUcBi"
+    }
   }
 }
