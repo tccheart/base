@@ -1,8 +1,9 @@
 import { _decorator, Component } from 'cc';
 
 import { CCFloat, CCInteger, Prefab, RealCurve } from 'cc';
-import { XEvent } from 'db://assets/base/script/utils/XEvent';
+import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
 import { XUtils } from '../../script/utils/XUtils';
+import { BaseSlotData } from './BaseSlotData';
 import { SlotReel } from './SlotReel';
 import { SlotReelConfig } from './SlotType';
 const { ccclass, property } = _decorator;
@@ -63,10 +64,25 @@ export class SlotMachine extends Component {
     @property({ group: "軸參數", type: CCInteger, tooltip: "方向(1:向下,-1:向上" })
     private direction: number = 1;
 
+    /**初始化老虎機(stripTable, rngList) */
+    public static setup: XEvent1<BaseSlotData> = new XEvent1();
+    /**老虎機開始轉動 */
+    public static spin: XEvent = new XEvent();
+    /**老虎機停止(rngList) */
+    public static stop: XEvent1<number[]> = new XEvent1();
     /**老虎機轉動完成 */
     public static stopComplete: XEvent = new XEvent();
+    /**掉落盤面(allToReel) */
+    public static drop: XEvent1<number[][]> = new XEvent1();
     /**老虎機掉落完成 */
     public static dropComplete: XEvent = new XEvent();
+    /**消去(winPos) */
+    public static explode: XEvent1<number[]> = new XEvent1();
+    /**中獎(winPos) */
+    public static showWin: XEvent1<number[]> = new XEvent1();
+
+    /**開始瞇牌 */
+    public static startMi: XEvent1<number> = new XEvent1();
 
     /**軸清單 */
     private reelList: SlotReel[] = [];
@@ -79,6 +95,9 @@ export class SlotMachine extends Component {
 
     /**老虎機狀態 */
     private state: SlotMachineState = SlotMachineState.IDLE;
+
+    /**參數 */
+    private data: BaseSlotData;
 
     /**
      * 建立物件
@@ -107,6 +126,13 @@ export class SlotMachine extends Component {
             idx++;
             reelNode = this.node.getChildByPath(`Reel${idx}`);
         }
+
+        SlotMachine.setup.on(this.setupStripTableAndRng, this);
+        SlotMachine.spin.on(this.onSpin, this);
+        SlotMachine.stop.on(this.onStop, this);
+        SlotMachine.drop.on(this.onDrop, this);
+        SlotMachine.explode.on(this.onExplode, this);
+        SlotMachine.showWin.on(this.onShowWin, this);
     }
 
     /**
@@ -114,9 +140,10 @@ export class SlotMachine extends Component {
      * @param stripTable 
      * @param rngList 
      */
-    public setupStripTableAndRng(stripTable: number[][], rngList: number[]): void {
+    private setupStripTableAndRng(data: BaseSlotData): void {
+        this.data = data;
         for (let i = 0; i < this.reelList.length; i++) {
-            this.reelList[i].setupStripAndRng(stripTable[i], rngList[i]);
+            this.reelList[i].setupStripAndRng(data.stripTable[i], data.rngList[i]);
         }
     }
 
@@ -124,7 +151,7 @@ export class SlotMachine extends Component {
     /**
      * 開始轉動
      */
-    public spin(): void {
+    private onSpin(): void {
         this.state = SlotMachineState.BEGIN;
         let count: number = this.reelList.length;
         for (let i = 0; i < this.reelList.length; i++) {
@@ -132,13 +159,14 @@ export class SlotMachine extends Component {
                 count -= 1;
                 if (count <= 0) {
                     this.state = SlotMachineState.LOOP;
-                    //啟動完成確認是否已要求停止
+                    //所有軸啟動完成確認是否已要求停止
                     if (this.requestStop) {
                         this.realStop(this.finalRngList);
                     }
                 }
             }, this);
 
+            //依序啟動
             setTimeout(() => {
                 this.reelList[i].spin();
             }, this.reelInterval * 1000 * i);
@@ -147,20 +175,20 @@ export class SlotMachine extends Component {
 
     public test(evt, data): void {
         console.log(evt, data);
-        this.stop([parseInt(data)])
+        this.onStop([parseInt(data)])
     }
     /**
      * 要求停輪
      * @param rngList 
      */
-    public stop(rngList: number[]): void {
+    private onStop(rngList: number[]): void {
         console.log("要求停輪", rngList);
         this.requestStop = true;
         this.finalRngList = rngList;
 
         //後轉型, 要補開始轉動做
         if (this.state === SlotMachineState.IDLE) {
-            this.spin();
+            this.onSpin();
         }
         //啟動中, 等待啟動完成通知才能停
         else if (this.state === SlotMachineState.BEGIN) {
@@ -176,23 +204,45 @@ export class SlotMachine extends Component {
      * 停止
      */
     public realStop(rngList: number[]): void {
+        this.data.rngList = rngList.concat();
         let count: number = this.reelList.length;
-        for (let i = 0; i < this.reelList.length; i++) {
-            this.reelList[i].node.once(SlotReel.STOP_COMPLETE, (idx: number) => {
+        let stopDelay: number = 0;
+        //第N軸要瞇牌
+        let miList = this.data.getMiList();
+        for (let col = 0; col < this.reelList.length; col++) {
+
+            this.reelList[col].node.once(SlotReel.STOP_COMPLETE, (stopReelIndex: number) => {
+                if (miList[stopReelIndex + 1] === true) {
+                    SlotMachine.startMi.emit(stopReelIndex + 1);
+                }
+
                 count -= 1;
+                //全部軸停止
                 if (count <= 0) {
                     this.state = SlotMachineState.IDLE;
                     SlotMachine.stopComplete.emit();
                 }
             }, this);
 
+            //依序停止
             setTimeout(() => {
-                this.reelList[i].stop(rngList[i]);
-            }, this.reelInterval * 1000 * i)
+                this.reelList[col].stop(rngList[col]);
+            }, stopDelay);
+
+            //加入軸間隔時間
+            stopDelay += this.reelInterval * 1000;
+
+            if (miList[col + 1] === true) {
+                stopDelay += 3 * 1000;
+            }
         }
     }
 
-    public drop(allToReel: number[][]): void {
+    /**
+     * 掉落後盤面
+     * @param allToReel 
+     */
+    private onDrop(allToReel: number[][]): void {
         let count: number = this.reelList.length;
         for (let i = 0; i < this.reelList.length; i++) {
             this.reelList[i].node.on(SlotReel.DROP_COMPLETE, (idx: number) => {
@@ -210,7 +260,7 @@ export class SlotMachine extends Component {
      * 消去
      * @param winPos 
      */
-    public explode(winPos: number[]): void {
+    private onExplode(winPos: number[]): void {
         for (let i = 0; i < this.reelList.length; i++) {
             let reelErase: number[] = [];
             winPos.forEach((p, idx) => {
@@ -223,7 +273,7 @@ export class SlotMachine extends Component {
         }
     }
 
-    public showWinLine(winPos: number[]): void {
+    private onShowWin(winPos: number[]): void {
         for (let i = 0; i < this.reelList.length; i++) {
             let reelWin: number[] = [];
             winPos.forEach((p, idx) => {
