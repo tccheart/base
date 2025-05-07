@@ -364,7 +364,7 @@ export class BaseDataManager {
     public setFeatureBuyMultipleList(data: number[] | number): void {
         //一律存為陣列
         if (Array.isArray(data)) {
-            this.featureBuyMultipleList = data.sort();
+            this.featureBuyMultipleList = data.concat();
         }
         else {
             this.featureBuyMultipleList = [data];
