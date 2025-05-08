@@ -1,13 +1,12 @@
-import { _decorator, Button, Color, Input, instantiate, Label, Node, Prefab, sp, Sprite, SpriteFrame } from 'cc';
+import { _decorator, Button, Color, Input, instantiate, Node, Prefab, sp, Sprite, SpriteFrame } from 'cc';
 import { BaseDataManager } from 'db://assets/base/script/main/BaseDataManager';
-import { AutoPlayMode, SpinButtonState, TurboMode } from 'db://assets/base/script/types/BaseType';
+import { SpinButtonState, TurboMode } from 'db://assets/base/script/types/BaseType';
 import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
 import { AudioKey } from '../../script/audio/AudioKey';
 import { AudioManager } from '../../script/audio/AudioManager';
-import { BaseFont } from '../../script/constant/BaseConst';
 import { BaseEvent } from '../../script/main/BaseEvent';
-import { FontManager } from '../../script/utils/FontManager';
 import { BaseSettingsPage } from './BaseSettingsPage';
+import { BaseSpinBtn } from './BaseSpinBtn';
 const { ccclass, property } = _decorator;
 
 /**
@@ -66,7 +65,7 @@ export class SettingsPage1 extends BaseSettingsPage {
 
     @property({ type: Prefab, tooltip: "Spin按鈕預製" })
     public spinBtnPrefab = null;
-    private spinBtn: Node;
+    private spinBtn: BaseSpinBtn;
 
     //長壓參數
     private betDelay: number = 0.3;
@@ -126,15 +125,15 @@ export class SettingsPage1 extends BaseSettingsPage {
 
     onLoad() {
         super.onLoad();
-        this.spinBtn = instantiate(this.spinBtnPrefab);
-        this.node.getChildByName("SpinBtnNode").addChild(this.spinBtn);
-        this.spinBtn.setSiblingIndex(0);
+        this.spinBtn = instantiate(this.spinBtnPrefab).getComponent(BaseSpinBtn);
+        this.node.getChildByName("SpinBtnNode").addChild(this.spinBtn.node);
+        this.spinBtn.node.setSiblingIndex(0);
 
         this.node.getChildByPath("TurboBtn").on(Button.EventType.CLICK, () => {
             AudioManager.getInstance().play(AudioKey.TurboClick);
             SettingsPage1.clickTurbo.emit();
         }, this);
-        this.spinBtn.on(Button.EventType.CLICK, () => {
+        this.spinBtn.node.on(Button.EventType.CLICK, () => {
             SettingsPage1.clickSpin.emit();
         }, this);
 
@@ -147,11 +146,6 @@ export class SettingsPage1 extends BaseSettingsPage {
             AudioManager.getInstance().play(AudioKey.BtnClick);
             SettingsPage1.clickMenu.emit();
         }, this);
-
-
-        this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).clearTracks();
-        this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setToSetupPose();
-        this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(0, 'idle', true);
 
         //靜音
         SettingsPage1.setMute.on((mute) => {
@@ -177,10 +171,8 @@ export class SettingsPage1 extends BaseSettingsPage {
         BaseEvent.onStopAuto.on(() => {
             this.AutoBtn.getChildByName("AutoAnm").getComponent(sp.Skeleton).clearTrack(1);
             this.AutoBtn.getChildByName("AutoAnm").getComponent(sp.Skeleton).addAnimation(1, 'end', false);
-            this.spinBtn.getChildByName("SpinNum").active = false;
-            this.spinBtn.getChildByName("SpinAnm").active = true;
-            this.spinBtn.getChildByName("SpinAnmAuto").active = false;
 
+            this.spinBtn.stopAuto();
             if (BaseDataManager.getInstance().curState != s5g.game.proto.ESTATEID.K_IDLE) {
                 this.AutoBtn.getComponent(Button).interactable = false;
                 this.scheduleOnce(() => {
@@ -245,7 +237,7 @@ export class SettingsPage1 extends BaseSettingsPage {
         SettingsPage1.setSpinState.on(this.setSpinState, this);
 
         SettingsPage1.setSpinNum.on((value) => {
-            this.spinBtn.getChildByName("SpinNum").getComponent(Label).string = FontManager.getInstance().convertToAsciiString(BaseFont.number, value.toString());
+            this.spinBtn.setAutoNum(value);
         }, this);
 
         SettingsPage1.fadeIn.on(this.fadeIn, this);
@@ -330,55 +322,15 @@ export class SettingsPage1 extends BaseSettingsPage {
         }
     }
 
-    private setSpinState(state) {
+    /**
+     * 更新Spin按鈕狀態
+     * @param state 
+     */
+    private setSpinState(state: SpinButtonState) {
 
         AudioManager.getInstance().stop(AudioKey.SpinLoop);
-        switch (state) {
-            case SpinButtonState.Idle: //idle
-                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).clearTracks();
-                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setToSetupPose();
-                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setAnimation(0, SpinAnimation.idle, true);
-                break;
-            case SpinButtonState.Loop:  //start
-                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(1, SpinAnimation.begin, false);
-                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).addAnimation(2, SpinAnimation.loop, true);
-                break;
-            case SpinButtonState.Win:  //win
-                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).clearTracks();
-                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setToSetupPose();
-                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setAnimation(0, SpinAnimation.money, true);
-                break;
-            case SpinButtonState.Auto:  //auto
-                this.spinBtn.getChildByName("SpinAnmAuto").active = true;
-                this.spinBtn.getChildByName("SpinAnmAuto").getComponent(sp.Skeleton).clearTracks();
-                this.spinBtn.getChildByName("SpinAnmAuto").getComponent(sp.Skeleton).setToSetupPose();
-                if (BaseDataManager.getInstance().auto.mode == AutoPlayMode.always || BaseDataManager.getInstance().auto.mode == AutoPlayMode.tillBonus) {
-                    this.spinBtn.getChildByName("SpinAnmAuto").getComponent(sp.Skeleton).addAnimation(0, 'always', true);
-                }
-                else if (BaseDataManager.getInstance().auto.mode == AutoPlayMode.num) {
-                    this.spinBtn.getChildByName("SpinAnmAuto").getComponent(sp.Skeleton).addAnimation(0, 'auto', true);
-                    this.spinBtn.getChildByName("SpinNum").getComponent(Label).string = FontManager.getInstance().convertToAsciiString(BaseFont.number, BaseDataManager.getInstance().auto.num.toString());
-                    this.spinBtn.getChildByName("SpinNum").active = true;
-                }
-                this.spinBtn.getChildByName("SpinAnm").active = false;
-                break;
-            case SpinButtonState.Disabled:  //disabled
-                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).clearTracks();
-                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setToSetupPose();
-                this.spinBtn.getChildByName("SpinAnm").getComponent(sp.Skeleton).setAnimation(0, SpinAnimation.disabled, true);
-                break;
-            default:
-                break
-        }
+
+        this.spinBtn.setState(state);
     }
 }
 
-enum SpinAnimation {
-    always = 'always',
-    auto = 'auto',
-    begin = 'begin',
-    disabled = 'disabled',
-    idle = 'idle',
-    loop = 'loop',
-    money = 'money',
-}
