@@ -1724,7 +1724,7 @@
     "_contentSize": {
       "__type__": "cc.Size",
       "width": 720,
-      "height": 1450
+      "height": 1600
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
