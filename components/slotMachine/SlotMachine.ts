@@ -111,7 +111,6 @@ export class SlotMachine extends Component {
         config.endCurve = this.endCurve;
         config.beginTime = this.beginCurveTime;
         config.loopTime = this.loopCurveTime;
-        config.loopTime = this.loopCurveTime;
         config.endTime = this.endCurveTime;
         config.viewRow = this.viewRow;
         config.keepRow = this.keepRow;
@@ -158,7 +157,7 @@ export class SlotMachine extends Component {
         this.state = SlotMachineState.BEGIN;
         let count: number = this.reelList.length;
         for (let i = 0; i < this.reelList.length; i++) {
-            this.reelList[i].node.on(SlotReel.BEGIN_COMPLETE, (idx: number) => {
+            this.reelList[i].node.once(SlotReel.BEGIN_COMPLETE, (idx: number) => {
                 count -= 1;
                 if (count <= 0) {
                     this.state = SlotMachineState.LOOP;
@@ -253,7 +252,7 @@ export class SlotMachine extends Component {
     private onDrop(allToReel: number[][]): void {
         let count: number = this.reelList.length;
         for (let i = 0; i < this.reelList.length; i++) {
-            this.reelList[i].node.on(SlotReel.DROP_COMPLETE, (idx: number) => {
+            this.reelList[i].node.once(SlotReel.DROP_COMPLETE, (idx: number) => {
                 count -= 1;
                 if (count <= 0) {
                     SlotMachine.dropComplete.emit();
