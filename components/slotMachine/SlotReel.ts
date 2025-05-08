@@ -50,6 +50,8 @@ export class SlotReel extends Component {
     /**loop持續時間 */
     private curSpinTime = 0;
 
+    /**強制結果盤面 */
+    private forceResult: number[] = [];
     /**
      * 設置輪帶
      * @param strip 
@@ -304,12 +306,27 @@ export class SlotReel extends Component {
     private getRng(value: number): number {
         return (value + this.strip.length) % this.strip.length
     }
+
+    /**
+     * 設定目前輪帶索引位置
+     * @param rng 
+     */
     private setCurrentRng(rng: number): void {
         this.currentRng = this.getRng(rng);
-
         let symbol = this.symbolList.find(symbol => symbol.getPosIndex() === 0);
-        let symbol0Rng = this.getRng(this.currentRng - (this.config.direction * this.config.keepRow));//轉換成拿來換圖的那一顆索引
-        symbol.setSymbolID(this.strip[symbol0Rng], symbol0Rng);
+        let symbolID: number;
+        //最後N顆強塞盤面
+        if (this.reelState === ReelState.STOPPING &&
+            this.forceResult.length > 0 &&
+            Math.abs(this.getRng(rng) - this.getRng(this.finalRng)) <= (this.config.keepRow * 2)) {
+            symbolID = this.forceResult.pop();
+            symbol.setSymbolID(symbolID, -1);
+        }
+        else {
+            let symbol0Rng = this.getRng(this.currentRng - (this.config.direction * this.config.keepRow));//轉換成拿來換圖的那一顆索引
+            symbolID = this.strip[symbol0Rng];
+            symbol.setSymbolID(symbolID, symbol0Rng);
+        }
     }
 
     private updateSymbols(step: number, ratio: number): void {
@@ -465,6 +482,14 @@ export class SlotReel extends Component {
                 symbol.showWin();
             }
         }, this);
+    }
+
+    /**
+     * 設定強制結果盤面
+     * @param forceResult 
+     */
+    public setForceResult(forceResult: number[]) {
+        this.forceResult = forceResult;
     }
 }
 

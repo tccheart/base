@@ -68,6 +68,8 @@ export class SlotMachine extends Component {
     public static setup: XEvent1<BaseSlotData> = new XEvent1();
     /**老虎機開始轉動 */
     public static spin: XEvent = new XEvent();
+    /**SR指定盤面(map)必須在stop前呼叫 */
+    public static setForceResult: XEvent1<number[][]> = new XEvent1();
     /**老虎機停止(rngList) */
     public static stop: XEvent1<number[]> = new XEvent1();
     /**老虎機轉動完成 */
@@ -129,6 +131,7 @@ export class SlotMachine extends Component {
 
         SlotMachine.setup.on(this.setupStripTableAndRng, this);
         SlotMachine.spin.on(this.onSpin, this);
+        SlotMachine.setForceResult.on(this.onForceResult, this);
         SlotMachine.stop.on(this.onStop, this);
         SlotMachine.drop.on(this.onDrop, this);
         SlotMachine.explode.on(this.onExplode, this);
@@ -176,6 +179,11 @@ export class SlotMachine extends Component {
     public test(evt, data): void {
         console.log(evt, data);
         this.onStop([parseInt(data)])
+    }
+
+    private onForceResult(forceResult: number[][]) {
+        this.data.forceResult = forceResult;
+        this.reelList.forEach((reel, index) => reel.setForceResult(forceResult[index]));
     }
     /**
      * 要求停輪
@@ -240,7 +248,7 @@ export class SlotMachine extends Component {
 
     /**
      * 掉落後盤面
-     * @param allToReel 
+     * @param allToReel N軸symbol
      */
     private onDrop(allToReel: number[][]): void {
         let count: number = this.reelList.length;

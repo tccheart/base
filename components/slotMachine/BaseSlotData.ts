@@ -7,6 +7,8 @@ export abstract class BaseSlotData {
     /**輪帶索引 */
     public rngList: number[];
 
+    /**強制結果 */
+    public forceResult: number[][];
     /**子類別分析盤面,回傳瞇牌結果[true, false, ...] */
     abstract getMiList(): boolean[];
 }
