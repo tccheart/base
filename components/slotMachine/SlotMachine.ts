@@ -216,7 +216,7 @@ export class SlotMachine extends Component {
      */
     public realStop(rngList: number[]): void {
         this.data.rngList = rngList.concat();
-        let count: number = this.reelList.length;
+        let numReel: number = this.reelList.length;
         let stopDelay: number = 0;
         //第N軸要瞇牌
         let miList = this.data.getMiList();
@@ -231,10 +231,10 @@ export class SlotMachine extends Component {
                 SlotMachine.stopOnReel.emit(stopReelIndex);
                 AudioManager.getInstance().play(AudioKey.ReelStop + stopReelIndex);
 
-                count -= 1;
+                numReel -= 1;
                 //全部軸停止
-                if (count <= 0) {
-                    this.reelList.map((reel) => { reel.reset() });
+                if (numReel <= 0) {
+                    this.reelList.map((reel) => { reel.onStop() });
 
                     this.state = SlotMachineState.IDLE;
                     SlotMachine.stopComplete.emit();

@@ -130,6 +130,7 @@ export class SlotReel extends Component {
             if (symbol.symbolID == -1) {
                 symbol.randomSymbol();
             }
+            symbol.onSpin();
             symbol.drop = false;
         });
         this.time = 0;
@@ -292,10 +293,12 @@ export class SlotReel extends Component {
         if (this.time >= this.config.endTime) {
             this.reelState = ReelState.IDLE;
             this.setSymbolState(SymbolState.Normal);
-            this.symbolList.forEach((symbol, idx) => {
-                symbol.hit();
-            })
             this.updateSymbols(1, 0);
+            this.symbolList.forEach((symbol, idx) => {
+                if (this.isInView(symbol.getPosIndex()) === true) {
+                    symbol.hit();
+                }
+            })
             this.node.emit(SlotReel.STOP_COMPLETE, this.reelIndex);
         }
         else {
@@ -416,7 +419,7 @@ export class SlotReel extends Component {
                 from.drop = true;
                 from.setPosIndex(toPos);
                 // from.copyPositionAndScaleFrom(this.posList[fromPos]);
-                if (i >= this.config.keepRow && i <= (this.config.keepRow + this.config.viewRow - 1)) {
+                if (this.isInView(toPos) === true) {
                     from.setSymbolID(toMap[i - this.config.keepRow]);
                 }
 
@@ -427,7 +430,9 @@ export class SlotReel extends Component {
                     })
                     .call(() => {
                         from.drop = false;
-                        from.hit();
+                        if (this.isInView(toPos) === true) {
+                            from.hit();
+                        }
                         dropCount--;
                         if (dropCount <= 0) {
                             this.symbolList.forEach((v) => {
@@ -445,6 +450,11 @@ export class SlotReel extends Component {
         if (dropCount <= 0) {
             this.node.emit(SlotReel.DROP_COMPLETE, this.reelIndex);
         }
+    }
+
+    /**是否在畫面內(目前因為是base無法與GameData共用判斷式, 後續再想解決辦法) */
+    private isInView(posIndex: number): boolean {
+        return posIndex >= this.config.keepRow && posIndex <= (this.config.keepRow + this.config.viewRow - 1);
     }
 
     private findSymbolByPosIndex(posIndex: number): BaseSymbol {
@@ -492,9 +502,9 @@ export class SlotReel extends Component {
         this.forceResult = forceResult;
     }
 
-    public reset(): void {
+    public onStop(): void {
         this.symbolList.forEach((symbol) => {
-            symbol.reset();
+            symbol.onStop();
         }, this);
     }
 }

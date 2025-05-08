@@ -70,11 +70,18 @@ export class BaseSymbol extends Component {
         //override
     }
 
+    /**掉落到盤面時(轉動消去都會觸發, 只有畫面內的symbol會觸發) */
     public hit(): void {
         //override
     }
 
-    public reset(): void {
+    /**Spin時(所有symbol) */
+    public onSpin(): void {
+        //override  
+    }
+
+    /**停輪時(所有symbol) */
+    public onStop(): void {
         //override  
     }
 }
