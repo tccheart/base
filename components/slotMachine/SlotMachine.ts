@@ -2,6 +2,8 @@ import { _decorator, Component } from 'cc';
 
 import { CCFloat, CCInteger, Prefab, RealCurve } from 'cc';
 import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
+import { AudioKey } from '../../script/audio/AudioKey';
+import { AudioManager } from '../../script/audio/AudioManager';
 import { XUtils } from '../../script/utils/XUtils';
 import { BaseSlotData } from './BaseSlotData';
 import { SlotReel } from './SlotReel';
@@ -72,6 +74,8 @@ export class SlotMachine extends Component {
     public static setForceResult: XEvent1<number[][]> = new XEvent1();
     /**老虎機停止(rngList) */
     public static stop: XEvent1<number[]> = new XEvent1();
+    /**老虎機單軸停止 */
+    public static stopOnReel: XEvent1<number> = new XEvent1();
     /**老虎機轉動完成 */
     public static stopComplete: XEvent = new XEvent();
     /**掉落盤面(allToReel) */
@@ -222,6 +226,10 @@ export class SlotMachine extends Component {
                 if (miList[stopReelIndex + 1] === true) {
                     SlotMachine.startMi.emit(stopReelIndex + 1);
                 }
+
+                //單軸停止
+                SlotMachine.stopOnReel.emit(stopReelIndex);
+                AudioManager.getInstance().play(AudioKey.ReelStop + stopReelIndex);
 
                 count -= 1;
                 //全部軸停止
