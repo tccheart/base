@@ -55,9 +55,10 @@ export class SlotMachine extends Component {
     endCurveTime: number = 1;
     @property({ group: "軸參數", type: CCFloat, tooltip: "至少滾動N秒停止" })
     spinTime: number = 3;
-
     @property({ group: "軸參數", type: CCFloat, tooltip: "軸間隔時間" })
     reelInterval: number = 0.05;
+    @property({ group: "軸參數", type: CCFloat, tooltip: "掉落時間" })
+    dropTime: number = 0.1;
 
     @property({ group: "軸參數", type: CCInteger, tooltip: "畫面列數" })
     private viewRow: number = 3;
@@ -119,6 +120,7 @@ export class SlotMachine extends Component {
         config.viewRow = this.viewRow;
         config.keepRow = this.keepRow;
         config.spinTime = this.spinTime;
+        config.dropTime = this.dropTime;
         config.direction = this.direction;
 
         //尋找符合命名的軸物件

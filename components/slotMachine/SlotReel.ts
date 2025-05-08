@@ -291,6 +291,7 @@ export class SlotReel extends Component {
     private updateEndState(): void {
 
         if (this.time >= this.config.endTime) {
+            this.currentRng = this.finalRng;
             this.reelState = ReelState.IDLE;
             this.setSymbolState(SymbolState.Normal);
             this.updateSymbols(1, 0);
@@ -370,6 +371,9 @@ export class SlotReel extends Component {
 
     public drop(toMap: number[]): void {
 
+        //該軸消去顆數
+        let numExplode = this.symbolList.filter(symbol => symbol.drop == true).length;
+
         let dropCount: number = 0;
         //由下往上, 檢查可見的5格(4~0)
         let len = this.symbolList.length;
@@ -419,12 +423,20 @@ export class SlotReel extends Component {
                 from.drop = true;
                 from.setPosIndex(toPos);
                 // from.copyPositionAndScaleFrom(this.posList[fromPos]);
+                //盤面內圖示(SR有給)
                 if (this.isInView(toPos) === true) {
                     from.setSymbolID(toMap[i - this.config.keepRow]);
                 }
+                //盤面外(上方4-0)
+                else {
+                    //預覽 = 最終位置(輪帶-消去數量) -1(往上一格) -(4~0)
+                    let previewStripIdx = this.getRng(this.finalRng - numExplode - (this.config.keepRow - i));
+                    let symbolID = this.strip[previewStripIdx];
+                    from.setSymbolID(symbolID);
+                }
 
                 tween(from.node)
-                    .to(0.1, {
+                    .to(this.config.dropTime, {
                         position: this.posList[toPos].getPosition(),
                         scale: this.posList[toPos].getScale()
                     })
@@ -435,6 +447,8 @@ export class SlotReel extends Component {
                         }
                         dropCount--;
                         if (dropCount <= 0) {
+                            //更新rng
+                            this.finalRng -= numExplode;
                             this.symbolList.forEach((v) => {
                                 v.drop = false;
                             }, this);

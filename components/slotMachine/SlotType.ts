@@ -23,6 +23,8 @@ export class SlotReelConfig {
     spinTime: number = 10;
     /**方向 */
     direction: number = 1;
+    /**掉落時間 */
+    dropTime: number = 0.1;
 }
 
 export enum SymbolState {
