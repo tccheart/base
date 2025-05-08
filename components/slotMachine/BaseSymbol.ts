@@ -73,6 +73,10 @@ export class BaseSymbol extends Component {
     public hit(): void {
         //override
     }
+
+    public reset(): void {
+        //override  
+    }
 }
 
 

@@ -226,6 +226,8 @@ export class SlotMachine extends Component {
                 count -= 1;
                 //全部軸停止
                 if (count <= 0) {
+                    this.reelList.map((reel) => { reel.reset() });
+
                     this.state = SlotMachineState.IDLE;
                     SlotMachine.stopComplete.emit();
                 }

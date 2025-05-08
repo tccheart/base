@@ -491,6 +491,12 @@ export class SlotReel extends Component {
     public setForceResult(forceResult: number[]) {
         this.forceResult = forceResult;
     }
+
+    public reset(): void {
+        this.symbolList.forEach((symbol) => {
+            symbol.reset();
+        }, this);
+    }
 }
 
 /**
