@@ -11,10 +11,10 @@ const { ccclass, property } = _decorator;
 export class BaseSymbol extends Component {
 
     /**圖示編號 */
-    public symbolID = 0;
+    public symbolID = -1;
 
     /**對應pos節點索引 */
-    protected posIndex: number = 0;
+    protected posIndex: number = -1;
 
     /**盤面欄列位置 */
     protected grid: Grid = { col: 0, row: 0 };
