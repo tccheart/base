@@ -1,29 +1,53 @@
-import { Prefab, RealCurve } from "cc";
-
+import { _decorator, CCFloat, Prefab, RealCurve } from "cc";
+import { BaseDataManager } from "../../script/main/BaseDataManager";
+const { ccclass, property } = _decorator;
 /**
  * 軸參數
  */
 export class SlotReelConfig {
     /**Symbol */
     symbolPrefab: Prefab;
-    /**曲線 */
+    /**啟動曲線 */
     beginCurve: RealCurve;
+    /**結尾曲線 */
     endCurve: RealCurve;
-    /**啟動時間 */
-    beginTime: number = 1;
-    /**循環時間 */
-    loopTime: number = 10;
-    /**結尾時間 */
-    endTime: number = 1;
     /**畫面列數 */
     viewRow: number = 3;
     /**保留列數 */
     keepRow: number = 2;
-    /**至少滾動N秒 */
-    spinTime: number = 10;
     /**方向 */
     direction: number = 1;
-    /**掉落時間 */
+    /**速度參數 */
+    speedConfigList: SpeedConfig[];
+
+    public getSpeedConfig(): SpeedConfig {
+        let turboMode = BaseDataManager.getInstance().getTurboMode();
+        return this.speedConfigList[turboMode];
+    }
+}
+
+/**
+ * 速度參數
+ */
+@ccclass('SpeedConfig')
+export class SpeedConfig {
+    /**軸間隔秒數 */
+    @property({ type: CCFloat, tooltip: "軸間隔秒數" })
+    reelInterval: number = 0.1;
+    /**啟動秒數 */
+    @property({ type: CCFloat, tooltip: "啟動秒數" })
+    beginTime: number = 0.5;
+    /**循環秒數 */
+    @property({ type: CCFloat, tooltip: "循環秒數" })
+    loopTime: number = 0.05;
+    /**結尾秒數 */
+    @property({ type: CCFloat, tooltip: "結尾秒數" })
+    endTime: number = 0.1;
+    /**至少滾動N秒 */
+    @property({ type: CCFloat, tooltip: "至少滾動N秒" })
+    spinTime: number = 1;
+    /**掉落秒數 */
+    @property({ type: CCFloat, tooltip: "掉落秒數" })
     dropTime: number = 0.1;
 }
 

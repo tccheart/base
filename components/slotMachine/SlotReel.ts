@@ -145,7 +145,7 @@ export class SlotReel extends Component {
         this.requestStop = true;
         this.finalRng = this.getRng(rng - 1);
         if (this.reelIndex === 0) {
-            SlotReel.firstReelCount = this.config.spinTime;
+            SlotReel.firstReelCount = this.config.getSpeedConfig().spinTime;
         }
     }
 
@@ -193,16 +193,16 @@ export class SlotReel extends Component {
         switch (this.reelState) {
             case ReelState.BEGIN:
                 curve = this.config.beginCurve;
-                curveTime = time / this.config.beginTime;
+                curveTime = time / this.config.getSpeedConfig().beginTime;
                 break;
             case ReelState.LOOP:
             case ReelState.STOPPING:
                 curve = null;
-                curveTime = time / this.config.loopTime;
+                curveTime = time / this.config.getSpeedConfig().loopTime;
                 break;
             case ReelState.END:
                 curve = this.config.endCurve;
-                curveTime = time / this.config.endTime;
+                curveTime = time / this.config.getSpeedConfig().endTime;
                 break;
         }
         //曲線
@@ -223,10 +223,10 @@ export class SlotReel extends Component {
      */
     private updateBeginState(): void {
         //超過begin就切換到loop
-        if (this.time >= this.config.beginTime) {
+        if (this.time >= this.config.getSpeedConfig().beginTime) {
             this.node.emit(SlotReel.BEGIN_COMPLETE, this.reelIndex);
             this.reelState = ReelState.LOOP;
-            this.time = this.time % this.config.beginTime;
+            this.time = this.time % this.config.getSpeedConfig().beginTime;
             this.updateSymbols(1, this.getCurveValue(this.time));
             this.setSymbolState(SymbolState.Blur);
             this.setCurrentRng(this.currentRng - this.config.direction);
@@ -244,7 +244,7 @@ export class SlotReel extends Component {
     private updateLoopState(): void {
 
         //滿足停軸條件
-        if (this.curSpinTime >= this.config.spinTime && this.requestStop) {
+        if (this.curSpinTime >= this.config.getSpeedConfig().spinTime && this.requestStop) {
             //開始替換最終輪帶
             let lastCount: number = this.config.keepRow + this.config.viewRow;
             this.setCurrentRng(this.finalRng + lastCount);
@@ -252,8 +252,8 @@ export class SlotReel extends Component {
         }
         //繼續loop
         else {
-            if (this.time >= this.config.loopTime) {
-                this.time = this.time % this.config.loopTime;
+            if (this.time >= this.config.getSpeedConfig().loopTime) {
+                this.time = this.time % this.config.getSpeedConfig().loopTime;
                 this.updateSymbols(1, this.getCurveValue(this.time));
                 this.setCurrentRng(this.currentRng - this.config.direction);
             }
@@ -274,8 +274,8 @@ export class SlotReel extends Component {
         }
         //繼續loop
         else {
-            if (this.time >= this.config.loopTime) {
-                this.time = this.time % this.config.loopTime;
+            if (this.time >= this.config.getSpeedConfig().loopTime) {
+                this.time = this.time % this.config.getSpeedConfig().loopTime;
                 this.updateSymbols(1, this.getCurveValue(this.time));
                 this.setCurrentRng(this.currentRng - this.config.direction);
             }
@@ -290,7 +290,7 @@ export class SlotReel extends Component {
      */
     private updateEndState(): void {
 
-        if (this.time >= this.config.endTime) {
+        if (this.time >= this.config.getSpeedConfig().endTime) {
             this.currentRng = this.finalRng;
             this.reelState = ReelState.IDLE;
             this.setSymbolState(SymbolState.Normal);
@@ -436,7 +436,7 @@ export class SlotReel extends Component {
                 }
 
                 tween(from.node)
-                    .to(this.config.dropTime, {
+                    .to(this.config.getSpeedConfig().dropTime, {
                         position: this.posList[toPos].getPosition(),
                         scale: this.posList[toPos].getScale()
                     })

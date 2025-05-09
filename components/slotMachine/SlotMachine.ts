@@ -1,13 +1,14 @@
 import { _decorator, Component } from 'cc';
 
-import { CCFloat, CCInteger, Prefab, RealCurve } from 'cc';
+import { CCInteger, Prefab, RealCurve } from 'cc';
 import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
 import { AudioKey } from '../../script/audio/AudioKey';
 import { AudioManager } from '../../script/audio/AudioManager';
+import { BaseDataManager } from '../../script/main/BaseDataManager';
 import { XUtils } from '../../script/utils/XUtils';
 import { BaseSlotData } from './BaseSlotData';
 import { SlotReel } from './SlotReel';
-import { SlotReelConfig } from './SlotType';
+import { SlotReelConfig, SpeedConfig } from './SlotType';
 const { ccclass, property } = _decorator;
 
 /**
@@ -21,7 +22,7 @@ export class SlotMachine extends Component {
     public symbolPrefab: Prefab = null;
 
     @property({
-        group: "軸參數", type: RealCurve, tooltip:
+        type: RealCurve, tooltip:
             "運動曲線\n" +
             "[啟動] 時間:(0.00 ~ 0.50), 值:(-0.5 ~ 0)"
     })
@@ -34,7 +35,7 @@ export class SlotMachine extends Component {
         return curve;
     })();
     @property({
-        group: "軸參數", type: RealCurve, tooltip:
+        type: RealCurve, tooltip:
             "運動曲線\n" +
             "[結束] 時間:(0.50 ~ 1.00), 值:(0 ~ 1)\n"
     })
@@ -47,25 +48,21 @@ export class SlotMachine extends Component {
         return curve;
     })();
 
-    @property({ group: "軸參數", type: CCFloat, tooltip: "啟動曲線時間" })
-    beginCurveTime: number = 1;
-    @property({ group: "軸參數", type: CCFloat, tooltip: "加速曲線時間" })
-    loopCurveTime: number = 1;
-    @property({ group: "軸參數", type: CCFloat, tooltip: "結尾曲線時間" })
-    endCurveTime: number = 1;
-    @property({ group: "軸參數", type: CCFloat, tooltip: "至少滾動N秒停止" })
-    spinTime: number = 3;
-    @property({ group: "軸參數", type: CCFloat, tooltip: "軸間隔時間" })
-    reelInterval: number = 0.05;
-    @property({ group: "軸參數", type: CCFloat, tooltip: "掉落時間" })
-    dropTime: number = 0.1;
-
-    @property({ group: "軸參數", type: CCInteger, tooltip: "畫面列數" })
+    @property({ type: CCInteger, tooltip: "畫面列數" })
     private viewRow: number = 3;
-    @property({ group: "軸參數", type: CCInteger, tooltip: "上下保留列數" })
+    @property({ type: CCInteger, tooltip: "上下保留列數" })
     private keepRow: number = 2;
-    @property({ group: "軸參數", type: CCInteger, tooltip: "方向(1:向下,-1:向上" })
+    // @property({ type: CCInteger, tooltip: "方向(1:向下,-1:向上" })//暫時沒用
     private direction: number = 1;
+
+    @property({ type: SpeedConfig, tooltip: "一般參數" })
+    normal: SpeedConfig = new SpeedConfig();
+
+    @property({ type: SpeedConfig, tooltip: "閃電參數" })
+    fast: SpeedConfig = new SpeedConfig();
+
+    @property({ type: SpeedConfig, tooltip: "Turbo參數" })
+    turbo: SpeedConfig = new SpeedConfig();
 
     /**初始化老虎機(stripTable, rngList) */
     public static setup: XEvent1<BaseSlotData> = new XEvent1();
@@ -106,6 +103,8 @@ export class SlotMachine extends Component {
     /**參數 */
     private data: BaseSlotData;
 
+    /**老虎機參數 */
+    private config: SlotReelConfig;
     /**
      * 建立物件
      */
@@ -114,14 +113,11 @@ export class SlotMachine extends Component {
         config.symbolPrefab = this.symbolPrefab;
         config.beginCurve = this.beginCurve;
         config.endCurve = this.endCurve;
-        config.beginTime = this.beginCurveTime;
-        config.loopTime = this.loopCurveTime;
-        config.endTime = this.endCurveTime;
+        config.speedConfigList = [this.normal, this.fast, this.turbo];
         config.viewRow = this.viewRow;
         config.keepRow = this.keepRow;
-        config.spinTime = this.spinTime;
-        config.dropTime = this.dropTime;
         config.direction = this.direction;
+        this.config = config;
 
         //尋找符合命名的軸物件
         let idx: number = 0;
@@ -174,10 +170,11 @@ export class SlotMachine extends Component {
                 }
             }, this);
 
+            let speedConfig = this.config.speedConfigList[BaseDataManager.getInstance().getTurboMode()];
             //依序啟動
             setTimeout(() => {
                 this.reelList[i].spin();
-            }, this.reelInterval * 1000 * i);
+            }, speedConfig.reelInterval * 1000 * i);
         }
     }
 
@@ -249,7 +246,8 @@ export class SlotMachine extends Component {
             }, stopDelay);
 
             //加入軸間隔時間
-            stopDelay += this.reelInterval * 1000;
+            let speedConfig = this.config.speedConfigList[BaseDataManager.getInstance().getTurboMode()];
+            stopDelay += speedConfig.reelInterval * 1000;
 
             if (miList[col + 1] === true) {
                 stopDelay += 3 * 1000;
