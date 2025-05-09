@@ -396,6 +396,16 @@ export class XUtils {
         state.play();
     }
 
+    /**
+     * 計算環狀距離
+     * @param a 
+     * @param b 
+     * @param length 
+     * @returns 
+     */
+    public static circularDistance(a: number, b: number, length: number): number {
+        return Math.min(Math.abs(a - b), length - Math.abs(a - b));
+    }
 
 }
 

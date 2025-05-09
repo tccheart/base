@@ -322,7 +322,7 @@ export class SlotReel extends Component {
         //最後N顆強塞盤面
         if (this.reelState === ReelState.STOPPING &&
             this.forceResult.length > 0 &&
-            Math.abs(this.getRng(rng) - this.getRng(this.finalRng)) <= (this.config.keepRow * 2)) {
+            XUtils.circularDistance(this.getRng(rng), this.getRng(this.finalRng), this.strip.length) <= (this.config.keepRow * 2)) {
             symbolID = this.forceResult.pop();
             symbol.setSymbolID(symbolID, -1);
         }
