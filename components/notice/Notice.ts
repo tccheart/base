@@ -3,7 +3,7 @@ import { XEvent, XEvent1, XEvent2 } from 'db://assets/base/script/utils/XEvent';
 import { BaseConst } from '../../script/constant/BaseConst';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
 import { BundleLoader } from '../../script/main/BundleLoader';
-import { BaseLangBundleDir, TurboMode } from '../../script/types/BaseType';
+import { BaseAnimationName, BaseLangBundleDir, TurboMode } from '../../script/types/BaseType';
 import { XUtils } from '../../script/utils/XUtils';
 const { ccclass, property } = _decorator;
 
@@ -82,12 +82,12 @@ export class Notice extends Component {
                 this.node.getChildByPath("turboOn").active = false;
 
                 this.node.getChildByPath("turboOff").active = true;
-                this.node.getChildByPath("turboOff").getComponent(Animation).play("fadeIn&Out");
+                this.node.getChildByPath("turboOff").getComponent(Animation).play(BaseAnimationName.fadeInAndOut);
             }
             //閃電模式
             else if (mode === TurboMode.Speed) {
                 this.node.getChildByPath("speedOn").active = true;
-                this.node.getChildByPath("speedOn").getComponent(Animation).play("fadeIn&Out");
+                this.node.getChildByPath("speedOn").getComponent(Animation).play(BaseAnimationName.fadeInAndOut);
 
                 this.node.getChildByPath("turboOn").getComponent(Animation).stop();
                 this.node.getChildByPath("turboOn").active = false;
@@ -101,7 +101,7 @@ export class Notice extends Component {
                 this.node.getChildByPath("speedOn").active = false;
 
                 this.node.getChildByPath("turboOn").active = true;
-                this.node.getChildByPath("turboOn").getComponent(Animation).play("fadeIn&Out");
+                this.node.getChildByPath("turboOn").getComponent(Animation).play(BaseAnimationName.fadeInAndOut);
 
                 this.node.getChildByPath("turboOff").getComponent(Animation).stop();
                 this.node.getChildByPath("turboOff").active = false;

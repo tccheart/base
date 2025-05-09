@@ -278,6 +278,7 @@ export enum BaseLangBundleDir {
 export enum BaseAnimationName {
     fadeInOpacity = "fadeInOpacity",
     fadeOutOpacity = "fadeOutOpacity",
+    fadeInAndOut = "fadeIn&Out",
 }
 
 /**
