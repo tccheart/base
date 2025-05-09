@@ -414,6 +414,7 @@ export class BetPage extends Component {
      */
     private ScrollSingleBtn(event) {
         if (event.type == "touch-start") {
+            //y>0表示上排箭頭
             if (event.target.getPosition().y > 0) {
                 if (event.target._name.indexOf("R") > -1) {
                     event.target.setPosition(-244, 163);
@@ -439,6 +440,8 @@ export class BetPage extends Component {
         }
         else if (event.type == "touch-end" || event.type == "touch-cancel") {
             AudioManager.getInstance().play(AudioKey.BetClick);
+
+            //y>0表示上排箭頭
             if (event.target.getPosition().y > 0) {
                 if (event.target._name.indexOf("R") > -1) {
                     this.ScrollIndex.setRate(this.ScrollIndex.getRate() - 1);
@@ -547,6 +550,16 @@ export class BetPage extends Component {
                 e.getComponent(Label).color = this.ScrollColor.Total_3;
             }
         });
+
+        //陣列最大或最小，那個對應的箭頭消失
+        this.container.getChildByPath("ScrollBtn/ScrollUpB").active = this.ScrollIndex.getBet() > 0;
+        this.container.getChildByPath("ScrollBtn/ScrollDownB").active = this.ScrollIndex.getBet() < this.ScrollItemArray.Bet.length - 1;
+
+        this.container.getChildByPath("ScrollBtn/ScrollUpR").active = this.ScrollIndex.getRate() > 0;
+        this.container.getChildByPath("ScrollBtn/ScrollDownR").active = this.ScrollIndex.getRate() < this.ScrollItemArray.Rate.length - 1;
+
+        this.container.getChildByPath("ScrollBtn/ScrollUpT").active = this.ScrollIndex.getTotal() > 0;
+        this.container.getChildByPath("ScrollBtn/ScrollDownT").active = this.ScrollIndex.getTotal() < this.ScrollItemArray.Total.length - 1;
     }
 }
 
