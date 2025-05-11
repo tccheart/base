@@ -101,10 +101,7 @@ export class BaseDataManager {
     //TODO:不明
     public isMenuOn = false;
     //TODO:不明
-    public isPayTable = false;
-
-    /**是否收到結果才轉動 */
-    public SPIN_LATE: boolean = false;
+    public isPayTable = false
 
     /**狀態回復資料 */
     public recoverData: s5g.game.proto.IRecoverData = null;
@@ -171,7 +168,6 @@ export class BaseDataManager {
             this.urlParam.accessToken = config.token || "";
             this.account = config.account || "guest";
             this.password = config.password || "1234";
-            this.SPIN_LATE = true;
         }
 
         let currency = this.creditMode == CreditMode.Dollar ? "USD" : "EUR";
