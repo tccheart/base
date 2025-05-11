@@ -117,8 +117,10 @@ export class SettingsPage1 extends BaseSettingsPage {
 
         // 依據按鍵方向觸發事件
         if (this.buttonDirection === 1) {
+            AudioManager.getInstance().play(AudioKey.BetClick);
             SettingsPage1.clickPlus.emit();
         } else {
+            AudioManager.getInstance().play(AudioKey.BetClick);
             SettingsPage1.clickLess.emit();
         }
     }
