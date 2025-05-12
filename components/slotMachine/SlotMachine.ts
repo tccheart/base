@@ -219,10 +219,16 @@ export class SlotMachine extends Component {
         let stopDelay: number = 0;
         //第N軸要瞇牌
         let miList = this.data.getMiList();
+        let hitList = this.data.getHitList();
         for (let col = 0; col < this.reelList.length; col++) {
 
             this.reelList[col].node.once(SlotReel.STOP_COMPLETE, (stopReelIndex: number) => {
+
+                if (hitList[stopReelIndex] === true) {
+                    AudioManager.getInstance().play(AudioKey.ScStop);
+                }
                 if (miList[stopReelIndex + 1] === true) {
+                    BaseDataManager.getInstance().isTurboOn() ? AudioManager.getInstance().play(AudioKey.SlowMotion2) : AudioManager.getInstance().play(AudioKey.SlowMotion);
                     SlotMachine.startMi.emit(stopReelIndex + 1);
                 }
 
@@ -233,6 +239,9 @@ export class SlotMachine extends Component {
                 numReel -= 1;
                 //全部軸停止
                 if (numReel <= 0) {
+                    AudioManager.getInstance().stop(AudioKey.SlowMotion2);
+                    AudioManager.getInstance().stop(AudioKey.SlowMotion);
+
                     this.reelList.map((reel) => { reel.onStop() });
 
                     this.state = SlotMachineState.IDLE;
@@ -250,7 +259,7 @@ export class SlotMachine extends Component {
             stopDelay += speedConfig.reelInterval * 1000;
 
             if (miList[col + 1] === true) {
-                stopDelay += 3 * 1000;
+                stopDelay += speedConfig.slowMotionTime * 1000;
             }
         }
     }

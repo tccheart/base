@@ -35,20 +35,23 @@ export class SpeedConfig {
     @property({ type: CCFloat, tooltip: "軸間隔秒數" })
     reelInterval: number = 0.1;
     /**啟動秒數 */
-    @property({ type: CCFloat, tooltip: "啟動秒數" })
-    beginTime: number = 0.5;
+    @property({ type: CCFloat, tooltip: "啟動曲線秒數" })
+    beginCurveTime: number = 0.5;
     /**循環秒數 */
-    @property({ type: CCFloat, tooltip: "循環秒數" })
-    loopTime: number = 0.05;
+    @property({ type: CCFloat, tooltip: "循環曲線秒數" })
+    loopCurveTime: number = 0.05;
     /**結尾秒數 */
-    @property({ type: CCFloat, tooltip: "結尾秒數" })
-    endTime: number = 0.1;
+    @property({ type: CCFloat, tooltip: "結尾曲線秒數" })
+    endCurveTime: number = 0.1;
     /**至少滾動N秒 */
     @property({ type: CCFloat, tooltip: "至少滾動N秒" })
     spinTime: number = 1;
     /**掉落秒數 */
     @property({ type: CCFloat, tooltip: "掉落秒數" })
     dropTime: number = 0.1;
+    /**掉落秒數 */
+    @property({ type: CCFloat, tooltip: "瞇牌秒數" })
+    slowMotionTime: number = 3;
 }
 
 export enum SymbolState {

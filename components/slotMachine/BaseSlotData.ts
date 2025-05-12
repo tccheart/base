@@ -11,5 +11,11 @@ export abstract class BaseSlotData {
     public forceResult: number[][];
     /**子類別分析盤面,回傳瞇牌結果[true, false, ...] */
     abstract getMiList(): boolean[];
+
+    /**軸圖示清單 */
+    public symbols: number[][];
+
+    /**取得各軸中獎狀態 */
+    abstract getHitList(): boolean[];
 }
 

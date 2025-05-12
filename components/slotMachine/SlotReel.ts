@@ -193,16 +193,16 @@ export class SlotReel extends Component {
         switch (this.reelState) {
             case ReelState.BEGIN:
                 curve = this.config.beginCurve;
-                curveTime = time / this.config.getSpeedConfig().beginTime;
+                curveTime = time / this.config.getSpeedConfig().beginCurveTime;
                 break;
             case ReelState.LOOP:
             case ReelState.STOPPING:
                 curve = null;
-                curveTime = time / this.config.getSpeedConfig().loopTime;
+                curveTime = time / this.config.getSpeedConfig().loopCurveTime;
                 break;
             case ReelState.END:
                 curve = this.config.endCurve;
-                curveTime = time / this.config.getSpeedConfig().endTime;
+                curveTime = time / this.config.getSpeedConfig().endCurveTime;
                 break;
         }
         //曲線
@@ -223,10 +223,10 @@ export class SlotReel extends Component {
      */
     private updateBeginState(): void {
         //超過begin就切換到loop
-        if (this.time >= this.config.getSpeedConfig().beginTime) {
+        if (this.time >= this.config.getSpeedConfig().beginCurveTime) {
             this.node.emit(SlotReel.BEGIN_COMPLETE, this.reelIndex);
             this.reelState = ReelState.LOOP;
-            this.time = this.time % this.config.getSpeedConfig().beginTime;
+            this.time = this.time % this.config.getSpeedConfig().beginCurveTime;
             this.updateSymbols(1, this.getCurveValue(this.time));
             this.setSymbolState(SymbolState.Blur);
             this.setCurrentRng(this.currentRng - this.config.direction);
@@ -252,8 +252,8 @@ export class SlotReel extends Component {
         }
         //繼續loop
         else {
-            if (this.time >= this.config.getSpeedConfig().loopTime) {
-                this.time = this.time % this.config.getSpeedConfig().loopTime;
+            if (this.time >= this.config.getSpeedConfig().loopCurveTime) {
+                this.time = this.time % this.config.getSpeedConfig().loopCurveTime;
                 this.updateSymbols(1, this.getCurveValue(this.time));
                 this.setCurrentRng(this.currentRng - this.config.direction);
             }
@@ -274,8 +274,8 @@ export class SlotReel extends Component {
         }
         //繼續loop
         else {
-            if (this.time >= this.config.getSpeedConfig().loopTime) {
-                this.time = this.time % this.config.getSpeedConfig().loopTime;
+            if (this.time >= this.config.getSpeedConfig().loopCurveTime) {
+                this.time = this.time % this.config.getSpeedConfig().loopCurveTime;
                 this.updateSymbols(1, this.getCurveValue(this.time));
                 this.setCurrentRng(this.currentRng - this.config.direction);
             }
@@ -290,7 +290,7 @@ export class SlotReel extends Component {
      */
     private updateEndState(): void {
 
-        if (this.time >= this.config.getSpeedConfig().endTime) {
+        if (this.time >= this.config.getSpeedConfig().endCurveTime) {
             this.currentRng = this.finalRng;
             this.reelState = ReelState.IDLE;
             this.setSymbolState(SymbolState.Normal);
