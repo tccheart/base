@@ -299,6 +299,9 @@ export class SlotReel extends Component {
                 if (this.isInView(symbol.getPosIndex()) === true) {
                     symbol.hit();
                 }
+                else {
+                    symbol.hitOutside();
+                }
             })
             this.node.emit(SlotReel.STOP_COMPLETE, this.reelIndex);
         }
@@ -519,6 +522,18 @@ export class SlotReel extends Component {
     public onStop(): void {
         this.symbolList.forEach((symbol) => {
             symbol.onStop();
+        }, this);
+    }
+
+    /**
+     * 開始瞇牌
+     */
+    public setIsMi(mi: boolean): void {
+        this.symbolList.forEach((symbol) => {
+            //畫面內圖示才轉為瞇牌狀態
+            if (this.isInView(symbol.getPosIndex()) === true) {
+                symbol.setIsMi(mi);
+            }
         }, this);
     }
 }

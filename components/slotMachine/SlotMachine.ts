@@ -87,6 +87,7 @@ export class SlotMachine extends Component {
 
     /**開始瞇牌 */
     public static startMi: XEvent1<number> = new XEvent1();
+    public static stopMi: XEvent1<number> = new XEvent1();
 
     /**軸清單 */
     private reelList: SlotReel[] = [];
@@ -230,7 +231,13 @@ export class SlotMachine extends Component {
                 }
                 if (miList[stopReelIndex + 1] === true) {
                     BaseDataManager.getInstance().isTurboOn() ? AudioManager.getInstance().play(AudioKey.SlowMotion2) : AudioManager.getInstance().play(AudioKey.SlowMotion);
+                    //通知所有軸開始瞇牌
+                    this.reelList.forEach((reel) => { reel.setIsMi(true) });
                     SlotMachine.startMi.emit(stopReelIndex + 1);
+                }
+                else if (miList[stopReelIndex] === true && miList[stopReelIndex + 1] === false) {
+                    //通知所有軸停止瞇牌
+                    this.reelList.forEach((reel) => { reel.setIsMi(false) });
                 }
 
                 //單軸停止

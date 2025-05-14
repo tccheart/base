@@ -74,6 +74,9 @@ export class BaseSymbol extends Component {
     public hit(): void {
         //override
     }
+    public hitOutside(): void {
+        //override
+    }
 
     /**Spin時(所有symbol) */
     public onSpin(): void {
@@ -83,6 +86,11 @@ export class BaseSymbol extends Component {
     /**停輪時(所有symbol) */
     public onStop(): void {
         //override  
+    }
+
+    /**開始瞇牌 */
+    public setIsMi(isMi: boolean): void {
+        //override
     }
 }
 
