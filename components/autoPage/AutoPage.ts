@@ -30,13 +30,13 @@ export class AutoPage extends Component {
             this.container.getChildByPath("Title").getComponent(Sprite).spriteFrame = LngRes['auto_title'];
 
             let button;
-            button = this.container.getChildByPath("Btn_Always").getComponent(Button);
+            button = this.container.getChildByPath("Layout1/Btn_Always").getComponent(Button);
             button.normalSprite = LngRes['btn_auto_00'];
             button.pressedSprite = LngRes['btn_auto_00_h'];
             button.hoverSprite = LngRes['btn_auto_00'];
             button.disabledSprite = LngRes['btn_auto_00_h'];
 
-            button = this.container.getChildByPath("Btn_Tilebonus").getComponent(Button);
+            button = this.container.getChildByPath("Layout1/Btn_Tilebonus").getComponent(Button);
             button.normalSprite = LngRes['btn_auto_01'];
             button.pressedSprite = LngRes['btn_auto_01_h'];
             button.hoverSprite = LngRes['btn_auto_01'];
@@ -60,17 +60,17 @@ export class AutoPage extends Component {
         }, this);
 
         BaseConst.AUTO_OPTIONS.forEach((v, i) => {
-            this.container.getChildByPath("Btn_" + v).on(Button.EventType.CLICK, () => {
+            this.container.getChildByPath("Layout0/Btn_" + v).on(Button.EventType.CLICK, () => {
                 AutoPage.choose.emit(v);
                 this.onClose();
             }, this);
         })
-        this.container.getChildByPath("Btn_Tilebonus").on(Button.EventType.CLICK, () => {
+        this.container.getChildByPath("Layout1/Btn_Tilebonus").on(Button.EventType.CLICK, () => {
             AutoPage.choose.emit(2);
             this.onClose();
 
         }, this);
-        this.container.getChildByPath("Btn_Always").on(Button.EventType.CLICK, () => {
+        this.container.getChildByPath("Layout1/Btn_Always").on(Button.EventType.CLICK, () => {
             AutoPage.choose.emit(1);
             this.onClose();
         }, this);

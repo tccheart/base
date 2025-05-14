@@ -158,7 +158,7 @@ export class SlotMachine extends Component {
      */
     private onSpin(): void {
         this.state = SlotMachineState.BEGIN;
-        this.requestStop = false;
+
         let count: number = this.reelList.length;
         for (let i = 0; i < this.reelList.length; i++) {
             this.reelList[i].node.once(SlotReel.BEGIN_COMPLETE, (idx: number) => {
@@ -253,6 +253,7 @@ export class SlotMachine extends Component {
                     this.reelList.map((reel) => { reel.onStop() });
 
                     this.state = SlotMachineState.IDLE;
+                    this.requestStop = false;
                     SlotMachine.stopComplete.emit();
                 }
             }, this);
