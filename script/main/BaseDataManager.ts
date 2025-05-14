@@ -411,13 +411,20 @@ export class BaseDataManager {
         let numCost = this.getFeatureBuyNumOfCost();
         let len = this.bet.getTotalLength();
         let featureBuyLimit = (lk * max) / numCost;
-        let totalIdx: number = 0;
+        let totalIdx: number = -1;
         for (let i = 0; i < len; i++) {
             if (this.bet.getTotalAt(i) <= featureBuyLimit) {
                 totalIdx = i;
             }
         }
-        return XUtils.numberToFloor(this.bet.getTotalAt(totalIdx));
+
+        //設為0時, 回傳購買金額0
+        if (totalIdx === -1) {
+            return 0;
+        }
+        else {
+            return XUtils.numberToFloor(this.bet.getTotalAt(totalIdx));
+        }
     }
 
     public isDemoMode(): boolean {
