@@ -43,17 +43,16 @@ export class ResultRecall implements IReceiveMessage {
             return;
         }
 
-
-        //是否通過溢位檢查(FS每一轉為0不能用)
-        let cent = XUtils.convertToLong(message.player_cent);
-        if (BaseDataManager.getInstance().TestOverFlow(cent) == true && cent > 0) {
-            BaseDataManager.getInstance().playerCent = cent;
-            BaseEvent.refreshCredit.emit(BaseDataManager.getInstance().playerCent);
-        }
-
         //儲存資料
         BaseDataManager.getInstance().curModuleID = message.result.module_id as ModuleID;
         BaseDataManager.getInstance().nextModuleID = message.next_module as ModuleID;
+
+        //是否通過溢位檢查(FS每一轉為0不能用)
+        let cent = XUtils.convertToLong(message.player_cent);
+        if (BaseDataManager.getInstance().TestOverFlow(cent) == true && BaseDataManager.getInstance().curModuleID === ModuleID.BS) {
+            BaseDataManager.getInstance().playerCent = cent;
+            BaseEvent.refreshCredit.emit(BaseDataManager.getInstance().playerCent);
+        }
 
         //傳送SPIN結果
         BaseEvent.onResultRecall.emit(message);
