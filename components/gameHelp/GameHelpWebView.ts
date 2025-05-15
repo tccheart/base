@@ -93,6 +93,11 @@ export class GameHelpWebView extends Component {
     public onShow(): void {
         this.node.active = true;
         this.loading.active = true;
+
+        let useLogo: boolean = APIManager.getInstance().getLoadingLogoEnabled();
+        this.node.getChildByPath('S5GLoading/TxtLoading').active = !useLogo;
+        this.node.getChildByPath('S5GLoading/LogoLoading').active = useLogo;
+
         //讀取完成
         this.webViewNode.once(WebView.EventType.LOADED, () => {
 
