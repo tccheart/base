@@ -530,10 +530,7 @@ export class SlotReel extends Component {
      */
     public setIsMi(mi: boolean): void {
         this.symbolList.forEach((symbol) => {
-            //畫面內圖示才轉為瞇牌狀態
-            if (this.isInView(symbol.getPosIndex()) === true) {
-                symbol.setIsMi(mi);
-            }
+            symbol.setIsMi(mi);
         }, this);
     }
 }
