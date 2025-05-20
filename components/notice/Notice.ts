@@ -1,4 +1,4 @@
-import { _decorator, Animation, Button, Component, Label, Sprite } from 'cc';
+import { _decorator, Animation, Button, Component, Label, Node, Sprite } from 'cc';
 import { XEvent, XEvent1, XEvent2 } from 'db://assets/base/script/utils/XEvent';
 import { BaseConst } from '../../script/constant/BaseConst';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
@@ -13,8 +13,8 @@ const { ccclass, property } = _decorator;
 @ccclass('Notice')
 export class Notice extends Component {
 
-    /**顯示餘額不足提示 */
-    public static showNoBalance: XEvent = new XEvent();
+    /**顯示餘額不足提示(reload:boolean) */
+    public static showNoBalance: XEvent1<boolean> = new XEvent1();
 
     /**顯示錯誤提示 */
     public static showError: XEvent1<string> = new XEvent1();
@@ -31,13 +31,26 @@ export class Notice extends Component {
     /**錯誤提示系統字(多語系資源讀取完成前使用) */
     private label: Label;
 
+    private noBalanceSR: Node;
+
     onLoad() {
         this.label = this.node.getChildByPath("InfoBg/Label").getComponent(Label);
         this.label.string = "PLEASE RECONNECT OR\nTRY AGAIN LATER.";
 
-        Notice.showNoBalance.on(() => {
+        //SR回傳餘額不足, 點擊OK後重刷
+        this.noBalanceSR = this.node.getChildByName("InfoNoBalanceSR");
+        this.noBalanceSR.getChildByName("check").on(Button.EventType.CLICK, () => {
+            Notice.clickError.emit();
+        }, this);
+
+        Notice.showNoBalance.on((reload: boolean) => {
             this.node.getChildByPath("BlackBg").active = true;
-            this.node.getChildByPath("InfoNoBalance").active = true;
+            if (reload) {
+                this.noBalanceSR.active = true;
+            }
+            else {
+                this.node.getChildByPath("InfoNoBalance").active = true;
+            }
         }, this);
 
         Notice.showError.on((str: string) => {
@@ -114,6 +127,7 @@ export class Notice extends Component {
 
             this.node.getChildByPath("InfoBg/text").getComponent(Sprite).spriteFrame = langRes["popui_txt_01"];
             this.node.getChildByPath("InfoNoBalance/text").getComponent(Sprite).spriteFrame = langRes["popui_txt_00"];
+            this.noBalanceSR.getChildByPath("text").getComponent(Sprite).spriteFrame = langRes["popui_txt_00"];
 
             this.node.getChildByPath("speedOn").getComponent(Sprite).spriteFrame = langRes["hint_speed_on"];
             this.node.getChildByPath("turboOn").getComponent(Sprite).spriteFrame = langRes["hint_turbo_on"];

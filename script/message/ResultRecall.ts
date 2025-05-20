@@ -6,6 +6,7 @@ import { BaseDataManager } from "../main/BaseDataManager";
 import { BaseEvent } from "../main/BaseEvent";
 import { IReceiveMessage } from "../socket/SocketManager";
 import { ModuleID } from "../types/BaseType";
+import { APIManager } from "../utils/APIManager";
 import { ErrorCode, ErrorManager } from "../utils/ErrorManager";
 import { TimeoutManager } from "../utils/TimeoutManager";
 import { XUtils } from "../utils/XUtils";
@@ -29,10 +30,15 @@ export class ResultRecall implements IReceiveMessage {
                 BaseDataManager.getInstance().playerCent = cent;
                 BaseEvent.refreshCredit.emit(cent);
                 BaseEvent.refreshWin.emit(0);
-
-                Notice.showNoBalance.emit();
-
                 BaseDataManager.getInstance().auto.stopAuto();
+
+                //先滾的話餘額不足直接跳錯, 點擊按鈕後刷新網頁
+                if (APIManager.getInstance().getSpinLate() == false) {
+                    Notice.showNoBalance.emit(true);
+                }
+                else {
+                    Notice.showNoBalance.emit(false);
+                }
             }
             // 錯誤
             else {

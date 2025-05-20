@@ -99,7 +99,7 @@ export abstract class BaseIdleTask extends GameTask {
         else if (BaseDataManager.getInstance().playerCent < curBet) {
             BaseEvent.refreshCredit.emit(BaseDataManager.getInstance().playerCent);
             BaseDataManager.getInstance().auto.stopAuto();
-            Notice.showNoBalance.emit();
+            Notice.showNoBalance.emit(false);
             this.idleState();
         }
         // 成功SPIN
