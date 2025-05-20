@@ -352,7 +352,7 @@ export class XUtils {
     public static playAnimation(
         node: Node,
         clipName: string,
-        durationInSeconds: number,
+        durationInSeconds?: number,
         onFinished?: () => void
     ): void {
         const anim = node.getComponent(Animation);
@@ -379,8 +379,11 @@ export class XUtils {
             return;
         }
 
-        const speed = originalDuration / durationInSeconds;
-        state.speed = speed;
+        // 設定速度
+        if (durationInSeconds) {
+            const speed = originalDuration / durationInSeconds;
+            state.speed = speed;
+        }
 
         // 移除先前綁定的完成事件，避免多次觸發
         anim.off(Animation.EventType.FINISHED);
@@ -389,6 +392,9 @@ export class XUtils {
             anim.once(Animation.EventType.FINISHED, (type: string, finishedState: AnimationState) => {
                 if (finishedState.name === clipName) {
                     onFinished();
+                }
+                else {
+                    console.warn(`完成動畫不一致 ${finishedState.name} !== ${clipName}`);
                 }
             });
         }
