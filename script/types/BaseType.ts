@@ -226,6 +226,8 @@ export class UrlParam {
     public langCode: string;
     /**是否為新架構(新架構才有此參數) */
     public isNewGameServer: boolean;
+    /**客製化參數 */
+    public customParam: string;
 }
 
 /**
