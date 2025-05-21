@@ -293,8 +293,8 @@ export class SlotReel extends Component {
         if (this.time >= this.config.getSpeedConfig().endCurveTime) {
             this.currentRng = this.finalRng;
             this.reelState = ReelState.IDLE;
-            this.setSymbolState(SymbolState.Normal);
             this.updateSymbols(1, 0);
+            this.setSymbolState(SymbolState.Normal);
             this.symbolList.forEach((symbol, idx) => {
                 if (this.isInView(symbol.getPosIndex()) === true) {
                     symbol.hit();
