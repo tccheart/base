@@ -64,3 +64,7 @@ export enum BaseFont {
     /**一般數字 ['0123456789|2', '.,|1'] */
     number = "number",
 }
+
+export enum OperatorName {
+    BP = "bp",
+}

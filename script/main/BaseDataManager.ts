@@ -211,7 +211,7 @@ export class BaseDataManager {
         this.urlParam.accessToken = this.getUrlParam("access_token");
         this.urlParam.langCode = this.getUrlParam("lc");
         this.urlParam.isNewGameServer = parseInt(this.getUrlParam("ngf")) === 1;
-        this.urlParam.customParam = this.getUrlParam("cp");
+        this.urlParam.customParam = this.getUrlParam("cp").toLowerCase();
     }
 
     /**
