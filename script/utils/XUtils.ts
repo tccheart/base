@@ -361,6 +361,14 @@ export class XUtils {
             return;
         }
 
+        anim.clips.forEach(clip => {
+            if (clip) {
+                let state = anim.getState(clip.name);
+                if (state && state.isPlaying) {
+                    state.stop();
+                }
+            }
+        })
         let state = anim.getState(clipName);
 
         if (!state) {
@@ -391,6 +399,7 @@ export class XUtils {
         if (onFinished) {
             anim.once(Animation.EventType.FINISHED, (type: string, finishedState: AnimationState) => {
                 if (finishedState.name === clipName) {
+                    finishedState.stop();
                     onFinished();
                 }
                 else {
