@@ -47,7 +47,9 @@ export enum AudioKey {
     Buy = "Buy",
 
     /**WinBar *****************************/
+    /**小贏分"共贏得" */
     WinBar1 = "WinBar1",
+    /**大贏分"共贏得" */
     WinBar2 = "WinBar2",
     LevelUpA = "LevelUpA",
     LevelUpB = "LevelUpB",
