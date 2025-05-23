@@ -275,7 +275,7 @@ export class BaseDataManager {
         let bigWinLevel: BigWinType = BigWinType.non;
         let multiple: number = this.getWinMultipleByValue(value);
         for (let i = 0; i < this.data.BIG_WIN_MULTIPLE.length; i++) {
-            if (multiple > this.data.BIG_WIN_MULTIPLE[i]) {
+            if (multiple >= this.data.BIG_WIN_MULTIPLE[i]) {
                 bigWinLevel = i;
             }
         }
