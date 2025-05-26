@@ -60,6 +60,10 @@ export enum AudioKey {
     Win = "Win",
     /**大獎背景音結束 */
     WinEnd = "WinEnd",
+    /**UltimateWin 等級音效 */
+    UltimateWin = "UltimateWin",
+    /**UltraWin 等級音效 */
+    UltraWin = "UltraWin",
     /**SuperWin 等級音效 */
     SuperWin = "SuperWin",
     /**MegaWin 等級音效 */
