@@ -409,9 +409,13 @@ export class XUtils {
         }
 
         //目前測試要強制設定setTime(0)和update(0)才不會殘留上一個動畫的畫面
-        state.setTime(0);
-        state.update(0);
-        state.play();
+        // state.setTime(0);
+        // state.update(0);
+        // state.play();
+
+        state.stop();         // 停止動畫保證狀態乾淨
+        state.time = 0;       // 從頭開始
+        state.play();         // 播放動畫（這樣會有補間效果）
     }
 
     /**
