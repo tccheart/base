@@ -7,9 +7,9 @@ import { BaseEvent } from "../../../base/script/main/BaseEvent";
 import { SocketManager } from "../../../base/script/socket/SocketManager";
 import { GameTask } from "../../../base/script/tasks/GameTask";
 import { AutoPlayMode, SpinButtonState, TurboMode } from "../../../base/script/types/BaseType";
-import { logger } from "../utils/XUtils";
 import { BaseConst } from "../constant/BaseConst";
 import { TimeoutManager } from "../utils/TimeoutManager";
+import { logger } from "../utils/XUtils";
 /**
  * 共用開始轉動流程(成功送出Spin請求)
  */
@@ -21,7 +21,7 @@ export abstract class BaseSpinTask extends GameTask {
         logger("==========================================新局開始==========================================");
 
         TimeoutManager.getInstance().remove(BaseConst.TIMEOUT_IDLE_MUTE.key);
-        if (AudioManager.getInstance().isPlaying(AudioKey.FsMusic) === false) {
+        if (BaseDataManager.getInstance().isBS() == true) {
             //沒在播放的話才從頭淡入
             if (AudioManager.getInstance().isPlaying(AudioKey.BsMusic) === false) {
                 //一秒淡入BS背景音樂
