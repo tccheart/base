@@ -415,6 +415,7 @@ export class XUtils {
 
         state.stop();         // 停止動畫保證狀態乾淨
         state.time = 0;       // 從頭開始
+        state.sample();       // 先強制以time=0動畫播放前，提前準備第一幀狀態
         state.play();         // 播放動畫（這樣會有補間效果）
     }
 
