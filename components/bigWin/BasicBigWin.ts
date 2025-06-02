@@ -201,14 +201,14 @@ export class BasicBigWin extends Component {
                 }
             })
             .call(() => {
-                //BigWin結束
-                if (this.data.endRateValue == this.data.finalRateValue) {
-                    this.onBigWinEnd();
-                }
                 //繼續下一等級
-                else {
+                if (this.data.currentType !== this.data.finalType) {
                     this.data.currentType++;
                     this.tweenAtLevel();
+                }
+                //BigWin結束
+                else if (this.data.endRateValue == this.data.finalRateValue) {
+                    this.onBigWinEnd();
                 }
             })
             .start();
