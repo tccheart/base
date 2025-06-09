@@ -1811,6 +1811,9 @@ export namespace s5g {
 
                 /** SlotResult mega_ace */
                 mega_ace?: (s5g.game.proto.SlotResult.IMegaAce|null);
+
+                /** SlotResult coin_trio */
+                coin_trio?: (s5g.game.proto.ICoinTrio|null);
             }
 
             /** Represents a SlotResult. */
@@ -2064,6 +2067,9 @@ export namespace s5g {
 
                 /** SlotResult mega_ace. */
                 public mega_ace?: (s5g.game.proto.SlotResult.IMegaAce|null);
+
+                /** SlotResult coin_trio. */
+                public coin_trio?: (s5g.game.proto.ICoinTrio|null);
 
                 /**
                  * Creates a new SlotResult instance using the specified properties.
@@ -15434,6 +15440,108 @@ export namespace s5g {
 
                 /**
                  * Converts this MemberInfoAsk to JSON.
+                 * @returns JSON object
+                 */
+                public toJSON(): { [k: string]: any };
+            }
+
+            /** Properties of a CoinTrio. */
+            interface ICoinTrio {
+
+                /** CoinTrio scatter_multiplier */
+                scatter_multiplier?: (string[]|null);
+
+                /** CoinTrio pre_scatter_multiplier */
+                pre_scatter_multiplier?: (string[]|null);
+
+                /** CoinTrio pre_pay_of_scatter */
+                pre_pay_of_scatter?: (number[]|null);
+            }
+
+            /** Represents a CoinTrio. */
+            class CoinTrio implements ICoinTrio {
+
+                /**
+                 * Constructs a new CoinTrio.
+                 * @param [properties] Properties to set
+                 */
+                constructor(properties?: s5g.game.proto.ICoinTrio);
+
+                /** CoinTrio scatter_multiplier. */
+                public scatter_multiplier: string[];
+
+                /** CoinTrio pre_scatter_multiplier. */
+                public pre_scatter_multiplier: string[];
+
+                /** CoinTrio pre_pay_of_scatter. */
+                public pre_pay_of_scatter: number[];
+
+                /**
+                 * Creates a new CoinTrio instance using the specified properties.
+                 * @param [properties] Properties to set
+                 * @returns CoinTrio instance
+                 */
+                public static create(properties?: s5g.game.proto.ICoinTrio): s5g.game.proto.CoinTrio;
+
+                /**
+                 * Encodes the specified CoinTrio message. Does not implicitly {@link s5g.game.proto.CoinTrio.verify|verify} messages.
+                 * @param message CoinTrio message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encode(message: s5g.game.proto.ICoinTrio, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Encodes the specified CoinTrio message, length delimited. Does not implicitly {@link s5g.game.proto.CoinTrio.verify|verify} messages.
+                 * @param message CoinTrio message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encodeDelimited(message: s5g.game.proto.ICoinTrio, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Decodes a CoinTrio message from the specified reader or buffer.
+                 * @param reader Reader or buffer to decode from
+                 * @param [length] Message length if known beforehand
+                 * @returns CoinTrio
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.CoinTrio;
+
+                /**
+                 * Decodes a CoinTrio message from the specified reader or buffer, length delimited.
+                 * @param reader Reader or buffer to decode from
+                 * @returns CoinTrio
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.CoinTrio;
+
+                /**
+                 * Verifies a CoinTrio message.
+                 * @param message Plain object to verify
+                 * @returns `null` if valid, otherwise the reason why it is not
+                 */
+                public static verify(message: { [k: string]: any }): (string|null);
+
+                /**
+                 * Creates a CoinTrio message from a plain object. Also converts values to their respective internal types.
+                 * @param object Plain object
+                 * @returns CoinTrio
+                 */
+                public static fromObject(object: { [k: string]: any }): s5g.game.proto.CoinTrio;
+
+                /**
+                 * Creates a plain object from a CoinTrio message. Also converts values to other types if specified.
+                 * @param message CoinTrio
+                 * @param [options] Conversion options
+                 * @returns Plain object
+                 */
+                public static toObject(message: s5g.game.proto.CoinTrio, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                /**
+                 * Converts this CoinTrio to JSON.
                  * @returns JSON object
                  */
                 public toJSON(): { [k: string]: any };
