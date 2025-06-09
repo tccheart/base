@@ -40,7 +40,7 @@ export class ResultCall implements ISendMessage {
         msg.module_command.push(spinCmdUint8);
 
         //密技
-        if (BaseDataManager.getInstance().cheatCodeData) {
+        if (BaseDataManager.getInstance().urlParam.isNewGameServer && BaseDataManager.getInstance().cheatCodeData) {
             let cheatCmd: math.proto.CheatCodeCommand = new math.proto.CheatCodeCommand();
             cheatCmd.id = math.proto.ModuleCommandID.kCheatCode;
             cheatCmd.rng = BaseDataManager.getInstance().cheatCodeData.rng;
