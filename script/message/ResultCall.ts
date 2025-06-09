@@ -46,6 +46,7 @@ export class ResultCall implements ISendMessage {
             cheatCmd.rng = BaseDataManager.getInstance().cheatCodeData.rng;
             let cheatCmdUin8 = math.proto.CheatCodeCommand.encode(cheatCmd).finish();
             msg.module_command.push(cheatCmdUin8);
+            BaseDataManager.getInstance().cheatCodeData = null;
         }
 
         return s5g.game.proto.ResultCall.encode(msg).finish();
