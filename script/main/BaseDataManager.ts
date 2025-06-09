@@ -1,6 +1,6 @@
 import { BaseConst } from "../constant/BaseConst";
 import { SocketManager } from "../socket/SocketManager";
-import { Auto, BaseLang, BaseLangSetting, BigWinType, CreditMode, DigitMode, FeatureBuyType, ModuleID, playAction, StripTable, TurboMode, UrlParam } from "../types/BaseType";
+import { Auto, BaseLang, BaseLangSetting, BigWinType, CheatCodeData, CreditMode, DigitMode, FeatureBuyType, ModuleID, playAction, StripTable, TurboMode, UrlParam } from "../types/BaseType";
 import { APIManager } from "../utils/APIManager";
 import { ErrorCode, ErrorManager } from "../utils/ErrorManager";
 import { XUtils } from "../utils/XUtils";
@@ -116,6 +116,9 @@ export class BaseDataManager {
     public account: string;
     /**登入密碼 */
     public password: string;
+
+    /**密技內容 */
+    public cheatCodeData: CheatCodeData = null;
 
     /**各語系設定檔 */
     public allLangSettings: Map<string, BaseLangSetting> = new Map([

@@ -305,3 +305,10 @@ export enum BaseLang {
 export type BaseLangSetting = {
     demoStr: string
 }
+
+/**
+ * 密技內容
+ */
+export class CheatCodeData {
+    public rng: number[];
+}

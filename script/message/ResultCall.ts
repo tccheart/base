@@ -39,6 +39,15 @@ export class ResultCall implements ISendMessage {
         let spinCmdUint8 = math.proto.SpinIndexCommand.encode(spinCmd).finish();
         msg.module_command.push(spinCmdUint8);
 
+        //密技
+        if (BaseDataManager.getInstance().cheatCodeData) {
+            let cheatCmd: math.proto.CheatCodeCommand = new math.proto.CheatCodeCommand();
+            cheatCmd.id = math.proto.ModuleCommandID.kCheatCode;
+            cheatCmd.rng = BaseDataManager.getInstance().cheatCodeData.rng;
+            let cheatCmdUin8 = math.proto.CheatCodeCommand.encode(cheatCmd).finish();
+            msg.module_command.push(cheatCmdUin8);
+        }
+
         return s5g.game.proto.ResultCall.encode(msg).finish();
     }
 }

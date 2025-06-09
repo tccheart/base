@@ -14,7 +14,8 @@ export namespace math {
             kSpinIndex = 3,
             kSetCollectCnt = 4,
             kSetMultiBet = 5,
-            kExtraData = 6
+            kExtraData = 6,
+            kCheatCode = 7
         }
 
         /** Properties of a ModuleCommandHeader. */
@@ -690,6 +691,102 @@ export namespace math {
 
             /**
              * Converts this ExtraDataCommand to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+        }
+
+        /** Properties of a CheatCodeCommand. */
+        interface ICheatCodeCommand {
+
+            /** CheatCodeCommand id */
+            id: math.proto.ModuleCommandID;
+
+            /** CheatCodeCommand rng */
+            rng?: (number[]|null);
+        }
+
+        /** Represents a CheatCodeCommand. */
+        class CheatCodeCommand implements ICheatCodeCommand {
+
+            /**
+             * Constructs a new CheatCodeCommand.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: math.proto.ICheatCodeCommand);
+
+            /** CheatCodeCommand id. */
+            public id: math.proto.ModuleCommandID;
+
+            /** CheatCodeCommand rng. */
+            public rng: number[];
+
+            /**
+             * Creates a new CheatCodeCommand instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns CheatCodeCommand instance
+             */
+            public static create(properties?: math.proto.ICheatCodeCommand): math.proto.CheatCodeCommand;
+
+            /**
+             * Encodes the specified CheatCodeCommand message. Does not implicitly {@link math.proto.CheatCodeCommand.verify|verify} messages.
+             * @param message CheatCodeCommand message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: math.proto.ICheatCodeCommand, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified CheatCodeCommand message, length delimited. Does not implicitly {@link math.proto.CheatCodeCommand.verify|verify} messages.
+             * @param message CheatCodeCommand message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: math.proto.ICheatCodeCommand, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a CheatCodeCommand message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns CheatCodeCommand
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): math.proto.CheatCodeCommand;
+
+            /**
+             * Decodes a CheatCodeCommand message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns CheatCodeCommand
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): math.proto.CheatCodeCommand;
+
+            /**
+             * Verifies a CheatCodeCommand message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a CheatCodeCommand message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns CheatCodeCommand
+             */
+            public static fromObject(object: { [k: string]: any }): math.proto.CheatCodeCommand;
+
+            /**
+             * Creates a plain object from a CheatCodeCommand message. Also converts values to other types if specified.
+             * @param message CheatCodeCommand
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: math.proto.CheatCodeCommand, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this CheatCodeCommand to JSON.
              * @returns JSON object
              */
             public toJSON(): { [k: string]: any };
