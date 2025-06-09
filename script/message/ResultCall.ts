@@ -25,7 +25,7 @@ export class ResultCall implements ISendMessage {
         msg.rate = BaseDataManager.getInstance().bet.getRateIdx();
         msg.orientation = 1;
         msg.module_command = [];
-        if (BaseDataManager.getInstance().curModuleID == "BS") {
+        if (BaseDataManager.getInstance().isBS() === true) {
             let betCmd: math.proto.SetMultiBetCommand = new math.proto.SetMultiBetCommand();
             betCmd.id = math.proto.ModuleCommandID.kSetMultiBet;
             betCmd.MultiBetList = [BaseDataManager.getInstance().getPlayerAction(), 60];
@@ -39,8 +39,8 @@ export class ResultCall implements ISendMessage {
         let spinCmdUint8 = math.proto.SpinIndexCommand.encode(spinCmd).finish();
         msg.module_command.push(spinCmdUint8);
 
-        //密技
-        if (BaseDataManager.getInstance().urlParam.isNewGameServer && BaseDataManager.getInstance().cheatCodeData) {
+        //密技(有設定CheatCodeData才會執行)
+        if (BaseDataManager.getInstance().cheatCodeData) {
             let cheatCmd: math.proto.CheatCodeCommand = new math.proto.CheatCodeCommand();
             cheatCmd.id = math.proto.ModuleCommandID.kCheatCode;
             cheatCmd.rng = BaseDataManager.getInstance().cheatCodeData.rng;
