@@ -325,6 +325,20 @@ export class BaseDataManager {
         return null;
     }
 
+    /**
+     * 取得ID對應輪帶表
+     * @param id 
+     * @returns 
+     */
+    public getStripTableByID(id: ModuleID) {
+        for (let i = 0; i < this.stripTables.length; i++) {
+            if (this.stripTables[i]._id == id) {
+                return this.stripTables[i];
+            }
+        }
+        return null;
+    }
+
     public getPlayerAction(): playAction {
         let actionIndex = playAction.NormalNAutoNSpeed;
         if (this.featureBuyType == FeatureBuyType.LuckyStrick100) {

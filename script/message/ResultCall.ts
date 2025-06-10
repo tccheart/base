@@ -40,13 +40,16 @@ export class ResultCall implements ISendMessage {
         msg.module_command.push(spinCmdUint8);
 
         //密技(有設定CheatCodeData才會執行)
-        if (BaseDataManager.getInstance().cheatCodeData) {
+        if (BaseDataManager.getInstance().cheatCodeData && BaseDataManager.getInstance().cheatCodeData.rngList.length > 0) {
+            let rngList = BaseDataManager.getInstance().cheatCodeData.rngList;
             let cheatCmd: math.proto.CheatCodeCommand = new math.proto.CheatCodeCommand();
             cheatCmd.id = math.proto.ModuleCommandID.kCheatCode;
-            cheatCmd.rng = BaseDataManager.getInstance().cheatCodeData.rng;
+            cheatCmd.rng = rngList.shift();
             let cheatCmdUin8 = math.proto.CheatCodeCommand.encode(cheatCmd).finish();
             msg.module_command.push(cheatCmdUin8);
-            BaseDataManager.getInstance().cheatCodeData = null;
+            if (rngList.length === 0) {
+                BaseDataManager.getInstance().cheatCodeData = null;
+            }
         }
 
         return s5g.game.proto.ResultCall.encode(msg).finish();

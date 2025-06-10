@@ -311,4 +311,5 @@ export type BaseLangSetting = {
  */
 export class CheatCodeData {
     public rng: number[];
+    public rngList: number[][];
 }

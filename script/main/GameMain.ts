@@ -1,5 +1,6 @@
 //ts
-import { _decorator, Component, dynamicAtlasManager, macro, SpriteFrame } from 'cc';
+import { _decorator, Component, dynamicAtlasManager, macro, profiler, SpriteFrame } from 'cc';
+import { CheatUI } from '../../components/cheat/CheatUI';
 import { BaseConst } from '../constant/BaseConst';
 import { KeyboardManager } from "../keyboard/KeyboardManager";
 import { ConfigCall } from '../message/ConfigCall';
@@ -15,7 +16,7 @@ import { StripsRecall } from '../message/StripsRecall';
 import { SocketEvent } from "../socket/SocketEvent";
 import { SocketManager } from "../socket/SocketManager";
 import { TaskManager } from "../tasks/TaskManager";
-import { BaseLangBundleDir } from '../types/BaseType';
+import { BaseLangBundleDir, TurboMode } from '../types/BaseType';
 import { ErrorCode, ErrorManager } from '../utils/ErrorManager';
 import { UIManager } from '../utils/UIManager';
 import { BaseDataManager } from "./BaseDataManager";
@@ -82,6 +83,19 @@ export class GameMain extends Component {
 
         //讀取完成後通知LoadingScene可以關閉
         BaseEvent.initResourceComplete.emit();
+    }
+
+    start() {
+        //cheat
+        CheatUI.registerButton.emit("共用", "按鈕", "FPS", () => {
+            profiler.isShowingStats() ? profiler.hideStats() : profiler.showStats();
+        })
+        CheatUI.registerButton.emit("共用", "按鈕", "斷線", () => {
+            SocketManager.getInstance().disconnect();
+        })
+        CheatUI.registerButton.emit("共用", "按鈕", "極速", () => {
+            BaseDataManager.getInstance().getTurboMode = () => { return TurboMode.Turbo }
+        })
     }
 
     // component ===========================================================================
