@@ -1,4 +1,4 @@
-import { _decorator, Component, director, EventKeyboard, game, input, Input, instantiate, KeyCode, Label, macro, Mask, Node, Prefab, resources, screen, Sprite, SpriteFrame, sys, UITransform, View } from 'cc';
+import { _decorator, Component, director, EventKeyboard, game, input, Input, instantiate, KeyCode, Label, macro, Mask, Node, Prefab, screen, Sprite, SpriteFrame, sys, UITransform, View } from 'cc';
 import { BaseConst } from '../../script/constant/BaseConst';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
 import { BaseEvent } from '../../script/main/BaseEvent';
@@ -24,6 +24,9 @@ export class LoadingScene extends Component {
     @property({ type: Prefab, tooltip: "底圖Prefab" })
     public gameLoadingPrefab: Prefab = null;
     private gameLoading: BaseGameLoading;
+
+    @property({ type: Boolean, tooltip: "是否使用共用壓黑" })
+    public useBlack: boolean = false;
 
     private loadMaskDown: Node = null;
     private loadMaskUp: Node = null;
@@ -103,6 +106,9 @@ export class LoadingScene extends Component {
 
         this.demoLabel = this.node.getChildByName('DemoLabel').getComponent(Label);
         this.demoLabel.node.active = false;
+
+        //共用壓黑設定
+        this.node.getChildByPath("WidthBg/blackLayer").active = this.useBlack;
 
         //監聽強制關閉loading
         BaseEvent.hideLoading.on(() => {
@@ -277,24 +283,24 @@ export class LoadingScene extends Component {
         this.demoLabel.node.active = BaseDataManager.getInstance().isDemoMode();
         this.demoLabel.string = BaseDataManager.getInstance().getLangSetting().demoStr;
         this.schedule(this.updateFakeLoad);
-        
-         this.loadGameScene();
-         /*
-        //先確認是否有密技場景, 等密技完成再開始下載遊戲場景
-        resources.loadScene("cheat", (err, scene) => {
-            //stage以上不包含cheatCode
-            if (err) {
-                this.loadGameScene();
-            }
-            else {
-                //轉換scene
-                director.loadScene("cheat", () => {
-                    logger("[CheatScene] loadScene 完成!");
-                    this.loadGameScene();
-                });
-            }
-        });
-        */
+
+        this.loadGameScene();
+        /*
+       //先確認是否有密技場景, 等密技完成再開始下載遊戲場景
+       resources.loadScene("cheat", (err, scene) => {
+           //stage以上不包含cheatCode
+           if (err) {
+               this.loadGameScene();
+           }
+           else {
+               //轉換scene
+               director.loadScene("cheat", () => {
+                   logger("[CheatScene] loadScene 完成!");
+                   this.loadGameScene();
+               });
+           }
+       });
+       */
     }
 
     /**
