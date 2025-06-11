@@ -277,7 +277,9 @@ export class LoadingScene extends Component {
         this.demoLabel.node.active = BaseDataManager.getInstance().isDemoMode();
         this.demoLabel.string = BaseDataManager.getInstance().getLangSetting().demoStr;
         this.schedule(this.updateFakeLoad);
-
+        
+         this.loadGameScene();
+         /*
         //先確認是否有密技場景, 等密技完成再開始下載遊戲場景
         resources.loadScene("cheat", (err, scene) => {
             //stage以上不包含cheatCode
@@ -292,6 +294,7 @@ export class LoadingScene extends Component {
                 });
             }
         });
+        */
     }
 
     /**

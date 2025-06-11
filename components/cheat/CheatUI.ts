@@ -1,4 +1,4 @@
-import { _decorator, Button, Component, director, instantiate, Label, Node, Prefab } from 'cc';
+import { _decorator, Button, Component, instantiate, Label, Node, Prefab } from 'cc';
 import { XEvent4 } from '../../script/utils/XEvent';
 import { CheatPageRng } from './CheatPageRng';
 const { ccclass, property } = _decorator;
@@ -8,6 +8,9 @@ const { ccclass, property } = _decorator;
  */
 @ccclass('CheatUI')
 export class CheatUI extends Component {
+
+    /**是否啟用密技 */
+    public static activate: boolean = false;
 
     /**註冊按鈕(page, group, txt, callback) */
     public static registerButton: XEvent4<string, string, string, () => void> = new XEvent4();
@@ -36,6 +39,11 @@ export class CheatUI extends Component {
      * 
      */
     onLoad() {
+
+        if (CheatUI.activate === false) {
+            this.node.removeFromParent();
+            return;
+        }
 
         this.container = this.node.getChildByName("Container");
 
@@ -77,9 +85,6 @@ export class CheatUI extends Component {
 
         let rngPage = this.pageMap.get("Rng").getComponent(CheatPageRng);
         rngPage.setItemPrefab(this.rngItem);
-
-        //將密技介面(CheatCanvas)添加到常駐節點
-        director.addPersistRootNode(this.node.parent);
     }
 
     /**
