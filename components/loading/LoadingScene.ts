@@ -1,4 +1,4 @@
-import { _decorator, Component, director, EventKeyboard, game, input, Input, instantiate, KeyCode, Label, macro, Mask, Node, Prefab, screen, Sprite, SpriteFrame, sys, UITransform, View } from 'cc';
+import { _decorator, Component, director, EventKeyboard, game, input, Input, instantiate, KeyCode, Label, macro, Mask, Node, Prefab, resources, screen, Sprite, SpriteFrame, sys, UITransform, View } from 'cc';
 import { BaseConst } from '../../script/constant/BaseConst';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
 import { BaseEvent } from '../../script/main/BaseEvent';
@@ -278,14 +278,33 @@ export class LoadingScene extends Component {
         this.demoLabel.string = BaseDataManager.getInstance().getLangSetting().demoStr;
         this.schedule(this.updateFakeLoad);
 
-        let scene = "main";
+        //先確認是否有密技場景, 等密技完成再開始下載遊戲場景
+        resources.loadScene("cheat", (err, scene) => {
+            //stage以上不包含cheatCode
+            if (err) {
+                this.loadGameScene();
+            }
+            else {
+                //轉換scene
+                director.loadScene("cheat", () => {
+                    logger("[CheatScene] loadScene 完成!");
+                    this.loadGameScene();
+                });
+            }
+        });
+    }
+
+    /**
+     * 讀取遊戲場景
+     */
+    private loadGameScene(): void {
         //預載scene資源
-        director.preloadScene(scene, this.onPreloadProgress.bind(this), () => {
+        director.preloadScene("main", this.onPreloadProgress.bind(this), () => {
             logger("[LoadingScene] preloadScene 完成!");
         });
 
         //轉換scene
-        director.loadScene(scene, () => {
+        director.loadScene("main", () => {
             logger("[LoadingScene] loadScene 完成!");
         });
     }

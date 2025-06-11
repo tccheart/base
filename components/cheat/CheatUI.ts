@@ -1,4 +1,4 @@
-import { _decorator, Button, Component, instantiate, Label, Node, Prefab, SpriteFrame } from 'cc';
+import { _decorator, Button, Component, director, instantiate, Label, Node, Prefab } from 'cc';
 import { XEvent4 } from '../../script/utils/XEvent';
 import { CheatPageRng } from './CheatPageRng';
 const { ccclass, property } = _decorator;
@@ -78,6 +78,8 @@ export class CheatUI extends Component {
         let rngPage = this.pageMap.get("Rng").getComponent(CheatPageRng);
         rngPage.setItemPrefab(this.rngItem);
 
+        //將密技介面(CheatCanvas)添加到常駐節點
+        director.addPersistRootNode(this.node.parent);
     }
 
     /**

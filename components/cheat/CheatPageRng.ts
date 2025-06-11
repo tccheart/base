@@ -18,6 +18,9 @@ export class CheatPageRng extends Component {
     private rngList: number[][] = [];
 
     onLoad() {
+        if (!this.itemPrefab) {
+            return;
+        }
         let editBox = this.node.getChildByName("EditBox").getComponent(EditBox);
         this.content = this.node.getChildByPath("ScrollView/view/content");
         let stateLabel = this.node.getChildByPath("ScrollView/view/content/StateLabel").getComponent(Label);
@@ -86,10 +89,6 @@ export class CheatPageRng extends Component {
             let item = this.content.children[ri].getComponent(BaseRngItem);
             item.setRng(this.moduleID, this.rngList[ri]);
         }
-    }
-
-    update(deltaTime: number) {
-
     }
 
     public setItemPrefab(prefab) {
