@@ -266,7 +266,7 @@ export class LoadingScene extends Component {
 
     loadGame() {
         //是否使用logo
-        let useLogo: boolean = true;//APIManager.getInstance().getLoadingLogoEnabled();
+        let useLogo: boolean = APIManager.getInstance().getLoadingLogoEnabled();
         this.node.getChildByPath('FakeLoad/S5GLoading').active = true;
         this.node.getChildByPath('Loader/AdBg').active = true;
         this.node.getChildByPath('Loader/StartBefore').active = true;
