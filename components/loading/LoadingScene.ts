@@ -3,7 +3,7 @@ import { BaseConst } from '../../script/constant/BaseConst';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
 import { BaseEvent } from '../../script/main/BaseEvent';
 import { BundleLoader } from '../../script/main/BundleLoader';
-import { BaseLangBundleDir } from '../../script/types/BaseType';
+import { BaseLang, BaseLangBundleDir } from '../../script/types/BaseType';
 import { APIManager } from '../../script/utils/APIManager';
 import { ErrorCode, ErrorManager } from '../../script/utils/ErrorManager';
 import { TimeoutManager } from '../../script/utils/TimeoutManager';
@@ -266,7 +266,7 @@ export class LoadingScene extends Component {
 
     loadGame() {
         //是否使用logo
-        let useLogo: boolean = APIManager.getInstance().getLoadingLogoEnabled();
+        let useLogo: boolean = true;//APIManager.getInstance().getLoadingLogoEnabled();
         this.node.getChildByPath('FakeLoad/S5GLoading').active = true;
         this.node.getChildByPath('Loader/AdBg').active = true;
         this.node.getChildByPath('Loader/StartBefore').active = true;
@@ -275,6 +275,11 @@ export class LoadingScene extends Component {
         this.node.getChildByPath('FakeLoad/S5GLoading/LogoLoading').active = useLogo;
         this.node.getChildByPath('Loader/AdBg/TxtBg').active = !useLogo;
         this.node.getChildByPath('Loader/AdBg/LogoBg').active = useLogo;
+
+        let lang = BaseDataManager.getInstance().urlParam.lang;
+        this.node.getChildByPath('Loader/AdBg/LogoBg/Bg').active = lang !== BaseLang.tch;
+        this.node.getChildByPath('Loader/AdBg/LogoBg/BgTw').active = lang === BaseLang.tch;
+
         this.node.getChildByPath('Loader/StartBefore/LoadingBar').setPosition(-360, useLogo ? 0 : -50);
         this.node.getChildByPath('GameHistory/S5GLoading/TxtLoading').active = !useLogo;
         this.node.getChildByPath('GameHistory/S5GLoading/LogoLoading').active = useLogo;
@@ -285,22 +290,6 @@ export class LoadingScene extends Component {
         this.schedule(this.updateFakeLoad);
 
         this.loadGameScene();
-        /*
-       //先確認是否有密技場景, 等密技完成再開始下載遊戲場景
-       resources.loadScene("cheat", (err, scene) => {
-           //stage以上不包含cheatCode
-           if (err) {
-               this.loadGameScene();
-           }
-           else {
-               //轉換scene
-               director.loadScene("cheat", () => {
-                   logger("[CheatScene] loadScene 完成!");
-                   this.loadGameScene();
-               });
-           }
-       });
-       */
     }
 
     /**
