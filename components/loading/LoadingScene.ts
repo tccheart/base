@@ -25,8 +25,11 @@ export class LoadingScene extends Component {
     public gameLoadingPrefab: Prefab = null;
     private gameLoading: BaseGameLoading;
 
-    @property({ type: Boolean, tooltip: "是否使用共用壓黑" })
+    @property({ tooltip: "是否使用共用壓黑" })
     public useBlack: boolean = false;
+
+    @property({ tooltip: "是否要等待初始化封包才能進入遊戲" })
+    public waitForInitMessage: boolean = true;
 
     private loadMaskDown: Node = null;
     private loadMaskUp: Node = null;
@@ -382,7 +385,12 @@ export class LoadingScene extends Component {
         //關閉第一層讀取畫面
         this.Loader.active = false;
 
-        this.tryHideLoading();
+        if (this.waitForInitMessage === false) {
+            this.tryHideLoading(true);
+        }
+        else {
+            this.tryHideLoading();
+        }
     }
 
     /**
