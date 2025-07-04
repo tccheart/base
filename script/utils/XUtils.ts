@@ -265,6 +265,45 @@ export class XUtils {
         return result;
     }
 
+    /**
+     * 轉換為KMB, 指定小數位數
+     * @param value 
+     * @param minDigits 最小小數位數
+     * @param maxDigits 最大小數位數
+     * @returns 
+     */
+    public static convertToKMB2(value: number, minDigits: number, maxDigits: number): string {
+
+        //Ai表示動態生成的效能很小可以不計
+        let fmt = new Intl.NumberFormat(XUtils.locale, {
+            style: "decimal", // 可選：currency（貨幣）、percent（百分比）或單純數字
+            currency: XUtils.currency,   // 貨幣類型，如 "USD", "EUR"
+            minimumFractionDigits: minDigits, // 最小小數位數
+            maximumFractionDigits: maxDigits  // 最大小數位數
+        });
+
+        let result: string;
+        //B
+        if (value >= 100_000_000) {
+            value = XUtils.floorToDecimal(value / 100_000_000, maxDigits);
+            result = fmt.format(value) + 'B';
+        }
+        //M
+        else if (value >= 1_000_000) {
+            value = XUtils.floorToDecimal(value / 1_000_000, maxDigits);
+            result = fmt.format(value) + 'M';
+        }
+        //K
+        else if (value >= 1_000) {
+            value = XUtils.floorToDecimal(value / 1_000, maxDigits);
+            result = fmt.format(value) + 'K';
+        }
+        else {
+            result = fmt.format(value);
+        }
+
+        return result;
+    }
 
     /**數字格式化物件(小數位數2-2) */
     private static fmtCent: Intl.NumberFormat;
@@ -273,12 +312,20 @@ export class XUtils {
     /**KMB格式化物件(小數位數0-1) */
     private static fmtKMB: Intl.NumberFormat;
 
+    /**幣別 */
+    private static currency: string;
+    /**地區 */
+    private static locale: string;
+
     /**
      * 初始化
      * @param currency 
      * @param locale 
      */
     public static initFormat(currency: string, locale: string): void {
+        XUtils.currency = currency;
+        XUtils.locale = locale;
+
         this.fmtCent = new Intl.NumberFormat(locale, {
             style: "decimal", // 可選：currency（貨幣）、percent（百分比）或單純數字
             currency: currency,   // 貨幣類型，如 "USD", "EUR"

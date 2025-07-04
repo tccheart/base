@@ -1,5 +1,5 @@
 import { _decorator, Button, Component, instantiate, Label, Node, Prefab } from 'cc';
-import { XEvent4 } from '../../script/utils/XEvent';
+import { XEvent, XEvent4 } from '../../script/utils/XEvent';
 import { CheatPageRng } from './CheatPageRng';
 const { ccclass, property } = _decorator;
 
@@ -14,6 +14,9 @@ export class CheatUI extends Component {
 
     /**註冊按鈕(page, group, txt, callback) */
     public static registerButton: XEvent4<string, string, string, () => void> = new XEvent4();
+
+    /**關閉 */
+    public static hide: XEvent = new XEvent();
 
     @property({ type: Prefab })
     public rngItem: Prefab = null;
@@ -85,6 +88,10 @@ export class CheatUI extends Component {
 
         let rngPage = this.pageMap.get("Rng").getComponent(CheatPageRng);
         rngPage.setItemPrefab(this.rngItem);
+
+        CheatUI.hide.on(() => {
+            this.container.active = false;
+        }, this);
     }
 
     /**
@@ -100,7 +107,7 @@ export class CheatUI extends Component {
             groupNode.name = groupName;
             pageNode.getChildByPath("ScrollView/view/content").addChild(groupNode);
         }
-        groupNode.getChildByPath("Layout/ItemLayout").addChild(btnNode);
+        groupNode.getChildByPath("ItemLayout").addChild(btnNode);
     }
 
     /**
@@ -169,7 +176,7 @@ export class CheatUI extends Component {
     private createGroup(groupName: string): Node {
         let groupNode = instantiate(this.groupRef);
         groupNode.active = true;
-        groupNode.getChildByPath("Layout/Label").getComponent(Label).string = groupName;
+        groupNode.getChildByPath("Title/Label").getComponent(Label).string = groupName;
         return groupNode;
     }
 }

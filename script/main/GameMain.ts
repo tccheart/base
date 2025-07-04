@@ -96,6 +96,8 @@ export class GameMain extends Component {
         CheatUI.registerButton.emit("共用", "按鈕", "極速", () => {
             BaseDataManager.getInstance().getTurboMode = () => { return TurboMode.Turbo }
         })
+
+        this.childOnStart();
     }
 
     // component ===========================================================================
@@ -136,6 +138,9 @@ export class GameMain extends Component {
      * 遊戲初始設定
      */
     protected childOnLoad(): void {
+        //override
+    }
+    protected childOnStart(): void {
         //override
     }
 }
