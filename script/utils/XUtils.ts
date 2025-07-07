@@ -138,6 +138,10 @@ export class XUtils {
         director.getScheduler().schedule(callback, scope, interval, repeat, delay, false);
     }
 
+    public static unschedule(callback: (dt?: number) => void, scope: any) {
+        director.getScheduler().unschedule(callback, scope);
+    }
+
     /**
      * 將N筆WinLine轉換為Spread2維陣列動作清單
      * 第一層表示N回合, 用來控制動畫間隔
