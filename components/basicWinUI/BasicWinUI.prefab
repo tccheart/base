@@ -260,7 +260,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 150,
+      "width": 151.25,
       "height": 55
     },
     "_anchorPoint": {
@@ -298,12 +298,12 @@
     "_string": "ABABABABAB",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
-    "_actualFontSize": 48,
+    "_actualFontSize": 48.4,
     "_fontSize": 48.4,
     "_fontFamily": "Arial",
     "_lineHeight": 55,
-    "_overflow": 2,
-    "_enableWrapText": true,
+    "_overflow": 0,
+    "_enableWrapText": false,
     "_font": {
       "__uuid__": "dcdac513-1a59-4979-9813-9fd8ffafac19",
       "__expectedType__": "cc.LabelAtlas"

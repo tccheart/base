@@ -1,4 +1,4 @@
-import { _decorator, Component, Label, tween, Vec3 } from 'cc';
+import { _decorator, Component, Label, Node, tween, UITransform, Vec3 } from 'cc';
 import { BaseFont } from '../../script/constant/BaseConst';
 import { FontManager } from '../../script/utils/FontManager';
 import { XEvent, XEvent1 } from '../../script/utils/XEvent';
@@ -18,20 +18,26 @@ export class BasicWinUI extends Component {
 
     private label: Label;
 
+    private bg: Node;
+
     private static bigger: Vec3 = new Vec3(1.2, 1.2, 1);
 
     onLoad() {
-        this.label = this.node.getChildByName("win_number").getComponent(Label);
+        this.label = this.node.getChildByPath("win_number").getComponent(Label);
+        this.bg = this.node.getChildByPath("win_bg");
 
         //顯示
         BasicWinUI.show.on((value) => {
             this.node.active = true;
             this.label.string = FontManager.getInstance().convertToAsciiString(BaseFont.number, XUtils.NumberToCentString(value));
+            this.label.updateRenderData(true);//強制刷新label寬度,否則背景無法正確呈現大小
+            let bgSize = this.label.getComponent(UITransform).contentSize.clone();
+            bgSize.width += 50;//增加一點padding
+            this.bg.getComponent(UITransform).setContentSize(bgSize);
             tween(this.label.node)
                 .to(0.1, { scale: BasicWinUI.bigger })
                 .to(0.1, { scale: Vec3.ONE })
                 .start();
-            XUtils.playAnimation(this.label.node, "scaleTxt")
         }, this);
 
         //隱藏
