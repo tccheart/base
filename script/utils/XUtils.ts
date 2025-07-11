@@ -248,8 +248,8 @@ export class XUtils {
 
         let result: string;
         //B
-        if (value >= 100_000_000) {
-            value = XUtils.floorToDecimal(value / 100_000_000, digit);
+        if (value >= 1_000_000_000) {
+            value = XUtils.floorToDecimal(value / 1_000_000_000, digit);
             result = this.fmtKMB.format(value) + 'B';
         }
         //M
@@ -288,8 +288,8 @@ export class XUtils {
 
         let result: string;
         //B
-        if (value >= 100_000_000) {
-            value = XUtils.floorToDecimal(value / 100_000_000, maxDigits);
+        if (value >= 1_000_000_000) {
+            value = XUtils.floorToDecimal(value / 1_000_000_000, maxDigits);
             result = fmt.format(value) + 'B';
         }
         //M
