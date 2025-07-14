@@ -374,7 +374,8 @@ export class XUtils {
      */
     public static floorToDecimal(val: number, decimalPlaces: number): number {
         const factor = Math.pow(10, decimalPlaces);
-        return Math.floor(val * factor) / factor;
+        const epsilon = 1e-10; // 小小修正值
+        return Math.floor((val + epsilon) * factor) / factor;
     };
 
     /**
