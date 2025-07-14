@@ -178,6 +178,9 @@ export class UIManager {
             AudioManager.getInstance().play(AudioKey.SpinClick);
             BaseEvent.clickSpin.emit(false);
         }
+        else {
+            BaseEvent.clickSkip.emit();
+        }
     }
 
     /**

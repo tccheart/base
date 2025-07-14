@@ -24,6 +24,8 @@ export class BaseEvent {
 
     /**點擊SPIN */
     public static clickSpin: XEvent1<boolean> = new XEvent1();
+    /**點擊SKIP */
+    public static clickSkip: XEvent = new XEvent();
 
     /**SPIN結果是否成功(失敗回idle) */
     public static spinResult: XEvent1<boolean> = new XEvent1();
