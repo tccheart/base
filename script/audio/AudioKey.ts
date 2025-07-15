@@ -29,6 +29,7 @@ export enum AudioKey {
     BsMusic = "BsMusic",
     Trigger = "Trigger",
     CheckBonus = "CheckBonus",
+    FiveLine = "FiveLine",
 
     /**FS */
     FsMusic = "FsMusic",
