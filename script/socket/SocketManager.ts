@@ -142,7 +142,7 @@ export class SocketManager {
 
 export interface ISendMessage {
     /**封包ID */
-    msgid: s5g.game.proto.EMSGID;
+    msgid: number;
 
     /**組包 */
     encode(): Uint8Array;
@@ -151,7 +151,7 @@ export interface ISendMessage {
 
 export interface IReceiveMessage {
     /**封包ID */
-    msgid: s5g.game.proto.EMSGID;
+    msgid: number;
 
     /**解包 */
     decode(uint8: Uint8Array): void;

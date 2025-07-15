@@ -404,6 +404,12 @@ export namespace s5g {
 
                 /** LoginRecall token */
                 token?: (string|null);
+
+                /** LoginRecall member_id */
+                member_id: string;
+
+                /** LoginRecall operator_id */
+                operator_id: string;
             }
 
             /** Represents a LoginRecall. */
@@ -423,6 +429,12 @@ export namespace s5g {
 
                 /** LoginRecall token. */
                 public token: string;
+
+                /** LoginRecall member_id. */
+                public member_id: string;
+
+                /** LoginRecall operator_id. */
+                public operator_id: string;
 
                 /**
                  * Creates a new LoginRecall instance using the specified properties.
@@ -11050,6 +11062,96 @@ export namespace s5g {
                 public toJSON(): { [k: string]: any };
             }
 
+            /** Properties of a CampaignData. */
+            interface ICampaignData {
+
+                /** CampaignData fsb_remaining_count */
+                fsb_remaining_count?: (number|null);
+            }
+
+            /** Represents a CampaignData. */
+            class CampaignData implements ICampaignData {
+
+                /**
+                 * Constructs a new CampaignData.
+                 * @param [properties] Properties to set
+                 */
+                constructor(properties?: s5g.game.proto.ICampaignData);
+
+                /** CampaignData fsb_remaining_count. */
+                public fsb_remaining_count: number;
+
+                /**
+                 * Creates a new CampaignData instance using the specified properties.
+                 * @param [properties] Properties to set
+                 * @returns CampaignData instance
+                 */
+                public static create(properties?: s5g.game.proto.ICampaignData): s5g.game.proto.CampaignData;
+
+                /**
+                 * Encodes the specified CampaignData message. Does not implicitly {@link s5g.game.proto.CampaignData.verify|verify} messages.
+                 * @param message CampaignData message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encode(message: s5g.game.proto.ICampaignData, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Encodes the specified CampaignData message, length delimited. Does not implicitly {@link s5g.game.proto.CampaignData.verify|verify} messages.
+                 * @param message CampaignData message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encodeDelimited(message: s5g.game.proto.ICampaignData, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Decodes a CampaignData message from the specified reader or buffer.
+                 * @param reader Reader or buffer to decode from
+                 * @param [length] Message length if known beforehand
+                 * @returns CampaignData
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.CampaignData;
+
+                /**
+                 * Decodes a CampaignData message from the specified reader or buffer, length delimited.
+                 * @param reader Reader or buffer to decode from
+                 * @returns CampaignData
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.CampaignData;
+
+                /**
+                 * Verifies a CampaignData message.
+                 * @param message Plain object to verify
+                 * @returns `null` if valid, otherwise the reason why it is not
+                 */
+                public static verify(message: { [k: string]: any }): (string|null);
+
+                /**
+                 * Creates a CampaignData message from a plain object. Also converts values to their respective internal types.
+                 * @param object Plain object
+                 * @returns CampaignData
+                 */
+                public static fromObject(object: { [k: string]: any }): s5g.game.proto.CampaignData;
+
+                /**
+                 * Creates a plain object from a CampaignData message. Also converts values to other types if specified.
+                 * @param message CampaignData
+                 * @param [options] Conversion options
+                 * @returns Plain object
+                 */
+                public static toObject(message: s5g.game.proto.CampaignData, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                /**
+                 * Converts this CampaignData to JSON.
+                 * @returns JSON object
+                 */
+                public toJSON(): { [k: string]: any };
+            }
+
             /** Properties of a ResultRecall. */
             interface IResultRecall {
 
@@ -11082,6 +11184,9 @@ export namespace s5g {
 
                 /** ResultRecall marquee_data */
                 marquee_data?: (s5g.game.proto.ResultRecall.IMarqueeData[]|null);
+
+                /** ResultRecall campaign_data */
+                campaign_data?: (s5g.game.proto.ICampaignData|null);
             }
 
             /** Represents a ResultRecall. */
@@ -11122,6 +11227,9 @@ export namespace s5g {
 
                 /** ResultRecall marquee_data. */
                 public marquee_data: s5g.game.proto.ResultRecall.IMarqueeData[];
+
+                /** ResultRecall campaign_data. */
+                public campaign_data?: (s5g.game.proto.ICampaignData|null);
 
                 /**
                  * Creates a new ResultRecall instance using the specified properties.

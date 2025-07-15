@@ -120,6 +120,14 @@ export class BaseDataManager {
     /**密技內容 */
     public cheatCodeData: CheatCodeData = null;
 
+    /**會員ID */
+    public memberID: string;
+    /**營運商ID */
+    public operatorID: string;
+    /**Token */
+    public token: string;
+
+
     /**各語系設定檔 */
     public allLangSettings: Map<string, BaseLangSetting> = new Map([
         [BaseLang.bd, { demoStr: "DEMO" }],

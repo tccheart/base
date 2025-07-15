@@ -167,6 +167,10 @@ export class APIManager {
         return url;
     }
 
+    public getPromoUrl(): string {
+        return 'https://platform-dev.5gg.win/#/promo?lang=en-US';
+    }
+
     private getURLParameter = function (param) {
         if (!this.psAPI) {
             return "";
