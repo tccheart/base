@@ -120,8 +120,8 @@ export class FreeSpinBonus extends Component {
         }
         //webView 向遊戲告知執行活動的免費旋轉 (關閉活動 webView，觸發免費旋轉)
         else if (webViewData.type === Web2Game.PROMO_FREE_SPIN) {
-            FreeSpinBonus.clickPlayNow.emit();
-
+            // FreeSpinBonus.clickPlayNow.emit();
+            window.location.replace(window.location.href.replace(BaseDataManager.getInstance().gameID, 'S5G-H5-99956'));
         }
     }
 
