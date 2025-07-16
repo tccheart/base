@@ -12,12 +12,11 @@ export class CampaignInfoNotify implements IReceiveMessage {
         const message = campaign.proto.CampaignInfoNotify.decode(uint8);
         message.campaign_list
         message.notifiable_campaign_list
-        message.redirect_game_id
 
-        let curCampaign = message.campaign_list[0];
+        let curCampaign = message.notifiable_campaign_list[0];
         //非當前遊戲, 跳出提示訊息, 並重新導向遊戲
-        if (message.redirect_game_id !== BaseDataManager.getInstance().gameID) {
-            FreeSpinBonus.showReminder.emit(curCampaign);
+        if (curCampaign && curCampaign.redirect_game_id !== BaseDataManager.getInstance().gameID) {
+            FreeSpinBonus.showReminder.emit(curCampaign.redirect_game_id);
         }
     }
 }

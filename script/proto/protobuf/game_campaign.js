@@ -403,6 +403,216 @@
                 return CampaignEventRecall;
             })();
     
+            proto.NotifiableCampaignInfo = (function() {
+    
+                /**
+                 * Properties of a NotifiableCampaignInfo.
+                 * @memberof campaign.proto
+                 * @interface INotifiableCampaignInfo
+                 * @property {string} campaign_id NotifiableCampaignInfo campaign_id
+                 * @property {string|null} [redirect_game_id] NotifiableCampaignInfo redirect_game_id
+                 */
+    
+                /**
+                 * Constructs a new NotifiableCampaignInfo.
+                 * @memberof campaign.proto
+                 * @classdesc Represents a NotifiableCampaignInfo.
+                 * @implements INotifiableCampaignInfo
+                 * @constructor
+                 * @param {campaign.proto.INotifiableCampaignInfo=} [properties] Properties to set
+                 */
+                function NotifiableCampaignInfo(properties) {
+                    if (properties)
+                        for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null)
+                                this[keys[i]] = properties[keys[i]];
+                }
+    
+                /**
+                 * NotifiableCampaignInfo campaign_id.
+                 * @member {string} campaign_id
+                 * @memberof campaign.proto.NotifiableCampaignInfo
+                 * @instance
+                 */
+                NotifiableCampaignInfo.prototype.campaign_id = "";
+    
+                /**
+                 * NotifiableCampaignInfo redirect_game_id.
+                 * @member {string} redirect_game_id
+                 * @memberof campaign.proto.NotifiableCampaignInfo
+                 * @instance
+                 */
+                NotifiableCampaignInfo.prototype.redirect_game_id = "";
+    
+                /**
+                 * Creates a new NotifiableCampaignInfo instance using the specified properties.
+                 * @function create
+                 * @memberof campaign.proto.NotifiableCampaignInfo
+                 * @static
+                 * @param {campaign.proto.INotifiableCampaignInfo=} [properties] Properties to set
+                 * @returns {campaign.proto.NotifiableCampaignInfo} NotifiableCampaignInfo instance
+                 */
+                NotifiableCampaignInfo.create = function create(properties) {
+                    return new NotifiableCampaignInfo(properties);
+                };
+    
+                /**
+                 * Encodes the specified NotifiableCampaignInfo message. Does not implicitly {@link campaign.proto.NotifiableCampaignInfo.verify|verify} messages.
+                 * @function encode
+                 * @memberof campaign.proto.NotifiableCampaignInfo
+                 * @static
+                 * @param {campaign.proto.INotifiableCampaignInfo} message NotifiableCampaignInfo message or plain object to encode
+                 * @param {$protobuf.Writer} [writer] Writer to encode to
+                 * @returns {$protobuf.Writer} Writer
+                 */
+                NotifiableCampaignInfo.encode = function encode(message, writer) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.campaign_id);
+                    if (message.redirect_game_id != null && Object.hasOwnProperty.call(message, "redirect_game_id"))
+                        writer.uint32(/* id 2, wireType 2 =*/18).string(message.redirect_game_id);
+                    return writer;
+                };
+    
+                /**
+                 * Encodes the specified NotifiableCampaignInfo message, length delimited. Does not implicitly {@link campaign.proto.NotifiableCampaignInfo.verify|verify} messages.
+                 * @function encodeDelimited
+                 * @memberof campaign.proto.NotifiableCampaignInfo
+                 * @static
+                 * @param {campaign.proto.INotifiableCampaignInfo} message NotifiableCampaignInfo message or plain object to encode
+                 * @param {$protobuf.Writer} [writer] Writer to encode to
+                 * @returns {$protobuf.Writer} Writer
+                 */
+                NotifiableCampaignInfo.encodeDelimited = function encodeDelimited(message, writer) {
+                    return this.encode(message, writer).ldelim();
+                };
+    
+                /**
+                 * Decodes a NotifiableCampaignInfo message from the specified reader or buffer.
+                 * @function decode
+                 * @memberof campaign.proto.NotifiableCampaignInfo
+                 * @static
+                 * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                 * @param {number} [length] Message length if known beforehand
+                 * @returns {campaign.proto.NotifiableCampaignInfo} NotifiableCampaignInfo
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                NotifiableCampaignInfo.decode = function decode(reader, length) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    var end = length === undefined ? reader.len : reader.pos + length, message = new $root.campaign.proto.NotifiableCampaignInfo();
+                    while (reader.pos < end) {
+                        var tag = reader.uint32();
+                        switch (tag >>> 3) {
+                        case 1:
+                            message.campaign_id = reader.string();
+                            break;
+                        case 2:
+                            message.redirect_game_id = reader.string();
+                            break;
+                        default:
+                            reader.skipType(tag & 7);
+                            break;
+                        }
+                    }
+                    if (!message.hasOwnProperty("campaign_id"))
+                        throw $util.ProtocolError("missing required 'campaign_id'", { instance: message });
+                    return message;
+                };
+    
+                /**
+                 * Decodes a NotifiableCampaignInfo message from the specified reader or buffer, length delimited.
+                 * @function decodeDelimited
+                 * @memberof campaign.proto.NotifiableCampaignInfo
+                 * @static
+                 * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                 * @returns {campaign.proto.NotifiableCampaignInfo} NotifiableCampaignInfo
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                NotifiableCampaignInfo.decodeDelimited = function decodeDelimited(reader) {
+                    if (!(reader instanceof $Reader))
+                        reader = new $Reader(reader);
+                    return this.decode(reader, reader.uint32());
+                };
+    
+                /**
+                 * Verifies a NotifiableCampaignInfo message.
+                 * @function verify
+                 * @memberof campaign.proto.NotifiableCampaignInfo
+                 * @static
+                 * @param {Object.<string,*>} message Plain object to verify
+                 * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                 */
+                NotifiableCampaignInfo.verify = function verify(message) {
+                    if (typeof message !== "object" || message === null)
+                        return "object expected";
+                    if (!$util.isString(message.campaign_id))
+                        return "campaign_id: string expected";
+                    if (message.redirect_game_id != null && message.hasOwnProperty("redirect_game_id"))
+                        if (!$util.isString(message.redirect_game_id))
+                            return "redirect_game_id: string expected";
+                    return null;
+                };
+    
+                /**
+                 * Creates a NotifiableCampaignInfo message from a plain object. Also converts values to their respective internal types.
+                 * @function fromObject
+                 * @memberof campaign.proto.NotifiableCampaignInfo
+                 * @static
+                 * @param {Object.<string,*>} object Plain object
+                 * @returns {campaign.proto.NotifiableCampaignInfo} NotifiableCampaignInfo
+                 */
+                NotifiableCampaignInfo.fromObject = function fromObject(object) {
+                    if (object instanceof $root.campaign.proto.NotifiableCampaignInfo)
+                        return object;
+                    var message = new $root.campaign.proto.NotifiableCampaignInfo();
+                    if (object.campaign_id != null)
+                        message.campaign_id = String(object.campaign_id);
+                    if (object.redirect_game_id != null)
+                        message.redirect_game_id = String(object.redirect_game_id);
+                    return message;
+                };
+    
+                /**
+                 * Creates a plain object from a NotifiableCampaignInfo message. Also converts values to other types if specified.
+                 * @function toObject
+                 * @memberof campaign.proto.NotifiableCampaignInfo
+                 * @static
+                 * @param {campaign.proto.NotifiableCampaignInfo} message NotifiableCampaignInfo
+                 * @param {$protobuf.IConversionOptions} [options] Conversion options
+                 * @returns {Object.<string,*>} Plain object
+                 */
+                NotifiableCampaignInfo.toObject = function toObject(message, options) {
+                    if (!options)
+                        options = {};
+                    var object = {};
+                    if (options.defaults) {
+                        object.campaign_id = "";
+                        object.redirect_game_id = "";
+                    }
+                    if (message.campaign_id != null && message.hasOwnProperty("campaign_id"))
+                        object.campaign_id = message.campaign_id;
+                    if (message.redirect_game_id != null && message.hasOwnProperty("redirect_game_id"))
+                        object.redirect_game_id = message.redirect_game_id;
+                    return object;
+                };
+    
+                /**
+                 * Converts this NotifiableCampaignInfo to JSON.
+                 * @function toJSON
+                 * @memberof campaign.proto.NotifiableCampaignInfo
+                 * @instance
+                 * @returns {Object.<string,*>} JSON object
+                 */
+                NotifiableCampaignInfo.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+    
+                return NotifiableCampaignInfo;
+            })();
+    
             proto.CampaignInfoNotify = (function() {
     
                 /**
@@ -411,8 +621,7 @@
                  * @interface ICampaignInfoNotify
                  * @property {campaign.proto.EMSGID} msgid CampaignInfoNotify msgid
                  * @property {Array.<string>|null} [campaign_list] CampaignInfoNotify campaign_list
-                 * @property {Array.<string>|null} [notifiable_campaign_list] CampaignInfoNotify notifiable_campaign_list
-                 * @property {string|null} [redirect_game_id] CampaignInfoNotify redirect_game_id
+                 * @property {Array.<campaign.proto.INotifiableCampaignInfo>|null} [notifiable_campaign_list] CampaignInfoNotify notifiable_campaign_list
                  */
     
                 /**
@@ -450,19 +659,11 @@
     
                 /**
                  * CampaignInfoNotify notifiable_campaign_list.
-                 * @member {Array.<string>} notifiable_campaign_list
+                 * @member {Array.<campaign.proto.INotifiableCampaignInfo>} notifiable_campaign_list
                  * @memberof campaign.proto.CampaignInfoNotify
                  * @instance
                  */
                 CampaignInfoNotify.prototype.notifiable_campaign_list = $util.emptyArray;
-    
-                /**
-                 * CampaignInfoNotify redirect_game_id.
-                 * @member {string} redirect_game_id
-                 * @memberof campaign.proto.CampaignInfoNotify
-                 * @instance
-                 */
-                CampaignInfoNotify.prototype.redirect_game_id = "";
     
                 /**
                  * Creates a new CampaignInfoNotify instance using the specified properties.
@@ -494,9 +695,7 @@
                             writer.uint32(/* id 2, wireType 2 =*/18).string(message.campaign_list[i]);
                     if (message.notifiable_campaign_list != null && message.notifiable_campaign_list.length)
                         for (var i = 0; i < message.notifiable_campaign_list.length; ++i)
-                            writer.uint32(/* id 3, wireType 2 =*/26).string(message.notifiable_campaign_list[i]);
-                    if (message.redirect_game_id != null && Object.hasOwnProperty.call(message, "redirect_game_id"))
-                        writer.uint32(/* id 4, wireType 2 =*/34).string(message.redirect_game_id);
+                            $root.campaign.proto.NotifiableCampaignInfo.encode(message.notifiable_campaign_list[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
                     return writer;
                 };
     
@@ -542,10 +741,7 @@
                         case 3:
                             if (!(message.notifiable_campaign_list && message.notifiable_campaign_list.length))
                                 message.notifiable_campaign_list = [];
-                            message.notifiable_campaign_list.push(reader.string());
-                            break;
-                        case 4:
-                            message.redirect_game_id = reader.string();
+                            message.notifiable_campaign_list.push($root.campaign.proto.NotifiableCampaignInfo.decode(reader, reader.uint32()));
                             break;
                         default:
                             reader.skipType(tag & 7);
@@ -603,13 +799,12 @@
                     if (message.notifiable_campaign_list != null && message.hasOwnProperty("notifiable_campaign_list")) {
                         if (!Array.isArray(message.notifiable_campaign_list))
                             return "notifiable_campaign_list: array expected";
-                        for (var i = 0; i < message.notifiable_campaign_list.length; ++i)
-                            if (!$util.isString(message.notifiable_campaign_list[i]))
-                                return "notifiable_campaign_list: string[] expected";
+                        for (var i = 0; i < message.notifiable_campaign_list.length; ++i) {
+                            var error = $root.campaign.proto.NotifiableCampaignInfo.verify(message.notifiable_campaign_list[i]);
+                            if (error)
+                                return "notifiable_campaign_list." + error;
+                        }
                     }
-                    if (message.redirect_game_id != null && message.hasOwnProperty("redirect_game_id"))
-                        if (!$util.isString(message.redirect_game_id))
-                            return "redirect_game_id: string expected";
                     return null;
                 };
     
@@ -654,11 +849,12 @@
                         if (!Array.isArray(object.notifiable_campaign_list))
                             throw TypeError(".campaign.proto.CampaignInfoNotify.notifiable_campaign_list: array expected");
                         message.notifiable_campaign_list = [];
-                        for (var i = 0; i < object.notifiable_campaign_list.length; ++i)
-                            message.notifiable_campaign_list[i] = String(object.notifiable_campaign_list[i]);
+                        for (var i = 0; i < object.notifiable_campaign_list.length; ++i) {
+                            if (typeof object.notifiable_campaign_list[i] !== "object")
+                                throw TypeError(".campaign.proto.CampaignInfoNotify.notifiable_campaign_list: object expected");
+                            message.notifiable_campaign_list[i] = $root.campaign.proto.NotifiableCampaignInfo.fromObject(object.notifiable_campaign_list[i]);
+                        }
                     }
-                    if (object.redirect_game_id != null)
-                        message.redirect_game_id = String(object.redirect_game_id);
                     return message;
                 };
     
@@ -679,10 +875,8 @@
                         object.campaign_list = [];
                         object.notifiable_campaign_list = [];
                     }
-                    if (options.defaults) {
+                    if (options.defaults)
                         object.msgid = options.enums === String ? "eCampaignInfoNotify" : 205;
-                        object.redirect_game_id = "";
-                    }
                     if (message.msgid != null && message.hasOwnProperty("msgid"))
                         object.msgid = options.enums === String ? $root.campaign.proto.EMSGID[message.msgid] : message.msgid;
                     if (message.campaign_list && message.campaign_list.length) {
@@ -693,10 +887,8 @@
                     if (message.notifiable_campaign_list && message.notifiable_campaign_list.length) {
                         object.notifiable_campaign_list = [];
                         for (var j = 0; j < message.notifiable_campaign_list.length; ++j)
-                            object.notifiable_campaign_list[j] = message.notifiable_campaign_list[j];
+                            object.notifiable_campaign_list[j] = $root.campaign.proto.NotifiableCampaignInfo.toObject(message.notifiable_campaign_list[j], options);
                     }
-                    if (message.redirect_game_id != null && message.hasOwnProperty("redirect_game_id"))
-                        object.redirect_game_id = message.redirect_game_id;
                     return object;
                 };
     

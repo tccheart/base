@@ -5,6 +5,7 @@ import { AudioManager } from 'db://assets/base/script/audio/AudioManager';
 import { BaseDataManager } from 'db://assets/base/script/main/BaseDataManager';
 import { APIManager } from 'db://assets/base/script/utils/APIManager';
 import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
+import { FreeSpinInfoBtn } from './FreeSpinInfoBtn';
 const { ccclass, property } = _decorator;
 
 /**
@@ -70,6 +71,11 @@ export class FreeSpinBonus extends Component {
         this.scheduleOnce(() => {
             this.node.active = false;
         }, 0);
+
+        //開啟Info
+        FreeSpinInfoBtn.clickInfo.on(() => {
+            this.onShowInfo();
+        }, this);
     }
 
     /**
@@ -108,11 +114,12 @@ export class FreeSpinBonus extends Component {
             document.getElementsByTagName("iframe")[1]['contentWindow'].postMessage(`${JSON.stringify(response)}`, '*');
         }
         //webView 向遊戲告知繼續進行遊戲 (關閉活動 webView)
-        else if (webViewData.type !== Web2Game.CONTINUE_GAME) {
+        else if (webViewData.type === Web2Game.CONTINUE_GAME) {
             FreeSpinBonus.clickContinue.emit();
+            this.onHide();
         }
         //webView 向遊戲告知執行活動的免費旋轉 (關閉活動 webView，觸發免費旋轉)
-        else if (webViewData.type !== Web2Game.PROMO_FREE_SPIN) {
+        else if (webViewData.type === Web2Game.PROMO_FREE_SPIN) {
             FreeSpinBonus.clickPlayNow.emit();
 
         }
@@ -130,7 +137,7 @@ export class FreeSpinBonus extends Component {
      * 開啟
      */
     private onShowInfo(): void {
-        this.onShowUrl(APIManager.getInstance().getGameHelpUrl());
+        this.onShowUrl(APIManager.getInstance().getPromoUrl());
     }
 
     private onShowUrl(url: string): void {

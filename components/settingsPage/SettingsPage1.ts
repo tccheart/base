@@ -1,10 +1,11 @@
-import { _decorator, Button, Color, Input, instantiate, Node, Prefab, sp, Sprite, SpriteFrame } from 'cc';
+import { _decorator, Button, Color, Input, instantiate, Label, Node, Prefab, sp, Sprite, SpriteFrame } from 'cc';
 import { BaseDataManager } from 'db://assets/base/script/main/BaseDataManager';
 import { SpinButtonState, TurboMode } from 'db://assets/base/script/types/BaseType';
 import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
 import { AudioKey } from '../../script/audio/AudioKey';
 import { AudioManager } from '../../script/audio/AudioManager';
 import { BaseEvent } from '../../script/main/BaseEvent';
+import { FreeSpinInfoBtn } from '../campaign/FreeSpinInfoBtn';
 import { BaseSettingsPage } from './BaseSettingsPage';
 import { BaseSpinBtn } from './BaseSpinBtn';
 const { ccclass, property } = _decorator;
@@ -45,6 +46,10 @@ export class SettingsPage1 extends BaseSettingsPage {
     public static clickPlus: XEvent = new XEvent();
     public static clickAuto: XEvent = new XEvent();
     public static clickMenu: XEvent = new XEvent();
+
+    /**設定免費轉次數 */
+    public static setFreeSpinNum: XEvent1<number> = new XEvent1();
+    public static setFreeSpinVisible: XEvent1<boolean> = new XEvent1();
 
     @property({ type: SpriteFrame })
     public Speed_act = null;
@@ -254,6 +259,16 @@ export class SettingsPage1 extends BaseSettingsPage {
         //隱藏
         SettingsPage1.hide.on(this.hide, this);
 
+        //FreeSpin
+        let freeSpinLabel: Label = this.node.getChildByPath("FreeSpin/spinNumber").getComponent(Label);
+        let freeSpinNode: Node = this.node.getChildByPath("FreeSpin");
+        freeSpinNode.active = false;
+        SettingsPage1.setFreeSpinNum.on((value) => {
+            freeSpinLabel.string = value.toString();
+        }, this);
+        SettingsPage1.setFreeSpinVisible.on((visible) => {
+            freeSpinNode.active = visible;
+        }, this);
         this.node.active = true;
     }
 
@@ -322,6 +337,8 @@ export class SettingsPage1 extends BaseSettingsPage {
         else {
             this.node.getChildByName("MenuButton").getComponent(Button).interactable = enabled;
         }
+
+        FreeSpinInfoBtn.setEnabled.emit(enabled);
     }
 
     /**
