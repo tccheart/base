@@ -4,7 +4,7 @@ import { AudioKey } from 'db://assets/base/script/audio/AudioKey';
 import { AudioManager } from 'db://assets/base/script/audio/AudioManager';
 import { BaseDataManager } from 'db://assets/base/script/main/BaseDataManager';
 import { APIManager } from 'db://assets/base/script/utils/APIManager';
-import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
+import { XEvent, XEvent2 } from 'db://assets/base/script/utils/XEvent';
 import { FreeSpinInfoBtn } from './FreeSpinInfoBtn';
 const { ccclass, property } = _decorator;
 
@@ -14,8 +14,8 @@ const { ccclass, property } = _decorator;
 @ccclass('FreeSpinBonus')
 export class FreeSpinBonus extends Component {
 
-    /**顯示提醒訊息(campaignID) */
-    public static showReminder: XEvent1<string> = new XEvent1();
+    /**顯示提醒訊息(campaignID, gameID) */
+    public static showReminder: XEvent2<string, string> = new XEvent2();
     /**顯示活動資訊 */
     public static showInfo: XEvent = new XEvent();
     /**關閉活動資訊 */
@@ -35,6 +35,8 @@ export class FreeSpinBonus extends Component {
 
     /**活動ID */
     private campaignID: string;
+    /**導向GameID */
+    private redirectGameID: string;
 
     /**
      * 
@@ -100,18 +102,12 @@ export class FreeSpinBonus extends Component {
 
         //取得活動相關數值
         if (webViewData.type === Web2Game.GET_PROMO_VALUE) {
-            let response = {
-                type: Game2Web.RESPONSE_DATA,
-                messageId: webViewData.messageId,
-                timestamp: new Date().getTime(),
-                payload: {
-                    campaign_id: this.campaignID,
-                    operator_id: BaseDataManager.getInstance().operatorID,
-                    member_id: BaseDataManager.getInstance().memberID,
-                    game_id: BaseDataManager.getInstance().gameID,
-                }
-            };
-            document.getElementsByTagName("iframe")[1]['contentWindow'].postMessage(`${JSON.stringify(response)}`, '*');
+            this.responsePayload(webViewData.messageId, {
+                campaign_id: this.campaignID,
+                operator_id: BaseDataManager.getInstance().operatorID,
+                member_id: BaseDataManager.getInstance().memberID,
+                game_id: BaseDataManager.getInstance().gameID,
+            });
         }
         //webView 向遊戲告知繼續進行遊戲 (關閉活動 webView)
         else if (webViewData.type === Web2Game.CONTINUE_GAME) {
@@ -119,25 +115,49 @@ export class FreeSpinBonus extends Component {
             this.onHide();
         }
         //webView 向遊戲告知執行活動的免費旋轉 (關閉活動 webView，觸發免費旋轉)
+        else if (webViewData.type === Web2Game.PROMO_REMINDER_SPIN) {
+            // FreeSpinBonus.clickPlayNow.emit();
+            window.location.replace(window.location.href.replace(BaseDataManager.getInstance().gameID, 'S5G-H5-99943'));
+        }
+        //webView 向遊戲告知執行活動的免費旋轉 (關閉活動 webView，觸發免費旋轉)
         else if (webViewData.type === Web2Game.PROMO_FREE_SPIN) {
             // FreeSpinBonus.clickPlayNow.emit();
             window.location.replace(window.location.href.replace(BaseDataManager.getInstance().gameID, 'S5G-H5-99956'));
         }
+        //webView 向遊戲取回資料時，傳的資料
+        else if (webViewData.type === Web2Game.GET_PROMO_INFO_VALUE) {
+            this.responsePayload(webViewData.messageId, {
+                operator_id: BaseDataManager.getInstance().operatorID,
+                member_id: BaseDataManager.getInstance().memberID,
+                game_id: BaseDataManager.getInstance().gameID,
+            });
+        }
+    }
+
+    private responsePayload(messageId: string, payload: any): void {
+        let response = {
+            type: Game2Web.RESPONSE_DATA,
+            messageId: messageId,
+            timestamp: new Date().getTime(),
+            payload: payload
+        };
+        document.getElementsByTagName("iframe")[1]['contentWindow'].postMessage(`${JSON.stringify(response)}`, '*');
     }
 
     /**
      * 開啟
      */
-    private onShowReminder(campaignID: string): void {
+    private onShowReminder(campaignID: string, gameID: string): void {
         this.campaignID = campaignID;
-        this.onShowUrl(APIManager.getInstance().getPromoUrl());
+        this.redirectGameID = gameID;
+        this.onShowUrl(APIManager.getInstance().getPromoReminderUrl());
     }
 
     /**
      * 開啟
      */
     private onShowInfo(): void {
-        this.onShowUrl(APIManager.getInstance().getPromoUrl());
+        this.onShowUrl(APIManager.getInstance().getPromoInfoUrl());
     }
 
     private onShowUrl(url: string): void {
@@ -164,6 +184,10 @@ enum Web2Game {
     CONTINUE_GAME = 'CONTINUE_GAME',
     /**webView 向遊戲告知執行活動的免費旋轉 (關閉活動 webView，觸發免費旋轉) */
     PROMO_FREE_SPIN = 'PROMO_FREE_SPIN',
+    /**webView 向遊戲告知執行活動的免費旋轉 (關閉活動 webView，觸發提醒免費旋轉) */
+    PROMO_REMINDER_SPIN = 'PROMO_REMINDER_SPIN',
+    /**webView 向遊戲取回資料時，傳的資料 */
+    GET_PROMO_INFO_VALUE = 'GET_PROMO_INFO_VALUE',
 }
 
 enum Game2Web {

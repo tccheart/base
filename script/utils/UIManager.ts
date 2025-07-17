@@ -2,6 +2,7 @@ import { KeyCode } from "cc";
 import { AutoPage } from "../../components/autoPage/AutoPage";
 import { BackGame } from "../../components/backGame/BackGame";
 import { BetPage } from "../../components/betPage/BetPage";
+import { FreeSpinInfoBtn } from "../../components/campaign/FreeSpinInfoBtn";
 import { GameHistory } from "../../components/gameHistory/GameHistory";
 import { InfoBar } from "../../components/infoBar/InfoBar";
 import { Notice } from "../../components/notice/Notice";
@@ -41,6 +42,11 @@ export class UIManager {
                     this.onClickSpin();
                 }
             }, this);
+
+            //開啟活動按鈕
+            if (BaseDataManager.getInstance().hasCampaign() === true) {
+                FreeSpinInfoBtn.show.emit();
+            }
         }, this);
 
         //操作介面一 ======================================================

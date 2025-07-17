@@ -167,8 +167,12 @@ export class APIManager {
         return url;
     }
 
-    public getPromoUrl(): string {
+    public getPromoReminderUrl(): string {
         return 'https://platform-dev.5gg.win/#/promo?lang=en-US';
+    }
+
+    public getPromoInfoUrl(): string {
+        return 'https://platform-dev.5gg.win/#/promo/info?lang=en-US';
     }
 
     private getURLParameter = function (param) {

@@ -31,7 +31,7 @@ export class FreeSpinInfoBtn extends Component {
             btn.interactable = enabled;
         }, this);
 
-        this.node.active = true;
+        this.node.active = false;
     }
 
     update(deltaTime: number) {
