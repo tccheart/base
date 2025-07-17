@@ -1,4 +1,4 @@
-import { _decorator, Button, Component, Node, WebView } from 'cc';
+import { _decorator, Button, Component, Node, UITransform, WebView } from 'cc';
 import { Notice } from 'db://assets/base/components/notice/Notice';
 import { AudioKey } from 'db://assets/base/script/audio/AudioKey';
 import { AudioManager } from 'db://assets/base/script/audio/AudioManager';
@@ -73,6 +73,7 @@ export class FreeSpinBonus extends Component {
         this.scheduleOnce(() => {
             this.node.active = false;
         }, 0);
+
 
         //開啟Info
         FreeSpinInfoBtn.clickInfo.on(() => {
@@ -149,6 +150,10 @@ export class FreeSpinBonus extends Component {
     private onShowReminder(campaignID: string, gameID: string): void {
         this.campaignID = campaignID;
         this.redirectGameID = gameID;
+
+        this.webView.node.getComponent(UITransform).setContentSize(720, 1280);
+        this.webView.node.setPosition(0, 0);
+
         this.onShowUrl(APIManager.getInstance().getPromoReminderUrl());
     }
 
@@ -156,6 +161,10 @@ export class FreeSpinBonus extends Component {
      * 開啟
      */
     private onShowInfo(): void {
+
+        this.webView.node.getComponent(UITransform).setContentSize(720, 1090);
+        this.webView.node.setPosition(0, 95);
+
         this.onShowUrl(APIManager.getInstance().getPromoInfoUrl());
     }
 
