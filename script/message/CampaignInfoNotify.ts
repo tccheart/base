@@ -13,8 +13,9 @@ export class CampaignInfoNotify implements IReceiveMessage {
         BaseDataManager.getInstance().campaign_list = message.campaign_list;
         BaseDataManager.getInstance().notifiable_campaign_list = message.notifiable_campaign_list;
 
+        console.log("SR活動資訊: " + JSON.stringify(message));
+
         let curCampaign = message.notifiable_campaign_list[0];
-        curCampaign.redirect_game_id = 'S5G-H5-99958'
         //非當前遊戲, 跳出提示訊息, 並重新導向遊戲
         if (curCampaign && curCampaign.redirect_game_id && BaseDataManager.getInstance().gameID !== curCampaign.redirect_game_id) {
             FreeSpinBonus.showReminder.emit(curCampaign.campaign_id, curCampaign.redirect_game_id);

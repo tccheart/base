@@ -14,6 +14,7 @@ export class LoginCall implements ISendMessage {
         msg.password = BaseDataManager.getInstance().password;
         msg.machine_id = "LK00010";
         msg.token = BaseDataManager.getInstance().urlParam.accessToken;
+        msg.game_id = BaseDataManager.getInstance().gameID;
         return s5g.game.proto.LoginCall.encode(msg).finish();
     }
 }

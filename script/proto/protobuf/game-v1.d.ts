@@ -296,6 +296,9 @@ export namespace s5g {
 
                 /** LoginCall token */
                 token?: (string|null);
+
+                /** LoginCall game_id */
+                game_id?: (string|null);
             }
 
             /** Represents a LoginCall. */
@@ -321,6 +324,9 @@ export namespace s5g {
 
                 /** LoginCall token. */
                 public token: string;
+
+                /** LoginCall game_id. */
+                public game_id: string;
 
                 /**
                  * Creates a new LoginCall instance using the specified properties.

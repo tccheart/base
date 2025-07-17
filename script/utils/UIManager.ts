@@ -2,6 +2,7 @@ import { KeyCode } from "cc";
 import { AutoPage } from "../../components/autoPage/AutoPage";
 import { BackGame } from "../../components/backGame/BackGame";
 import { BetPage } from "../../components/betPage/BetPage";
+import { FreeSpinBonus } from "../../components/campaign/FreeSpinBonus";
 import { FreeSpinInfoBtn } from "../../components/campaign/FreeSpinInfoBtn";
 import { GameHistory } from "../../components/gameHistory/GameHistory";
 import { InfoBar } from "../../components/infoBar/InfoBar";
@@ -46,6 +47,11 @@ export class UIManager {
             //開啟活動按鈕
             if (BaseDataManager.getInstance().hasCampaign() === true) {
                 FreeSpinInfoBtn.show.emit();
+
+                if (BaseDataManager.getInstance().notifiable_campaign_list.length > 0) {
+                    let curCampaign = BaseDataManager.getInstance().notifiable_campaign_list[0];
+                    FreeSpinBonus.showReminder.emit(curCampaign.campaign_id, curCampaign.redirect_game_id);
+                }
             }
         }, this);
 

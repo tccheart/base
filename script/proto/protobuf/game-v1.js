@@ -696,6 +696,7 @@
                      * @property {string} password LoginCall password
                      * @property {string} machine_id LoginCall machine_id
                      * @property {string|null} [token] LoginCall token
+                     * @property {string|null} [game_id] LoginCall game_id
                      */
     
                     /**
@@ -754,6 +755,14 @@
                     LoginCall.prototype.token = "";
     
                     /**
+                     * LoginCall game_id.
+                     * @member {string} game_id
+                     * @memberof s5g.game.proto.LoginCall
+                     * @instance
+                     */
+                    LoginCall.prototype.game_id = "";
+    
+                    /**
                      * Creates a new LoginCall instance using the specified properties.
                      * @function create
                      * @memberof s5g.game.proto.LoginCall
@@ -783,6 +792,8 @@
                         writer.uint32(/* id 4, wireType 2 =*/34).string(message.machine_id);
                         if (message.token != null && Object.hasOwnProperty.call(message, "token"))
                             writer.uint32(/* id 5, wireType 2 =*/42).string(message.token);
+                        if (message.game_id != null && Object.hasOwnProperty.call(message, "game_id"))
+                            writer.uint32(/* id 6, wireType 2 =*/50).string(message.game_id);
                         return writer;
                     };
     
@@ -831,6 +842,9 @@
                                 break;
                             case 5:
                                 message.token = reader.string();
+                                break;
+                            case 6:
+                                message.game_id = reader.string();
                                 break;
                             default:
                                 reader.skipType(tag & 7);
@@ -911,6 +925,9 @@
                         if (message.token != null && message.hasOwnProperty("token"))
                             if (!$util.isString(message.token))
                                 return "token: string expected";
+                        if (message.game_id != null && message.hasOwnProperty("game_id"))
+                            if (!$util.isString(message.game_id))
+                                return "game_id: string expected";
                         return null;
                     };
     
@@ -1024,6 +1041,8 @@
                             message.machine_id = String(object.machine_id);
                         if (object.token != null)
                             message.token = String(object.token);
+                        if (object.game_id != null)
+                            message.game_id = String(object.game_id);
                         return message;
                     };
     
@@ -1046,6 +1065,7 @@
                             object.password = "";
                             object.machine_id = "";
                             object.token = "";
+                            object.game_id = "";
                         }
                         if (message.msgid != null && message.hasOwnProperty("msgid"))
                             object.msgid = options.enums === String ? $root.s5g.game.proto.EMSGID[message.msgid] : message.msgid;
@@ -1057,6 +1077,8 @@
                             object.machine_id = message.machine_id;
                         if (message.token != null && message.hasOwnProperty("token"))
                             object.token = message.token;
+                        if (message.game_id != null && message.hasOwnProperty("game_id"))
+                            object.game_id = message.game_id;
                         return object;
                     };
     
