@@ -1,0 +1,121 @@
+import { FreeSpinBonus } from "../../components/campaign/FreeSpinBonus";
+import { FreeSpinInfoBtn } from "../../components/campaign/FreeSpinInfoBtn";
+import { BaseDataManager } from "../main/BaseDataManager";
+import { BaseEvent } from "../main/BaseEvent";
+import { SocketManager } from "../socket/SocketManager";
+
+/**
+ * 活動管理
+ */
+export class PromoManager {
+    private static instance: PromoManager;
+
+    /**進行中活動清單 */
+    public campaign_list: string[] = [];
+    /**要通知活動清單 */
+    public notifiable_campaign_list: s5g.game.proto.INotifiableCampaignInfo[] = [];
+    /**目前活動ID */
+    public curCampaignID: string = '';
+    /**剩餘次數 */
+    public curCampaignRemainCount: number = 0;
+
+    public static getInstance(): PromoManager {
+        if (!PromoManager.instance) {
+            PromoManager.instance = new PromoManager();
+        }
+        return PromoManager.instance;
+    }
+
+    /**
+     * 檢查是否要轉導遊戲
+     */
+    public checkRedirect(): void {
+        //非當前遊戲, 跳出提示訊息, 並重新導向遊戲
+        let curCampaign = this.notifiable_campaign_list[0];
+        if (curCampaign && curCampaign.redirect_game_id && curCampaign.redirect_game_id !== BaseDataManager.getInstance().gameID) {
+            FreeSpinBonus.clickPlayNow.once(() => {
+                window.location.replace(window.location.href.replace(BaseDataManager.getInstance().gameID, curCampaign.redirect_game_id));
+            }, this);
+            FreeSpinBonus.showReminder.emit(curCampaign.campaign_id, curCampaign.redirect_game_id);
+        }
+    }
+
+    /**
+     * 遊戲開始
+     */
+    public onGameStart(): void {
+
+        if (this.hasCampaign() === true) {
+            //顯示活動資訊按鈕
+            FreeSpinInfoBtn.show.emit();
+            FreeSpinInfoBtn.clickInfo.on(() => {
+                FreeSpinBonus.showInfo.emit();
+            }, this);
+
+            //檢查是否需要主動跳提示
+            this.checkReminder();
+        }
+    }
+
+    public reset(): void {
+        this.curCampaignID = '';
+        this.curCampaignRemainCount = 0;
+    }
+
+    /**
+     * 活動回應
+     * @param campaign_id 活動ID
+     * @param campaign_type 活動狀態
+     * @param campaign_status 活動類型
+     * @param remain_count 活動剩餘次數
+     */
+    public responseCampaign(campaign_id: string, campaign_type: number, campaign_status: number, remain_count: number): void {
+
+        //送出免費轉Spin
+        this.curCampaignRemainCount = remain_count;
+        this.curCampaignID = campaign_id;
+        //送出Spin
+        BaseEvent.clickSpin.emit(false);
+    }
+
+    /**
+     * 刷新當前活動狀態
+     * @param campaignData 
+     */
+    public updateCampaign(campaignData: s5g.game.proto.ICampaignData): void {
+        this.curCampaignRemainCount = campaignData.fsb_remaining_count;
+    }
+
+    /**
+     * 檢查是否需要主動提示
+     */
+    private checkReminder(): void {
+        if (this.notifiable_campaign_list.length > 0) {
+            let curCampaign = this.notifiable_campaign_list[0];
+            FreeSpinBonus.showReminder.emit(curCampaign.campaign_id, '');
+            //開啟reminder後, 只有可能"關閉"或"開始Spin"
+            FreeSpinBonus.clickClose.once(() => {
+                FreeSpinBonus.clickPlayNow.off(this);
+                FreeSpinBonus.hide.emit();
+                this.checkReminder();
+            }, this);
+            FreeSpinBonus.clickPlayNow.once(() => {
+                FreeSpinBonus.clickClose.off(this);
+                FreeSpinBonus.hide.emit();
+                SocketManager.getInstance().sendMessage(s5g.game.proto.EMSGID.eCampaignCall, curCampaign.campaign_id);
+            }, this);
+        }
+    }
+
+    public hasCampaign(): boolean {
+        return this.campaign_list.length > 0;
+    }
+
+    public hasFreeSpinRemainCount(): boolean {
+        return this.curCampaignRemainCount > 0;
+    }
+
+    public isFreeSpin(): boolean {
+        return this.curCampaignID !== "";
+    }
+}

@@ -3,8 +3,10 @@ import { _decorator, Component, dynamicAtlasManager, macro, profiler, SpriteFram
 import { CheatUI } from '../../components/cheat/CheatUI';
 import { BaseConst } from '../constant/BaseConst';
 import { KeyboardManager } from "../keyboard/KeyboardManager";
+import { CampaignCall } from '../message/CampaignCall';
 import { CampaignEventRecall } from '../message/CampaignEventRecall';
 import { CampaignInfoNotify } from '../message/CampaignInfoNotify';
+import { CampaignRecall } from '../message/CampaignRecall';
 import { ConfigCall } from '../message/ConfigCall';
 import { ConfigRecall } from '../message/ConfigRecall';
 import { LoginCall } from '../message/LoginCall';
@@ -59,6 +61,9 @@ export class GameMain extends Component {
 
             SocketManager.getInstance().registerSendMessage(new StateCall());
             SocketManager.getInstance().registerReceiveMessage(new StateRecall());
+
+            SocketManager.getInstance().registerSendMessage(new CampaignCall());
+            SocketManager.getInstance().registerReceiveMessage(new CampaignRecall());
 
             SocketManager.getInstance().registerReceiveMessage(new CampaignEventRecall());
             SocketManager.getInstance().registerReceiveMessage(new CampaignInfoNotify());

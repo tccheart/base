@@ -10,6 +10,7 @@ import { APIManager } from "../utils/APIManager";
 import { ErrorCode, ErrorManager } from "../utils/ErrorManager";
 import { TimeoutManager } from "../utils/TimeoutManager";
 import { XUtils } from "../utils/XUtils";
+import { PromoManager } from "../utils/PromoManager";
 
 /**
  * Spin結果回傳
@@ -58,6 +59,10 @@ export class ResultRecall implements IReceiveMessage {
         if (BaseDataManager.getInstance().TestOverFlow(cent) == true && BaseDataManager.getInstance().curModuleID === ModuleID.BS) {
             BaseDataManager.getInstance().playerCent = cent;
             BaseEvent.refreshCredit.emit(BaseDataManager.getInstance().playerCent);
+        }
+
+        if (message.campaign_data){
+            PromoManager.getInstance().updateCampaign(message.campaign_data);
         }
 
         //傳送SPIN結果

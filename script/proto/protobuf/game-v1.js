@@ -56,10 +56,16 @@
                  * @property {number} eSuicideCall=114 eSuicideCall value
                  * @property {number} eDataCall=115 eDataCall value
                  * @property {number} eDataRecall=116 eDataRecall value
+                 * @property {number} eCampaignCall=117 eCampaignCall value
+                 * @property {number} eCampaignRecall=118 eCampaignRecall value
+                 * @property {number} eCampaignEventCall=119 eCampaignEventCall value
+                 * @property {number} eCampaignEventRecall=120 eCampaignEventRecall value
                  * @property {number} eCentInAsk=200 eCentInAsk value
                  * @property {number} eCentInReask=201 eCentInReask value
                  * @property {number} eJackpotInfo=202 eJackpotInfo value
                  * @property {number} eJackpotNotify=203 eJackpotNotify value
+                 * @property {number} eCampaignInfo=204 eCampaignInfo value
+                 * @property {number} eCampaignInfoNotify=205 eCampaignInfoNotify value
                  * @property {number} eMemberInfoAsk=301 eMemberInfoAsk value
                  */
                 proto.EMSGID = (function() {
@@ -81,10 +87,16 @@
                     values[valuesById[114] = "eSuicideCall"] = 114;
                     values[valuesById[115] = "eDataCall"] = 115;
                     values[valuesById[116] = "eDataRecall"] = 116;
+                    values[valuesById[117] = "eCampaignCall"] = 117;
+                    values[valuesById[118] = "eCampaignRecall"] = 118;
+                    values[valuesById[119] = "eCampaignEventCall"] = 119;
+                    values[valuesById[120] = "eCampaignEventRecall"] = 120;
                     values[valuesById[200] = "eCentInAsk"] = 200;
                     values[valuesById[201] = "eCentInReask"] = 201;
                     values[valuesById[202] = "eJackpotInfo"] = 202;
                     values[valuesById[203] = "eJackpotNotify"] = 203;
+                    values[valuesById[204] = "eCampaignInfo"] = 204;
+                    values[valuesById[205] = "eCampaignInfoNotify"] = 205;
                     values[valuesById[301] = "eMemberInfoAsk"] = 301;
                     return values;
                 })();
@@ -536,10 +548,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -627,6 +645,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -642,6 +676,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -909,10 +951,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -1012,6 +1060,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -1027,6 +1091,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -1306,10 +1378,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -1418,6 +1496,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -1433,6 +1527,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -1770,10 +1872,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -1877,6 +1985,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -1892,6 +2016,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -4392,6 +4524,7 @@
                      * @property {s5g.game.proto.SlotResult.IColorBingo|null} [color_bingo] SlotResult color_bingo
                      * @property {s5g.game.proto.SlotResult.IMegaAce|null} [mega_ace] SlotResult mega_ace
                      * @property {s5g.game.proto.ICoinTrio|null} [coin_trio] SlotResult coin_trio
+                     * @property {s5g.game.proto.SlotResult.IDeadshotWilds|null} [deadshot_wilds] SlotResult deadshot_wilds
                      */
     
                     /**
@@ -5105,6 +5238,14 @@
                     SlotResult.prototype.coin_trio = null;
     
                     /**
+                     * SlotResult deadshot_wilds.
+                     * @member {s5g.game.proto.SlotResult.IDeadshotWilds|null|undefined} deadshot_wilds
+                     * @memberof s5g.game.proto.SlotResult
+                     * @instance
+                     */
+                    SlotResult.prototype.deadshot_wilds = null;
+    
+                    /**
                      * Creates a new SlotResult instance using the specified properties.
                      * @function create
                      * @memberof s5g.game.proto.SlotResult
@@ -5329,6 +5470,8 @@
                             $root.s5g.game.proto.SlotResult.MegaAce.encode(message.mega_ace, writer.uint32(/* id 81, wireType 2 =*/650).fork()).ldelim();
                         if (message.coin_trio != null && Object.hasOwnProperty.call(message, "coin_trio"))
                             $root.s5g.game.proto.CoinTrio.encode(message.coin_trio, writer.uint32(/* id 82, wireType 2 =*/658).fork()).ldelim();
+                        if (message.deadshot_wilds != null && Object.hasOwnProperty.call(message, "deadshot_wilds"))
+                            $root.s5g.game.proto.SlotResult.DeadshotWilds.encode(message.deadshot_wilds, writer.uint32(/* id 83, wireType 2 =*/666).fork()).ldelim();
                         return writer;
                     };
     
@@ -5827,6 +5970,9 @@
                             case 82:
                                 message.coin_trio = $root.s5g.game.proto.CoinTrio.decode(reader, reader.uint32());
                                 break;
+                            case 83:
+                                message.deadshot_wilds = $root.s5g.game.proto.SlotResult.DeadshotWilds.decode(reader, reader.uint32());
+                                break;
                             default:
                                 reader.skipType(tag & 7);
                                 break;
@@ -6318,6 +6464,11 @@
                             if (error)
                                 return "coin_trio." + error;
                         }
+                        if (message.deadshot_wilds != null && message.hasOwnProperty("deadshot_wilds")) {
+                            var error = $root.s5g.game.proto.SlotResult.DeadshotWilds.verify(message.deadshot_wilds);
+                            if (error)
+                                return "deadshot_wilds." + error;
+                        }
                         return null;
                     };
     
@@ -6784,6 +6935,11 @@
                                 throw TypeError(".s5g.game.proto.SlotResult.coin_trio: object expected");
                             message.coin_trio = $root.s5g.game.proto.CoinTrio.fromObject(object.coin_trio);
                         }
+                        if (object.deadshot_wilds != null) {
+                            if (typeof object.deadshot_wilds !== "object")
+                                throw TypeError(".s5g.game.proto.SlotResult.deadshot_wilds: object expected");
+                            message.deadshot_wilds = $root.s5g.game.proto.SlotResult.DeadshotWilds.fromObject(object.deadshot_wilds);
+                        }
                         return message;
                     };
     
@@ -6889,6 +7045,7 @@
                             object.color_bingo = null;
                             object.mega_ace = null;
                             object.coin_trio = null;
+                            object.deadshot_wilds = null;
                         }
                         if (message.module_id != null && message.hasOwnProperty("module_id"))
                             object.module_id = message.module_id;
@@ -7177,6 +7334,8 @@
                             object.mega_ace = $root.s5g.game.proto.SlotResult.MegaAce.toObject(message.mega_ace, options);
                         if (message.coin_trio != null && message.hasOwnProperty("coin_trio"))
                             object.coin_trio = $root.s5g.game.proto.CoinTrio.toObject(message.coin_trio, options);
+                        if (message.deadshot_wilds != null && message.hasOwnProperty("deadshot_wilds"))
+                            object.deadshot_wilds = $root.s5g.game.proto.SlotResult.DeadshotWilds.toObject(message.deadshot_wilds, options);
                         return object;
                     };
     
@@ -19862,6 +20021,214 @@
                         return MegaAce;
                     })();
     
+                    SlotResult.DeadshotWilds = (function() {
+    
+                        /**
+                         * Properties of a DeadshotWilds.
+                         * @memberof s5g.game.proto.SlotResult
+                         * @interface IDeadshotWilds
+                         * @property {Array.<number>|null} [is_golden] DeadshotWilds is_golden
+                         */
+    
+                        /**
+                         * Constructs a new DeadshotWilds.
+                         * @memberof s5g.game.proto.SlotResult
+                         * @classdesc Represents a DeadshotWilds.
+                         * @implements IDeadshotWilds
+                         * @constructor
+                         * @param {s5g.game.proto.SlotResult.IDeadshotWilds=} [properties] Properties to set
+                         */
+                        function DeadshotWilds(properties) {
+                            this.is_golden = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * DeadshotWilds is_golden.
+                         * @member {Array.<number>} is_golden
+                         * @memberof s5g.game.proto.SlotResult.DeadshotWilds
+                         * @instance
+                         */
+                        DeadshotWilds.prototype.is_golden = $util.emptyArray;
+    
+                        /**
+                         * Creates a new DeadshotWilds instance using the specified properties.
+                         * @function create
+                         * @memberof s5g.game.proto.SlotResult.DeadshotWilds
+                         * @static
+                         * @param {s5g.game.proto.SlotResult.IDeadshotWilds=} [properties] Properties to set
+                         * @returns {s5g.game.proto.SlotResult.DeadshotWilds} DeadshotWilds instance
+                         */
+                        DeadshotWilds.create = function create(properties) {
+                            return new DeadshotWilds(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified DeadshotWilds message. Does not implicitly {@link s5g.game.proto.SlotResult.DeadshotWilds.verify|verify} messages.
+                         * @function encode
+                         * @memberof s5g.game.proto.SlotResult.DeadshotWilds
+                         * @static
+                         * @param {s5g.game.proto.SlotResult.IDeadshotWilds} message DeadshotWilds message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeadshotWilds.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.is_golden != null && message.is_golden.length)
+                                for (var i = 0; i < message.is_golden.length; ++i)
+                                    writer.uint32(/* id 1, wireType 0 =*/8).int32(message.is_golden[i]);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified DeadshotWilds message, length delimited. Does not implicitly {@link s5g.game.proto.SlotResult.DeadshotWilds.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof s5g.game.proto.SlotResult.DeadshotWilds
+                         * @static
+                         * @param {s5g.game.proto.SlotResult.IDeadshotWilds} message DeadshotWilds message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeadshotWilds.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a DeadshotWilds message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof s5g.game.proto.SlotResult.DeadshotWilds
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {s5g.game.proto.SlotResult.DeadshotWilds} DeadshotWilds
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeadshotWilds.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.s5g.game.proto.SlotResult.DeadshotWilds();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    if (!(message.is_golden && message.is_golden.length))
+                                        message.is_golden = [];
+                                    if ((tag & 7) === 2) {
+                                        var end2 = reader.uint32() + reader.pos;
+                                        while (reader.pos < end2)
+                                            message.is_golden.push(reader.int32());
+                                    } else
+                                        message.is_golden.push(reader.int32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a DeadshotWilds message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof s5g.game.proto.SlotResult.DeadshotWilds
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {s5g.game.proto.SlotResult.DeadshotWilds} DeadshotWilds
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeadshotWilds.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a DeadshotWilds message.
+                         * @function verify
+                         * @memberof s5g.game.proto.SlotResult.DeadshotWilds
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        DeadshotWilds.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.is_golden != null && message.hasOwnProperty("is_golden")) {
+                                if (!Array.isArray(message.is_golden))
+                                    return "is_golden: array expected";
+                                for (var i = 0; i < message.is_golden.length; ++i)
+                                    if (!$util.isInteger(message.is_golden[i]))
+                                        return "is_golden: integer[] expected";
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a DeadshotWilds message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof s5g.game.proto.SlotResult.DeadshotWilds
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {s5g.game.proto.SlotResult.DeadshotWilds} DeadshotWilds
+                         */
+                        DeadshotWilds.fromObject = function fromObject(object) {
+                            if (object instanceof $root.s5g.game.proto.SlotResult.DeadshotWilds)
+                                return object;
+                            var message = new $root.s5g.game.proto.SlotResult.DeadshotWilds();
+                            if (object.is_golden) {
+                                if (!Array.isArray(object.is_golden))
+                                    throw TypeError(".s5g.game.proto.SlotResult.DeadshotWilds.is_golden: array expected");
+                                message.is_golden = [];
+                                for (var i = 0; i < object.is_golden.length; ++i)
+                                    message.is_golden[i] = object.is_golden[i] | 0;
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a DeadshotWilds message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof s5g.game.proto.SlotResult.DeadshotWilds
+                         * @static
+                         * @param {s5g.game.proto.SlotResult.DeadshotWilds} message DeadshotWilds
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        DeadshotWilds.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.is_golden = [];
+                            if (message.is_golden && message.is_golden.length) {
+                                object.is_golden = [];
+                                for (var j = 0; j < message.is_golden.length; ++j)
+                                    object.is_golden[j] = message.is_golden[j];
+                            }
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this DeadshotWilds to JSON.
+                         * @function toJSON
+                         * @memberof s5g.game.proto.SlotResult.DeadshotWilds
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        DeadshotWilds.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return DeadshotWilds;
+                    })();
+    
                     return SlotResult;
                 })();
     
@@ -23548,10 +23915,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -23853,6 +24226,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -23868,6 +24257,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -30381,10 +30778,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -30474,6 +30877,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -30489,6 +30908,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -30722,10 +31149,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -30836,6 +31269,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -30851,6 +31300,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -31658,6 +32115,7 @@
                      * @property {number} rate ResultCall rate
                      * @property {Array.<Uint8Array>|null} [module_command] ResultCall module_command
                      * @property {number|null} [orientation] ResultCall orientation
+                     * @property {string|null} [campaign_id] ResultCall campaign_id
                      */
     
                     /**
@@ -31741,6 +32199,14 @@
                     ResultCall.prototype.orientation = 0;
     
                     /**
+                     * ResultCall campaign_id.
+                     * @member {string} campaign_id
+                     * @memberof s5g.game.proto.ResultCall
+                     * @instance
+                     */
+                    ResultCall.prototype.campaign_id = "";
+    
+                    /**
                      * Creates a new ResultCall instance using the specified properties.
                      * @function create
                      * @memberof s5g.game.proto.ResultCall
@@ -31775,6 +32241,8 @@
                                 writer.uint32(/* id 7, wireType 2 =*/58).bytes(message.module_command[i]);
                         if (message.orientation != null && Object.hasOwnProperty.call(message, "orientation"))
                             writer.uint32(/* id 8, wireType 0 =*/64).int32(message.orientation);
+                        if (message.campaign_id != null && Object.hasOwnProperty.call(message, "campaign_id"))
+                            writer.uint32(/* id 9, wireType 2 =*/74).string(message.campaign_id);
                         return writer;
                     };
     
@@ -31834,6 +32302,9 @@
                                 break;
                             case 8:
                                 message.orientation = reader.int32();
+                                break;
+                            case 9:
+                                message.campaign_id = reader.string();
                                 break;
                             default:
                                 reader.skipType(tag & 7);
@@ -31902,10 +32373,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -31929,6 +32406,9 @@
                         if (message.orientation != null && message.hasOwnProperty("orientation"))
                             if (!$util.isInteger(message.orientation))
                                 return "orientation: integer expected";
+                        if (message.campaign_id != null && message.hasOwnProperty("campaign_id"))
+                            if (!$util.isString(message.campaign_id))
+                                return "campaign_id: string expected";
                         return null;
                     };
     
@@ -32013,6 +32493,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -32028,6 +32524,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -32056,6 +32560,8 @@
                         }
                         if (object.orientation != null)
                             message.orientation = object.orientation | 0;
+                        if (object.campaign_id != null)
+                            message.campaign_id = String(object.campaign_id);
                         return message;
                     };
     
@@ -32082,6 +32588,7 @@
                             object.line = 0;
                             object.rate = 0;
                             object.orientation = 0;
+                            object.campaign_id = "";
                         }
                         if (message.msgid != null && message.hasOwnProperty("msgid"))
                             object.msgid = options.enums === String ? $root.s5g.game.proto.EMSGID[message.msgid] : message.msgid;
@@ -32102,6 +32609,8 @@
                         }
                         if (message.orientation != null && message.hasOwnProperty("orientation"))
                             object.orientation = message.orientation;
+                        if (message.campaign_id != null && message.hasOwnProperty("campaign_id"))
+                            object.campaign_id = message.campaign_id;
                         return object;
                     };
     
@@ -32602,10 +33111,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -32748,6 +33263,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -32763,6 +33294,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -33839,10 +34378,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -33953,6 +34498,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -33968,6 +34529,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -34564,10 +35133,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -34758,6 +35333,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -34773,6 +35364,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -37388,10 +37987,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -37483,6 +38088,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -37498,6 +38119,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -37732,10 +38361,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -37837,6 +38472,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -37852,6 +38503,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -38141,10 +38800,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -38295,6 +38960,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -38310,6 +38991,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -38740,10 +39429,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -38845,6 +39540,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -38860,6 +39571,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -39096,10 +39815,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -39187,6 +39912,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -39202,6 +39943,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -39439,10 +40188,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -39538,6 +40293,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -39553,6 +40324,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -39852,10 +40631,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -39984,6 +40769,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -39999,6 +40800,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -43318,10 +44127,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -43428,6 +44243,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -43443,6 +44274,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -43737,10 +44576,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -43839,6 +44684,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -43854,6 +44715,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -44794,10 +45663,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -44923,6 +45798,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -44938,6 +45829,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -45249,10 +46148,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -45345,6 +46250,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -45360,6 +46281,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -46331,10 +47260,16 @@
                         case 114:
                         case 115:
                         case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
                         case 200:
                         case 201:
                         case 202:
                         case 203:
+                        case 204:
+                        case 205:
                         case 301:
                             break;
                         }
@@ -46427,6 +47362,22 @@
                         case 116:
                             message.msgid = 116;
                             break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -46442,6 +47393,14 @@
                         case "eJackpotNotify":
                         case 203:
                             message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
                             break;
                         case "eMemberInfoAsk":
                         case 301:
@@ -46777,6 +47736,1868 @@
                     };
     
                     return CoinTrio;
+                })();
+    
+                proto.CampaignCall = (function() {
+    
+                    /**
+                     * Properties of a CampaignCall.
+                     * @memberof s5g.game.proto
+                     * @interface ICampaignCall
+                     * @property {s5g.game.proto.EMSGID} msgid CampaignCall msgid
+                     * @property {string} campaign_id CampaignCall campaign_id
+                     */
+    
+                    /**
+                     * Constructs a new CampaignCall.
+                     * @memberof s5g.game.proto
+                     * @classdesc Represents a CampaignCall.
+                     * @implements ICampaignCall
+                     * @constructor
+                     * @param {s5g.game.proto.ICampaignCall=} [properties] Properties to set
+                     */
+                    function CampaignCall(properties) {
+                        if (properties)
+                            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                if (properties[keys[i]] != null)
+                                    this[keys[i]] = properties[keys[i]];
+                    }
+    
+                    /**
+                     * CampaignCall msgid.
+                     * @member {s5g.game.proto.EMSGID} msgid
+                     * @memberof s5g.game.proto.CampaignCall
+                     * @instance
+                     */
+                    CampaignCall.prototype.msgid = 117;
+    
+                    /**
+                     * CampaignCall campaign_id.
+                     * @member {string} campaign_id
+                     * @memberof s5g.game.proto.CampaignCall
+                     * @instance
+                     */
+                    CampaignCall.prototype.campaign_id = "";
+    
+                    /**
+                     * Creates a new CampaignCall instance using the specified properties.
+                     * @function create
+                     * @memberof s5g.game.proto.CampaignCall
+                     * @static
+                     * @param {s5g.game.proto.ICampaignCall=} [properties] Properties to set
+                     * @returns {s5g.game.proto.CampaignCall} CampaignCall instance
+                     */
+                    CampaignCall.create = function create(properties) {
+                        return new CampaignCall(properties);
+                    };
+    
+                    /**
+                     * Encodes the specified CampaignCall message. Does not implicitly {@link s5g.game.proto.CampaignCall.verify|verify} messages.
+                     * @function encode
+                     * @memberof s5g.game.proto.CampaignCall
+                     * @static
+                     * @param {s5g.game.proto.ICampaignCall} message CampaignCall message or plain object to encode
+                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                     * @returns {$protobuf.Writer} Writer
+                     */
+                    CampaignCall.encode = function encode(message, writer) {
+                        if (!writer)
+                            writer = $Writer.create();
+                        writer.uint32(/* id 1, wireType 0 =*/8).int32(message.msgid);
+                        writer.uint32(/* id 2, wireType 2 =*/18).string(message.campaign_id);
+                        return writer;
+                    };
+    
+                    /**
+                     * Encodes the specified CampaignCall message, length delimited. Does not implicitly {@link s5g.game.proto.CampaignCall.verify|verify} messages.
+                     * @function encodeDelimited
+                     * @memberof s5g.game.proto.CampaignCall
+                     * @static
+                     * @param {s5g.game.proto.ICampaignCall} message CampaignCall message or plain object to encode
+                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                     * @returns {$protobuf.Writer} Writer
+                     */
+                    CampaignCall.encodeDelimited = function encodeDelimited(message, writer) {
+                        return this.encode(message, writer).ldelim();
+                    };
+    
+                    /**
+                     * Decodes a CampaignCall message from the specified reader or buffer.
+                     * @function decode
+                     * @memberof s5g.game.proto.CampaignCall
+                     * @static
+                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                     * @param {number} [length] Message length if known beforehand
+                     * @returns {s5g.game.proto.CampaignCall} CampaignCall
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    CampaignCall.decode = function decode(reader, length) {
+                        if (!(reader instanceof $Reader))
+                            reader = $Reader.create(reader);
+                        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.s5g.game.proto.CampaignCall();
+                        while (reader.pos < end) {
+                            var tag = reader.uint32();
+                            switch (tag >>> 3) {
+                            case 1:
+                                message.msgid = reader.int32();
+                                break;
+                            case 2:
+                                message.campaign_id = reader.string();
+                                break;
+                            default:
+                                reader.skipType(tag & 7);
+                                break;
+                            }
+                        }
+                        if (!message.hasOwnProperty("msgid"))
+                            throw $util.ProtocolError("missing required 'msgid'", { instance: message });
+                        if (!message.hasOwnProperty("campaign_id"))
+                            throw $util.ProtocolError("missing required 'campaign_id'", { instance: message });
+                        return message;
+                    };
+    
+                    /**
+                     * Decodes a CampaignCall message from the specified reader or buffer, length delimited.
+                     * @function decodeDelimited
+                     * @memberof s5g.game.proto.CampaignCall
+                     * @static
+                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                     * @returns {s5g.game.proto.CampaignCall} CampaignCall
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    CampaignCall.decodeDelimited = function decodeDelimited(reader) {
+                        if (!(reader instanceof $Reader))
+                            reader = new $Reader(reader);
+                        return this.decode(reader, reader.uint32());
+                    };
+    
+                    /**
+                     * Verifies a CampaignCall message.
+                     * @function verify
+                     * @memberof s5g.game.proto.CampaignCall
+                     * @static
+                     * @param {Object.<string,*>} message Plain object to verify
+                     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                     */
+                    CampaignCall.verify = function verify(message) {
+                        if (typeof message !== "object" || message === null)
+                            return "object expected";
+                        switch (message.msgid) {
+                        default:
+                            return "msgid: enum value expected";
+                        case 100:
+                        case 101:
+                        case 102:
+                        case 103:
+                        case 104:
+                        case 105:
+                        case 106:
+                        case 107:
+                        case 108:
+                        case 109:
+                        case 110:
+                        case 111:
+                        case 112:
+                        case 113:
+                        case 114:
+                        case 115:
+                        case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
+                        case 200:
+                        case 201:
+                        case 202:
+                        case 203:
+                        case 204:
+                        case 205:
+                        case 301:
+                            break;
+                        }
+                        if (!$util.isString(message.campaign_id))
+                            return "campaign_id: string expected";
+                        return null;
+                    };
+    
+                    /**
+                     * Creates a CampaignCall message from a plain object. Also converts values to their respective internal types.
+                     * @function fromObject
+                     * @memberof s5g.game.proto.CampaignCall
+                     * @static
+                     * @param {Object.<string,*>} object Plain object
+                     * @returns {s5g.game.proto.CampaignCall} CampaignCall
+                     */
+                    CampaignCall.fromObject = function fromObject(object) {
+                        if (object instanceof $root.s5g.game.proto.CampaignCall)
+                            return object;
+                        var message = new $root.s5g.game.proto.CampaignCall();
+                        switch (object.msgid) {
+                        case "eLoginCall":
+                        case 100:
+                            message.msgid = 100;
+                            break;
+                        case "eLoginRecall":
+                        case 101:
+                            message.msgid = 101;
+                            break;
+                        case "eConfigCall":
+                        case 102:
+                            message.msgid = 102;
+                            break;
+                        case "eConfigRecall":
+                        case 103:
+                            message.msgid = 103;
+                            break;
+                        case "eStripsCall":
+                        case 104:
+                            message.msgid = 104;
+                            break;
+                        case "eStripsRecall":
+                        case 105:
+                            message.msgid = 105;
+                            break;
+                        case "eResultCall":
+                        case 106:
+                            message.msgid = 106;
+                            break;
+                        case "eResultRecall":
+                        case 107:
+                            message.msgid = 107;
+                            break;
+                        case "eOptionCall":
+                        case 108:
+                            message.msgid = 108;
+                            break;
+                        case "eOptionRecall":
+                        case 109:
+                            message.msgid = 109;
+                            break;
+                        case "eCheckCall":
+                        case 110:
+                            message.msgid = 110;
+                            break;
+                        case "eCheckRecall":
+                        case 111:
+                            message.msgid = 111;
+                            break;
+                        case "eStateCall":
+                        case 112:
+                            message.msgid = 112;
+                            break;
+                        case "eStateRecall":
+                        case 113:
+                            message.msgid = 113;
+                            break;
+                        case "eSuicideCall":
+                        case 114:
+                            message.msgid = 114;
+                            break;
+                        case "eDataCall":
+                        case 115:
+                            message.msgid = 115;
+                            break;
+                        case "eDataRecall":
+                        case 116:
+                            message.msgid = 116;
+                            break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
+                        case "eCentInAsk":
+                        case 200:
+                            message.msgid = 200;
+                            break;
+                        case "eCentInReask":
+                        case 201:
+                            message.msgid = 201;
+                            break;
+                        case "eJackpotInfo":
+                        case 202:
+                            message.msgid = 202;
+                            break;
+                        case "eJackpotNotify":
+                        case 203:
+                            message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
+                            break;
+                        case "eMemberInfoAsk":
+                        case 301:
+                            message.msgid = 301;
+                            break;
+                        }
+                        if (object.campaign_id != null)
+                            message.campaign_id = String(object.campaign_id);
+                        return message;
+                    };
+    
+                    /**
+                     * Creates a plain object from a CampaignCall message. Also converts values to other types if specified.
+                     * @function toObject
+                     * @memberof s5g.game.proto.CampaignCall
+                     * @static
+                     * @param {s5g.game.proto.CampaignCall} message CampaignCall
+                     * @param {$protobuf.IConversionOptions} [options] Conversion options
+                     * @returns {Object.<string,*>} Plain object
+                     */
+                    CampaignCall.toObject = function toObject(message, options) {
+                        if (!options)
+                            options = {};
+                        var object = {};
+                        if (options.defaults) {
+                            object.msgid = options.enums === String ? "eCampaignCall" : 117;
+                            object.campaign_id = "";
+                        }
+                        if (message.msgid != null && message.hasOwnProperty("msgid"))
+                            object.msgid = options.enums === String ? $root.s5g.game.proto.EMSGID[message.msgid] : message.msgid;
+                        if (message.campaign_id != null && message.hasOwnProperty("campaign_id"))
+                            object.campaign_id = message.campaign_id;
+                        return object;
+                    };
+    
+                    /**
+                     * Converts this CampaignCall to JSON.
+                     * @function toJSON
+                     * @memberof s5g.game.proto.CampaignCall
+                     * @instance
+                     * @returns {Object.<string,*>} JSON object
+                     */
+                    CampaignCall.prototype.toJSON = function toJSON() {
+                        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                    };
+    
+                    return CampaignCall;
+                })();
+    
+                proto.CampaignRecall = (function() {
+    
+                    /**
+                     * Properties of a CampaignRecall.
+                     * @memberof s5g.game.proto
+                     * @interface ICampaignRecall
+                     * @property {s5g.game.proto.EMSGID} msgid CampaignRecall msgid
+                     * @property {s5g.game.proto.Status.Code} status_code CampaignRecall status_code
+                     * @property {string} campaign_id CampaignRecall campaign_id
+                     * @property {number} campaign_type CampaignRecall campaign_type
+                     * @property {number} campaign_status CampaignRecall campaign_status
+                     * @property {number|null} [remaining_count] CampaignRecall remaining_count
+                     */
+    
+                    /**
+                     * Constructs a new CampaignRecall.
+                     * @memberof s5g.game.proto
+                     * @classdesc Represents a CampaignRecall.
+                     * @implements ICampaignRecall
+                     * @constructor
+                     * @param {s5g.game.proto.ICampaignRecall=} [properties] Properties to set
+                     */
+                    function CampaignRecall(properties) {
+                        if (properties)
+                            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                if (properties[keys[i]] != null)
+                                    this[keys[i]] = properties[keys[i]];
+                    }
+    
+                    /**
+                     * CampaignRecall msgid.
+                     * @member {s5g.game.proto.EMSGID} msgid
+                     * @memberof s5g.game.proto.CampaignRecall
+                     * @instance
+                     */
+                    CampaignRecall.prototype.msgid = 118;
+    
+                    /**
+                     * CampaignRecall status_code.
+                     * @member {s5g.game.proto.Status.Code} status_code
+                     * @memberof s5g.game.proto.CampaignRecall
+                     * @instance
+                     */
+                    CampaignRecall.prototype.status_code = 0;
+    
+                    /**
+                     * CampaignRecall campaign_id.
+                     * @member {string} campaign_id
+                     * @memberof s5g.game.proto.CampaignRecall
+                     * @instance
+                     */
+                    CampaignRecall.prototype.campaign_id = "";
+    
+                    /**
+                     * CampaignRecall campaign_type.
+                     * @member {number} campaign_type
+                     * @memberof s5g.game.proto.CampaignRecall
+                     * @instance
+                     */
+                    CampaignRecall.prototype.campaign_type = 0;
+    
+                    /**
+                     * CampaignRecall campaign_status.
+                     * @member {number} campaign_status
+                     * @memberof s5g.game.proto.CampaignRecall
+                     * @instance
+                     */
+                    CampaignRecall.prototype.campaign_status = 0;
+    
+                    /**
+                     * CampaignRecall remaining_count.
+                     * @member {number} remaining_count
+                     * @memberof s5g.game.proto.CampaignRecall
+                     * @instance
+                     */
+                    CampaignRecall.prototype.remaining_count = 0;
+    
+                    /**
+                     * Creates a new CampaignRecall instance using the specified properties.
+                     * @function create
+                     * @memberof s5g.game.proto.CampaignRecall
+                     * @static
+                     * @param {s5g.game.proto.ICampaignRecall=} [properties] Properties to set
+                     * @returns {s5g.game.proto.CampaignRecall} CampaignRecall instance
+                     */
+                    CampaignRecall.create = function create(properties) {
+                        return new CampaignRecall(properties);
+                    };
+    
+                    /**
+                     * Encodes the specified CampaignRecall message. Does not implicitly {@link s5g.game.proto.CampaignRecall.verify|verify} messages.
+                     * @function encode
+                     * @memberof s5g.game.proto.CampaignRecall
+                     * @static
+                     * @param {s5g.game.proto.ICampaignRecall} message CampaignRecall message or plain object to encode
+                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                     * @returns {$protobuf.Writer} Writer
+                     */
+                    CampaignRecall.encode = function encode(message, writer) {
+                        if (!writer)
+                            writer = $Writer.create();
+                        writer.uint32(/* id 1, wireType 0 =*/8).int32(message.msgid);
+                        writer.uint32(/* id 2, wireType 0 =*/16).int32(message.status_code);
+                        writer.uint32(/* id 3, wireType 2 =*/26).string(message.campaign_id);
+                        writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.campaign_type);
+                        writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.campaign_status);
+                        if (message.remaining_count != null && Object.hasOwnProperty.call(message, "remaining_count"))
+                            writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.remaining_count);
+                        return writer;
+                    };
+    
+                    /**
+                     * Encodes the specified CampaignRecall message, length delimited. Does not implicitly {@link s5g.game.proto.CampaignRecall.verify|verify} messages.
+                     * @function encodeDelimited
+                     * @memberof s5g.game.proto.CampaignRecall
+                     * @static
+                     * @param {s5g.game.proto.ICampaignRecall} message CampaignRecall message or plain object to encode
+                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                     * @returns {$protobuf.Writer} Writer
+                     */
+                    CampaignRecall.encodeDelimited = function encodeDelimited(message, writer) {
+                        return this.encode(message, writer).ldelim();
+                    };
+    
+                    /**
+                     * Decodes a CampaignRecall message from the specified reader or buffer.
+                     * @function decode
+                     * @memberof s5g.game.proto.CampaignRecall
+                     * @static
+                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                     * @param {number} [length] Message length if known beforehand
+                     * @returns {s5g.game.proto.CampaignRecall} CampaignRecall
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    CampaignRecall.decode = function decode(reader, length) {
+                        if (!(reader instanceof $Reader))
+                            reader = $Reader.create(reader);
+                        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.s5g.game.proto.CampaignRecall();
+                        while (reader.pos < end) {
+                            var tag = reader.uint32();
+                            switch (tag >>> 3) {
+                            case 1:
+                                message.msgid = reader.int32();
+                                break;
+                            case 2:
+                                message.status_code = reader.int32();
+                                break;
+                            case 3:
+                                message.campaign_id = reader.string();
+                                break;
+                            case 4:
+                                message.campaign_type = reader.uint32();
+                                break;
+                            case 5:
+                                message.campaign_status = reader.uint32();
+                                break;
+                            case 6:
+                                message.remaining_count = reader.uint32();
+                                break;
+                            default:
+                                reader.skipType(tag & 7);
+                                break;
+                            }
+                        }
+                        if (!message.hasOwnProperty("msgid"))
+                            throw $util.ProtocolError("missing required 'msgid'", { instance: message });
+                        if (!message.hasOwnProperty("status_code"))
+                            throw $util.ProtocolError("missing required 'status_code'", { instance: message });
+                        if (!message.hasOwnProperty("campaign_id"))
+                            throw $util.ProtocolError("missing required 'campaign_id'", { instance: message });
+                        if (!message.hasOwnProperty("campaign_type"))
+                            throw $util.ProtocolError("missing required 'campaign_type'", { instance: message });
+                        if (!message.hasOwnProperty("campaign_status"))
+                            throw $util.ProtocolError("missing required 'campaign_status'", { instance: message });
+                        return message;
+                    };
+    
+                    /**
+                     * Decodes a CampaignRecall message from the specified reader or buffer, length delimited.
+                     * @function decodeDelimited
+                     * @memberof s5g.game.proto.CampaignRecall
+                     * @static
+                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                     * @returns {s5g.game.proto.CampaignRecall} CampaignRecall
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    CampaignRecall.decodeDelimited = function decodeDelimited(reader) {
+                        if (!(reader instanceof $Reader))
+                            reader = new $Reader(reader);
+                        return this.decode(reader, reader.uint32());
+                    };
+    
+                    /**
+                     * Verifies a CampaignRecall message.
+                     * @function verify
+                     * @memberof s5g.game.proto.CampaignRecall
+                     * @static
+                     * @param {Object.<string,*>} message Plain object to verify
+                     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                     */
+                    CampaignRecall.verify = function verify(message) {
+                        if (typeof message !== "object" || message === null)
+                            return "object expected";
+                        switch (message.msgid) {
+                        default:
+                            return "msgid: enum value expected";
+                        case 100:
+                        case 101:
+                        case 102:
+                        case 103:
+                        case 104:
+                        case 105:
+                        case 106:
+                        case 107:
+                        case 108:
+                        case 109:
+                        case 110:
+                        case 111:
+                        case 112:
+                        case 113:
+                        case 114:
+                        case 115:
+                        case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
+                        case 200:
+                        case 201:
+                        case 202:
+                        case 203:
+                        case 204:
+                        case 205:
+                        case 301:
+                            break;
+                        }
+                        switch (message.status_code) {
+                        default:
+                            return "status_code: enum value expected";
+                        case 0:
+                        case 1:
+                        case 2:
+                        case 3:
+                        case 4:
+                        case 5:
+                        case 6:
+                        case 7:
+                        case 8:
+                            break;
+                        }
+                        if (!$util.isString(message.campaign_id))
+                            return "campaign_id: string expected";
+                        if (!$util.isInteger(message.campaign_type))
+                            return "campaign_type: integer expected";
+                        if (!$util.isInteger(message.campaign_status))
+                            return "campaign_status: integer expected";
+                        if (message.remaining_count != null && message.hasOwnProperty("remaining_count"))
+                            if (!$util.isInteger(message.remaining_count))
+                                return "remaining_count: integer expected";
+                        return null;
+                    };
+    
+                    /**
+                     * Creates a CampaignRecall message from a plain object. Also converts values to their respective internal types.
+                     * @function fromObject
+                     * @memberof s5g.game.proto.CampaignRecall
+                     * @static
+                     * @param {Object.<string,*>} object Plain object
+                     * @returns {s5g.game.proto.CampaignRecall} CampaignRecall
+                     */
+                    CampaignRecall.fromObject = function fromObject(object) {
+                        if (object instanceof $root.s5g.game.proto.CampaignRecall)
+                            return object;
+                        var message = new $root.s5g.game.proto.CampaignRecall();
+                        switch (object.msgid) {
+                        case "eLoginCall":
+                        case 100:
+                            message.msgid = 100;
+                            break;
+                        case "eLoginRecall":
+                        case 101:
+                            message.msgid = 101;
+                            break;
+                        case "eConfigCall":
+                        case 102:
+                            message.msgid = 102;
+                            break;
+                        case "eConfigRecall":
+                        case 103:
+                            message.msgid = 103;
+                            break;
+                        case "eStripsCall":
+                        case 104:
+                            message.msgid = 104;
+                            break;
+                        case "eStripsRecall":
+                        case 105:
+                            message.msgid = 105;
+                            break;
+                        case "eResultCall":
+                        case 106:
+                            message.msgid = 106;
+                            break;
+                        case "eResultRecall":
+                        case 107:
+                            message.msgid = 107;
+                            break;
+                        case "eOptionCall":
+                        case 108:
+                            message.msgid = 108;
+                            break;
+                        case "eOptionRecall":
+                        case 109:
+                            message.msgid = 109;
+                            break;
+                        case "eCheckCall":
+                        case 110:
+                            message.msgid = 110;
+                            break;
+                        case "eCheckRecall":
+                        case 111:
+                            message.msgid = 111;
+                            break;
+                        case "eStateCall":
+                        case 112:
+                            message.msgid = 112;
+                            break;
+                        case "eStateRecall":
+                        case 113:
+                            message.msgid = 113;
+                            break;
+                        case "eSuicideCall":
+                        case 114:
+                            message.msgid = 114;
+                            break;
+                        case "eDataCall":
+                        case 115:
+                            message.msgid = 115;
+                            break;
+                        case "eDataRecall":
+                        case 116:
+                            message.msgid = 116;
+                            break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
+                        case "eCentInAsk":
+                        case 200:
+                            message.msgid = 200;
+                            break;
+                        case "eCentInReask":
+                        case 201:
+                            message.msgid = 201;
+                            break;
+                        case "eJackpotInfo":
+                        case 202:
+                            message.msgid = 202;
+                            break;
+                        case "eJackpotNotify":
+                        case 203:
+                            message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
+                            break;
+                        case "eMemberInfoAsk":
+                        case 301:
+                            message.msgid = 301;
+                            break;
+                        }
+                        switch (object.status_code) {
+                        case "kSuccess":
+                        case 0:
+                            message.status_code = 0;
+                            break;
+                        case "kInvalid":
+                        case 1:
+                            message.status_code = 1;
+                            break;
+                        case "kOffline":
+                        case 2:
+                            message.status_code = 2;
+                            break;
+                        case "kNoEnoughCredit":
+                        case 3:
+                            message.status_code = 3;
+                            break;
+                        case "kHostError":
+                        case 4:
+                            message.status_code = 4;
+                            break;
+                        case "kOutOfDate":
+                        case 5:
+                            message.status_code = 5;
+                            break;
+                        case "kFreeGameEnd":
+                        case 6:
+                            message.status_code = 6;
+                            break;
+                        case "kNoMoreBets":
+                        case 7:
+                            message.status_code = 7;
+                            break;
+                        case "kNotEnoughMinBet":
+                        case 8:
+                            message.status_code = 8;
+                            break;
+                        }
+                        if (object.campaign_id != null)
+                            message.campaign_id = String(object.campaign_id);
+                        if (object.campaign_type != null)
+                            message.campaign_type = object.campaign_type >>> 0;
+                        if (object.campaign_status != null)
+                            message.campaign_status = object.campaign_status >>> 0;
+                        if (object.remaining_count != null)
+                            message.remaining_count = object.remaining_count >>> 0;
+                        return message;
+                    };
+    
+                    /**
+                     * Creates a plain object from a CampaignRecall message. Also converts values to other types if specified.
+                     * @function toObject
+                     * @memberof s5g.game.proto.CampaignRecall
+                     * @static
+                     * @param {s5g.game.proto.CampaignRecall} message CampaignRecall
+                     * @param {$protobuf.IConversionOptions} [options] Conversion options
+                     * @returns {Object.<string,*>} Plain object
+                     */
+                    CampaignRecall.toObject = function toObject(message, options) {
+                        if (!options)
+                            options = {};
+                        var object = {};
+                        if (options.defaults) {
+                            object.msgid = options.enums === String ? "eCampaignRecall" : 118;
+                            object.status_code = options.enums === String ? "kSuccess" : 0;
+                            object.campaign_id = "";
+                            object.campaign_type = 0;
+                            object.campaign_status = 0;
+                            object.remaining_count = 0;
+                        }
+                        if (message.msgid != null && message.hasOwnProperty("msgid"))
+                            object.msgid = options.enums === String ? $root.s5g.game.proto.EMSGID[message.msgid] : message.msgid;
+                        if (message.status_code != null && message.hasOwnProperty("status_code"))
+                            object.status_code = options.enums === String ? $root.s5g.game.proto.Status.Code[message.status_code] : message.status_code;
+                        if (message.campaign_id != null && message.hasOwnProperty("campaign_id"))
+                            object.campaign_id = message.campaign_id;
+                        if (message.campaign_type != null && message.hasOwnProperty("campaign_type"))
+                            object.campaign_type = message.campaign_type;
+                        if (message.campaign_status != null && message.hasOwnProperty("campaign_status"))
+                            object.campaign_status = message.campaign_status;
+                        if (message.remaining_count != null && message.hasOwnProperty("remaining_count"))
+                            object.remaining_count = message.remaining_count;
+                        return object;
+                    };
+    
+                    /**
+                     * Converts this CampaignRecall to JSON.
+                     * @function toJSON
+                     * @memberof s5g.game.proto.CampaignRecall
+                     * @instance
+                     * @returns {Object.<string,*>} JSON object
+                     */
+                    CampaignRecall.prototype.toJSON = function toJSON() {
+                        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                    };
+    
+                    return CampaignRecall;
+                })();
+    
+                proto.CampaignEventRecall = (function() {
+    
+                    /**
+                     * Properties of a CampaignEventRecall.
+                     * @memberof s5g.game.proto
+                     * @interface ICampaignEventRecall
+                     * @property {s5g.game.proto.EMSGID} msgid CampaignEventRecall msgid
+                     * @property {string} campaign_id CampaignEventRecall campaign_id
+                     * @property {number} campaign_type CampaignEventRecall campaign_type
+                     * @property {number} campaign_status CampaignEventRecall campaign_status
+                     */
+    
+                    /**
+                     * Constructs a new CampaignEventRecall.
+                     * @memberof s5g.game.proto
+                     * @classdesc Represents a CampaignEventRecall.
+                     * @implements ICampaignEventRecall
+                     * @constructor
+                     * @param {s5g.game.proto.ICampaignEventRecall=} [properties] Properties to set
+                     */
+                    function CampaignEventRecall(properties) {
+                        if (properties)
+                            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                if (properties[keys[i]] != null)
+                                    this[keys[i]] = properties[keys[i]];
+                    }
+    
+                    /**
+                     * CampaignEventRecall msgid.
+                     * @member {s5g.game.proto.EMSGID} msgid
+                     * @memberof s5g.game.proto.CampaignEventRecall
+                     * @instance
+                     */
+                    CampaignEventRecall.prototype.msgid = 120;
+    
+                    /**
+                     * CampaignEventRecall campaign_id.
+                     * @member {string} campaign_id
+                     * @memberof s5g.game.proto.CampaignEventRecall
+                     * @instance
+                     */
+                    CampaignEventRecall.prototype.campaign_id = "";
+    
+                    /**
+                     * CampaignEventRecall campaign_type.
+                     * @member {number} campaign_type
+                     * @memberof s5g.game.proto.CampaignEventRecall
+                     * @instance
+                     */
+                    CampaignEventRecall.prototype.campaign_type = 0;
+    
+                    /**
+                     * CampaignEventRecall campaign_status.
+                     * @member {number} campaign_status
+                     * @memberof s5g.game.proto.CampaignEventRecall
+                     * @instance
+                     */
+                    CampaignEventRecall.prototype.campaign_status = 0;
+    
+                    /**
+                     * Creates a new CampaignEventRecall instance using the specified properties.
+                     * @function create
+                     * @memberof s5g.game.proto.CampaignEventRecall
+                     * @static
+                     * @param {s5g.game.proto.ICampaignEventRecall=} [properties] Properties to set
+                     * @returns {s5g.game.proto.CampaignEventRecall} CampaignEventRecall instance
+                     */
+                    CampaignEventRecall.create = function create(properties) {
+                        return new CampaignEventRecall(properties);
+                    };
+    
+                    /**
+                     * Encodes the specified CampaignEventRecall message. Does not implicitly {@link s5g.game.proto.CampaignEventRecall.verify|verify} messages.
+                     * @function encode
+                     * @memberof s5g.game.proto.CampaignEventRecall
+                     * @static
+                     * @param {s5g.game.proto.ICampaignEventRecall} message CampaignEventRecall message or plain object to encode
+                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                     * @returns {$protobuf.Writer} Writer
+                     */
+                    CampaignEventRecall.encode = function encode(message, writer) {
+                        if (!writer)
+                            writer = $Writer.create();
+                        writer.uint32(/* id 1, wireType 0 =*/8).int32(message.msgid);
+                        writer.uint32(/* id 2, wireType 2 =*/18).string(message.campaign_id);
+                        writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.campaign_type);
+                        writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.campaign_status);
+                        return writer;
+                    };
+    
+                    /**
+                     * Encodes the specified CampaignEventRecall message, length delimited. Does not implicitly {@link s5g.game.proto.CampaignEventRecall.verify|verify} messages.
+                     * @function encodeDelimited
+                     * @memberof s5g.game.proto.CampaignEventRecall
+                     * @static
+                     * @param {s5g.game.proto.ICampaignEventRecall} message CampaignEventRecall message or plain object to encode
+                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                     * @returns {$protobuf.Writer} Writer
+                     */
+                    CampaignEventRecall.encodeDelimited = function encodeDelimited(message, writer) {
+                        return this.encode(message, writer).ldelim();
+                    };
+    
+                    /**
+                     * Decodes a CampaignEventRecall message from the specified reader or buffer.
+                     * @function decode
+                     * @memberof s5g.game.proto.CampaignEventRecall
+                     * @static
+                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                     * @param {number} [length] Message length if known beforehand
+                     * @returns {s5g.game.proto.CampaignEventRecall} CampaignEventRecall
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    CampaignEventRecall.decode = function decode(reader, length) {
+                        if (!(reader instanceof $Reader))
+                            reader = $Reader.create(reader);
+                        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.s5g.game.proto.CampaignEventRecall();
+                        while (reader.pos < end) {
+                            var tag = reader.uint32();
+                            switch (tag >>> 3) {
+                            case 1:
+                                message.msgid = reader.int32();
+                                break;
+                            case 2:
+                                message.campaign_id = reader.string();
+                                break;
+                            case 3:
+                                message.campaign_type = reader.uint32();
+                                break;
+                            case 4:
+                                message.campaign_status = reader.uint32();
+                                break;
+                            default:
+                                reader.skipType(tag & 7);
+                                break;
+                            }
+                        }
+                        if (!message.hasOwnProperty("msgid"))
+                            throw $util.ProtocolError("missing required 'msgid'", { instance: message });
+                        if (!message.hasOwnProperty("campaign_id"))
+                            throw $util.ProtocolError("missing required 'campaign_id'", { instance: message });
+                        if (!message.hasOwnProperty("campaign_type"))
+                            throw $util.ProtocolError("missing required 'campaign_type'", { instance: message });
+                        if (!message.hasOwnProperty("campaign_status"))
+                            throw $util.ProtocolError("missing required 'campaign_status'", { instance: message });
+                        return message;
+                    };
+    
+                    /**
+                     * Decodes a CampaignEventRecall message from the specified reader or buffer, length delimited.
+                     * @function decodeDelimited
+                     * @memberof s5g.game.proto.CampaignEventRecall
+                     * @static
+                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                     * @returns {s5g.game.proto.CampaignEventRecall} CampaignEventRecall
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    CampaignEventRecall.decodeDelimited = function decodeDelimited(reader) {
+                        if (!(reader instanceof $Reader))
+                            reader = new $Reader(reader);
+                        return this.decode(reader, reader.uint32());
+                    };
+    
+                    /**
+                     * Verifies a CampaignEventRecall message.
+                     * @function verify
+                     * @memberof s5g.game.proto.CampaignEventRecall
+                     * @static
+                     * @param {Object.<string,*>} message Plain object to verify
+                     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                     */
+                    CampaignEventRecall.verify = function verify(message) {
+                        if (typeof message !== "object" || message === null)
+                            return "object expected";
+                        switch (message.msgid) {
+                        default:
+                            return "msgid: enum value expected";
+                        case 100:
+                        case 101:
+                        case 102:
+                        case 103:
+                        case 104:
+                        case 105:
+                        case 106:
+                        case 107:
+                        case 108:
+                        case 109:
+                        case 110:
+                        case 111:
+                        case 112:
+                        case 113:
+                        case 114:
+                        case 115:
+                        case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
+                        case 200:
+                        case 201:
+                        case 202:
+                        case 203:
+                        case 204:
+                        case 205:
+                        case 301:
+                            break;
+                        }
+                        if (!$util.isString(message.campaign_id))
+                            return "campaign_id: string expected";
+                        if (!$util.isInteger(message.campaign_type))
+                            return "campaign_type: integer expected";
+                        if (!$util.isInteger(message.campaign_status))
+                            return "campaign_status: integer expected";
+                        return null;
+                    };
+    
+                    /**
+                     * Creates a CampaignEventRecall message from a plain object. Also converts values to their respective internal types.
+                     * @function fromObject
+                     * @memberof s5g.game.proto.CampaignEventRecall
+                     * @static
+                     * @param {Object.<string,*>} object Plain object
+                     * @returns {s5g.game.proto.CampaignEventRecall} CampaignEventRecall
+                     */
+                    CampaignEventRecall.fromObject = function fromObject(object) {
+                        if (object instanceof $root.s5g.game.proto.CampaignEventRecall)
+                            return object;
+                        var message = new $root.s5g.game.proto.CampaignEventRecall();
+                        switch (object.msgid) {
+                        case "eLoginCall":
+                        case 100:
+                            message.msgid = 100;
+                            break;
+                        case "eLoginRecall":
+                        case 101:
+                            message.msgid = 101;
+                            break;
+                        case "eConfigCall":
+                        case 102:
+                            message.msgid = 102;
+                            break;
+                        case "eConfigRecall":
+                        case 103:
+                            message.msgid = 103;
+                            break;
+                        case "eStripsCall":
+                        case 104:
+                            message.msgid = 104;
+                            break;
+                        case "eStripsRecall":
+                        case 105:
+                            message.msgid = 105;
+                            break;
+                        case "eResultCall":
+                        case 106:
+                            message.msgid = 106;
+                            break;
+                        case "eResultRecall":
+                        case 107:
+                            message.msgid = 107;
+                            break;
+                        case "eOptionCall":
+                        case 108:
+                            message.msgid = 108;
+                            break;
+                        case "eOptionRecall":
+                        case 109:
+                            message.msgid = 109;
+                            break;
+                        case "eCheckCall":
+                        case 110:
+                            message.msgid = 110;
+                            break;
+                        case "eCheckRecall":
+                        case 111:
+                            message.msgid = 111;
+                            break;
+                        case "eStateCall":
+                        case 112:
+                            message.msgid = 112;
+                            break;
+                        case "eStateRecall":
+                        case 113:
+                            message.msgid = 113;
+                            break;
+                        case "eSuicideCall":
+                        case 114:
+                            message.msgid = 114;
+                            break;
+                        case "eDataCall":
+                        case 115:
+                            message.msgid = 115;
+                            break;
+                        case "eDataRecall":
+                        case 116:
+                            message.msgid = 116;
+                            break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
+                        case "eCentInAsk":
+                        case 200:
+                            message.msgid = 200;
+                            break;
+                        case "eCentInReask":
+                        case 201:
+                            message.msgid = 201;
+                            break;
+                        case "eJackpotInfo":
+                        case 202:
+                            message.msgid = 202;
+                            break;
+                        case "eJackpotNotify":
+                        case 203:
+                            message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
+                            break;
+                        case "eMemberInfoAsk":
+                        case 301:
+                            message.msgid = 301;
+                            break;
+                        }
+                        if (object.campaign_id != null)
+                            message.campaign_id = String(object.campaign_id);
+                        if (object.campaign_type != null)
+                            message.campaign_type = object.campaign_type >>> 0;
+                        if (object.campaign_status != null)
+                            message.campaign_status = object.campaign_status >>> 0;
+                        return message;
+                    };
+    
+                    /**
+                     * Creates a plain object from a CampaignEventRecall message. Also converts values to other types if specified.
+                     * @function toObject
+                     * @memberof s5g.game.proto.CampaignEventRecall
+                     * @static
+                     * @param {s5g.game.proto.CampaignEventRecall} message CampaignEventRecall
+                     * @param {$protobuf.IConversionOptions} [options] Conversion options
+                     * @returns {Object.<string,*>} Plain object
+                     */
+                    CampaignEventRecall.toObject = function toObject(message, options) {
+                        if (!options)
+                            options = {};
+                        var object = {};
+                        if (options.defaults) {
+                            object.msgid = options.enums === String ? "eCampaignEventRecall" : 120;
+                            object.campaign_id = "";
+                            object.campaign_type = 0;
+                            object.campaign_status = 0;
+                        }
+                        if (message.msgid != null && message.hasOwnProperty("msgid"))
+                            object.msgid = options.enums === String ? $root.s5g.game.proto.EMSGID[message.msgid] : message.msgid;
+                        if (message.campaign_id != null && message.hasOwnProperty("campaign_id"))
+                            object.campaign_id = message.campaign_id;
+                        if (message.campaign_type != null && message.hasOwnProperty("campaign_type"))
+                            object.campaign_type = message.campaign_type;
+                        if (message.campaign_status != null && message.hasOwnProperty("campaign_status"))
+                            object.campaign_status = message.campaign_status;
+                        return object;
+                    };
+    
+                    /**
+                     * Converts this CampaignEventRecall to JSON.
+                     * @function toJSON
+                     * @memberof s5g.game.proto.CampaignEventRecall
+                     * @instance
+                     * @returns {Object.<string,*>} JSON object
+                     */
+                    CampaignEventRecall.prototype.toJSON = function toJSON() {
+                        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                    };
+    
+                    return CampaignEventRecall;
+                })();
+    
+                proto.NotifiableCampaignInfo = (function() {
+    
+                    /**
+                     * Properties of a NotifiableCampaignInfo.
+                     * @memberof s5g.game.proto
+                     * @interface INotifiableCampaignInfo
+                     * @property {string} campaign_id NotifiableCampaignInfo campaign_id
+                     * @property {string|null} [redirect_game_id] NotifiableCampaignInfo redirect_game_id
+                     */
+    
+                    /**
+                     * Constructs a new NotifiableCampaignInfo.
+                     * @memberof s5g.game.proto
+                     * @classdesc Represents a NotifiableCampaignInfo.
+                     * @implements INotifiableCampaignInfo
+                     * @constructor
+                     * @param {s5g.game.proto.INotifiableCampaignInfo=} [properties] Properties to set
+                     */
+                    function NotifiableCampaignInfo(properties) {
+                        if (properties)
+                            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                if (properties[keys[i]] != null)
+                                    this[keys[i]] = properties[keys[i]];
+                    }
+    
+                    /**
+                     * NotifiableCampaignInfo campaign_id.
+                     * @member {string} campaign_id
+                     * @memberof s5g.game.proto.NotifiableCampaignInfo
+                     * @instance
+                     */
+                    NotifiableCampaignInfo.prototype.campaign_id = "";
+    
+                    /**
+                     * NotifiableCampaignInfo redirect_game_id.
+                     * @member {string} redirect_game_id
+                     * @memberof s5g.game.proto.NotifiableCampaignInfo
+                     * @instance
+                     */
+                    NotifiableCampaignInfo.prototype.redirect_game_id = "";
+    
+                    /**
+                     * Creates a new NotifiableCampaignInfo instance using the specified properties.
+                     * @function create
+                     * @memberof s5g.game.proto.NotifiableCampaignInfo
+                     * @static
+                     * @param {s5g.game.proto.INotifiableCampaignInfo=} [properties] Properties to set
+                     * @returns {s5g.game.proto.NotifiableCampaignInfo} NotifiableCampaignInfo instance
+                     */
+                    NotifiableCampaignInfo.create = function create(properties) {
+                        return new NotifiableCampaignInfo(properties);
+                    };
+    
+                    /**
+                     * Encodes the specified NotifiableCampaignInfo message. Does not implicitly {@link s5g.game.proto.NotifiableCampaignInfo.verify|verify} messages.
+                     * @function encode
+                     * @memberof s5g.game.proto.NotifiableCampaignInfo
+                     * @static
+                     * @param {s5g.game.proto.INotifiableCampaignInfo} message NotifiableCampaignInfo message or plain object to encode
+                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                     * @returns {$protobuf.Writer} Writer
+                     */
+                    NotifiableCampaignInfo.encode = function encode(message, writer) {
+                        if (!writer)
+                            writer = $Writer.create();
+                        writer.uint32(/* id 1, wireType 2 =*/10).string(message.campaign_id);
+                        if (message.redirect_game_id != null && Object.hasOwnProperty.call(message, "redirect_game_id"))
+                            writer.uint32(/* id 2, wireType 2 =*/18).string(message.redirect_game_id);
+                        return writer;
+                    };
+    
+                    /**
+                     * Encodes the specified NotifiableCampaignInfo message, length delimited. Does not implicitly {@link s5g.game.proto.NotifiableCampaignInfo.verify|verify} messages.
+                     * @function encodeDelimited
+                     * @memberof s5g.game.proto.NotifiableCampaignInfo
+                     * @static
+                     * @param {s5g.game.proto.INotifiableCampaignInfo} message NotifiableCampaignInfo message or plain object to encode
+                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                     * @returns {$protobuf.Writer} Writer
+                     */
+                    NotifiableCampaignInfo.encodeDelimited = function encodeDelimited(message, writer) {
+                        return this.encode(message, writer).ldelim();
+                    };
+    
+                    /**
+                     * Decodes a NotifiableCampaignInfo message from the specified reader or buffer.
+                     * @function decode
+                     * @memberof s5g.game.proto.NotifiableCampaignInfo
+                     * @static
+                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                     * @param {number} [length] Message length if known beforehand
+                     * @returns {s5g.game.proto.NotifiableCampaignInfo} NotifiableCampaignInfo
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    NotifiableCampaignInfo.decode = function decode(reader, length) {
+                        if (!(reader instanceof $Reader))
+                            reader = $Reader.create(reader);
+                        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.s5g.game.proto.NotifiableCampaignInfo();
+                        while (reader.pos < end) {
+                            var tag = reader.uint32();
+                            switch (tag >>> 3) {
+                            case 1:
+                                message.campaign_id = reader.string();
+                                break;
+                            case 2:
+                                message.redirect_game_id = reader.string();
+                                break;
+                            default:
+                                reader.skipType(tag & 7);
+                                break;
+                            }
+                        }
+                        if (!message.hasOwnProperty("campaign_id"))
+                            throw $util.ProtocolError("missing required 'campaign_id'", { instance: message });
+                        return message;
+                    };
+    
+                    /**
+                     * Decodes a NotifiableCampaignInfo message from the specified reader or buffer, length delimited.
+                     * @function decodeDelimited
+                     * @memberof s5g.game.proto.NotifiableCampaignInfo
+                     * @static
+                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                     * @returns {s5g.game.proto.NotifiableCampaignInfo} NotifiableCampaignInfo
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    NotifiableCampaignInfo.decodeDelimited = function decodeDelimited(reader) {
+                        if (!(reader instanceof $Reader))
+                            reader = new $Reader(reader);
+                        return this.decode(reader, reader.uint32());
+                    };
+    
+                    /**
+                     * Verifies a NotifiableCampaignInfo message.
+                     * @function verify
+                     * @memberof s5g.game.proto.NotifiableCampaignInfo
+                     * @static
+                     * @param {Object.<string,*>} message Plain object to verify
+                     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                     */
+                    NotifiableCampaignInfo.verify = function verify(message) {
+                        if (typeof message !== "object" || message === null)
+                            return "object expected";
+                        if (!$util.isString(message.campaign_id))
+                            return "campaign_id: string expected";
+                        if (message.redirect_game_id != null && message.hasOwnProperty("redirect_game_id"))
+                            if (!$util.isString(message.redirect_game_id))
+                                return "redirect_game_id: string expected";
+                        return null;
+                    };
+    
+                    /**
+                     * Creates a NotifiableCampaignInfo message from a plain object. Also converts values to their respective internal types.
+                     * @function fromObject
+                     * @memberof s5g.game.proto.NotifiableCampaignInfo
+                     * @static
+                     * @param {Object.<string,*>} object Plain object
+                     * @returns {s5g.game.proto.NotifiableCampaignInfo} NotifiableCampaignInfo
+                     */
+                    NotifiableCampaignInfo.fromObject = function fromObject(object) {
+                        if (object instanceof $root.s5g.game.proto.NotifiableCampaignInfo)
+                            return object;
+                        var message = new $root.s5g.game.proto.NotifiableCampaignInfo();
+                        if (object.campaign_id != null)
+                            message.campaign_id = String(object.campaign_id);
+                        if (object.redirect_game_id != null)
+                            message.redirect_game_id = String(object.redirect_game_id);
+                        return message;
+                    };
+    
+                    /**
+                     * Creates a plain object from a NotifiableCampaignInfo message. Also converts values to other types if specified.
+                     * @function toObject
+                     * @memberof s5g.game.proto.NotifiableCampaignInfo
+                     * @static
+                     * @param {s5g.game.proto.NotifiableCampaignInfo} message NotifiableCampaignInfo
+                     * @param {$protobuf.IConversionOptions} [options] Conversion options
+                     * @returns {Object.<string,*>} Plain object
+                     */
+                    NotifiableCampaignInfo.toObject = function toObject(message, options) {
+                        if (!options)
+                            options = {};
+                        var object = {};
+                        if (options.defaults) {
+                            object.campaign_id = "";
+                            object.redirect_game_id = "";
+                        }
+                        if (message.campaign_id != null && message.hasOwnProperty("campaign_id"))
+                            object.campaign_id = message.campaign_id;
+                        if (message.redirect_game_id != null && message.hasOwnProperty("redirect_game_id"))
+                            object.redirect_game_id = message.redirect_game_id;
+                        return object;
+                    };
+    
+                    /**
+                     * Converts this NotifiableCampaignInfo to JSON.
+                     * @function toJSON
+                     * @memberof s5g.game.proto.NotifiableCampaignInfo
+                     * @instance
+                     * @returns {Object.<string,*>} JSON object
+                     */
+                    NotifiableCampaignInfo.prototype.toJSON = function toJSON() {
+                        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                    };
+    
+                    return NotifiableCampaignInfo;
+                })();
+    
+                proto.CampaignInfoNotify = (function() {
+    
+                    /**
+                     * Properties of a CampaignInfoNotify.
+                     * @memberof s5g.game.proto
+                     * @interface ICampaignInfoNotify
+                     * @property {s5g.game.proto.EMSGID} msgid CampaignInfoNotify msgid
+                     * @property {Array.<string>|null} [campaign_list] CampaignInfoNotify campaign_list
+                     * @property {Array.<s5g.game.proto.INotifiableCampaignInfo>|null} [notifiable_campaign_list] CampaignInfoNotify notifiable_campaign_list
+                     */
+    
+                    /**
+                     * Constructs a new CampaignInfoNotify.
+                     * @memberof s5g.game.proto
+                     * @classdesc Represents a CampaignInfoNotify.
+                     * @implements ICampaignInfoNotify
+                     * @constructor
+                     * @param {s5g.game.proto.ICampaignInfoNotify=} [properties] Properties to set
+                     */
+                    function CampaignInfoNotify(properties) {
+                        this.campaign_list = [];
+                        this.notifiable_campaign_list = [];
+                        if (properties)
+                            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                if (properties[keys[i]] != null)
+                                    this[keys[i]] = properties[keys[i]];
+                    }
+    
+                    /**
+                     * CampaignInfoNotify msgid.
+                     * @member {s5g.game.proto.EMSGID} msgid
+                     * @memberof s5g.game.proto.CampaignInfoNotify
+                     * @instance
+                     */
+                    CampaignInfoNotify.prototype.msgid = 205;
+    
+                    /**
+                     * CampaignInfoNotify campaign_list.
+                     * @member {Array.<string>} campaign_list
+                     * @memberof s5g.game.proto.CampaignInfoNotify
+                     * @instance
+                     */
+                    CampaignInfoNotify.prototype.campaign_list = $util.emptyArray;
+    
+                    /**
+                     * CampaignInfoNotify notifiable_campaign_list.
+                     * @member {Array.<s5g.game.proto.INotifiableCampaignInfo>} notifiable_campaign_list
+                     * @memberof s5g.game.proto.CampaignInfoNotify
+                     * @instance
+                     */
+                    CampaignInfoNotify.prototype.notifiable_campaign_list = $util.emptyArray;
+    
+                    /**
+                     * Creates a new CampaignInfoNotify instance using the specified properties.
+                     * @function create
+                     * @memberof s5g.game.proto.CampaignInfoNotify
+                     * @static
+                     * @param {s5g.game.proto.ICampaignInfoNotify=} [properties] Properties to set
+                     * @returns {s5g.game.proto.CampaignInfoNotify} CampaignInfoNotify instance
+                     */
+                    CampaignInfoNotify.create = function create(properties) {
+                        return new CampaignInfoNotify(properties);
+                    };
+    
+                    /**
+                     * Encodes the specified CampaignInfoNotify message. Does not implicitly {@link s5g.game.proto.CampaignInfoNotify.verify|verify} messages.
+                     * @function encode
+                     * @memberof s5g.game.proto.CampaignInfoNotify
+                     * @static
+                     * @param {s5g.game.proto.ICampaignInfoNotify} message CampaignInfoNotify message or plain object to encode
+                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                     * @returns {$protobuf.Writer} Writer
+                     */
+                    CampaignInfoNotify.encode = function encode(message, writer) {
+                        if (!writer)
+                            writer = $Writer.create();
+                        writer.uint32(/* id 1, wireType 0 =*/8).int32(message.msgid);
+                        if (message.campaign_list != null && message.campaign_list.length)
+                            for (var i = 0; i < message.campaign_list.length; ++i)
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.campaign_list[i]);
+                        if (message.notifiable_campaign_list != null && message.notifiable_campaign_list.length)
+                            for (var i = 0; i < message.notifiable_campaign_list.length; ++i)
+                                $root.s5g.game.proto.NotifiableCampaignInfo.encode(message.notifiable_campaign_list[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+                        return writer;
+                    };
+    
+                    /**
+                     * Encodes the specified CampaignInfoNotify message, length delimited. Does not implicitly {@link s5g.game.proto.CampaignInfoNotify.verify|verify} messages.
+                     * @function encodeDelimited
+                     * @memberof s5g.game.proto.CampaignInfoNotify
+                     * @static
+                     * @param {s5g.game.proto.ICampaignInfoNotify} message CampaignInfoNotify message or plain object to encode
+                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                     * @returns {$protobuf.Writer} Writer
+                     */
+                    CampaignInfoNotify.encodeDelimited = function encodeDelimited(message, writer) {
+                        return this.encode(message, writer).ldelim();
+                    };
+    
+                    /**
+                     * Decodes a CampaignInfoNotify message from the specified reader or buffer.
+                     * @function decode
+                     * @memberof s5g.game.proto.CampaignInfoNotify
+                     * @static
+                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                     * @param {number} [length] Message length if known beforehand
+                     * @returns {s5g.game.proto.CampaignInfoNotify} CampaignInfoNotify
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    CampaignInfoNotify.decode = function decode(reader, length) {
+                        if (!(reader instanceof $Reader))
+                            reader = $Reader.create(reader);
+                        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.s5g.game.proto.CampaignInfoNotify();
+                        while (reader.pos < end) {
+                            var tag = reader.uint32();
+                            switch (tag >>> 3) {
+                            case 1:
+                                message.msgid = reader.int32();
+                                break;
+                            case 2:
+                                if (!(message.campaign_list && message.campaign_list.length))
+                                    message.campaign_list = [];
+                                message.campaign_list.push(reader.string());
+                                break;
+                            case 3:
+                                if (!(message.notifiable_campaign_list && message.notifiable_campaign_list.length))
+                                    message.notifiable_campaign_list = [];
+                                message.notifiable_campaign_list.push($root.s5g.game.proto.NotifiableCampaignInfo.decode(reader, reader.uint32()));
+                                break;
+                            default:
+                                reader.skipType(tag & 7);
+                                break;
+                            }
+                        }
+                        if (!message.hasOwnProperty("msgid"))
+                            throw $util.ProtocolError("missing required 'msgid'", { instance: message });
+                        return message;
+                    };
+    
+                    /**
+                     * Decodes a CampaignInfoNotify message from the specified reader or buffer, length delimited.
+                     * @function decodeDelimited
+                     * @memberof s5g.game.proto.CampaignInfoNotify
+                     * @static
+                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                     * @returns {s5g.game.proto.CampaignInfoNotify} CampaignInfoNotify
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    CampaignInfoNotify.decodeDelimited = function decodeDelimited(reader) {
+                        if (!(reader instanceof $Reader))
+                            reader = new $Reader(reader);
+                        return this.decode(reader, reader.uint32());
+                    };
+    
+                    /**
+                     * Verifies a CampaignInfoNotify message.
+                     * @function verify
+                     * @memberof s5g.game.proto.CampaignInfoNotify
+                     * @static
+                     * @param {Object.<string,*>} message Plain object to verify
+                     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                     */
+                    CampaignInfoNotify.verify = function verify(message) {
+                        if (typeof message !== "object" || message === null)
+                            return "object expected";
+                        switch (message.msgid) {
+                        default:
+                            return "msgid: enum value expected";
+                        case 100:
+                        case 101:
+                        case 102:
+                        case 103:
+                        case 104:
+                        case 105:
+                        case 106:
+                        case 107:
+                        case 108:
+                        case 109:
+                        case 110:
+                        case 111:
+                        case 112:
+                        case 113:
+                        case 114:
+                        case 115:
+                        case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
+                        case 200:
+                        case 201:
+                        case 202:
+                        case 203:
+                        case 204:
+                        case 205:
+                        case 301:
+                            break;
+                        }
+                        if (message.campaign_list != null && message.hasOwnProperty("campaign_list")) {
+                            if (!Array.isArray(message.campaign_list))
+                                return "campaign_list: array expected";
+                            for (var i = 0; i < message.campaign_list.length; ++i)
+                                if (!$util.isString(message.campaign_list[i]))
+                                    return "campaign_list: string[] expected";
+                        }
+                        if (message.notifiable_campaign_list != null && message.hasOwnProperty("notifiable_campaign_list")) {
+                            if (!Array.isArray(message.notifiable_campaign_list))
+                                return "notifiable_campaign_list: array expected";
+                            for (var i = 0; i < message.notifiable_campaign_list.length; ++i) {
+                                var error = $root.s5g.game.proto.NotifiableCampaignInfo.verify(message.notifiable_campaign_list[i]);
+                                if (error)
+                                    return "notifiable_campaign_list." + error;
+                            }
+                        }
+                        return null;
+                    };
+    
+                    /**
+                     * Creates a CampaignInfoNotify message from a plain object. Also converts values to their respective internal types.
+                     * @function fromObject
+                     * @memberof s5g.game.proto.CampaignInfoNotify
+                     * @static
+                     * @param {Object.<string,*>} object Plain object
+                     * @returns {s5g.game.proto.CampaignInfoNotify} CampaignInfoNotify
+                     */
+                    CampaignInfoNotify.fromObject = function fromObject(object) {
+                        if (object instanceof $root.s5g.game.proto.CampaignInfoNotify)
+                            return object;
+                        var message = new $root.s5g.game.proto.CampaignInfoNotify();
+                        switch (object.msgid) {
+                        case "eLoginCall":
+                        case 100:
+                            message.msgid = 100;
+                            break;
+                        case "eLoginRecall":
+                        case 101:
+                            message.msgid = 101;
+                            break;
+                        case "eConfigCall":
+                        case 102:
+                            message.msgid = 102;
+                            break;
+                        case "eConfigRecall":
+                        case 103:
+                            message.msgid = 103;
+                            break;
+                        case "eStripsCall":
+                        case 104:
+                            message.msgid = 104;
+                            break;
+                        case "eStripsRecall":
+                        case 105:
+                            message.msgid = 105;
+                            break;
+                        case "eResultCall":
+                        case 106:
+                            message.msgid = 106;
+                            break;
+                        case "eResultRecall":
+                        case 107:
+                            message.msgid = 107;
+                            break;
+                        case "eOptionCall":
+                        case 108:
+                            message.msgid = 108;
+                            break;
+                        case "eOptionRecall":
+                        case 109:
+                            message.msgid = 109;
+                            break;
+                        case "eCheckCall":
+                        case 110:
+                            message.msgid = 110;
+                            break;
+                        case "eCheckRecall":
+                        case 111:
+                            message.msgid = 111;
+                            break;
+                        case "eStateCall":
+                        case 112:
+                            message.msgid = 112;
+                            break;
+                        case "eStateRecall":
+                        case 113:
+                            message.msgid = 113;
+                            break;
+                        case "eSuicideCall":
+                        case 114:
+                            message.msgid = 114;
+                            break;
+                        case "eDataCall":
+                        case 115:
+                            message.msgid = 115;
+                            break;
+                        case "eDataRecall":
+                        case 116:
+                            message.msgid = 116;
+                            break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
+                        case "eCentInAsk":
+                        case 200:
+                            message.msgid = 200;
+                            break;
+                        case "eCentInReask":
+                        case 201:
+                            message.msgid = 201;
+                            break;
+                        case "eJackpotInfo":
+                        case 202:
+                            message.msgid = 202;
+                            break;
+                        case "eJackpotNotify":
+                        case 203:
+                            message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
+                            break;
+                        case "eMemberInfoAsk":
+                        case 301:
+                            message.msgid = 301;
+                            break;
+                        }
+                        if (object.campaign_list) {
+                            if (!Array.isArray(object.campaign_list))
+                                throw TypeError(".s5g.game.proto.CampaignInfoNotify.campaign_list: array expected");
+                            message.campaign_list = [];
+                            for (var i = 0; i < object.campaign_list.length; ++i)
+                                message.campaign_list[i] = String(object.campaign_list[i]);
+                        }
+                        if (object.notifiable_campaign_list) {
+                            if (!Array.isArray(object.notifiable_campaign_list))
+                                throw TypeError(".s5g.game.proto.CampaignInfoNotify.notifiable_campaign_list: array expected");
+                            message.notifiable_campaign_list = [];
+                            for (var i = 0; i < object.notifiable_campaign_list.length; ++i) {
+                                if (typeof object.notifiable_campaign_list[i] !== "object")
+                                    throw TypeError(".s5g.game.proto.CampaignInfoNotify.notifiable_campaign_list: object expected");
+                                message.notifiable_campaign_list[i] = $root.s5g.game.proto.NotifiableCampaignInfo.fromObject(object.notifiable_campaign_list[i]);
+                            }
+                        }
+                        return message;
+                    };
+    
+                    /**
+                     * Creates a plain object from a CampaignInfoNotify message. Also converts values to other types if specified.
+                     * @function toObject
+                     * @memberof s5g.game.proto.CampaignInfoNotify
+                     * @static
+                     * @param {s5g.game.proto.CampaignInfoNotify} message CampaignInfoNotify
+                     * @param {$protobuf.IConversionOptions} [options] Conversion options
+                     * @returns {Object.<string,*>} Plain object
+                     */
+                    CampaignInfoNotify.toObject = function toObject(message, options) {
+                        if (!options)
+                            options = {};
+                        var object = {};
+                        if (options.arrays || options.defaults) {
+                            object.campaign_list = [];
+                            object.notifiable_campaign_list = [];
+                        }
+                        if (options.defaults)
+                            object.msgid = options.enums === String ? "eCampaignInfoNotify" : 205;
+                        if (message.msgid != null && message.hasOwnProperty("msgid"))
+                            object.msgid = options.enums === String ? $root.s5g.game.proto.EMSGID[message.msgid] : message.msgid;
+                        if (message.campaign_list && message.campaign_list.length) {
+                            object.campaign_list = [];
+                            for (var j = 0; j < message.campaign_list.length; ++j)
+                                object.campaign_list[j] = message.campaign_list[j];
+                        }
+                        if (message.notifiable_campaign_list && message.notifiable_campaign_list.length) {
+                            object.notifiable_campaign_list = [];
+                            for (var j = 0; j < message.notifiable_campaign_list.length; ++j)
+                                object.notifiable_campaign_list[j] = $root.s5g.game.proto.NotifiableCampaignInfo.toObject(message.notifiable_campaign_list[j], options);
+                        }
+                        return object;
+                    };
+    
+                    /**
+                     * Converts this CampaignInfoNotify to JSON.
+                     * @function toJSON
+                     * @memberof s5g.game.proto.CampaignInfoNotify
+                     * @instance
+                     * @returns {Object.<string,*>} JSON object
+                     */
+                    CampaignInfoNotify.prototype.toJSON = function toJSON() {
+                        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                    };
+    
+                    return CampaignInfoNotify;
                 })();
     
                 return proto;

@@ -127,11 +127,6 @@ export class BaseDataManager {
     /**Token */
     public token: string;
 
-    /**進行中活動清單 */
-    public campaign_list: string[] = [];
-    /**要通知活動清單 */
-    public notifiable_campaign_list: campaign.proto.INotifiableCampaignInfo[] = [];
-
     /**各語系設定檔 */
     public allLangSettings: Map<string, BaseLangSetting> = new Map([
         [BaseLang.bd, { demoStr: "DEMO" }],
@@ -522,9 +517,5 @@ export class BaseDataManager {
             }
         }
         return map;
-    }
-
-    public hasCampaign(): boolean {
-        return this.campaign_list.length > 0;
     }
 }

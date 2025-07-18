@@ -29,10 +29,16 @@ export namespace s5g {
                 eSuicideCall = 114,
                 eDataCall = 115,
                 eDataRecall = 116,
+                eCampaignCall = 117,
+                eCampaignRecall = 118,
+                eCampaignEventCall = 119,
+                eCampaignEventRecall = 120,
                 eCentInAsk = 200,
                 eCentInReask = 201,
                 eJackpotInfo = 202,
                 eJackpotNotify = 203,
+                eCampaignInfo = 204,
+                eCampaignInfoNotify = 205,
                 eMemberInfoAsk = 301
             }
 
@@ -1832,6 +1838,9 @@ export namespace s5g {
 
                 /** SlotResult coin_trio */
                 coin_trio?: (s5g.game.proto.ICoinTrio|null);
+
+                /** SlotResult deadshot_wilds */
+                deadshot_wilds?: (s5g.game.proto.SlotResult.IDeadshotWilds|null);
             }
 
             /** Represents a SlotResult. */
@@ -2088,6 +2097,9 @@ export namespace s5g {
 
                 /** SlotResult coin_trio. */
                 public coin_trio?: (s5g.game.proto.ICoinTrio|null);
+
+                /** SlotResult deadshot_wilds. */
+                public deadshot_wilds?: (s5g.game.proto.SlotResult.IDeadshotWilds|null);
 
                 /**
                  * Creates a new SlotResult instance using the specified properties.
@@ -6887,6 +6899,96 @@ export namespace s5g {
                         public toJSON(): { [k: string]: any };
                     }
                 }
+
+                /** Properties of a DeadshotWilds. */
+                interface IDeadshotWilds {
+
+                    /** DeadshotWilds is_golden */
+                    is_golden?: (number[]|null);
+                }
+
+                /** Represents a DeadshotWilds. */
+                class DeadshotWilds implements IDeadshotWilds {
+
+                    /**
+                     * Constructs a new DeadshotWilds.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: s5g.game.proto.SlotResult.IDeadshotWilds);
+
+                    /** DeadshotWilds is_golden. */
+                    public is_golden: number[];
+
+                    /**
+                     * Creates a new DeadshotWilds instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns DeadshotWilds instance
+                     */
+                    public static create(properties?: s5g.game.proto.SlotResult.IDeadshotWilds): s5g.game.proto.SlotResult.DeadshotWilds;
+
+                    /**
+                     * Encodes the specified DeadshotWilds message. Does not implicitly {@link s5g.game.proto.SlotResult.DeadshotWilds.verify|verify} messages.
+                     * @param message DeadshotWilds message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: s5g.game.proto.SlotResult.IDeadshotWilds, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified DeadshotWilds message, length delimited. Does not implicitly {@link s5g.game.proto.SlotResult.DeadshotWilds.verify|verify} messages.
+                     * @param message DeadshotWilds message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: s5g.game.proto.SlotResult.IDeadshotWilds, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a DeadshotWilds message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns DeadshotWilds
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.SlotResult.DeadshotWilds;
+
+                    /**
+                     * Decodes a DeadshotWilds message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns DeadshotWilds
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.SlotResult.DeadshotWilds;
+
+                    /**
+                     * Verifies a DeadshotWilds message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a DeadshotWilds message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns DeadshotWilds
+                     */
+                    public static fromObject(object: { [k: string]: any }): s5g.game.proto.SlotResult.DeadshotWilds;
+
+                    /**
+                     * Creates a plain object from a DeadshotWilds message. Also converts values to other types if specified.
+                     * @param message DeadshotWilds
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: s5g.game.proto.SlotResult.DeadshotWilds, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this DeadshotWilds to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
             }
 
             /** Properties of an OptionResult. */
@@ -10962,6 +11064,9 @@ export namespace s5g {
 
                 /** ResultCall orientation */
                 orientation?: (number|null);
+
+                /** ResultCall campaign_id */
+                campaign_id?: (string|null);
             }
 
             /** Represents a ResultCall. */
@@ -10996,6 +11101,9 @@ export namespace s5g {
 
                 /** ResultCall orientation. */
                 public orientation: number;
+
+                /** ResultCall campaign_id. */
+                public campaign_id: string;
 
                 /**
                  * Creates a new ResultCall instance using the specified properties.
@@ -15656,6 +15764,528 @@ export namespace s5g {
 
                 /**
                  * Converts this CoinTrio to JSON.
+                 * @returns JSON object
+                 */
+                public toJSON(): { [k: string]: any };
+            }
+
+            /** Properties of a CampaignCall. */
+            interface ICampaignCall {
+
+                /** CampaignCall msgid */
+                msgid: s5g.game.proto.EMSGID;
+
+                /** CampaignCall campaign_id */
+                campaign_id: string;
+            }
+
+            /** Represents a CampaignCall. */
+            class CampaignCall implements ICampaignCall {
+
+                /**
+                 * Constructs a new CampaignCall.
+                 * @param [properties] Properties to set
+                 */
+                constructor(properties?: s5g.game.proto.ICampaignCall);
+
+                /** CampaignCall msgid. */
+                public msgid: s5g.game.proto.EMSGID;
+
+                /** CampaignCall campaign_id. */
+                public campaign_id: string;
+
+                /**
+                 * Creates a new CampaignCall instance using the specified properties.
+                 * @param [properties] Properties to set
+                 * @returns CampaignCall instance
+                 */
+                public static create(properties?: s5g.game.proto.ICampaignCall): s5g.game.proto.CampaignCall;
+
+                /**
+                 * Encodes the specified CampaignCall message. Does not implicitly {@link s5g.game.proto.CampaignCall.verify|verify} messages.
+                 * @param message CampaignCall message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encode(message: s5g.game.proto.ICampaignCall, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Encodes the specified CampaignCall message, length delimited. Does not implicitly {@link s5g.game.proto.CampaignCall.verify|verify} messages.
+                 * @param message CampaignCall message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encodeDelimited(message: s5g.game.proto.ICampaignCall, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Decodes a CampaignCall message from the specified reader or buffer.
+                 * @param reader Reader or buffer to decode from
+                 * @param [length] Message length if known beforehand
+                 * @returns CampaignCall
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.CampaignCall;
+
+                /**
+                 * Decodes a CampaignCall message from the specified reader or buffer, length delimited.
+                 * @param reader Reader or buffer to decode from
+                 * @returns CampaignCall
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.CampaignCall;
+
+                /**
+                 * Verifies a CampaignCall message.
+                 * @param message Plain object to verify
+                 * @returns `null` if valid, otherwise the reason why it is not
+                 */
+                public static verify(message: { [k: string]: any }): (string|null);
+
+                /**
+                 * Creates a CampaignCall message from a plain object. Also converts values to their respective internal types.
+                 * @param object Plain object
+                 * @returns CampaignCall
+                 */
+                public static fromObject(object: { [k: string]: any }): s5g.game.proto.CampaignCall;
+
+                /**
+                 * Creates a plain object from a CampaignCall message. Also converts values to other types if specified.
+                 * @param message CampaignCall
+                 * @param [options] Conversion options
+                 * @returns Plain object
+                 */
+                public static toObject(message: s5g.game.proto.CampaignCall, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                /**
+                 * Converts this CampaignCall to JSON.
+                 * @returns JSON object
+                 */
+                public toJSON(): { [k: string]: any };
+            }
+
+            /** Properties of a CampaignRecall. */
+            interface ICampaignRecall {
+
+                /** CampaignRecall msgid */
+                msgid: s5g.game.proto.EMSGID;
+
+                /** CampaignRecall status_code */
+                status_code: s5g.game.proto.Status.Code;
+
+                /** CampaignRecall campaign_id */
+                campaign_id: string;
+
+                /** CampaignRecall campaign_type */
+                campaign_type: number;
+
+                /** CampaignRecall campaign_status */
+                campaign_status: number;
+
+                /** CampaignRecall remaining_count */
+                remaining_count?: (number|null);
+            }
+
+            /** Represents a CampaignRecall. */
+            class CampaignRecall implements ICampaignRecall {
+
+                /**
+                 * Constructs a new CampaignRecall.
+                 * @param [properties] Properties to set
+                 */
+                constructor(properties?: s5g.game.proto.ICampaignRecall);
+
+                /** CampaignRecall msgid. */
+                public msgid: s5g.game.proto.EMSGID;
+
+                /** CampaignRecall status_code. */
+                public status_code: s5g.game.proto.Status.Code;
+
+                /** CampaignRecall campaign_id. */
+                public campaign_id: string;
+
+                /** CampaignRecall campaign_type. */
+                public campaign_type: number;
+
+                /** CampaignRecall campaign_status. */
+                public campaign_status: number;
+
+                /** CampaignRecall remaining_count. */
+                public remaining_count: number;
+
+                /**
+                 * Creates a new CampaignRecall instance using the specified properties.
+                 * @param [properties] Properties to set
+                 * @returns CampaignRecall instance
+                 */
+                public static create(properties?: s5g.game.proto.ICampaignRecall): s5g.game.proto.CampaignRecall;
+
+                /**
+                 * Encodes the specified CampaignRecall message. Does not implicitly {@link s5g.game.proto.CampaignRecall.verify|verify} messages.
+                 * @param message CampaignRecall message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encode(message: s5g.game.proto.ICampaignRecall, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Encodes the specified CampaignRecall message, length delimited. Does not implicitly {@link s5g.game.proto.CampaignRecall.verify|verify} messages.
+                 * @param message CampaignRecall message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encodeDelimited(message: s5g.game.proto.ICampaignRecall, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Decodes a CampaignRecall message from the specified reader or buffer.
+                 * @param reader Reader or buffer to decode from
+                 * @param [length] Message length if known beforehand
+                 * @returns CampaignRecall
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.CampaignRecall;
+
+                /**
+                 * Decodes a CampaignRecall message from the specified reader or buffer, length delimited.
+                 * @param reader Reader or buffer to decode from
+                 * @returns CampaignRecall
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.CampaignRecall;
+
+                /**
+                 * Verifies a CampaignRecall message.
+                 * @param message Plain object to verify
+                 * @returns `null` if valid, otherwise the reason why it is not
+                 */
+                public static verify(message: { [k: string]: any }): (string|null);
+
+                /**
+                 * Creates a CampaignRecall message from a plain object. Also converts values to their respective internal types.
+                 * @param object Plain object
+                 * @returns CampaignRecall
+                 */
+                public static fromObject(object: { [k: string]: any }): s5g.game.proto.CampaignRecall;
+
+                /**
+                 * Creates a plain object from a CampaignRecall message. Also converts values to other types if specified.
+                 * @param message CampaignRecall
+                 * @param [options] Conversion options
+                 * @returns Plain object
+                 */
+                public static toObject(message: s5g.game.proto.CampaignRecall, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                /**
+                 * Converts this CampaignRecall to JSON.
+                 * @returns JSON object
+                 */
+                public toJSON(): { [k: string]: any };
+            }
+
+            /** Properties of a CampaignEventRecall. */
+            interface ICampaignEventRecall {
+
+                /** CampaignEventRecall msgid */
+                msgid: s5g.game.proto.EMSGID;
+
+                /** CampaignEventRecall campaign_id */
+                campaign_id: string;
+
+                /** CampaignEventRecall campaign_type */
+                campaign_type: number;
+
+                /** CampaignEventRecall campaign_status */
+                campaign_status: number;
+            }
+
+            /** Represents a CampaignEventRecall. */
+            class CampaignEventRecall implements ICampaignEventRecall {
+
+                /**
+                 * Constructs a new CampaignEventRecall.
+                 * @param [properties] Properties to set
+                 */
+                constructor(properties?: s5g.game.proto.ICampaignEventRecall);
+
+                /** CampaignEventRecall msgid. */
+                public msgid: s5g.game.proto.EMSGID;
+
+                /** CampaignEventRecall campaign_id. */
+                public campaign_id: string;
+
+                /** CampaignEventRecall campaign_type. */
+                public campaign_type: number;
+
+                /** CampaignEventRecall campaign_status. */
+                public campaign_status: number;
+
+                /**
+                 * Creates a new CampaignEventRecall instance using the specified properties.
+                 * @param [properties] Properties to set
+                 * @returns CampaignEventRecall instance
+                 */
+                public static create(properties?: s5g.game.proto.ICampaignEventRecall): s5g.game.proto.CampaignEventRecall;
+
+                /**
+                 * Encodes the specified CampaignEventRecall message. Does not implicitly {@link s5g.game.proto.CampaignEventRecall.verify|verify} messages.
+                 * @param message CampaignEventRecall message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encode(message: s5g.game.proto.ICampaignEventRecall, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Encodes the specified CampaignEventRecall message, length delimited. Does not implicitly {@link s5g.game.proto.CampaignEventRecall.verify|verify} messages.
+                 * @param message CampaignEventRecall message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encodeDelimited(message: s5g.game.proto.ICampaignEventRecall, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Decodes a CampaignEventRecall message from the specified reader or buffer.
+                 * @param reader Reader or buffer to decode from
+                 * @param [length] Message length if known beforehand
+                 * @returns CampaignEventRecall
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.CampaignEventRecall;
+
+                /**
+                 * Decodes a CampaignEventRecall message from the specified reader or buffer, length delimited.
+                 * @param reader Reader or buffer to decode from
+                 * @returns CampaignEventRecall
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.CampaignEventRecall;
+
+                /**
+                 * Verifies a CampaignEventRecall message.
+                 * @param message Plain object to verify
+                 * @returns `null` if valid, otherwise the reason why it is not
+                 */
+                public static verify(message: { [k: string]: any }): (string|null);
+
+                /**
+                 * Creates a CampaignEventRecall message from a plain object. Also converts values to their respective internal types.
+                 * @param object Plain object
+                 * @returns CampaignEventRecall
+                 */
+                public static fromObject(object: { [k: string]: any }): s5g.game.proto.CampaignEventRecall;
+
+                /**
+                 * Creates a plain object from a CampaignEventRecall message. Also converts values to other types if specified.
+                 * @param message CampaignEventRecall
+                 * @param [options] Conversion options
+                 * @returns Plain object
+                 */
+                public static toObject(message: s5g.game.proto.CampaignEventRecall, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                /**
+                 * Converts this CampaignEventRecall to JSON.
+                 * @returns JSON object
+                 */
+                public toJSON(): { [k: string]: any };
+            }
+
+            /** Properties of a NotifiableCampaignInfo. */
+            interface INotifiableCampaignInfo {
+
+                /** NotifiableCampaignInfo campaign_id */
+                campaign_id: string;
+
+                /** NotifiableCampaignInfo redirect_game_id */
+                redirect_game_id?: (string|null);
+            }
+
+            /** Represents a NotifiableCampaignInfo. */
+            class NotifiableCampaignInfo implements INotifiableCampaignInfo {
+
+                /**
+                 * Constructs a new NotifiableCampaignInfo.
+                 * @param [properties] Properties to set
+                 */
+                constructor(properties?: s5g.game.proto.INotifiableCampaignInfo);
+
+                /** NotifiableCampaignInfo campaign_id. */
+                public campaign_id: string;
+
+                /** NotifiableCampaignInfo redirect_game_id. */
+                public redirect_game_id: string;
+
+                /**
+                 * Creates a new NotifiableCampaignInfo instance using the specified properties.
+                 * @param [properties] Properties to set
+                 * @returns NotifiableCampaignInfo instance
+                 */
+                public static create(properties?: s5g.game.proto.INotifiableCampaignInfo): s5g.game.proto.NotifiableCampaignInfo;
+
+                /**
+                 * Encodes the specified NotifiableCampaignInfo message. Does not implicitly {@link s5g.game.proto.NotifiableCampaignInfo.verify|verify} messages.
+                 * @param message NotifiableCampaignInfo message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encode(message: s5g.game.proto.INotifiableCampaignInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Encodes the specified NotifiableCampaignInfo message, length delimited. Does not implicitly {@link s5g.game.proto.NotifiableCampaignInfo.verify|verify} messages.
+                 * @param message NotifiableCampaignInfo message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encodeDelimited(message: s5g.game.proto.INotifiableCampaignInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Decodes a NotifiableCampaignInfo message from the specified reader or buffer.
+                 * @param reader Reader or buffer to decode from
+                 * @param [length] Message length if known beforehand
+                 * @returns NotifiableCampaignInfo
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.NotifiableCampaignInfo;
+
+                /**
+                 * Decodes a NotifiableCampaignInfo message from the specified reader or buffer, length delimited.
+                 * @param reader Reader or buffer to decode from
+                 * @returns NotifiableCampaignInfo
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.NotifiableCampaignInfo;
+
+                /**
+                 * Verifies a NotifiableCampaignInfo message.
+                 * @param message Plain object to verify
+                 * @returns `null` if valid, otherwise the reason why it is not
+                 */
+                public static verify(message: { [k: string]: any }): (string|null);
+
+                /**
+                 * Creates a NotifiableCampaignInfo message from a plain object. Also converts values to their respective internal types.
+                 * @param object Plain object
+                 * @returns NotifiableCampaignInfo
+                 */
+                public static fromObject(object: { [k: string]: any }): s5g.game.proto.NotifiableCampaignInfo;
+
+                /**
+                 * Creates a plain object from a NotifiableCampaignInfo message. Also converts values to other types if specified.
+                 * @param message NotifiableCampaignInfo
+                 * @param [options] Conversion options
+                 * @returns Plain object
+                 */
+                public static toObject(message: s5g.game.proto.NotifiableCampaignInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                /**
+                 * Converts this NotifiableCampaignInfo to JSON.
+                 * @returns JSON object
+                 */
+                public toJSON(): { [k: string]: any };
+            }
+
+            /** Properties of a CampaignInfoNotify. */
+            interface ICampaignInfoNotify {
+
+                /** CampaignInfoNotify msgid */
+                msgid: s5g.game.proto.EMSGID;
+
+                /** CampaignInfoNotify campaign_list */
+                campaign_list?: (string[]|null);
+
+                /** CampaignInfoNotify notifiable_campaign_list */
+                notifiable_campaign_list?: (s5g.game.proto.INotifiableCampaignInfo[]|null);
+            }
+
+            /** Represents a CampaignInfoNotify. */
+            class CampaignInfoNotify implements ICampaignInfoNotify {
+
+                /**
+                 * Constructs a new CampaignInfoNotify.
+                 * @param [properties] Properties to set
+                 */
+                constructor(properties?: s5g.game.proto.ICampaignInfoNotify);
+
+                /** CampaignInfoNotify msgid. */
+                public msgid: s5g.game.proto.EMSGID;
+
+                /** CampaignInfoNotify campaign_list. */
+                public campaign_list: string[];
+
+                /** CampaignInfoNotify notifiable_campaign_list. */
+                public notifiable_campaign_list: s5g.game.proto.INotifiableCampaignInfo[];
+
+                /**
+                 * Creates a new CampaignInfoNotify instance using the specified properties.
+                 * @param [properties] Properties to set
+                 * @returns CampaignInfoNotify instance
+                 */
+                public static create(properties?: s5g.game.proto.ICampaignInfoNotify): s5g.game.proto.CampaignInfoNotify;
+
+                /**
+                 * Encodes the specified CampaignInfoNotify message. Does not implicitly {@link s5g.game.proto.CampaignInfoNotify.verify|verify} messages.
+                 * @param message CampaignInfoNotify message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encode(message: s5g.game.proto.ICampaignInfoNotify, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Encodes the specified CampaignInfoNotify message, length delimited. Does not implicitly {@link s5g.game.proto.CampaignInfoNotify.verify|verify} messages.
+                 * @param message CampaignInfoNotify message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encodeDelimited(message: s5g.game.proto.ICampaignInfoNotify, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Decodes a CampaignInfoNotify message from the specified reader or buffer.
+                 * @param reader Reader or buffer to decode from
+                 * @param [length] Message length if known beforehand
+                 * @returns CampaignInfoNotify
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.CampaignInfoNotify;
+
+                /**
+                 * Decodes a CampaignInfoNotify message from the specified reader or buffer, length delimited.
+                 * @param reader Reader or buffer to decode from
+                 * @returns CampaignInfoNotify
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.CampaignInfoNotify;
+
+                /**
+                 * Verifies a CampaignInfoNotify message.
+                 * @param message Plain object to verify
+                 * @returns `null` if valid, otherwise the reason why it is not
+                 */
+                public static verify(message: { [k: string]: any }): (string|null);
+
+                /**
+                 * Creates a CampaignInfoNotify message from a plain object. Also converts values to their respective internal types.
+                 * @param object Plain object
+                 * @returns CampaignInfoNotify
+                 */
+                public static fromObject(object: { [k: string]: any }): s5g.game.proto.CampaignInfoNotify;
+
+                /**
+                 * Creates a plain object from a CampaignInfoNotify message. Also converts values to other types if specified.
+                 * @param message CampaignInfoNotify
+                 * @param [options] Conversion options
+                 * @returns Plain object
+                 */
+                public static toObject(message: s5g.game.proto.CampaignInfoNotify, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                /**
+                 * Converts this CampaignInfoNotify to JSON.
                  * @returns JSON object
                  */
                 public toJSON(): { [k: string]: any };

@@ -1,11 +1,9 @@
 import { _decorator, Button, Component, Node, UITransform, WebView } from 'cc';
-import { Notice } from 'db://assets/base/components/notice/Notice';
 import { AudioKey } from 'db://assets/base/script/audio/AudioKey';
 import { AudioManager } from 'db://assets/base/script/audio/AudioManager';
 import { BaseDataManager } from 'db://assets/base/script/main/BaseDataManager';
 import { APIManager } from 'db://assets/base/script/utils/APIManager';
 import { XEvent, XEvent2 } from 'db://assets/base/script/utils/XEvent';
-import { FreeSpinInfoBtn } from './FreeSpinInfoBtn';
 const { ccclass, property } = _decorator;
 
 /**
@@ -13,19 +11,17 @@ const { ccclass, property } = _decorator;
  */
 @ccclass('FreeSpinBonus')
 export class FreeSpinBonus extends Component {
-
     /**顯示提醒訊息(campaignID, gameID) */
     public static showReminder: XEvent2<string, string> = new XEvent2();
     /**顯示活動資訊 */
     public static showInfo: XEvent = new XEvent();
     /**關閉活動資訊 */
     public static hide: XEvent = new XEvent();
+
     /**點擊開始遊戲 */
     public static clickPlayNow: XEvent = new XEvent();
     /**點擊關閉 */
     public static clickClose: XEvent = new XEvent();
-    /**點擊繼續遊戲 */
-    public static clickContinue: XEvent = new XEvent();
 
     /** webView實體 */
     private webView: WebView;
@@ -35,8 +31,6 @@ export class FreeSpinBonus extends Component {
 
     /**活動ID */
     private campaignID: string;
-    /**導向GameID */
-    private redirectGameID: string;
 
     /**
      * 
@@ -48,7 +42,7 @@ export class FreeSpinBonus extends Component {
         this.loading.getChildByPath('TxtLoading').active = !useLogo;
         this.loading.getChildByPath('LogoLoading').active = useLogo;
 
-        //點擊關閉按鈕
+        //點擊Info關閉按鈕
         let btn = this.node.getChildByPath("Button");
         btn.on(Button.EventType.CLICK, () => {
             AudioManager.getInstance().play(AudioKey.BtnClick);
@@ -57,9 +51,6 @@ export class FreeSpinBonus extends Component {
 
         FreeSpinBonus.showReminder.on(this.onShowReminder, this);
         FreeSpinBonus.showInfo.on(this.onShowInfo, this);
-
-        //異常要特別關閉webview
-        Notice.showError.once(this.onHide, this);
 
         // 監聽從 webview 發來的訊息
         this.webView = this.node.getChildByPath("WebView").getComponent(WebView);
@@ -73,12 +64,6 @@ export class FreeSpinBonus extends Component {
         this.scheduleOnce(() => {
             this.node.active = false;
         }, 0);
-
-
-        //開啟Info
-        FreeSpinInfoBtn.clickInfo.on(() => {
-            this.onShowInfo();
-        }, this);
     }
 
     /**
@@ -112,17 +97,15 @@ export class FreeSpinBonus extends Component {
         }
         //webView 向遊戲告知繼續進行遊戲 (關閉活動 webView)
         else if (webViewData.type === Web2Game.CONTINUE_GAME) {
-            FreeSpinBonus.clickContinue.emit();
-            this.onHide();
+            FreeSpinBonus.clickClose.emit();
         }
         //webView 向遊戲告知執行活動的免費旋轉 (關閉活動 webView，觸發免費旋轉)
         else if (webViewData.type === Web2Game.PROMO_REMINDER_SPIN) {
-            // FreeSpinBonus.clickPlayNow.emit();
-            window.location.replace(window.location.href.replace(BaseDataManager.getInstance().gameID, this.redirectGameID));
+            FreeSpinBonus.clickPlayNow.emit();
         }
         //webView 向遊戲告知執行活動的免費旋轉 (關閉活動 webView，觸發免費旋轉)
         else if (webViewData.type === Web2Game.PROMO_FREE_SPIN) {
-            // FreeSpinBonus.clickPlayNow.emit();
+            FreeSpinBonus.clickPlayNow.emit();
         }
         //webView 向遊戲取回資料時，傳的資料
         else if (webViewData.type === Web2Game.GET_PROMO_INFO_VALUE) {
@@ -149,7 +132,6 @@ export class FreeSpinBonus extends Component {
      */
     private onShowReminder(campaignID: string, gameID: string): void {
         this.campaignID = campaignID;
-        this.redirectGameID = gameID;
 
         this.webView.node.getComponent(UITransform).setContentSize(720, 1280);
         this.webView.node.setPosition(0, 0);

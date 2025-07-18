@@ -9,6 +9,7 @@ import { GameTask } from "../../../base/script/tasks/GameTask";
 import { AutoPlayMode, ModuleID, SpinButtonState } from "../../../base/script/types/BaseType";
 import { InfoBar } from "../../components/infoBar/InfoBar";
 import { AudioKey } from "../audio/AudioKey";
+import { PromoManager } from "../utils/PromoManager";
 
 
 /**
@@ -30,8 +31,12 @@ export abstract class BaseIdleTask extends GameTask {
             BaseDataManager.getInstance().setTurboMode(BaseDataManager.getInstance().tempTurboMode);
         }
 
+        //免費轉
+        if (PromoManager.getInstance().hasFreeSpinRemainCount() === true) {
+            this.onSpin(false);
+        }
         //自動轉
-        if (BaseDataManager.getInstance().auto.isAutoPlay() == true) {
+        else if (BaseDataManager.getInstance().auto.isAutoPlay() == true) {
             if (BaseDataManager.getInstance().auto.mode == AutoPlayMode.num) {
                 BaseDataManager.getInstance().auto.num -= 1;
                 SettingsPage1.setSpinNum.emit(BaseDataManager.getInstance().auto.num);
@@ -71,6 +76,12 @@ export abstract class BaseIdleTask extends GameTask {
             AudioManager.getInstance().stop(AudioKey.BsMusic, 1);
         });
 
+        //重置
+        if (PromoManager.getInstance().isFreeSpin() === true) {
+            PromoManager.getInstance().reset();
+            SettingsPage1.setFreeSpinVisible.emit(false);
+        }
+
         this.childExecute();
     }
 
@@ -81,11 +92,25 @@ export abstract class BaseIdleTask extends GameTask {
     private onSpin(buyFs: boolean): void {
 
         let curBet = buyFs ? BaseDataManager.getInstance().getCurFeatureBuyTotal() : BaseDataManager.getInstance().bet.getCurTotal();
+        BaseDataManager.getInstance().buyFs = buyFs;
 
         BaseEvent.refreshWin.emit(0);
 
+        //免費轉
+        if (PromoManager.getInstance().isFreeSpin() === true) {
+
+            //觸發免費轉時取消自動轉
+            if (BaseDataManager.getInstance().auto.isAutoPlay() == true) {
+                BaseDataManager.getInstance().auto.stopAuto();
+            }
+
+            SettingsPage1.setFreeSpinVisible.emit(true);
+            SettingsPage1.setFreeSpinRemainCount.emit(PromoManager.getInstance().curCampaignRemainCount--);
+
+            this.sendSpin();
+        }
         //下注不足
-        if (curBet < BaseDataManager.getInstance().lawMinBet) {
+        else if (curBet < BaseDataManager.getInstance().lawMinBet) {
             let multi = BaseDataManager.getInstance().featureBuyMultipleList[0];
             let featureBuyTotal = BaseDataManager.getInstance().bet.getRateAt(0) * BaseDataManager.getInstance().bet.getBetAt(0) * multi;
             if (featureBuyTotal < BaseDataManager.getInstance().lawMinBet) {
@@ -104,16 +129,18 @@ export abstract class BaseIdleTask extends GameTask {
         }
         // 成功SPIN
         else {
-            TimeoutManager.getInstance().remove(BaseConst.TIMEOUT_IDLE_MUTE.key);
-
-            BaseDataManager.getInstance().buyFs = buyFs;
-
-            BaseEvent.clickSpin.off(this);
-            BaseEvent.buyFeature.off(this);
-            this.finish();
-
-            this.childFinish();
+            this.sendSpin();
         }
+    }
+
+    private sendSpin(): void {
+        TimeoutManager.getInstance().remove(BaseConst.TIMEOUT_IDLE_MUTE.key);
+
+        BaseEvent.clickSpin.off(this);
+        BaseEvent.buyFeature.off(this);
+        this.finish();
+
+        this.childFinish();
     }
 
     public update(deltaTime: number): void {

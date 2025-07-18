@@ -97,7 +97,7 @@ export class SocketManager {
      * 發送封包
      * @param msgid 
      */
-    public sendMessage(msgid: s5g.game.proto.EMSGID): void {
+    public sendMessage(msgid: s5g.game.proto.EMSGID, data: any = null): void {
         let target: ISendMessage;
         this.sendMessageList.forEach(sender => {
             if (sender.msgid == msgid) {
@@ -109,7 +109,7 @@ export class SocketManager {
         }
         else {
             //把proto給遊戲, 讓遊戲自行決定要用什麼方法組包
-            let buffer = target.encode();
+            let buffer = target.encode(data);
             this.send(buffer);
         }
     }
@@ -145,7 +145,7 @@ export interface ISendMessage {
     msgid: number;
 
     /**組包 */
-    encode(): Uint8Array;
+    encode(data: any): Uint8Array;
 }
 
 

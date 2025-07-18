@@ -48,7 +48,7 @@ export class SettingsPage1 extends BaseSettingsPage {
     public static clickMenu: XEvent = new XEvent();
 
     /**設定免費轉次數 */
-    public static setFreeSpinNum: XEvent1<number> = new XEvent1();
+    public static setFreeSpinRemainCount: XEvent1<number> = new XEvent1();
     public static setFreeSpinVisible: XEvent1<boolean> = new XEvent1();
 
     @property({ type: SpriteFrame })
@@ -79,6 +79,9 @@ export class SettingsPage1 extends BaseSettingsPage {
     private pressTimer: number = 0;
     private pressThreshold: number = 0.2;
     private minPressThreshold: number = 0.1;
+
+    /**是否正在免費轉(免費轉中禁止使用任一按鈕) */
+    private isFreeSpin: boolean = false;
 
     private onTouchPlus(): void {
         this.buttonDirection = 1;
@@ -263,10 +266,11 @@ export class SettingsPage1 extends BaseSettingsPage {
         let freeSpinLabel: Label = this.node.getChildByPath("FreeSpin/spinNumber").getComponent(Label);
         let freeSpinNode: Node = this.node.getChildByPath("FreeSpin");
         freeSpinNode.active = false;
-        SettingsPage1.setFreeSpinNum.on((value) => {
+        SettingsPage1.setFreeSpinRemainCount.on((value) => {
             freeSpinLabel.string = value.toString();
         }, this);
         SettingsPage1.setFreeSpinVisible.on((visible) => {
+            this.isFreeSpin = visible;
             freeSpinNode.active = visible;
         }, this);
         this.node.active = true;
@@ -324,6 +328,9 @@ export class SettingsPage1 extends BaseSettingsPage {
     }
 
     private setEnabled(enabled: boolean) {
+        //免費轉中禁止使用任一按鈕
+        enabled = enabled && this.isFreeSpin === false;
+
         //非自動轉才能禁用
         let autoEnabled: boolean = enabled || BaseDataManager.getInstance().auto.isAutoPlay();
         let invisibleColor = new Color(255, 255, 255, 0);

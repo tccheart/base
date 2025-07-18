@@ -15,6 +15,7 @@ import { BaseDataManager } from "../main/BaseDataManager";
 import { BaseEvent } from "../main/BaseEvent";
 import { AutoPlayMode, ModuleID, SpinButtonState, TurboMode } from "../types/BaseType";
 import { APIManager } from "./APIManager";
+import { PromoManager } from "./PromoManager";
 
 /**
  * 共用UI管理
@@ -45,14 +46,7 @@ export class UIManager {
             }, this);
 
             //開啟活動按鈕
-            if (BaseDataManager.getInstance().hasCampaign() === true) {
-                FreeSpinInfoBtn.show.emit();
-
-                if (BaseDataManager.getInstance().notifiable_campaign_list.length > 0) {
-                    let curCampaign = BaseDataManager.getInstance().notifiable_campaign_list[0];
-                    FreeSpinBonus.showReminder.emit(curCampaign.campaign_id, curCampaign.redirect_game_id);
-                }
-            }
+            PromoManager.getInstance().onGameStart();
         }, this);
 
         //操作介面一 ======================================================
