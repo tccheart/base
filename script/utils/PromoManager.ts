@@ -43,18 +43,17 @@ export class PromoManager {
     /**
      * 遊戲開始
      */
-    public onGameStart(): void {
+    public checkInfoBtn(): void {
 
-        if (this.hasCampaign() === true) {
-            //顯示活動資訊按鈕
-            FreeSpinInfoBtn.show.emit();
-            FreeSpinInfoBtn.clickInfo.on(() => {
-                FreeSpinBonus.showInfo.emit();
-            }, this);
-
-            //檢查是否需要主動跳提示
-            this.checkReminder();
+        if (this.hasCampaign() === false) {
+            return;
         }
+
+        //顯示活動資訊按鈕
+        FreeSpinInfoBtn.show.emit();
+        FreeSpinInfoBtn.clickInfo.on(() => {
+            FreeSpinBonus.showInfo.emit();
+        }, this);
     }
 
     public reset(): void {
@@ -89,7 +88,7 @@ export class PromoManager {
     /**
      * 檢查是否需要主動提示
      */
-    private checkReminder(): void {
+    public checkReminder(): void {
         if (this.notifiable_campaign_list.length > 0) {
             let curCampaign = this.notifiable_campaign_list.shift();
             FreeSpinBonus.showReminder.emit(curCampaign.campaign_id, '');

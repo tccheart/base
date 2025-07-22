@@ -19,6 +19,9 @@ export abstract class BaseIdleTask extends GameTask {
 
     protected name: string = "IdleTask";
 
+    /**是否為首次Idle */
+    private static isFirstIdle: boolean = true;
+
     execute(): void {
         BaseDataManager.getInstance().curModuleID = ModuleID.BS;
 
@@ -50,6 +53,16 @@ export abstract class BaseIdleTask extends GameTask {
     }
 
     private idleState(): void {
+
+        //第一次Idle要做的事情
+        if (BaseIdleTask.isFirstIdle === true) {
+            BaseIdleTask.isFirstIdle = false;
+            //確認是否要開啟活動按鈕
+            PromoManager.getInstance().checkInfoBtn();
+        }
+
+        //檢查是否需要主動提示
+        PromoManager.getInstance().checkReminder();
 
         InfoBar.setEnabled.emit(true);
 

@@ -2,8 +2,6 @@ import { KeyCode } from "cc";
 import { AutoPage } from "../../components/autoPage/AutoPage";
 import { BackGame } from "../../components/backGame/BackGame";
 import { BetPage } from "../../components/betPage/BetPage";
-import { FreeSpinBonus } from "../../components/campaign/FreeSpinBonus";
-import { FreeSpinInfoBtn } from "../../components/campaign/FreeSpinInfoBtn";
 import { GameHistory } from "../../components/gameHistory/GameHistory";
 import { InfoBar } from "../../components/infoBar/InfoBar";
 import { Notice } from "../../components/notice/Notice";
@@ -15,7 +13,6 @@ import { BaseDataManager } from "../main/BaseDataManager";
 import { BaseEvent } from "../main/BaseEvent";
 import { AutoPlayMode, ModuleID, SpinButtonState, TurboMode } from "../types/BaseType";
 import { APIManager } from "./APIManager";
-import { PromoManager } from "./PromoManager";
 
 /**
  * 共用UI管理
@@ -44,9 +41,6 @@ export class UIManager {
                     this.onClickSpin();
                 }
             }, this);
-
-            //開啟活動按鈕
-            PromoManager.getInstance().onGameStart();
         }, this);
 
         //操作介面一 ======================================================
