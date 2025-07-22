@@ -91,7 +91,7 @@ export class PromoManager {
      */
     private checkReminder(): void {
         if (this.notifiable_campaign_list.length > 0) {
-            let curCampaign = this.notifiable_campaign_list[0];
+            let curCampaign = this.notifiable_campaign_list.shift();
             FreeSpinBonus.showReminder.emit(curCampaign.campaign_id, '');
             //開啟reminder後, 只有可能"關閉"或"開始Spin"
             FreeSpinBonus.clickClose.once(() => {
