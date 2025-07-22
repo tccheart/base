@@ -2,15 +2,16 @@
 //ts
 import { Notice } from "db://assets/base/components/notice/Notice";
 import { BaseConst } from "db://assets/base/script/constant/BaseConst";
+import { SettingsPage1 } from "../../components/settingsPage/SettingsPage1";
 import { BaseDataManager } from "../main/BaseDataManager";
 import { BaseEvent } from "../main/BaseEvent";
 import { IReceiveMessage } from "../socket/SocketManager";
 import { ModuleID } from "../types/BaseType";
 import { APIManager } from "../utils/APIManager";
 import { ErrorCode, ErrorManager } from "../utils/ErrorManager";
+import { PromoManager } from "../utils/PromoManager";
 import { TimeoutManager } from "../utils/TimeoutManager";
 import { XUtils } from "../utils/XUtils";
-import { PromoManager } from "../utils/PromoManager";
 
 /**
  * Spin結果回傳
@@ -61,8 +62,9 @@ export class ResultRecall implements IReceiveMessage {
             BaseEvent.refreshCredit.emit(BaseDataManager.getInstance().playerCent);
         }
 
-        if (message.campaign_data){
+        if (message.campaign_data) {
             PromoManager.getInstance().updateCampaign(message.campaign_data);
+            SettingsPage1.setFreeSpinRemainCount.emit(PromoManager.getInstance().curCampaignRemainCount--);
         }
 
         //傳送SPIN結果
