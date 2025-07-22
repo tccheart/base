@@ -35,7 +35,7 @@ export abstract class BaseIdleTask extends GameTask {
         }
 
         //免費轉
-        if (PromoManager.getInstance().hasFreeSpinRemainCount() === true) {
+        if (PromoManager.getInstance().curCampaignRemainCount > 0) {
             this.onSpin(false);
         }
         //自動轉
@@ -89,12 +89,6 @@ export abstract class BaseIdleTask extends GameTask {
             AudioManager.getInstance().stop(AudioKey.BsMusic, 1);
         });
 
-        //重置
-        if (PromoManager.getInstance().isFreeSpin() === true) {
-            PromoManager.getInstance().reset();
-            SettingsPage1.setFreeSpinVisible.emit(false);
-        }
-
         this.childExecute();
     }
 
@@ -117,8 +111,16 @@ export abstract class BaseIdleTask extends GameTask {
                 BaseDataManager.getInstance().auto.stopAuto();
             }
 
-            SettingsPage1.setFreeSpinVisible.emit(true);
-            SettingsPage1.setFreeSpinRemainCount.emit(PromoManager.getInstance().curCampaignRemainCount--);
+            //Spin時就先扣除次數, 假設3次會顯示2、1、空
+            PromoManager.getInstance().curCampaignRemainCount -= 1;
+            if (PromoManager.getInstance().curCampaignRemainCount > 0) {
+                SettingsPage1.setFreeSpinVisible.emit(true);
+                SettingsPage1.setFreeSpinRemainCount.emit(PromoManager.getInstance().curCampaignRemainCount);
+            }
+            else {
+                SettingsPage1.setFreeSpinVisible.emit(false);
+                PromoManager.getInstance().reset();
+            }
 
             this.sendSpin();
         }

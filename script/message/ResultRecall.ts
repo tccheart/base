@@ -2,7 +2,6 @@
 //ts
 import { Notice } from "db://assets/base/components/notice/Notice";
 import { BaseConst } from "db://assets/base/script/constant/BaseConst";
-import { SettingsPage1 } from "../../components/settingsPage/SettingsPage1";
 import { BaseDataManager } from "../main/BaseDataManager";
 import { BaseEvent } from "../main/BaseEvent";
 import { IReceiveMessage } from "../socket/SocketManager";
@@ -65,7 +64,6 @@ export class ResultRecall implements IReceiveMessage {
         if (message.campaign_data) {
             console.log("SR活動資訊: " + JSON.stringify(message.campaign_data));
             PromoManager.getInstance().updateCampaign(message.campaign_data);
-            SettingsPage1.setFreeSpinRemainCount.emit(PromoManager.getInstance().curCampaignRemainCount--);
         }
 
         //傳送SPIN結果

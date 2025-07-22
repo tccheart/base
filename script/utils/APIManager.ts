@@ -168,11 +168,29 @@ export class APIManager {
     }
 
     public getPromoReminderUrl(): string {
-        return 'https://platform-dev.5gg.win/#/promo?lang=en-US';
+        let url = '';
+        if (this.psAPI) {
+            url += `https://platform-dev.5gg.win/#/promo`;
+            url += `?lang=${this.psAPI.hostInfo.lang}`
+        }
+        else {
+            url += 'https://platform-dev.5gg.win/#/promo';
+            url += `?lang=zh-TW`
+        }
+        return url;
     }
 
     public getPromoInfoUrl(): string {
-        return 'https://platform-dev.5gg.win/#/promo/info?lang=en-US';
+        let url = '';
+        if (this.psAPI) {
+            url += 'https://platform-dev.5gg.win/#/promo/info';
+            url += `?lang=${this.psAPI.hostInfo.lang}`
+        }
+        else {
+            url += 'https://platform-dev.5gg.win/#/promo/info';
+            url += `?lang=zh-TW`
+        }
+        return url;
     }
 
     private getURLParameter = function (param) {

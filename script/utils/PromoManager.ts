@@ -109,11 +109,7 @@ export class PromoManager {
     public hasCampaign(): boolean {
         return this.campaign_list.length > 0;
     }
-
-    public hasFreeSpinRemainCount(): boolean {
-        return this.curCampaignRemainCount > 0;
-    }
-
+    
     public isFreeSpin(): boolean {
         return this.curCampaignID !== "";
     }
