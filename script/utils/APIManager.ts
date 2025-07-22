@@ -170,7 +170,7 @@ export class APIManager {
     public getPromoReminderUrl(): string {
         let url = '';
         if (this.psAPI) {
-            url += `https://platform-dev.5gg.win/#/promo`;
+            url = `${this.psAPI.origin}/campaign/promo`
             url += `?lang=${this.psAPI.hostInfo.lang}`
         }
         else {
@@ -183,7 +183,7 @@ export class APIManager {
     public getPromoInfoUrl(): string {
         let url = '';
         if (this.psAPI) {
-            url += 'https://platform-dev.5gg.win/#/promo/info';
+            url = `${this.psAPI.origin}/campaign/promo_info`
             url += `?lang=${this.psAPI.hostInfo.lang}`
         }
         else {
