@@ -64,6 +64,13 @@ export abstract class BaseIdleTask extends GameTask {
         //檢查是否需要主動提示
         PromoManager.getInstance().checkReminder();
 
+        //檢查是否剛活動結束要跳結算
+        if (PromoManager.getInstance().isFreeSpin() === true) {
+            PromoManager.getInstance().showSettle();
+            PromoManager.getInstance().reset();
+        }
+
+
         InfoBar.setEnabled.emit(true);
 
         SettingsPage1.lessEnabled.emit(BaseDataManager.getInstance().bet.getLessEnabled());
@@ -119,7 +126,6 @@ export abstract class BaseIdleTask extends GameTask {
             }
             else {
                 SettingsPage1.setFreeSpinVisible.emit(false);
-                PromoManager.getInstance().reset();
             }
 
             this.sendSpin();

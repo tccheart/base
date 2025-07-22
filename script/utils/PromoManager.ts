@@ -106,6 +106,17 @@ export class PromoManager {
         }
     }
 
+    /**
+     * 顯示活動結算
+     */
+    public showSettle(): void {
+        FreeSpinBonus.showReminder.emit(PromoManager.getInstance().curCampaignID, '');
+        //開啟reminder後, 只有可能"關閉"或"開始Spin"
+        FreeSpinBonus.clickClose.once(() => {
+            FreeSpinBonus.hide.emit();
+        }, this);
+    }
+
     public hasCampaign(): boolean {
         return this.campaign_list.length > 0;
     }

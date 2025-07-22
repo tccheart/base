@@ -32,6 +32,9 @@ export class FreeSpinBonus extends Component {
     /**活動ID */
     private campaignID: string;
 
+    /**關閉按鈕 */
+    private closeBtnNode: Node;
+
     /**
      * 
      */
@@ -43,8 +46,8 @@ export class FreeSpinBonus extends Component {
         this.loading.getChildByPath('LogoLoading').active = useLogo;
 
         //點擊Info關閉按鈕
-        let btn = this.node.getChildByPath("Button");
-        btn.on(Button.EventType.CLICK, () => {
+        this.closeBtnNode = this.node.getChildByPath("Button");
+        this.closeBtnNode.on(Button.EventType.CLICK, () => {
             AudioManager.getInstance().play(AudioKey.BtnClick);
             this.onHide();
         }, this)
@@ -137,6 +140,8 @@ export class FreeSpinBonus extends Component {
         this.webView.node.setPosition(0, 0);
 
         this.onShowUrl(APIManager.getInstance().getPromoReminderUrl());
+
+        this.closeBtnNode.active = false;
     }
 
     /**
@@ -148,6 +153,9 @@ export class FreeSpinBonus extends Component {
         this.webView.node.setPosition(0, 95);
 
         this.onShowUrl(APIManager.getInstance().getPromoInfoUrl());
+
+        this.closeBtnNode.active = true;
+
     }
 
     private onShowUrl(url: string): void {
