@@ -59,6 +59,7 @@ export class PromoManager {
     public reset(): void {
         this.curCampaignID = '';
         this.curCampaignRemainCount = 0;
+        BaseDataManager.getInstance().bet.setPromoRate(-1);
     }
 
     /**
@@ -68,11 +69,12 @@ export class PromoManager {
      * @param campaign_status 活動類型
      * @param remain_count 活動剩餘次數
      */
-    public responseCampaign(campaign_id: string, campaign_type: number, campaign_status: number, remain_count: number): void {
+    public responseCampaign(campaign_id: string, campaign_type: number, campaign_status: number, remain_count: number, bet_rate: number): void {
 
         //送出免費轉Spin
         this.curCampaignRemainCount = remain_count;
         this.curCampaignID = campaign_id;
+        BaseDataManager.getInstance().bet.setPromoRate(bet_rate);
         //送出Spin
         BaseEvent.clickSpin.emit(false);
     }

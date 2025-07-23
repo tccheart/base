@@ -16,6 +16,6 @@ export class CampaignRecall implements IReceiveMessage {
             return;
         }
 
-        PromoManager.getInstance().responseCampaign(message.campaign_id, message.campaign_type, message.campaign_status, message.remaining_count);
+        PromoManager.getInstance().responseCampaign(message.campaign_id, message.campaign_type, message.campaign_status, message.remaining_count, message.bet_rate);
     }
 }

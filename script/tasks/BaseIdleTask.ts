@@ -123,6 +123,7 @@ export abstract class BaseIdleTask extends GameTask {
             if (PromoManager.getInstance().curCampaignRemainCount > 0) {
                 SettingsPage1.setFreeSpinVisible.emit(true);
                 SettingsPage1.setFreeSpinRemainCount.emit(PromoManager.getInstance().curCampaignRemainCount);
+                BaseEvent.refreshBet.emit(BaseDataManager.getInstance().bet.getCurTotal());
             }
             else {
                 SettingsPage1.setFreeSpinVisible.emit(false);

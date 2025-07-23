@@ -23,6 +23,9 @@ export class BetData {
     /**外部只能透過改TotalIndex來控制其他index */
     private TotalIndex: number = 0;
 
+    /**活動面額 */
+    private promoRate: number = -1;
+
     private setTotalIndex(index: number): void {
         this.TotalIndex = index;
 
@@ -133,7 +136,7 @@ export class BetData {
      * @returns 
      */
     public getCurTotal(): number {
-        return this.TotalArray[this.TotalIndex];
+        return this.getCurRate() * this.getCurBet() * this.getCurLine();
 
     }
 
@@ -154,7 +157,12 @@ export class BetData {
     }
 
     public getCurRate(): number {
-        return this.getRateAt(this.rateIdx);
+        if (this.promoRate != -1) {
+            return this.promoRate;
+        }
+        else {
+            return this.getRateAt(this.rateIdx);
+        }
     }
 
     public getCurBet(): number {
@@ -196,6 +204,14 @@ export class BetData {
     /**Bet、Rate的組合 */
     public getTotalXAt(idx: number): number[] {
         return this.TotalArrayX[idx];
+    }
+
+    /**
+     * 設定活動面額
+     * @param value 
+     */
+    public setPromoRate(value: number): void {
+        this.promoRate = value;
     }
 }
 

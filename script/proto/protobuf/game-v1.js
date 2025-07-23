@@ -20027,7 +20027,7 @@
                          * Properties of a DeadshotWilds.
                          * @memberof s5g.game.proto.SlotResult
                          * @interface IDeadshotWilds
-                         * @property {Array.<number>|null} [is_golden] DeadshotWilds is_golden
+                         * @property {Array.<s5g.game.proto.SlotResult.DeadshotWilds.IGoldenPattern>|null} [golden_pattern] DeadshotWilds golden_pattern
                          */
     
                         /**
@@ -20039,7 +20039,7 @@
                          * @param {s5g.game.proto.SlotResult.IDeadshotWilds=} [properties] Properties to set
                          */
                         function DeadshotWilds(properties) {
-                            this.is_golden = [];
+                            this.golden_pattern = [];
                             if (properties)
                                 for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                                     if (properties[keys[i]] != null)
@@ -20047,12 +20047,12 @@
                         }
     
                         /**
-                         * DeadshotWilds is_golden.
-                         * @member {Array.<number>} is_golden
+                         * DeadshotWilds golden_pattern.
+                         * @member {Array.<s5g.game.proto.SlotResult.DeadshotWilds.IGoldenPattern>} golden_pattern
                          * @memberof s5g.game.proto.SlotResult.DeadshotWilds
                          * @instance
                          */
-                        DeadshotWilds.prototype.is_golden = $util.emptyArray;
+                        DeadshotWilds.prototype.golden_pattern = $util.emptyArray;
     
                         /**
                          * Creates a new DeadshotWilds instance using the specified properties.
@@ -20078,9 +20078,9 @@
                         DeadshotWilds.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
-                            if (message.is_golden != null && message.is_golden.length)
-                                for (var i = 0; i < message.is_golden.length; ++i)
-                                    writer.uint32(/* id 1, wireType 0 =*/8).int32(message.is_golden[i]);
+                            if (message.golden_pattern != null && message.golden_pattern.length)
+                                for (var i = 0; i < message.golden_pattern.length; ++i)
+                                    $root.s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern.encode(message.golden_pattern[i], writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
                             return writer;
                         };
     
@@ -20116,14 +20116,9 @@
                                 var tag = reader.uint32();
                                 switch (tag >>> 3) {
                                 case 1:
-                                    if (!(message.is_golden && message.is_golden.length))
-                                        message.is_golden = [];
-                                    if ((tag & 7) === 2) {
-                                        var end2 = reader.uint32() + reader.pos;
-                                        while (reader.pos < end2)
-                                            message.is_golden.push(reader.int32());
-                                    } else
-                                        message.is_golden.push(reader.int32());
+                                    if (!(message.golden_pattern && message.golden_pattern.length))
+                                        message.golden_pattern = [];
+                                    message.golden_pattern.push($root.s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern.decode(reader, reader.uint32()));
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -20160,12 +20155,14 @@
                         DeadshotWilds.verify = function verify(message) {
                             if (typeof message !== "object" || message === null)
                                 return "object expected";
-                            if (message.is_golden != null && message.hasOwnProperty("is_golden")) {
-                                if (!Array.isArray(message.is_golden))
-                                    return "is_golden: array expected";
-                                for (var i = 0; i < message.is_golden.length; ++i)
-                                    if (!$util.isInteger(message.is_golden[i]))
-                                        return "is_golden: integer[] expected";
+                            if (message.golden_pattern != null && message.hasOwnProperty("golden_pattern")) {
+                                if (!Array.isArray(message.golden_pattern))
+                                    return "golden_pattern: array expected";
+                                for (var i = 0; i < message.golden_pattern.length; ++i) {
+                                    var error = $root.s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern.verify(message.golden_pattern[i]);
+                                    if (error)
+                                        return "golden_pattern." + error;
+                                }
                             }
                             return null;
                         };
@@ -20182,12 +20179,15 @@
                             if (object instanceof $root.s5g.game.proto.SlotResult.DeadshotWilds)
                                 return object;
                             var message = new $root.s5g.game.proto.SlotResult.DeadshotWilds();
-                            if (object.is_golden) {
-                                if (!Array.isArray(object.is_golden))
-                                    throw TypeError(".s5g.game.proto.SlotResult.DeadshotWilds.is_golden: array expected");
-                                message.is_golden = [];
-                                for (var i = 0; i < object.is_golden.length; ++i)
-                                    message.is_golden[i] = object.is_golden[i] | 0;
+                            if (object.golden_pattern) {
+                                if (!Array.isArray(object.golden_pattern))
+                                    throw TypeError(".s5g.game.proto.SlotResult.DeadshotWilds.golden_pattern: array expected");
+                                message.golden_pattern = [];
+                                for (var i = 0; i < object.golden_pattern.length; ++i) {
+                                    if (typeof object.golden_pattern[i] !== "object")
+                                        throw TypeError(".s5g.game.proto.SlotResult.DeadshotWilds.golden_pattern: object expected");
+                                    message.golden_pattern[i] = $root.s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern.fromObject(object.golden_pattern[i]);
+                                }
                             }
                             return message;
                         };
@@ -20206,11 +20206,11 @@
                                 options = {};
                             var object = {};
                             if (options.arrays || options.defaults)
-                                object.is_golden = [];
-                            if (message.is_golden && message.is_golden.length) {
-                                object.is_golden = [];
-                                for (var j = 0; j < message.is_golden.length; ++j)
-                                    object.is_golden[j] = message.is_golden[j];
+                                object.golden_pattern = [];
+                            if (message.golden_pattern && message.golden_pattern.length) {
+                                object.golden_pattern = [];
+                                for (var j = 0; j < message.golden_pattern.length; ++j)
+                                    object.golden_pattern[j] = $root.s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern.toObject(message.golden_pattern[j], options);
                             }
                             return object;
                         };
@@ -20225,6 +20225,214 @@
                         DeadshotWilds.prototype.toJSON = function toJSON() {
                             return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
                         };
+    
+                        DeadshotWilds.GoldenPattern = (function() {
+    
+                            /**
+                             * Properties of a GoldenPattern.
+                             * @memberof s5g.game.proto.SlotResult.DeadshotWilds
+                             * @interface IGoldenPattern
+                             * @property {Array.<number>|null} [is_golden] GoldenPattern is_golden
+                             */
+    
+                            /**
+                             * Constructs a new GoldenPattern.
+                             * @memberof s5g.game.proto.SlotResult.DeadshotWilds
+                             * @classdesc Represents a GoldenPattern.
+                             * @implements IGoldenPattern
+                             * @constructor
+                             * @param {s5g.game.proto.SlotResult.DeadshotWilds.IGoldenPattern=} [properties] Properties to set
+                             */
+                            function GoldenPattern(properties) {
+                                this.is_golden = [];
+                                if (properties)
+                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                        if (properties[keys[i]] != null)
+                                            this[keys[i]] = properties[keys[i]];
+                            }
+    
+                            /**
+                             * GoldenPattern is_golden.
+                             * @member {Array.<number>} is_golden
+                             * @memberof s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern
+                             * @instance
+                             */
+                            GoldenPattern.prototype.is_golden = $util.emptyArray;
+    
+                            /**
+                             * Creates a new GoldenPattern instance using the specified properties.
+                             * @function create
+                             * @memberof s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern
+                             * @static
+                             * @param {s5g.game.proto.SlotResult.DeadshotWilds.IGoldenPattern=} [properties] Properties to set
+                             * @returns {s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern} GoldenPattern instance
+                             */
+                            GoldenPattern.create = function create(properties) {
+                                return new GoldenPattern(properties);
+                            };
+    
+                            /**
+                             * Encodes the specified GoldenPattern message. Does not implicitly {@link s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern.verify|verify} messages.
+                             * @function encode
+                             * @memberof s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern
+                             * @static
+                             * @param {s5g.game.proto.SlotResult.DeadshotWilds.IGoldenPattern} message GoldenPattern message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            GoldenPattern.encode = function encode(message, writer) {
+                                if (!writer)
+                                    writer = $Writer.create();
+                                if (message.is_golden != null && message.is_golden.length)
+                                    for (var i = 0; i < message.is_golden.length; ++i)
+                                        writer.uint32(/* id 1, wireType 0 =*/8).int32(message.is_golden[i]);
+                                return writer;
+                            };
+    
+                            /**
+                             * Encodes the specified GoldenPattern message, length delimited. Does not implicitly {@link s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern.verify|verify} messages.
+                             * @function encodeDelimited
+                             * @memberof s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern
+                             * @static
+                             * @param {s5g.game.proto.SlotResult.DeadshotWilds.IGoldenPattern} message GoldenPattern message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            GoldenPattern.encodeDelimited = function encodeDelimited(message, writer) {
+                                return this.encode(message, writer).ldelim();
+                            };
+    
+                            /**
+                             * Decodes a GoldenPattern message from the specified reader or buffer.
+                             * @function decode
+                             * @memberof s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @param {number} [length] Message length if known beforehand
+                             * @returns {s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern} GoldenPattern
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            GoldenPattern.decode = function decode(reader, length) {
+                                if (!(reader instanceof $Reader))
+                                    reader = $Reader.create(reader);
+                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern();
+                                while (reader.pos < end) {
+                                    var tag = reader.uint32();
+                                    switch (tag >>> 3) {
+                                    case 1:
+                                        if (!(message.is_golden && message.is_golden.length))
+                                            message.is_golden = [];
+                                        if ((tag & 7) === 2) {
+                                            var end2 = reader.uint32() + reader.pos;
+                                            while (reader.pos < end2)
+                                                message.is_golden.push(reader.int32());
+                                        } else
+                                            message.is_golden.push(reader.int32());
+                                        break;
+                                    default:
+                                        reader.skipType(tag & 7);
+                                        break;
+                                    }
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Decodes a GoldenPattern message from the specified reader or buffer, length delimited.
+                             * @function decodeDelimited
+                             * @memberof s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @returns {s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern} GoldenPattern
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            GoldenPattern.decodeDelimited = function decodeDelimited(reader) {
+                                if (!(reader instanceof $Reader))
+                                    reader = new $Reader(reader);
+                                return this.decode(reader, reader.uint32());
+                            };
+    
+                            /**
+                             * Verifies a GoldenPattern message.
+                             * @function verify
+                             * @memberof s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern
+                             * @static
+                             * @param {Object.<string,*>} message Plain object to verify
+                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                             */
+                            GoldenPattern.verify = function verify(message) {
+                                if (typeof message !== "object" || message === null)
+                                    return "object expected";
+                                if (message.is_golden != null && message.hasOwnProperty("is_golden")) {
+                                    if (!Array.isArray(message.is_golden))
+                                        return "is_golden: array expected";
+                                    for (var i = 0; i < message.is_golden.length; ++i)
+                                        if (!$util.isInteger(message.is_golden[i]))
+                                            return "is_golden: integer[] expected";
+                                }
+                                return null;
+                            };
+    
+                            /**
+                             * Creates a GoldenPattern message from a plain object. Also converts values to their respective internal types.
+                             * @function fromObject
+                             * @memberof s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern
+                             * @static
+                             * @param {Object.<string,*>} object Plain object
+                             * @returns {s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern} GoldenPattern
+                             */
+                            GoldenPattern.fromObject = function fromObject(object) {
+                                if (object instanceof $root.s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern)
+                                    return object;
+                                var message = new $root.s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern();
+                                if (object.is_golden) {
+                                    if (!Array.isArray(object.is_golden))
+                                        throw TypeError(".s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern.is_golden: array expected");
+                                    message.is_golden = [];
+                                    for (var i = 0; i < object.is_golden.length; ++i)
+                                        message.is_golden[i] = object.is_golden[i] | 0;
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Creates a plain object from a GoldenPattern message. Also converts values to other types if specified.
+                             * @function toObject
+                             * @memberof s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern
+                             * @static
+                             * @param {s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern} message GoldenPattern
+                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                             * @returns {Object.<string,*>} Plain object
+                             */
+                            GoldenPattern.toObject = function toObject(message, options) {
+                                if (!options)
+                                    options = {};
+                                var object = {};
+                                if (options.arrays || options.defaults)
+                                    object.is_golden = [];
+                                if (message.is_golden && message.is_golden.length) {
+                                    object.is_golden = [];
+                                    for (var j = 0; j < message.is_golden.length; ++j)
+                                        object.is_golden[j] = message.is_golden[j];
+                                }
+                                return object;
+                            };
+    
+                            /**
+                             * Converts this GoldenPattern to JSON.
+                             * @function toJSON
+                             * @memberof s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern
+                             * @instance
+                             * @returns {Object.<string,*>} JSON object
+                             */
+                            GoldenPattern.prototype.toJSON = function toJSON() {
+                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                            };
+    
+                            return GoldenPattern;
+                        })();
     
                         return DeadshotWilds;
                     })();
@@ -48103,6 +48311,7 @@
                      * @property {number} campaign_type CampaignRecall campaign_type
                      * @property {number} campaign_status CampaignRecall campaign_status
                      * @property {number|null} [remaining_count] CampaignRecall remaining_count
+                     * @property {number|null} [bet_rate] CampaignRecall bet_rate
                      */
     
                     /**
@@ -48169,6 +48378,14 @@
                     CampaignRecall.prototype.remaining_count = 0;
     
                     /**
+                     * CampaignRecall bet_rate.
+                     * @member {number} bet_rate
+                     * @memberof s5g.game.proto.CampaignRecall
+                     * @instance
+                     */
+                    CampaignRecall.prototype.bet_rate = 0;
+    
+                    /**
                      * Creates a new CampaignRecall instance using the specified properties.
                      * @function create
                      * @memberof s5g.game.proto.CampaignRecall
@@ -48199,6 +48416,8 @@
                         writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.campaign_status);
                         if (message.remaining_count != null && Object.hasOwnProperty.call(message, "remaining_count"))
                             writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.remaining_count);
+                        if (message.bet_rate != null && Object.hasOwnProperty.call(message, "bet_rate"))
+                            writer.uint32(/* id 7, wireType 0 =*/56).uint32(message.bet_rate);
                         return writer;
                     };
     
@@ -48250,6 +48469,9 @@
                                 break;
                             case 6:
                                 message.remaining_count = reader.uint32();
+                                break;
+                            case 7:
+                                message.bet_rate = reader.uint32();
                                 break;
                             default:
                                 reader.skipType(tag & 7);
@@ -48352,6 +48574,9 @@
                         if (message.remaining_count != null && message.hasOwnProperty("remaining_count"))
                             if (!$util.isInteger(message.remaining_count))
                                 return "remaining_count: integer expected";
+                        if (message.bet_rate != null && message.hasOwnProperty("bet_rate"))
+                            if (!$util.isInteger(message.bet_rate))
+                                return "bet_rate: integer expected";
                         return null;
                     };
     
@@ -48527,6 +48752,8 @@
                             message.campaign_status = object.campaign_status >>> 0;
                         if (object.remaining_count != null)
                             message.remaining_count = object.remaining_count >>> 0;
+                        if (object.bet_rate != null)
+                            message.bet_rate = object.bet_rate >>> 0;
                         return message;
                     };
     
@@ -48550,6 +48777,7 @@
                             object.campaign_type = 0;
                             object.campaign_status = 0;
                             object.remaining_count = 0;
+                            object.bet_rate = 0;
                         }
                         if (message.msgid != null && message.hasOwnProperty("msgid"))
                             object.msgid = options.enums === String ? $root.s5g.game.proto.EMSGID[message.msgid] : message.msgid;
@@ -48563,6 +48791,8 @@
                             object.campaign_status = message.campaign_status;
                         if (message.remaining_count != null && message.hasOwnProperty("remaining_count"))
                             object.remaining_count = message.remaining_count;
+                        if (message.bet_rate != null && message.hasOwnProperty("bet_rate"))
+                            object.bet_rate = message.bet_rate;
                         return object;
                     };
     

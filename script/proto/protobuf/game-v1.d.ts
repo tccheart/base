@@ -6903,8 +6903,8 @@ export namespace s5g {
                 /** Properties of a DeadshotWilds. */
                 interface IDeadshotWilds {
 
-                    /** DeadshotWilds is_golden */
-                    is_golden?: (number[]|null);
+                    /** DeadshotWilds golden_pattern */
+                    golden_pattern?: (s5g.game.proto.SlotResult.DeadshotWilds.IGoldenPattern[]|null);
                 }
 
                 /** Represents a DeadshotWilds. */
@@ -6916,8 +6916,8 @@ export namespace s5g {
                      */
                     constructor(properties?: s5g.game.proto.SlotResult.IDeadshotWilds);
 
-                    /** DeadshotWilds is_golden. */
-                    public is_golden: number[];
+                    /** DeadshotWilds golden_pattern. */
+                    public golden_pattern: s5g.game.proto.SlotResult.DeadshotWilds.IGoldenPattern[];
 
                     /**
                      * Creates a new DeadshotWilds instance using the specified properties.
@@ -6988,6 +6988,99 @@ export namespace s5g {
                      * @returns JSON object
                      */
                     public toJSON(): { [k: string]: any };
+                }
+
+                namespace DeadshotWilds {
+
+                    /** Properties of a GoldenPattern. */
+                    interface IGoldenPattern {
+
+                        /** GoldenPattern is_golden */
+                        is_golden?: (number[]|null);
+                    }
+
+                    /** Represents a GoldenPattern. */
+                    class GoldenPattern implements IGoldenPattern {
+
+                        /**
+                         * Constructs a new GoldenPattern.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: s5g.game.proto.SlotResult.DeadshotWilds.IGoldenPattern);
+
+                        /** GoldenPattern is_golden. */
+                        public is_golden: number[];
+
+                        /**
+                         * Creates a new GoldenPattern instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns GoldenPattern instance
+                         */
+                        public static create(properties?: s5g.game.proto.SlotResult.DeadshotWilds.IGoldenPattern): s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern;
+
+                        /**
+                         * Encodes the specified GoldenPattern message. Does not implicitly {@link s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern.verify|verify} messages.
+                         * @param message GoldenPattern message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: s5g.game.proto.SlotResult.DeadshotWilds.IGoldenPattern, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified GoldenPattern message, length delimited. Does not implicitly {@link s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern.verify|verify} messages.
+                         * @param message GoldenPattern message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: s5g.game.proto.SlotResult.DeadshotWilds.IGoldenPattern, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a GoldenPattern message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns GoldenPattern
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern;
+
+                        /**
+                         * Decodes a GoldenPattern message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns GoldenPattern
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern;
+
+                        /**
+                         * Verifies a GoldenPattern message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a GoldenPattern message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns GoldenPattern
+                         */
+                        public static fromObject(object: { [k: string]: any }): s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern;
+
+                        /**
+                         * Creates a plain object from a GoldenPattern message. Also converts values to other types if specified.
+                         * @param message GoldenPattern
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: s5g.game.proto.SlotResult.DeadshotWilds.GoldenPattern, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this GoldenPattern to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
                 }
             }
 
@@ -15885,6 +15978,9 @@ export namespace s5g {
 
                 /** CampaignRecall remaining_count */
                 remaining_count?: (number|null);
+
+                /** CampaignRecall bet_rate */
+                bet_rate?: (number|null);
             }
 
             /** Represents a CampaignRecall. */
@@ -15913,6 +16009,9 @@ export namespace s5g {
 
                 /** CampaignRecall remaining_count. */
                 public remaining_count: number;
+
+                /** CampaignRecall bet_rate. */
+                public bet_rate: number;
 
                 /**
                  * Creates a new CampaignRecall instance using the specified properties.
