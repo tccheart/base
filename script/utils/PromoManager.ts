@@ -19,6 +19,9 @@ export class PromoManager {
     /**剩餘次數 */
     public curCampaignRemainCount: number = 0;
 
+    /**是否正在顯示webview */
+    public isWebViewOpen: boolean = false;
+
     public static getInstance(): PromoManager {
         if (!PromoManager.instance) {
             PromoManager.instance = new PromoManager();
@@ -36,6 +39,7 @@ export class PromoManager {
             FreeSpinBonus.clickPlayNow.once(() => {
                 window.location.replace(window.location.href.replace(BaseDataManager.getInstance().gameID, curCampaign.redirect_game_id));
             }, this);
+            this.isWebViewOpen = true;
             FreeSpinBonus.showReminder.emit(curCampaign.campaign_id, curCampaign.redirect_game_id);
         }
     }
@@ -52,6 +56,7 @@ export class PromoManager {
         //顯示活動資訊按鈕
         FreeSpinInfoBtn.show.emit();
         FreeSpinInfoBtn.clickInfo.on(() => {
+            this.isWebViewOpen = true;
             FreeSpinBonus.showInfo.emit();
         }, this);
     }
@@ -83,8 +88,23 @@ export class PromoManager {
      * 刷新當前活動狀態
      * @param campaignData 
      */
-    public updateCampaign(campaignData: s5g.game.proto.ICampaignData): void {
+    public updateResultCallCampaign(campaignData: s5g.game.proto.ICampaignData): void {
         this.curCampaignRemainCount = campaignData.fsb_remaining_count;
+    }
+
+    /**
+     * 刷新當前活動狀態
+     * @param campaignData 
+     */
+    public updateCampaignEvent(campaign_id: string, campaign_type: number, campaign_status: number): void {
+        //正在開啟就刷新資訊
+        if (this.isWebViewOpen) {
+            FreeSpinBonus.update.emit(campaign_id);
+        }
+        //沒有開啟就等待機再跳提示
+        else {
+            this.notifiable_campaign_list.push({ campaign_id: campaign_id });
+        }
     }
 
     /**
@@ -93,16 +113,17 @@ export class PromoManager {
     public checkReminder(): void {
         if (this.notifiable_campaign_list.length > 0) {
             let curCampaign = this.notifiable_campaign_list.shift();
+            this.isWebViewOpen = true;
             FreeSpinBonus.showReminder.emit(curCampaign.campaign_id, '');
             //開啟reminder後, 只有可能"關閉"或"開始Spin"
             FreeSpinBonus.clickClose.once(() => {
-                FreeSpinBonus.clickPlayNow.off(this);
-                FreeSpinBonus.hide.emit();
+                this.hideFreeSpinBonus();
+
                 this.checkReminder();
             }, this);
             FreeSpinBonus.clickPlayNow.once(() => {
-                FreeSpinBonus.clickClose.off(this);
-                FreeSpinBonus.hide.emit();
+                this.hideFreeSpinBonus();
+
                 SocketManager.getInstance().sendMessage(s5g.game.proto.EMSGID.eCampaignCall, curCampaign.campaign_id);
             }, this);
         }
@@ -112,17 +133,26 @@ export class PromoManager {
      * 顯示活動結算
      */
     public showSettle(): void {
+        this.isWebViewOpen = true;
         FreeSpinBonus.showReminder.emit(PromoManager.getInstance().curCampaignID, '');
         //開啟reminder後, 只有可能"關閉"或"開始Spin"
         FreeSpinBonus.clickClose.once(() => {
-            FreeSpinBonus.hide.emit();
+            this.hideFreeSpinBonus();
         }, this);
+    }
+
+    private hideFreeSpinBonus(): void {
+        FreeSpinBonus.clickPlayNow.off(this);
+        FreeSpinBonus.clickClose.off(this);
+
+        this.isWebViewOpen = false;
+        FreeSpinBonus.hide.emit();
     }
 
     public hasCampaign(): boolean {
         return this.campaign_list.length > 0;
     }
-    
+
     public isFreeSpin(): boolean {
         return this.curCampaignID !== "";
     }

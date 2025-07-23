@@ -3,7 +3,7 @@ import { AudioKey } from 'db://assets/base/script/audio/AudioKey';
 import { AudioManager } from 'db://assets/base/script/audio/AudioManager';
 import { BaseDataManager } from 'db://assets/base/script/main/BaseDataManager';
 import { APIManager } from 'db://assets/base/script/utils/APIManager';
-import { XEvent, XEvent2 } from 'db://assets/base/script/utils/XEvent';
+import { XEvent, XEvent1, XEvent2 } from 'db://assets/base/script/utils/XEvent';
 const { ccclass, property } = _decorator;
 
 /**
@@ -15,6 +15,8 @@ export class FreeSpinBonus extends Component {
     public static showReminder: XEvent2<string, string> = new XEvent2();
     /**顯示活動資訊 */
     public static showInfo: XEvent = new XEvent();
+    /**更新活動資訊 */
+    public static update: XEvent1<string> = new XEvent1();
     /**關閉活動資訊 */
     public static hide: XEvent = new XEvent();
 
@@ -54,6 +56,7 @@ export class FreeSpinBonus extends Component {
 
         FreeSpinBonus.showReminder.on(this.onShowReminder, this);
         FreeSpinBonus.showInfo.on(this.onShowInfo, this);
+        FreeSpinBonus.update.on(this.onUpdatePromo, this);
 
         // 監聽從 webview 發來的訊息
         this.webView = this.node.getChildByPath("WebView").getComponent(WebView);
@@ -101,10 +104,6 @@ export class FreeSpinBonus extends Component {
         //webView 向遊戲告知繼續進行遊戲 (關閉活動 webView)
         else if (webViewData.type === Web2Game.CONTINUE_GAME) {
             FreeSpinBonus.clickClose.emit();
-        }
-        //webView 向遊戲告知執行活動的免費旋轉 (關閉活動 webView，觸發免費旋轉)
-        else if (webViewData.type === Web2Game.PROMO_REMINDER_SPIN) {
-            FreeSpinBonus.clickPlayNow.emit();
         }
         //webView 向遊戲告知執行活動的免費旋轉 (關閉活動 webView，觸發免費旋轉)
         else if (webViewData.type === Web2Game.PROMO_FREE_SPIN) {
@@ -158,6 +157,21 @@ export class FreeSpinBonus extends Component {
 
     }
 
+    /**
+     * 當下為開啟狀態, 直接刷新資訊
+     */
+    private onUpdatePromo(campaignID: string): void {
+        let post = {
+            type: Game2Web.UPDATE_PROMO,
+            timestamp: new Date().getTime(),
+            payload: {
+                campaign_id: campaignID
+            }
+        };
+        document.getElementsByTagName("iframe")[1]['contentWindow'].postMessage(`${JSON.stringify(post)}`, '*');
+
+    }
+
     private onShowUrl(url: string): void {
         this.node.active = true;
         this.loading.active = true;
@@ -182,8 +196,6 @@ enum Web2Game {
     CONTINUE_GAME = 'CONTINUE_GAME',
     /**webView 向遊戲告知執行活動的免費旋轉 (關閉活動 webView，觸發免費旋轉) */
     PROMO_FREE_SPIN = 'PROMO_FREE_SPIN',
-    /**webView 向遊戲告知執行活動的免費旋轉 (關閉活動 webView，觸發提醒免費旋轉) */
-    PROMO_REMINDER_SPIN = 'PROMO_REMINDER_SPIN',
     /**webView 向遊戲取回資料時，傳的資料 */
     GET_PROMO_INFO_VALUE = 'GET_PROMO_INFO_VALUE',
 }
@@ -191,4 +203,6 @@ enum Web2Game {
 enum Game2Web {
     /**遊戲回傳資料給 webView 時，傳的資料 */
     RESPONSE_DATA = 'RESPONSE_DATA',
+    /**遊戲向 webView 告知有活動更新 (當資訊頁 webView 為開啟狀態，且有活動更新時觸發) */
+    UPDATE_PROMO = 'UPDATE_PROMO',
 }

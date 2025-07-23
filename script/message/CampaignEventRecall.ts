@@ -1,4 +1,5 @@
 import { IReceiveMessage } from "../socket/SocketManager";
+import { PromoManager } from "../utils/PromoManager";
 
 /**
  * 通知玩家觸發的活動內容
@@ -8,8 +9,6 @@ export class CampaignEventRecall implements IReceiveMessage {
 
     public decode(uint8: Uint8Array): void {
         const message = s5g.game.proto.CampaignEventRecall.decode(uint8);
-        message.campaign_id
-        message.campaign_status
-        message.campaign_type
+        PromoManager.getInstance().updateCampaignEvent(message.campaign_id, message.campaign_type, message.campaign_status);
     }
 }

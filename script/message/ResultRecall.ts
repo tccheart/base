@@ -63,7 +63,7 @@ export class ResultRecall implements IReceiveMessage {
 
         if (message.campaign_data) {
             console.log("SR活動資訊: " + JSON.stringify(message.campaign_data));
-            PromoManager.getInstance().updateCampaign(message.campaign_data);
+            PromoManager.getInstance().updateResultCallCampaign(message.campaign_data);
         }
 
         //傳送SPIN結果
