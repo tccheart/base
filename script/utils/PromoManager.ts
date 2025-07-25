@@ -97,6 +97,12 @@ export class PromoManager {
      * @param campaignData 
      */
     public updateCampaignEvent(campaign_id: string, campaign_type: number, campaign_status: number): void {
+
+        //活動異動通知時取消自動轉
+        if (BaseDataManager.getInstance().auto.isAutoPlay() == true) {
+            BaseDataManager.getInstance().auto.stopAuto();
+        }
+
         //正在開啟就刷新資訊
         if (this.isWebViewOpen) {
             FreeSpinBonus.update.emit(campaign_id);
