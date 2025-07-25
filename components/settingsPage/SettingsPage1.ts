@@ -1,6 +1,6 @@
 import { _decorator, Button, Color, Input, instantiate, Label, Node, Prefab, sp, Sprite, SpriteFrame } from 'cc';
 import { BaseDataManager } from 'db://assets/base/script/main/BaseDataManager';
-import { SpinButtonState, TurboMode } from 'db://assets/base/script/types/BaseType';
+import { ModuleID, SpinButtonState, TurboMode } from 'db://assets/base/script/types/BaseType';
 import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
 import { AudioKey } from '../../script/audio/AudioKey';
 import { AudioManager } from '../../script/audio/AudioManager';
@@ -271,9 +271,13 @@ export class SettingsPage1 extends BaseSettingsPage {
         }, this);
         SettingsPage1.setFreeSpinVisible.on((visible) => {
             this.isFreeSpin = visible;
-            freeSpinNode.active = visible;
+            freeSpinNode.active = this.isFreeSpin && BaseDataManager.getInstance().isBS();
         }, this);
         this.node.active = true;
+
+        BaseEvent.changeScene.on((moduleID: ModuleID) => {
+            freeSpinNode.active = moduleID === ModuleID.BS && this.isFreeSpin;
+        }, this);
     }
 
     /**
