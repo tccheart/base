@@ -120,14 +120,10 @@ export abstract class BaseIdleTask extends GameTask {
 
             //Spin時就先扣除次數, 假設3次會顯示2、1、空
             PromoManager.getInstance().curCampaignRemainCount -= 1;
-            if (PromoManager.getInstance().curCampaignRemainCount > 0) {
-                SettingsPage1.setFreeSpinVisible.emit(true);
-                SettingsPage1.setFreeSpinRemainCount.emit(PromoManager.getInstance().curCampaignRemainCount);
-                BaseEvent.refreshBet.emit(BaseDataManager.getInstance().bet.getCurTotal());
-            }
-            else {
-                SettingsPage1.setFreeSpinVisible.emit(false);
-            }
+
+            SettingsPage1.setFreeSpinRemainCount.emit(PromoManager.getInstance().curCampaignRemainCount);
+            BaseEvent.refreshBet.emit(BaseDataManager.getInstance().bet.getCurTotal());
+            SettingsPage1.setFreeSpinVisible.emit(PromoManager.getInstance().curCampaignRemainCount > 0);
 
             this.sendSpin();
         }
