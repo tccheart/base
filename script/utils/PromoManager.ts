@@ -101,9 +101,13 @@ export class PromoManager {
         if (this.isWebViewOpen) {
             FreeSpinBonus.update.emit(campaign_id);
         }
-        //沒有開啟就等待機再跳提示
+        //放到通知清單, 如果待機狀態就直接跳, 否則等回待機再跳
         else {
             this.notifiable_campaign_list.push({ campaign_id: campaign_id });
+
+            if (BaseDataManager.getInstance().isIdle() === true) {
+                this.checkReminder();
+            }
         }
     }
 

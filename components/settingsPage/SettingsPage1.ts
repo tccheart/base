@@ -183,10 +183,10 @@ export class SettingsPage1 extends BaseSettingsPage {
             this.AutoBtn.getChildByName("AutoAnm").getComponent(sp.Skeleton).addAnimation(1, 'end', false);
 
             this.spinBtn.stopAuto();
-            if (BaseDataManager.getInstance().curState != s5g.game.proto.ESTATEID.K_IDLE) {
+            if (BaseDataManager.getInstance().isIdle() === false) {
                 this.AutoBtn.getComponent(Button).interactable = false;
                 this.scheduleOnce(() => {
-                    if (BaseDataManager.getInstance().curState != s5g.game.proto.ESTATEID.K_IDLE) {
+                    if (BaseDataManager.getInstance().isIdle() === false) {
                         this.AutoBtn.getChildByName("AutoDis").getComponent(Sprite).color = new Color(255, 255, 255, 255);
                         this.AutoBtn.getChildByName("AutoAnm").getComponent(sp.Skeleton).color = new Color(255, 255, 255, 0);
                     }
