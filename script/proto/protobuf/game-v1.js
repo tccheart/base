@@ -60,6 +60,7 @@
                  * @property {number} eCampaignRecall=118 eCampaignRecall value
                  * @property {number} eCampaignEventCall=119 eCampaignEventCall value
                  * @property {number} eCampaignEventRecall=120 eCampaignEventRecall value
+                 * @property {number} eCampaignWinRecall=122 eCampaignWinRecall value
                  * @property {number} eCentInAsk=200 eCentInAsk value
                  * @property {number} eCentInReask=201 eCentInReask value
                  * @property {number} eJackpotInfo=202 eJackpotInfo value
@@ -91,6 +92,7 @@
                     values[valuesById[118] = "eCampaignRecall"] = 118;
                     values[valuesById[119] = "eCampaignEventCall"] = 119;
                     values[valuesById[120] = "eCampaignEventRecall"] = 120;
+                    values[valuesById[122] = "eCampaignWinRecall"] = 122;
                     values[valuesById[200] = "eCentInAsk"] = 200;
                     values[valuesById[201] = "eCentInReask"] = 201;
                     values[valuesById[202] = "eJackpotInfo"] = 202;
@@ -552,6 +554,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -660,6 +663,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -955,6 +962,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -1075,6 +1083,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -1382,6 +1394,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -1511,6 +1524,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -1876,6 +1893,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -2000,6 +2018,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -24127,6 +24149,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -24449,6 +24472,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -30990,6 +31017,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -31100,6 +31128,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -31361,6 +31393,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -31492,6 +31525,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -32585,6 +32622,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -32716,6 +32754,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -33323,6 +33365,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -33486,6 +33529,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -34590,6 +34637,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -34721,6 +34769,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -35345,6 +35397,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -35556,6 +35609,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -38199,6 +38256,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -38311,6 +38369,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -38573,6 +38635,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -38695,6 +38758,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -39012,6 +39079,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -39183,6 +39251,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -39641,6 +39713,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -39763,6 +39836,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -40027,6 +40104,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -40135,6 +40213,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -40400,6 +40482,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -40516,6 +40599,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -40843,6 +40930,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -40992,6 +41080,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -44339,6 +44431,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -44466,6 +44559,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -44788,6 +44885,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -44907,6 +45005,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -45875,6 +45977,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -46021,6 +46124,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -46360,6 +46467,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -46473,6 +46581,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -47472,6 +47584,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -47585,6 +47698,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -48116,6 +48233,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -48226,6 +48344,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -48542,6 +48664,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -48676,6 +48799,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -49010,6 +49137,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -49124,6 +49252,10 @@
                         case "eCampaignEventRecall":
                         case 120:
                             message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
                             break;
                         case "eCentInAsk":
                         case 200:
@@ -49608,6 +49740,7 @@
                         case 118:
                         case 119:
                         case 120:
+                        case 122:
                         case 200:
                         case 201:
                         case 202:
@@ -49733,6 +49866,10 @@
                         case 120:
                             message.msgid = 120;
                             break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
+                            break;
                         case "eCentInAsk":
                         case 200:
                             message.msgid = 200;
@@ -49828,6 +49965,408 @@
                     };
     
                     return CampaignInfoNotify;
+                })();
+    
+                proto.CampaignWinRecall = (function() {
+    
+                    /**
+                     * Properties of a CampaignWinRecall.
+                     * @memberof s5g.game.proto
+                     * @interface ICampaignWinRecall
+                     * @property {s5g.game.proto.EMSGID} msgid CampaignWinRecall msgid
+                     * @property {string} campaign_id CampaignWinRecall campaign_id
+                     * @property {number} campaign_type CampaignWinRecall campaign_type
+                     * @property {number|null} [total_win] CampaignWinRecall total_win
+                     */
+    
+                    /**
+                     * Constructs a new CampaignWinRecall.
+                     * @memberof s5g.game.proto
+                     * @classdesc Represents a CampaignWinRecall.
+                     * @implements ICampaignWinRecall
+                     * @constructor
+                     * @param {s5g.game.proto.ICampaignWinRecall=} [properties] Properties to set
+                     */
+                    function CampaignWinRecall(properties) {
+                        if (properties)
+                            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                if (properties[keys[i]] != null)
+                                    this[keys[i]] = properties[keys[i]];
+                    }
+    
+                    /**
+                     * CampaignWinRecall msgid.
+                     * @member {s5g.game.proto.EMSGID} msgid
+                     * @memberof s5g.game.proto.CampaignWinRecall
+                     * @instance
+                     */
+                    CampaignWinRecall.prototype.msgid = 122;
+    
+                    /**
+                     * CampaignWinRecall campaign_id.
+                     * @member {string} campaign_id
+                     * @memberof s5g.game.proto.CampaignWinRecall
+                     * @instance
+                     */
+                    CampaignWinRecall.prototype.campaign_id = "";
+    
+                    /**
+                     * CampaignWinRecall campaign_type.
+                     * @member {number} campaign_type
+                     * @memberof s5g.game.proto.CampaignWinRecall
+                     * @instance
+                     */
+                    CampaignWinRecall.prototype.campaign_type = 0;
+    
+                    /**
+                     * CampaignWinRecall total_win.
+                     * @member {number} total_win
+                     * @memberof s5g.game.proto.CampaignWinRecall
+                     * @instance
+                     */
+                    CampaignWinRecall.prototype.total_win = 0;
+    
+                    /**
+                     * Creates a new CampaignWinRecall instance using the specified properties.
+                     * @function create
+                     * @memberof s5g.game.proto.CampaignWinRecall
+                     * @static
+                     * @param {s5g.game.proto.ICampaignWinRecall=} [properties] Properties to set
+                     * @returns {s5g.game.proto.CampaignWinRecall} CampaignWinRecall instance
+                     */
+                    CampaignWinRecall.create = function create(properties) {
+                        return new CampaignWinRecall(properties);
+                    };
+    
+                    /**
+                     * Encodes the specified CampaignWinRecall message. Does not implicitly {@link s5g.game.proto.CampaignWinRecall.verify|verify} messages.
+                     * @function encode
+                     * @memberof s5g.game.proto.CampaignWinRecall
+                     * @static
+                     * @param {s5g.game.proto.ICampaignWinRecall} message CampaignWinRecall message or plain object to encode
+                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                     * @returns {$protobuf.Writer} Writer
+                     */
+                    CampaignWinRecall.encode = function encode(message, writer) {
+                        if (!writer)
+                            writer = $Writer.create();
+                        writer.uint32(/* id 1, wireType 0 =*/8).int32(message.msgid);
+                        writer.uint32(/* id 2, wireType 2 =*/18).string(message.campaign_id);
+                        writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.campaign_type);
+                        if (message.total_win != null && Object.hasOwnProperty.call(message, "total_win"))
+                            writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.total_win);
+                        return writer;
+                    };
+    
+                    /**
+                     * Encodes the specified CampaignWinRecall message, length delimited. Does not implicitly {@link s5g.game.proto.CampaignWinRecall.verify|verify} messages.
+                     * @function encodeDelimited
+                     * @memberof s5g.game.proto.CampaignWinRecall
+                     * @static
+                     * @param {s5g.game.proto.ICampaignWinRecall} message CampaignWinRecall message or plain object to encode
+                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                     * @returns {$protobuf.Writer} Writer
+                     */
+                    CampaignWinRecall.encodeDelimited = function encodeDelimited(message, writer) {
+                        return this.encode(message, writer).ldelim();
+                    };
+    
+                    /**
+                     * Decodes a CampaignWinRecall message from the specified reader or buffer.
+                     * @function decode
+                     * @memberof s5g.game.proto.CampaignWinRecall
+                     * @static
+                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                     * @param {number} [length] Message length if known beforehand
+                     * @returns {s5g.game.proto.CampaignWinRecall} CampaignWinRecall
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    CampaignWinRecall.decode = function decode(reader, length) {
+                        if (!(reader instanceof $Reader))
+                            reader = $Reader.create(reader);
+                        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.s5g.game.proto.CampaignWinRecall();
+                        while (reader.pos < end) {
+                            var tag = reader.uint32();
+                            switch (tag >>> 3) {
+                            case 1:
+                                message.msgid = reader.int32();
+                                break;
+                            case 2:
+                                message.campaign_id = reader.string();
+                                break;
+                            case 3:
+                                message.campaign_type = reader.uint32();
+                                break;
+                            case 4:
+                                message.total_win = reader.uint32();
+                                break;
+                            default:
+                                reader.skipType(tag & 7);
+                                break;
+                            }
+                        }
+                        if (!message.hasOwnProperty("msgid"))
+                            throw $util.ProtocolError("missing required 'msgid'", { instance: message });
+                        if (!message.hasOwnProperty("campaign_id"))
+                            throw $util.ProtocolError("missing required 'campaign_id'", { instance: message });
+                        if (!message.hasOwnProperty("campaign_type"))
+                            throw $util.ProtocolError("missing required 'campaign_type'", { instance: message });
+                        return message;
+                    };
+    
+                    /**
+                     * Decodes a CampaignWinRecall message from the specified reader or buffer, length delimited.
+                     * @function decodeDelimited
+                     * @memberof s5g.game.proto.CampaignWinRecall
+                     * @static
+                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                     * @returns {s5g.game.proto.CampaignWinRecall} CampaignWinRecall
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    CampaignWinRecall.decodeDelimited = function decodeDelimited(reader) {
+                        if (!(reader instanceof $Reader))
+                            reader = new $Reader(reader);
+                        return this.decode(reader, reader.uint32());
+                    };
+    
+                    /**
+                     * Verifies a CampaignWinRecall message.
+                     * @function verify
+                     * @memberof s5g.game.proto.CampaignWinRecall
+                     * @static
+                     * @param {Object.<string,*>} message Plain object to verify
+                     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                     */
+                    CampaignWinRecall.verify = function verify(message) {
+                        if (typeof message !== "object" || message === null)
+                            return "object expected";
+                        switch (message.msgid) {
+                        default:
+                            return "msgid: enum value expected";
+                        case 100:
+                        case 101:
+                        case 102:
+                        case 103:
+                        case 104:
+                        case 105:
+                        case 106:
+                        case 107:
+                        case 108:
+                        case 109:
+                        case 110:
+                        case 111:
+                        case 112:
+                        case 113:
+                        case 114:
+                        case 115:
+                        case 116:
+                        case 117:
+                        case 118:
+                        case 119:
+                        case 120:
+                        case 122:
+                        case 200:
+                        case 201:
+                        case 202:
+                        case 203:
+                        case 204:
+                        case 205:
+                        case 301:
+                            break;
+                        }
+                        if (!$util.isString(message.campaign_id))
+                            return "campaign_id: string expected";
+                        if (!$util.isInteger(message.campaign_type))
+                            return "campaign_type: integer expected";
+                        if (message.total_win != null && message.hasOwnProperty("total_win"))
+                            if (!$util.isInteger(message.total_win))
+                                return "total_win: integer expected";
+                        return null;
+                    };
+    
+                    /**
+                     * Creates a CampaignWinRecall message from a plain object. Also converts values to their respective internal types.
+                     * @function fromObject
+                     * @memberof s5g.game.proto.CampaignWinRecall
+                     * @static
+                     * @param {Object.<string,*>} object Plain object
+                     * @returns {s5g.game.proto.CampaignWinRecall} CampaignWinRecall
+                     */
+                    CampaignWinRecall.fromObject = function fromObject(object) {
+                        if (object instanceof $root.s5g.game.proto.CampaignWinRecall)
+                            return object;
+                        var message = new $root.s5g.game.proto.CampaignWinRecall();
+                        switch (object.msgid) {
+                        case "eLoginCall":
+                        case 100:
+                            message.msgid = 100;
+                            break;
+                        case "eLoginRecall":
+                        case 101:
+                            message.msgid = 101;
+                            break;
+                        case "eConfigCall":
+                        case 102:
+                            message.msgid = 102;
+                            break;
+                        case "eConfigRecall":
+                        case 103:
+                            message.msgid = 103;
+                            break;
+                        case "eStripsCall":
+                        case 104:
+                            message.msgid = 104;
+                            break;
+                        case "eStripsRecall":
+                        case 105:
+                            message.msgid = 105;
+                            break;
+                        case "eResultCall":
+                        case 106:
+                            message.msgid = 106;
+                            break;
+                        case "eResultRecall":
+                        case 107:
+                            message.msgid = 107;
+                            break;
+                        case "eOptionCall":
+                        case 108:
+                            message.msgid = 108;
+                            break;
+                        case "eOptionRecall":
+                        case 109:
+                            message.msgid = 109;
+                            break;
+                        case "eCheckCall":
+                        case 110:
+                            message.msgid = 110;
+                            break;
+                        case "eCheckRecall":
+                        case 111:
+                            message.msgid = 111;
+                            break;
+                        case "eStateCall":
+                        case 112:
+                            message.msgid = 112;
+                            break;
+                        case "eStateRecall":
+                        case 113:
+                            message.msgid = 113;
+                            break;
+                        case "eSuicideCall":
+                        case 114:
+                            message.msgid = 114;
+                            break;
+                        case "eDataCall":
+                        case 115:
+                            message.msgid = 115;
+                            break;
+                        case "eDataRecall":
+                        case 116:
+                            message.msgid = 116;
+                            break;
+                        case "eCampaignCall":
+                        case 117:
+                            message.msgid = 117;
+                            break;
+                        case "eCampaignRecall":
+                        case 118:
+                            message.msgid = 118;
+                            break;
+                        case "eCampaignEventCall":
+                        case 119:
+                            message.msgid = 119;
+                            break;
+                        case "eCampaignEventRecall":
+                        case 120:
+                            message.msgid = 120;
+                            break;
+                        case "eCampaignWinRecall":
+                        case 122:
+                            message.msgid = 122;
+                            break;
+                        case "eCentInAsk":
+                        case 200:
+                            message.msgid = 200;
+                            break;
+                        case "eCentInReask":
+                        case 201:
+                            message.msgid = 201;
+                            break;
+                        case "eJackpotInfo":
+                        case 202:
+                            message.msgid = 202;
+                            break;
+                        case "eJackpotNotify":
+                        case 203:
+                            message.msgid = 203;
+                            break;
+                        case "eCampaignInfo":
+                        case 204:
+                            message.msgid = 204;
+                            break;
+                        case "eCampaignInfoNotify":
+                        case 205:
+                            message.msgid = 205;
+                            break;
+                        case "eMemberInfoAsk":
+                        case 301:
+                            message.msgid = 301;
+                            break;
+                        }
+                        if (object.campaign_id != null)
+                            message.campaign_id = String(object.campaign_id);
+                        if (object.campaign_type != null)
+                            message.campaign_type = object.campaign_type >>> 0;
+                        if (object.total_win != null)
+                            message.total_win = object.total_win >>> 0;
+                        return message;
+                    };
+    
+                    /**
+                     * Creates a plain object from a CampaignWinRecall message. Also converts values to other types if specified.
+                     * @function toObject
+                     * @memberof s5g.game.proto.CampaignWinRecall
+                     * @static
+                     * @param {s5g.game.proto.CampaignWinRecall} message CampaignWinRecall
+                     * @param {$protobuf.IConversionOptions} [options] Conversion options
+                     * @returns {Object.<string,*>} Plain object
+                     */
+                    CampaignWinRecall.toObject = function toObject(message, options) {
+                        if (!options)
+                            options = {};
+                        var object = {};
+                        if (options.defaults) {
+                            object.msgid = options.enums === String ? "eCampaignWinRecall" : 122;
+                            object.campaign_id = "";
+                            object.campaign_type = 0;
+                            object.total_win = 0;
+                        }
+                        if (message.msgid != null && message.hasOwnProperty("msgid"))
+                            object.msgid = options.enums === String ? $root.s5g.game.proto.EMSGID[message.msgid] : message.msgid;
+                        if (message.campaign_id != null && message.hasOwnProperty("campaign_id"))
+                            object.campaign_id = message.campaign_id;
+                        if (message.campaign_type != null && message.hasOwnProperty("campaign_type"))
+                            object.campaign_type = message.campaign_type;
+                        if (message.total_win != null && message.hasOwnProperty("total_win"))
+                            object.total_win = message.total_win;
+                        return object;
+                    };
+    
+                    /**
+                     * Converts this CampaignWinRecall to JSON.
+                     * @function toJSON
+                     * @memberof s5g.game.proto.CampaignWinRecall
+                     * @instance
+                     * @returns {Object.<string,*>} JSON object
+                     */
+                    CampaignWinRecall.prototype.toJSON = function toJSON() {
+                        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                    };
+    
+                    return CampaignWinRecall;
                 })();
     
                 return proto;

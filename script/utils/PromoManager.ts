@@ -118,6 +118,17 @@ export class PromoManager {
     }
 
     /**
+     * 通知玩家獲得贏分
+     * @param campaign_id 
+     * @param campaign_type 
+     * @param total_win 
+     */
+    public notifyWin(campaign_id: string, campaign_type: number, total_win: number): void {
+        //目前也是走提示流程
+        this.updateCampaignEvent(campaign_id, campaign_type, -1);
+    }
+
+    /**
      * 檢查是否需要主動提示
      */
     public checkReminder(): void {

@@ -66,7 +66,8 @@ export abstract class BaseIdleTask extends GameTask {
 
         //檢查是否剛活動結束要跳結算
         if (PromoManager.getInstance().isFreeSpin() === true) {
-            PromoManager.getInstance().showSettle();
+            //次數0不主動跳結算, 等SR通知Win再結算
+            // PromoManager.getInstance().showSettle();
             PromoManager.getInstance().reset();
         }
 

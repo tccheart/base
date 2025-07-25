@@ -33,6 +33,7 @@ export namespace s5g {
                 eCampaignRecall = 118,
                 eCampaignEventCall = 119,
                 eCampaignEventRecall = 120,
+                eCampaignWinRecall = 122,
                 eCentInAsk = 200,
                 eCentInReask = 201,
                 eJackpotInfo = 202,
@@ -16385,6 +16386,114 @@ export namespace s5g {
 
                 /**
                  * Converts this CampaignInfoNotify to JSON.
+                 * @returns JSON object
+                 */
+                public toJSON(): { [k: string]: any };
+            }
+
+            /** Properties of a CampaignWinRecall. */
+            interface ICampaignWinRecall {
+
+                /** CampaignWinRecall msgid */
+                msgid: s5g.game.proto.EMSGID;
+
+                /** CampaignWinRecall campaign_id */
+                campaign_id: string;
+
+                /** CampaignWinRecall campaign_type */
+                campaign_type: number;
+
+                /** CampaignWinRecall total_win */
+                total_win?: (number|null);
+            }
+
+            /** Represents a CampaignWinRecall. */
+            class CampaignWinRecall implements ICampaignWinRecall {
+
+                /**
+                 * Constructs a new CampaignWinRecall.
+                 * @param [properties] Properties to set
+                 */
+                constructor(properties?: s5g.game.proto.ICampaignWinRecall);
+
+                /** CampaignWinRecall msgid. */
+                public msgid: s5g.game.proto.EMSGID;
+
+                /** CampaignWinRecall campaign_id. */
+                public campaign_id: string;
+
+                /** CampaignWinRecall campaign_type. */
+                public campaign_type: number;
+
+                /** CampaignWinRecall total_win. */
+                public total_win: number;
+
+                /**
+                 * Creates a new CampaignWinRecall instance using the specified properties.
+                 * @param [properties] Properties to set
+                 * @returns CampaignWinRecall instance
+                 */
+                public static create(properties?: s5g.game.proto.ICampaignWinRecall): s5g.game.proto.CampaignWinRecall;
+
+                /**
+                 * Encodes the specified CampaignWinRecall message. Does not implicitly {@link s5g.game.proto.CampaignWinRecall.verify|verify} messages.
+                 * @param message CampaignWinRecall message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encode(message: s5g.game.proto.ICampaignWinRecall, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Encodes the specified CampaignWinRecall message, length delimited. Does not implicitly {@link s5g.game.proto.CampaignWinRecall.verify|verify} messages.
+                 * @param message CampaignWinRecall message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encodeDelimited(message: s5g.game.proto.ICampaignWinRecall, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Decodes a CampaignWinRecall message from the specified reader or buffer.
+                 * @param reader Reader or buffer to decode from
+                 * @param [length] Message length if known beforehand
+                 * @returns CampaignWinRecall
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.CampaignWinRecall;
+
+                /**
+                 * Decodes a CampaignWinRecall message from the specified reader or buffer, length delimited.
+                 * @param reader Reader or buffer to decode from
+                 * @returns CampaignWinRecall
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.CampaignWinRecall;
+
+                /**
+                 * Verifies a CampaignWinRecall message.
+                 * @param message Plain object to verify
+                 * @returns `null` if valid, otherwise the reason why it is not
+                 */
+                public static verify(message: { [k: string]: any }): (string|null);
+
+                /**
+                 * Creates a CampaignWinRecall message from a plain object. Also converts values to their respective internal types.
+                 * @param object Plain object
+                 * @returns CampaignWinRecall
+                 */
+                public static fromObject(object: { [k: string]: any }): s5g.game.proto.CampaignWinRecall;
+
+                /**
+                 * Creates a plain object from a CampaignWinRecall message. Also converts values to other types if specified.
+                 * @param message CampaignWinRecall
+                 * @param [options] Conversion options
+                 * @returns Plain object
+                 */
+                public static toObject(message: s5g.game.proto.CampaignWinRecall, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                /**
+                 * Converts this CampaignWinRecall to JSON.
                  * @returns JSON object
                  */
                 public toJSON(): { [k: string]: any };
