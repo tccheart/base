@@ -1,4 +1,7 @@
 import { _decorator, Button, Component } from 'cc';
+import { BaseDataManager } from '../../script/main/BaseDataManager';
+import { BaseEvent } from '../../script/main/BaseEvent';
+import { ModuleID } from '../../script/types/BaseType';
 import { XEvent, XEvent1 } from '../../script/utils/XEvent';
 const { ccclass, property } = _decorator;
 
@@ -13,13 +16,17 @@ export class FreeSpinInfoBtn extends Component {
     public static clickInfo: XEvent = new XEvent();
     public static setEnabled: XEvent1<boolean> = new XEvent1();
 
+    private isShow: boolean = false;
+
     onLoad() {
 
         FreeSpinInfoBtn.show.on(() => {
-            this.node.active = true;
+            this.isShow = true;
+            this.node.active = this.isShow && BaseDataManager.getInstance().isBS();
         }, this);
         FreeSpinInfoBtn.hide.on(() => {
-            this.node.active = false;
+            this.isShow = false;
+            this.node.active = this.isShow;
         }, this);
 
         let btn = this.node.getChildByName("Button").getComponent(Button);
@@ -29,6 +36,11 @@ export class FreeSpinInfoBtn extends Component {
 
         FreeSpinInfoBtn.setEnabled.on((enabled) => {
             btn.interactable = enabled;
+        }, this);
+
+        //FS內不顯示活動按鈕
+        BaseEvent.changeScene.on((moduleID: ModuleID) => {
+            this.node.active = this.isShow && BaseDataManager.getInstance().isBS();
         }, this);
 
         this.node.active = false;
