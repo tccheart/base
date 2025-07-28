@@ -38,6 +38,15 @@ export abstract class BaseIdleTask extends GameTask {
         if (PromoManager.getInstance().curCampaignRemainCount > 0) {
             this.onSpin(false);
         }
+        //有待通知訊系
+        else if (PromoManager.getInstance().hasNotifyCampaign() === true) {
+            //活動異動通知時取消自動轉
+            if (BaseDataManager.getInstance().auto.isAutoPlay() == true) {
+                BaseDataManager.getInstance().auto.stopAuto();
+            }
+
+            this.idleState();
+        }
         //自動轉
         else if (BaseDataManager.getInstance().auto.isAutoPlay() == true) {
             if (BaseDataManager.getInstance().auto.mode == AutoPlayMode.num) {

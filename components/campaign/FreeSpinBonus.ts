@@ -51,7 +51,7 @@ export class FreeSpinBonus extends Component {
         this.closeBtnNode = this.node.getChildByPath("Button");
         this.closeBtnNode.on(Button.EventType.CLICK, () => {
             AudioManager.getInstance().play(AudioKey.BtnClick);
-            this.onHide();
+            FreeSpinBonus.clickClose.emit();
         }, this)
 
         FreeSpinBonus.showReminder.on(this.onShowReminder, this);
@@ -140,6 +140,7 @@ export class FreeSpinBonus extends Component {
 
         this.onShowUrl(APIManager.getInstance().getPromoReminderUrl());
 
+        console.log("開啟活動reminder:" + campaignID);
         this.closeBtnNode.active = false;
     }
 

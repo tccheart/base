@@ -58,6 +58,11 @@ export class PromoManager {
         FreeSpinInfoBtn.clickInfo.on(() => {
             this.isWebViewOpen = true;
             FreeSpinBonus.showInfo.emit();
+
+            FreeSpinBonus.clickClose.once(() => {
+                this.hideFreeSpinBonus();
+            }, this);
+
         }, this);
     }
 
@@ -98,11 +103,6 @@ export class PromoManager {
      */
     public updateCampaignEvent(campaign_id: string, campaign_type: number, campaign_status: number): void {
 
-        //活動異動通知時取消自動轉
-        if (BaseDataManager.getInstance().auto.isAutoPlay() == true) {
-            BaseDataManager.getInstance().auto.stopAuto();
-        }
-
         //正在開啟就刷新資訊
         if (this.isWebViewOpen) {
             FreeSpinBonus.update.emit(campaign_id);
@@ -132,6 +132,8 @@ export class PromoManager {
      * 檢查是否需要主動提示
      */
     public checkReminder(): void {
+        console.log("檢查reminder:" + JSON.stringify(this.notifiable_campaign_list));
+
         if (this.notifiable_campaign_list.length > 0) {
             let curCampaign = this.notifiable_campaign_list.shift();
             this.isWebViewOpen = true;
@@ -176,5 +178,9 @@ export class PromoManager {
 
     public isFreeSpin(): boolean {
         return this.curCampaignID !== "";
+    }
+
+    public hasNotifyCampaign(): boolean {
+        return this.notifiable_campaign_list.length > 0;
     }
 }
