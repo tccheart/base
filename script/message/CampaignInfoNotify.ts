@@ -12,7 +12,9 @@ export class CampaignInfoNotify implements IReceiveMessage {
         console.log("SR活動資訊: " + JSON.stringify(message));
 
         PromoManager.getInstance().campaign_list = message.campaign_list;
-        PromoManager.getInstance().notifiable_campaign_list = message.notifiable_campaign_list;
+        //目前只使用第一個提示
+        PromoManager.getInstance().notifiable_campaign_list = message.notifiable_campaign_list.slice(0, 1);
+
         PromoManager.getInstance().checkRedirect();
     }
 }

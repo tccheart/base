@@ -39,6 +39,7 @@ export class PromoManager {
             FreeSpinBonus.clickPlayNow.once(() => {
                 window.location.replace(window.location.href.replace(BaseDataManager.getInstance().gameID, curCampaign.redirect_game_id));
             }, this);
+            BaseDataManager.getInstance().isMenuOn = true;
             this.isWebViewOpen = true;
             FreeSpinBonus.showReminder.emit(curCampaign.campaign_id, curCampaign.redirect_game_id);
         }
@@ -56,6 +57,7 @@ export class PromoManager {
         //顯示活動資訊按鈕
         FreeSpinInfoBtn.show.emit();
         FreeSpinInfoBtn.clickInfo.on(() => {
+            BaseDataManager.getInstance().isMenuOn = true;
             this.isWebViewOpen = true;
             FreeSpinBonus.showInfo.emit();
 
@@ -136,6 +138,7 @@ export class PromoManager {
 
         if (this.notifiable_campaign_list.length > 0) {
             let curCampaign = this.notifiable_campaign_list.shift();
+            BaseDataManager.getInstance().isMenuOn = true;
             this.isWebViewOpen = true;
             FreeSpinBonus.showReminder.emit(curCampaign.campaign_id, '');
             //開啟reminder後, 只有可能"關閉"或"開始Spin"
@@ -156,6 +159,7 @@ export class PromoManager {
      * 顯示活動結算
      */
     public showSettle(): void {
+        BaseDataManager.getInstance().isMenuOn = true;
         this.isWebViewOpen = true;
         FreeSpinBonus.showReminder.emit(PromoManager.getInstance().curCampaignID, '');
         //開啟reminder後, 只有可能"關閉"或"開始Spin"
@@ -168,6 +172,7 @@ export class PromoManager {
         FreeSpinBonus.clickPlayNow.off(this);
         FreeSpinBonus.clickClose.off(this);
 
+        BaseDataManager.getInstance().isMenuOn = false;
         this.isWebViewOpen = false;
         FreeSpinBonus.hide.emit();
     }
