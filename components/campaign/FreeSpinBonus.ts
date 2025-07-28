@@ -149,8 +149,9 @@ export class FreeSpinBonus extends Component {
      */
     private onShowInfo(): void {
 
-        this.webView.node.getComponent(UITransform).setContentSize(720, 1090);
-        this.webView.node.setPosition(0, 95);
+        let webViewHeight = 1076;
+        this.webView.node.getComponent(UITransform).setContentSize(720, webViewHeight);
+        this.webView.node.setPosition(0, (1280 - webViewHeight) * .5);
 
         this.onShowUrl(APIManager.getInstance().getPromoInfoUrl());
 
