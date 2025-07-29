@@ -3,6 +3,7 @@ import { ErrorCode, ErrorManager } from "db://assets/base/script/utils/ErrorMana
 import { TimeoutManager } from "db://assets/base/script/utils/TimeoutManager";
 import { BaseDataManager } from "../main/BaseDataManager";
 import { ISendMessage } from "../socket/SocketManager";
+import { PromoManager } from "../utils/PromoManager";
 
 /**
  * 要求Spin結果
@@ -24,6 +25,7 @@ export class ResultCall implements ISendMessage {
         msg.line = BaseDataManager.getInstance().bet.getLineIdx();
         msg.rate = BaseDataManager.getInstance().bet.getRateIdx();
         msg.orientation = 1;
+        msg.campaign_id = PromoManager.getInstance().curCampaignID;
         msg.module_command = [];
         if (BaseDataManager.getInstance().isBS() === true) {
             let betCmd: math.proto.SetMultiBetCommand = new math.proto.SetMultiBetCommand();

@@ -9,6 +9,7 @@ import { GameTask } from "../../../base/script/tasks/GameTask";
 import { AutoPlayMode, ModuleID, SpinButtonState } from "../../../base/script/types/BaseType";
 import { InfoBar } from "../../components/infoBar/InfoBar";
 import { AudioKey } from "../audio/AudioKey";
+import { PromoManager } from "../utils/PromoManager";
 
 
 /**
@@ -17,6 +18,9 @@ import { AudioKey } from "../audio/AudioKey";
 export abstract class BaseIdleTask extends GameTask {
 
     protected name: string = "IdleTask";
+
+    /**是否為首次Idle */
+    private static isFirstIdle: boolean = true;
 
     execute(): void {
         BaseDataManager.getInstance().curModuleID = ModuleID.BS;
@@ -30,8 +34,21 @@ export abstract class BaseIdleTask extends GameTask {
             BaseDataManager.getInstance().setTurboMode(BaseDataManager.getInstance().tempTurboMode);
         }
 
+        //免費轉
+        if (PromoManager.getInstance().curCampaignRemainCount > 0) {
+            this.onSpin(false);
+        }
+        //有待通知訊系
+        else if (PromoManager.getInstance().hasNotifyCampaign() === true) {
+            //活動異動通知時取消自動轉
+            if (BaseDataManager.getInstance().auto.isAutoPlay() == true) {
+                BaseDataManager.getInstance().auto.stopAuto();
+            }
+
+            this.idleState();
+        }
         //自動轉
-        if (BaseDataManager.getInstance().auto.isAutoPlay() == true) {
+        else if (BaseDataManager.getInstance().auto.isAutoPlay() == true) {
             if (BaseDataManager.getInstance().auto.mode == AutoPlayMode.num) {
                 BaseDataManager.getInstance().auto.num -= 1;
                 SettingsPage1.setSpinNum.emit(BaseDataManager.getInstance().auto.num);
@@ -45,6 +62,24 @@ export abstract class BaseIdleTask extends GameTask {
     }
 
     private idleState(): void {
+
+        //第一次Idle要做的事情
+        if (BaseIdleTask.isFirstIdle === true) {
+            BaseIdleTask.isFirstIdle = false;
+            //確認是否要開啟活動按鈕
+            PromoManager.getInstance().checkInfoBtn();
+        }
+
+        //檢查是否需要主動提示
+        PromoManager.getInstance().checkReminder();
+
+        //檢查是否剛活動結束要跳結算
+        if (PromoManager.getInstance().isFreeSpin() === true) {
+            //次數0不主動跳結算, 等SR通知Win再結算
+            // PromoManager.getInstance().showSettle();
+            PromoManager.getInstance().reset();
+        }
+
 
         InfoBar.setEnabled.emit(true);
 
@@ -81,11 +116,29 @@ export abstract class BaseIdleTask extends GameTask {
     private onSpin(buyFs: boolean): void {
 
         let curBet = buyFs ? BaseDataManager.getInstance().getCurFeatureBuyTotal() : BaseDataManager.getInstance().bet.getCurTotal();
+        BaseDataManager.getInstance().buyFs = buyFs;
 
         BaseEvent.refreshWin.emit(0);
 
+        //免費轉
+        if (PromoManager.getInstance().isFreeSpin() === true) {
+
+            //觸發免費轉時取消自動轉
+            if (BaseDataManager.getInstance().auto.isAutoPlay() == true) {
+                BaseDataManager.getInstance().auto.stopAuto();
+            }
+
+            //Spin時就先扣除次數, 假設3次會顯示2、1、空
+            PromoManager.getInstance().curCampaignRemainCount -= 1;
+
+            SettingsPage1.setFreeSpinRemainCount.emit(PromoManager.getInstance().curCampaignRemainCount);
+            BaseEvent.refreshBet.emit(BaseDataManager.getInstance().bet.getCurTotal());
+            SettingsPage1.setFreeSpinVisible.emit(PromoManager.getInstance().curCampaignRemainCount > 0);
+
+            this.sendSpin();
+        }
         //下注不足
-        if (curBet < BaseDataManager.getInstance().lawMinBet) {
+        else if (curBet < BaseDataManager.getInstance().lawMinBet) {
             let multi = BaseDataManager.getInstance().featureBuyMultipleList[0];
             let featureBuyTotal = BaseDataManager.getInstance().bet.getRateAt(0) * BaseDataManager.getInstance().bet.getBetAt(0) * multi;
             if (featureBuyTotal < BaseDataManager.getInstance().lawMinBet) {
@@ -104,16 +157,18 @@ export abstract class BaseIdleTask extends GameTask {
         }
         // 成功SPIN
         else {
-            TimeoutManager.getInstance().remove(BaseConst.TIMEOUT_IDLE_MUTE.key);
-
-            BaseDataManager.getInstance().buyFs = buyFs;
-
-            BaseEvent.clickSpin.off(this);
-            BaseEvent.buyFeature.off(this);
-            this.finish();
-
-            this.childFinish();
+            this.sendSpin();
         }
+    }
+
+    private sendSpin(): void {
+        TimeoutManager.getInstance().remove(BaseConst.TIMEOUT_IDLE_MUTE.key);
+
+        BaseEvent.clickSpin.off(this);
+        BaseEvent.buyFeature.off(this);
+        this.finish();
+
+        this.childFinish();
     }
 
     public update(deltaTime: number): void {

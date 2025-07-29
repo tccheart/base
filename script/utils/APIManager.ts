@@ -167,6 +167,32 @@ export class APIManager {
         return url;
     }
 
+    public getPromoReminderUrl(): string {
+        let url = '';
+        if (this.psAPI) {
+            url = `${this.psAPI.origin}/campaign/promo`
+            url += `?lang=${this.psAPI.hostInfo.lang}`
+        }
+        else {
+            url += 'https://platform-dev.5gg.win/#/promo';
+            url += `?lang=zh-TW`
+        }
+        return url;
+    }
+
+    public getPromoInfoUrl(): string {
+        let url = '';
+        if (this.psAPI) {
+            url = `${this.psAPI.origin}/campaign/promo_info`
+            url += `?lang=${this.psAPI.hostInfo.lang}`
+        }
+        else {
+            url += 'https://platform-dev.5gg.win/#/promo/info';
+            url += `?lang=zh-TW`
+        }
+        return url;
+    }
+
     private getURLParameter = function (param) {
         if (!this.psAPI) {
             return "";

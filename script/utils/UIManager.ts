@@ -144,7 +144,7 @@ export class UIManager {
      */
     private onClickLess(): void {
         if (BaseDataManager.getInstance().isMenuOn == true) return;
-        if (BaseDataManager.getInstance().curState != s5g.game.proto.ESTATEID.K_IDLE) return;
+        if (BaseDataManager.getInstance().isIdle() === false) return;
         BaseDataManager.getInstance().bet.less();
         this.refreshBet();
     }
@@ -155,7 +155,7 @@ export class UIManager {
      */
     private onClickPlus(): void {
         if (BaseDataManager.getInstance().isMenuOn == true) return;
-        if (BaseDataManager.getInstance().curState != s5g.game.proto.ESTATEID.K_IDLE) return;
+        if (BaseDataManager.getInstance().isIdle() === false) return;
         BaseDataManager.getInstance().bet.plus();
         this.refreshBet();
     }
@@ -327,7 +327,7 @@ export class UIManager {
     private onClickWin() {
         if (BaseDataManager.getInstance().isDemoMode() === true) return;
         if (BaseDataManager.getInstance().isMenuOn == true) return;
-        if (BaseDataManager.getInstance().curState != s5g.game.proto.ESTATEID.K_IDLE) return;
+        if (BaseDataManager.getInstance().isIdle() === false) return;
         this.goRecord();
     }
 

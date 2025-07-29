@@ -30,9 +30,7 @@ export abstract class BaseSpinTask extends GameTask {
             //正在播放的話直接編輯音量
             else {
                 AudioManager.getInstance().edit(AudioKey.BsMusic, 1);
-
             }
-
         }
 
         InfoBar.setEnabled.emit(false);

@@ -1,10 +1,11 @@
-import { _decorator, Button, Color, Input, instantiate, Node, Prefab, sp, Sprite, SpriteFrame } from 'cc';
+import { _decorator, Button, Color, Input, instantiate, Label, Node, Prefab, sp, Sprite, SpriteFrame } from 'cc';
 import { BaseDataManager } from 'db://assets/base/script/main/BaseDataManager';
 import { SpinButtonState, TurboMode } from 'db://assets/base/script/types/BaseType';
 import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
 import { AudioKey } from '../../script/audio/AudioKey';
 import { AudioManager } from '../../script/audio/AudioManager';
 import { BaseEvent } from '../../script/main/BaseEvent';
+import { FreeSpinInfoBtn } from '../campaign/FreeSpinInfoBtn';
 import { BaseSettingsPage } from './BaseSettingsPage';
 import { BaseSpinBtn } from './BaseSpinBtn';
 const { ccclass, property } = _decorator;
@@ -46,6 +47,10 @@ export class SettingsPage1 extends BaseSettingsPage {
     public static clickAuto: XEvent = new XEvent();
     public static clickMenu: XEvent = new XEvent();
 
+    /**設定免費轉次數 */
+    public static setFreeSpinRemainCount: XEvent1<number> = new XEvent1();
+    public static setFreeSpinVisible: XEvent1<boolean> = new XEvent1();
+
     @property({ type: SpriteFrame })
     public Speed_act = null;
     @property({ type: SpriteFrame })
@@ -74,6 +79,9 @@ export class SettingsPage1 extends BaseSettingsPage {
     private pressTimer: number = 0;
     private pressThreshold: number = 0.2;
     private minPressThreshold: number = 0.1;
+
+    /**是否正在免費轉(免費轉中禁止使用任一按鈕) */
+    private isFreeSpin: boolean = false;
 
     private onTouchPlus(): void {
         this.buttonDirection = 1;
@@ -175,10 +183,10 @@ export class SettingsPage1 extends BaseSettingsPage {
             this.AutoBtn.getChildByName("AutoAnm").getComponent(sp.Skeleton).addAnimation(1, 'end', false);
 
             this.spinBtn.stopAuto();
-            if (BaseDataManager.getInstance().curState != s5g.game.proto.ESTATEID.K_IDLE) {
+            if (BaseDataManager.getInstance().isIdle() === false) {
                 this.AutoBtn.getComponent(Button).interactable = false;
                 this.scheduleOnce(() => {
-                    if (BaseDataManager.getInstance().curState != s5g.game.proto.ESTATEID.K_IDLE) {
+                    if (BaseDataManager.getInstance().isIdle() === false) {
                         this.AutoBtn.getChildByName("AutoDis").getComponent(Sprite).color = new Color(255, 255, 255, 255);
                         this.AutoBtn.getChildByName("AutoAnm").getComponent(sp.Skeleton).color = new Color(255, 255, 255, 0);
                     }
@@ -254,6 +262,17 @@ export class SettingsPage1 extends BaseSettingsPage {
         //隱藏
         SettingsPage1.hide.on(this.hide, this);
 
+        //FreeSpin
+        let freeSpinLabel: Label = this.node.getChildByPath("FreeSpin/spinNumber").getComponent(Label);
+        let freeSpinNode: Node = this.node.getChildByPath("FreeSpin");
+        freeSpinNode.active = false;
+        SettingsPage1.setFreeSpinRemainCount.on((value) => {
+            freeSpinLabel.string = value.toString();
+        }, this);
+        SettingsPage1.setFreeSpinVisible.on((visible) => {
+            this.isFreeSpin = visible;
+            freeSpinNode.active = this.isFreeSpin && BaseDataManager.getInstance().isBS();
+        }, this);
         this.node.active = true;
     }
 
@@ -309,6 +328,9 @@ export class SettingsPage1 extends BaseSettingsPage {
     }
 
     private setEnabled(enabled: boolean) {
+        //免費轉中禁止使用任一按鈕
+        enabled = enabled && this.isFreeSpin === false;
+
         //非自動轉才能禁用
         let autoEnabled: boolean = enabled || BaseDataManager.getInstance().auto.isAutoPlay();
         let invisibleColor = new Color(255, 255, 255, 0);
@@ -322,6 +344,8 @@ export class SettingsPage1 extends BaseSettingsPage {
         else {
             this.node.getChildByName("MenuButton").getComponent(Button).interactable = enabled;
         }
+
+        FreeSpinInfoBtn.setEnabled.emit(enabled);
     }
 
     /**
