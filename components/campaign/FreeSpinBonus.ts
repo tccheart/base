@@ -3,7 +3,7 @@ import { AudioKey } from 'db://assets/base/script/audio/AudioKey';
 import { AudioManager } from 'db://assets/base/script/audio/AudioManager';
 import { BaseDataManager } from 'db://assets/base/script/main/BaseDataManager';
 import { APIManager } from 'db://assets/base/script/utils/APIManager';
-import { XEvent, XEvent1, XEvent2 } from 'db://assets/base/script/utils/XEvent';
+import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
 import { WebViewEnum } from '../../script/constant/BaseConst';
 import { WindowEventManager } from '../../script/utils/WindowEventManager';
 const { ccclass, property } = _decorator;
@@ -13,8 +13,8 @@ const { ccclass, property } = _decorator;
  */
 @ccclass('FreeSpinBonus')
 export class FreeSpinBonus extends Component {
-    /**顯示提醒訊息(campaignID, gameID) */
-    public static showReminder: XEvent2<string, string> = new XEvent2();
+    /**顯示提醒訊息(campaignID) */
+    public static showReminder: XEvent1<string> = new XEvent1();
     /**顯示活動資訊 */
     public static showInfo: XEvent = new XEvent();
     /**更新活動資訊 */
@@ -136,7 +136,7 @@ export class FreeSpinBonus extends Component {
     /**
      * 開啟
      */
-    private onShowReminder(campaignID: string, gameID: string): void {
+    private onShowReminder(campaignID: string): void {
         this.campaignID = campaignID;
 
         this.webView.node.getComponent(UITransform).setContentSize(720, 1280);
@@ -153,7 +153,7 @@ export class FreeSpinBonus extends Component {
      */
     private onShowInfo(): void {
 
-        let webViewHeight = 1076;
+        let webViewHeight = 1090;
         this.webView.node.getComponent(UITransform).setContentSize(720, webViewHeight);
         this.webView.node.setPosition(0, (1280 - webViewHeight) * .5);
 

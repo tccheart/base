@@ -22,6 +22,9 @@ export class PromoManager {
     /**是否正在顯示webview */
     public isWebViewOpen: boolean = false;
 
+    /**GS通知可贏分callback */
+    private payoutCallback: () => void;
+
     public static getInstance(): PromoManager {
         if (!PromoManager.instance) {
             PromoManager.instance = new PromoManager();
@@ -41,7 +44,7 @@ export class PromoManager {
             }, this);
             BaseDataManager.getInstance().isMenuOn = true;
             this.isWebViewOpen = true;
-            FreeSpinBonus.showReminder.emit(curCampaign.campaign_id, curCampaign.redirect_game_id);
+            FreeSpinBonus.showReminder.emit(curCampaign.campaign_id);
         }
     }
 
@@ -68,7 +71,7 @@ export class PromoManager {
         }, this);
     }
 
-    public reset(): void {
+    private reset(): void {
         this.curCampaignID = '';
         this.curCampaignRemainCount = 0;
         BaseDataManager.getInstance().bet.setPromoRate(-1);
@@ -126,8 +129,7 @@ export class PromoManager {
      * @param total_win 
      */
     public notifyWin(campaign_id: string, campaign_type: number, total_win: number): void {
-        //目前也是走提示流程
-        this.updateCampaignEvent(campaign_id, campaign_type, -1);
+        this.payoutCallback();
     }
 
     /**
@@ -136,11 +138,26 @@ export class PromoManager {
     public checkReminder(): void {
         console.log("檢查reminder:" + JSON.stringify(this.notifiable_campaign_list));
 
-        if (this.notifiable_campaign_list.length > 0) {
-            let curCampaign = this.notifiable_campaign_list.shift();
+        //有結算訊息優先顯示, 結束再檢查其他活動異動訊息
+        if (this.curCampaignID != "") {
             BaseDataManager.getInstance().isMenuOn = true;
             this.isWebViewOpen = true;
-            FreeSpinBonus.showReminder.emit(curCampaign.campaign_id, '');
+            FreeSpinBonus.showReminder.emit(this.curCampaignID);
+            this.reset();
+
+            //開啟reminder後, 只有可能"關閉"或"開始Spin"
+            FreeSpinBonus.clickClose.once(() => {
+                this.hideFreeSpinBonus();
+                this.checkReminder();
+            }, this);
+        }
+        //其他活動異動訊息
+        if (this.hasNotifyCampaign() === true) {
+            let curCampaign = this.notifiable_campaign_list[0];
+            this.notifiable_campaign_list.length = 0;//顯示第一則, 其他清空
+            BaseDataManager.getInstance().isMenuOn = true;
+            this.isWebViewOpen = true;
+            FreeSpinBonus.showReminder.emit(curCampaign.campaign_id);
             //開啟reminder後, 只有可能"關閉"或"開始Spin"
             FreeSpinBonus.clickClose.once(() => {
                 this.hideFreeSpinBonus();
@@ -158,14 +175,8 @@ export class PromoManager {
     /**
      * 顯示活動結算
      */
-    public showSettle(): void {
-        BaseDataManager.getInstance().isMenuOn = true;
-        this.isWebViewOpen = true;
-        FreeSpinBonus.showReminder.emit(PromoManager.getInstance().curCampaignID, '');
-        //開啟reminder後, 只有可能"關閉"或"開始Spin"
-        FreeSpinBonus.clickClose.once(() => {
-            this.hideFreeSpinBonus();
-        }, this);
+    public setPayoutCallback(payoutCallback: () => void): void {
+        this.payoutCallback = payoutCallback;
     }
 
     private hideFreeSpinBonus(): void {

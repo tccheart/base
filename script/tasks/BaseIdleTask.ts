@@ -23,6 +23,15 @@ export abstract class BaseIdleTask extends GameTask {
     private static isFirstIdle: boolean = true;
 
     execute(): void {
+        //檢查是否剛活動結束要跳結算
+        if (PromoManager.getInstance().isFreeSpin() === true) {
+            PromoManager.getInstance().setPayoutCallback(this.execute2.bind(this));
+        }
+        else {
+            this.execute2();
+        }
+    }
+    execute2(): void {
         BaseDataManager.getInstance().curModuleID = ModuleID.BS;
 
         BaseDataManager.getInstance().setState(s5g.game.proto.ESTATEID.K_IDLE);
@@ -72,14 +81,6 @@ export abstract class BaseIdleTask extends GameTask {
 
         //檢查是否需要主動提示
         PromoManager.getInstance().checkReminder();
-
-        //檢查是否剛活動結束要跳結算
-        if (PromoManager.getInstance().isFreeSpin() === true) {
-            //次數0不主動跳結算, 等SR通知Win再結算
-            // PromoManager.getInstance().showSettle();
-            PromoManager.getInstance().reset();
-        }
-
 
         InfoBar.setEnabled.emit(true);
 
