@@ -6,6 +6,7 @@ import { APIManager } from 'db://assets/base/script/utils/APIManager';
 import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
 import { WebViewEnum } from '../../script/constant/BaseConst';
 import { WindowEventManager } from '../../script/utils/WindowEventManager';
+import { Notice } from '../notice/Notice';
 const { ccclass, property } = _decorator;
 
 /**
@@ -77,6 +78,11 @@ export class FreeSpinBonus extends Component {
         WindowEventManager.getInstance().registerEventHandler(Web2Game.CONTINUE_GAME, this.onContinueGame.bind(this));
         WindowEventManager.getInstance().registerEventHandler(Web2Game.PROMO_FREE_SPIN, this.onPromoFreeSpin.bind(this));
         WindowEventManager.getInstance().registerEventHandler(Web2Game.GET_PROMO_INFO_VALUE, this.onGetPromoInfoValue.bind(this));
+
+        //webview異常要特別關閉
+        Notice.showError.once(() => {
+            this.node.active = false;
+        }, this);
 
         //下一幀執行
         this.scheduleOnce(() => {
