@@ -23,6 +23,7 @@ export class PromoManager {
     public isWebViewOpen: boolean = false;
 
     /**GS通知可贏分callback */
+    public waitingPayout: boolean = false;
     private payoutCallback: () => void;
 
     public static getInstance(): PromoManager {
@@ -129,7 +130,10 @@ export class PromoManager {
      * @param total_win 
      */
     public notifyWin(campaign_id: string, campaign_type: number, total_win: number): void {
-        this.payoutCallback();
+        this.waitingPayout = false;
+        let fn = this.payoutCallback;
+        fn?.();
+        this.payoutCallback = null;
     }
 
     /**

@@ -22,9 +22,11 @@ export abstract class BaseIdleTask extends GameTask {
     /**是否為首次Idle */
     private static isFirstIdle: boolean = true;
 
+    private static payoutCallback: () => void;
+
     execute(): void {
         //檢查是否剛活動結束要跳結算
-        if (PromoManager.getInstance().isFreeSpin() === true) {
+        if (PromoManager.getInstance().waitingPayout) {
             PromoManager.getInstance().setPayoutCallback(this.execute2.bind(this));
         }
         else {
@@ -135,7 +137,9 @@ export abstract class BaseIdleTask extends GameTask {
             SettingsPage1.setFreeSpinRemainCount.emit(PromoManager.getInstance().curCampaignRemainCount);
             BaseEvent.refreshBet.emit(BaseDataManager.getInstance().bet.getCurTotal());
             SettingsPage1.setFreeSpinVisible.emit(PromoManager.getInstance().curCampaignRemainCount > 0);
-
+            if (PromoManager.getInstance().curCampaignRemainCount == 0) {
+                PromoManager.getInstance().waitingPayout = true;
+            }
             this.sendSpin();
         }
         //下注不足
