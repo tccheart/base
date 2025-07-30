@@ -1,6 +1,7 @@
 import { _decorator, Button, Color, Component, Node, WebView } from 'cc';
 import { AudioKey } from '../../script/audio/AudioKey';
 import { AudioManager } from '../../script/audio/AudioManager';
+import { WebViewEnum } from '../../script/constant/BaseConst';
 import { XEvent, XEvent1 } from '../../script/utils/XEvent';
 const { ccclass, property } = _decorator;
 
@@ -38,6 +39,8 @@ export class GameHistory extends Component {
             this.webView.getComponent(WebView).url = "";
             GameHistory.onHide.emit();
         }, this);
+
+        document.getElementsByTagName("iframe")[WebViewEnum.GameHistory].parentNode['style'].zIndex = WebViewEnum.GameHistory;
     }
 
     start() {

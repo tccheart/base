@@ -6,6 +6,8 @@ import { AudioManager } from 'db://assets/base/script/audio/AudioManager';
 import { BaseDataManager } from 'db://assets/base/script/main/BaseDataManager';
 import { APIManager } from 'db://assets/base/script/utils/APIManager';
 import { XEvent } from 'db://assets/base/script/utils/XEvent';
+import { WebViewEnum } from '../../script/constant/BaseConst';
+import { WindowEventManager } from '../../script/utils/WindowEventManager';
 const { ccclass, property } = _decorator;
 
 @ccclass('GameHelpWebView')
@@ -17,6 +19,8 @@ export class GameHelpWebView extends Component {
     private webview: WebView;
 
     private loading: Node = null;
+
+    private iframe;
 
     onLoad() {
 
@@ -59,32 +63,21 @@ export class GameHelpWebView extends Component {
         }, 0);
 
         //來自vue要求
-        window.addEventListener("message", (e) => {
+        this.iframe = document.getElementsByTagName("iframe")[WebViewEnum.GameHelp];
 
-            let request;
-            try {
-                request = JSON.parse(e.data);
-            }
-            catch (error) {
-                //無法解析json
-                return;
-            }
-
-            if (!request || request.type !== 'GET_INFO_VALUE') {
-                return;
-            }
-
+        WindowEventManager.getInstance().registerEventHandler('GET_INFO_VALUE', (webviewData) => {
             this.loading.active = false;
 
             let response = {
                 type: 'RESPONSE_DATA',
-                messageId: request.messageId,
+                messageId: webviewData.messageId,
                 timestamp: new Date().getTime(),
                 payload: BaseDataManager.getInstance().getData().getGameHelpPayload()
             };
-            document.getElementsByTagName("iframe")[1]['contentWindow'].postMessage(`${JSON.stringify(response)}`, '*');
-        })
 
+            this.iframe.parentNode['style'].zIndex = WebViewEnum.GameHelp;
+            this.iframe['contentWindow'].postMessage(`${JSON.stringify(response)}`, '*');
+        });
     }
 
     /**

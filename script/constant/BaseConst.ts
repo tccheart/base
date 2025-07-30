@@ -68,3 +68,9 @@ export enum BaseFont {
 export enum OperatorName {
     BP = "bp",
 }
+
+export enum WebViewEnum {
+    GameHistory = 0,
+    GameHelp,
+    Promo
+}

@@ -4,6 +4,8 @@ import { AudioManager } from 'db://assets/base/script/audio/AudioManager';
 import { BaseDataManager } from 'db://assets/base/script/main/BaseDataManager';
 import { APIManager } from 'db://assets/base/script/utils/APIManager';
 import { XEvent, XEvent1, XEvent2 } from 'db://assets/base/script/utils/XEvent';
+import { WebViewEnum } from '../../script/constant/BaseConst';
+import { WindowEventManager } from '../../script/utils/WindowEventManager';
 const { ccclass, property } = _decorator;
 
 /**
@@ -37,6 +39,9 @@ export class FreeSpinBonus extends Component {
     /**關閉按鈕 */
     private closeBtnNode: Node;
 
+    private iframe;
+
+
     /**
      * 
      */
@@ -58,13 +63,20 @@ export class FreeSpinBonus extends Component {
         FreeSpinBonus.showInfo.on(this.onShowInfo, this);
         FreeSpinBonus.update.on(this.onUpdatePromo, this);
 
+        this.iframe = document.getElementsByTagName("iframe")[WebViewEnum.Promo];
         // 監聽從 webview 發來的訊息
         this.webView = this.node.getChildByPath("WebView").getComponent(WebView);
-
-        //來自vue要求
-        window.addEventListener("message", this.webViewMessageHandler.bind(this));
+        this.webView.node.once(WebView.EventType.LOADED, () => {
+            this.iframe.parentNode['style'].zIndex = WebViewEnum.Promo;
+        }, this);
 
         FreeSpinBonus.hide.on(this.onHide, this);
+
+        //來自vue要求
+        WindowEventManager.getInstance().registerEventHandler(Web2Game.GET_PROMO_VALUE, this.onGetPromoValue.bind(this));
+        WindowEventManager.getInstance().registerEventHandler(Web2Game.CONTINUE_GAME, this.onContinueGame.bind(this));
+        WindowEventManager.getInstance().registerEventHandler(Web2Game.PROMO_FREE_SPIN, this.onPromoFreeSpin.bind(this));
+        WindowEventManager.getInstance().registerEventHandler(Web2Game.GET_PROMO_INFO_VALUE, this.onGetPromoInfoValue.bind(this));
 
         //下一幀執行
         this.scheduleOnce(() => {
@@ -73,50 +85,42 @@ export class FreeSpinBonus extends Component {
     }
 
     /**
-     * WebView資料處理
-     * @param e 
+     * 取得活動相關數值
+     * @param webViewData 
      */
-    private webViewMessageHandler(e): void {
-        let webViewData;
-        try {
-            webViewData = JSON.parse(e.data);
-        }
-        catch (error) {
-            //無法解析json
-            return;
-        }
-
-        if (!webViewData) {
-            return;
-        }
-
+    private onGetPromoValue(webViewData): void {
         this.loading.active = false;
+        this.responsePayload(webViewData.messageId, {
+            campaign_id: this.campaignID,
+            operator_id: BaseDataManager.getInstance().operatorID,
+            member_id: BaseDataManager.getInstance().memberID,
+            game_id: BaseDataManager.getInstance().gameID,
+        });
+    }
 
-        //取得活動相關數值
-        if (webViewData.type === Web2Game.GET_PROMO_VALUE) {
-            this.responsePayload(webViewData.messageId, {
-                campaign_id: this.campaignID,
-                operator_id: BaseDataManager.getInstance().operatorID,
-                member_id: BaseDataManager.getInstance().memberID,
-                game_id: BaseDataManager.getInstance().gameID,
-            });
-        }
-        //webView 向遊戲告知繼續進行遊戲 (關閉活動 webView)
-        else if (webViewData.type === Web2Game.CONTINUE_GAME) {
-            FreeSpinBonus.clickClose.emit();
-        }
-        //webView 向遊戲告知執行活動的免費旋轉 (關閉活動 webView，觸發免費旋轉)
-        else if (webViewData.type === Web2Game.PROMO_FREE_SPIN) {
-            FreeSpinBonus.clickPlayNow.emit();
-        }
-        //webView 向遊戲取回資料時，傳的資料
-        else if (webViewData.type === Web2Game.GET_PROMO_INFO_VALUE) {
-            this.responsePayload(webViewData.messageId, {
-                operator_id: BaseDataManager.getInstance().operatorID,
-                member_id: BaseDataManager.getInstance().memberID,
-                game_id: BaseDataManager.getInstance().gameID,
-            });
-        }
+    /**
+     * webView 向遊戲告知繼續進行遊戲 (關閉活動 webView)
+     */
+    private onContinueGame(): void {
+        FreeSpinBonus.clickClose.emit();
+    }
+
+    /**
+     * webView 向遊戲告知執行活動的免費旋轉 (關閉活動 webView，觸發免費旋轉)
+     */
+    private onPromoFreeSpin(): void {
+        FreeSpinBonus.clickPlayNow.emit();
+    }
+
+    /**
+     * webView 向遊戲取回資料時，傳的資料
+     */
+    private onGetPromoInfoValue(webViewData): void {
+        this.responsePayload(webViewData.messageId, {
+            operator_id: BaseDataManager.getInstance().operatorID,
+            member_id: BaseDataManager.getInstance().memberID,
+            game_id: BaseDataManager.getInstance().gameID,
+        });
     }
 
     private responsePayload(messageId: string, payload: any): void {
@@ -126,7 +130,7 @@ export class FreeSpinBonus extends Component {
             timestamp: new Date().getTime(),
             payload: payload
         };
-        document.getElementsByTagName("iframe")[1]['contentWindow'].postMessage(`${JSON.stringify(response)}`, '*');
+        this.iframe['contentWindow'].postMessage(`${JSON.stringify(response)}`, '*');
     }
 
     /**
@@ -170,7 +174,7 @@ export class FreeSpinBonus extends Component {
                 campaign_id: campaignID
             }
         };
-        document.getElementsByTagName("iframe")[1]['contentWindow'].postMessage(`${JSON.stringify(post)}`, '*');
+        document.getElementsByTagName("iframe")[WebViewEnum.Promo]['contentWindow'].postMessage(`${JSON.stringify(post)}`, '*');
 
     }
 
