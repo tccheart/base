@@ -15982,6 +15982,9 @@ export namespace s5g {
 
                 /** CampaignRecall bet_rate */
                 bet_rate?: (number|null);
+
+                /** CampaignRecall bet_level */
+                bet_level?: (number|null);
             }
 
             /** Represents a CampaignRecall. */
@@ -16013,6 +16016,9 @@ export namespace s5g {
 
                 /** CampaignRecall bet_rate. */
                 public bet_rate: number;
+
+                /** CampaignRecall bet_level. */
+                public bet_level: number;
 
                 /**
                  * Creates a new CampaignRecall instance using the specified properties.

@@ -25,6 +25,7 @@ export class BetData {
 
     /**活動面額 */
     private promoRate: number = -1;
+    private promoLevel: number = -1;
 
     private setTotalIndex(index: number): void {
         this.TotalIndex = index;
@@ -166,7 +167,12 @@ export class BetData {
     }
 
     public getCurBet(): number {
-        return this.getBetAt(this.betIdx);
+        if (this.promoLevel != -1) {
+            return this.promoLevel;
+        }
+        else {
+            return this.getBetAt(this.betIdx);
+        }
     }
     public getCurLine(): number {
         return this.getLineAt(this.lineIdx);
@@ -210,8 +216,9 @@ export class BetData {
      * 設定活動面額
      * @param value 
      */
-    public setPromoRate(value: number): void {
+    public setPromoRate(value: number, level: number): void {
         this.promoRate = value;
+        this.promoLevel = level;
     }
 }
 
