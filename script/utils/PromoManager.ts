@@ -54,22 +54,25 @@ export class PromoManager {
      */
     public checkInfoBtn(): void {
 
-        if (this.hasCampaign() === false) {
-            return;
-        }
+        if (this.hasCampaign() === true) {
+            //顯示活動資訊按鈕
+            FreeSpinInfoBtn.show.emit();
+            FreeSpinInfoBtn.clickInfo.on(() => {
+                BaseDataManager.getInstance().isMenuOn = true;
+                this.isWebViewOpen = true;
+                FreeSpinBonus.showInfo.emit();
 
-        //顯示活動資訊按鈕
-        FreeSpinInfoBtn.show.emit();
-        FreeSpinInfoBtn.clickInfo.on(() => {
-            BaseDataManager.getInstance().isMenuOn = true;
-            this.isWebViewOpen = true;
-            FreeSpinBonus.showInfo.emit();
+                FreeSpinBonus.clickClose.once(() => {
+                    this.hideFreeSpinBonus();
+                }, this);
 
-            FreeSpinBonus.clickClose.once(() => {
-                this.hideFreeSpinBonus();
             }, this);
-
-        }, this);
+        }
+        else {
+            //顯示活動資訊按鈕
+            FreeSpinInfoBtn.hide.emit();
+            FreeSpinInfoBtn.clickInfo.off(this);
+        }
     }
 
     private reset(): void {
@@ -121,6 +124,23 @@ export class PromoManager {
                 this.checkReminder();
             }
         }
+
+        //進行中:添加到活動清單, 再次檢查info按鈕
+        if (campaign_status === CampaignStatusEnum.CampaignStatusEnum_Running) {
+            if (this.campaign_list.indexOf(campaign_id) === -1) {
+                this.campaign_list.push(campaign_id);
+            }
+            this.checkInfoBtn();
+        }
+        //強制終止:從活動清單中移除, 再次檢查info按鈕
+        else if (campaign_status === CampaignStatusEnum.CampaignStatusEnum_Terminate) {
+            let idx = this.campaign_list.indexOf(campaign_id);
+            if (idx !== -1) {
+                this.campaign_list.splice(idx, 1);
+            }
+            this.checkInfoBtn();
+        }
+
     }
 
     /**
@@ -203,4 +223,42 @@ export class PromoManager {
     public hasNotifyCampaign(): boolean {
         return this.notifiable_campaign_list.length > 0;
     }
+}
+
+
+export enum CampaignStatusEnum {
+    /// <summary>
+    /// 尚未開始
+    /// </summary>
+    CampaignStatusEnum_NotStartYet = 1,
+
+    /// <summary>
+    /// 即將開始
+    /// </summary>
+    CampaignStatusEnum_ComingSoon = 2,
+
+    /// <summary>
+    /// 進行中
+    /// </summary>
+    CampaignStatusEnum_Running = 3,
+
+    /// <summary>
+    /// 暫停中
+    /// </summary>
+    CampaignStatusEnum_Suspend = 4,
+
+    /// <summary>
+    /// 強制終止
+    /// </summary>
+    CampaignStatusEnum_Terminate = 5,
+
+    /// <summary>
+    /// 已結束
+    /// </summary>
+    CampaignStatusEnum_End = 6,
+
+    /// <summary>
+    /// 結算中
+    /// </summary>
+    CampaignStatusEnum_Result = 7,
 }
