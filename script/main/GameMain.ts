@@ -66,10 +66,12 @@ export class GameMain extends Component {
             SocketManager.getInstance().registerSendMessage(new CampaignCall());
             SocketManager.getInstance().registerReceiveMessage(new CampaignRecall());
 
-            SocketManager.getInstance().registerReceiveMessage(new CampaignEventRecall());
-            SocketManager.getInstance().registerReceiveMessage(new CampaignInfoNotify());
-
-            SocketManager.getInstance().registerReceiveMessage(new CampaignWinRecall());
+            //非DEMO模式才註冊活動封包
+            if (BaseDataManager.getInstance().isDemoMode() === false) {
+                SocketManager.getInstance().registerReceiveMessage(new CampaignEventRecall());
+                SocketManager.getInstance().registerReceiveMessage(new CampaignInfoNotify());
+                SocketManager.getInstance().registerReceiveMessage(new CampaignWinRecall());
+            }
         }
 
         //keyboard ======================================================
