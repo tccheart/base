@@ -16105,6 +16105,12 @@ export namespace s5g {
 
                 /** CampaignEventRecall campaign_status */
                 campaign_status: number;
+
+                /** CampaignEventRecall redirect_game_id */
+                redirect_game_id?: (string|null);
+
+                /** CampaignEventRecall event_type */
+                event_type: number;
             }
 
             /** Represents a CampaignEventRecall. */
@@ -16127,6 +16133,12 @@ export namespace s5g {
 
                 /** CampaignEventRecall campaign_status. */
                 public campaign_status: number;
+
+                /** CampaignEventRecall redirect_game_id. */
+                public redirect_game_id: string;
+
+                /** CampaignEventRecall event_type. */
+                public event_type: number;
 
                 /**
                  * Creates a new CampaignEventRecall instance using the specified properties.

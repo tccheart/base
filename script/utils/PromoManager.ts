@@ -13,7 +13,7 @@ export class PromoManager {
     /**進行中活動清單 */
     public campaign_list: string[] = [];
     /**要通知活動清單 */
-    public notifiable_campaign_list: s5g.game.proto.INotifiableCampaignInfo[] = [];
+    public notifiable_campaign_list: { redirect_game_id: string, campaign_id: string, event_type: number }[] = [];
     /**目前活動ID */
     public curCampaignID: string = '';
     /**剩餘次數 */
@@ -43,9 +43,10 @@ export class PromoManager {
             FreeSpinBonus.clickPlayNow.once(() => {
                 window.location.replace(window.location.href.replace(BaseDataManager.getInstance().gameID, curCampaign.redirect_game_id));
             }, this);
+            FreeSpinBonus.clickClose
             BaseDataManager.getInstance().isMenuOn = true;
             this.isWebViewOpen = true;
-            FreeSpinBonus.showReminder.emit(curCampaign.campaign_id);
+            FreeSpinBonus.showReminder.emit(curCampaign.campaign_id, -1);
         }
     }
 
@@ -110,15 +111,15 @@ export class PromoManager {
      * 刷新當前活動狀態
      * @param campaignData 
      */
-    public updateCampaignEvent(campaign_id: string, campaign_type: number, campaign_status: number): void {
+    public updateCampaignEvent(campaign_id: string, campaign_type: number, campaign_status: number, event_type: number): void {
 
         //正在開啟就刷新資訊
         if (this.isWebViewOpen) {
-            FreeSpinBonus.update.emit(campaign_id);
+            FreeSpinBonus.update.emit(campaign_id, event_type);
         }
         //放到通知清單, 如果待機狀態就直接跳, 否則等回待機再跳
         else {
-            this.notifiable_campaign_list.push({ campaign_id: campaign_id });
+            this.notifiable_campaign_list.push({ campaign_id: campaign_id, event_type: event_type, redirect_game_id: '' });
 
             if (BaseDataManager.getInstance().isIdle() === true) {
                 this.checkReminder();
@@ -134,11 +135,12 @@ export class PromoManager {
         }
         //強制終止:從活動清單中移除, 再次檢查info按鈕
         else if (campaign_status === CampaignStatusEnum.CampaignStatusEnum_Terminate) {
-            let idx = this.campaign_list.indexOf(campaign_id);
-            if (idx !== -1) {
-                this.campaign_list.splice(idx, 1);
-            }
-            this.checkInfoBtn();
+            //因為活動終止還要保留3天info按鈕, 所以不能移除
+            // let idx = this.campaign_list.indexOf(campaign_id);
+            // if (idx !== -1) {
+            //     this.campaign_list.splice(idx, 1);
+            // }
+            // this.checkInfoBtn();
         }
 
     }
@@ -166,7 +168,7 @@ export class PromoManager {
         if (this.curCampaignID != "") {
             BaseDataManager.getInstance().isMenuOn = true;
             this.isWebViewOpen = true;
-            FreeSpinBonus.showReminder.emit(this.curCampaignID);
+            FreeSpinBonus.showReminder.emit(this.curCampaignID, -1);
             this.reset();
 
             //開啟reminder後, 只有可能"關閉"或"開始Spin"
@@ -181,7 +183,7 @@ export class PromoManager {
             this.notifiable_campaign_list.length = 0;//顯示第一則, 其他清空
             BaseDataManager.getInstance().isMenuOn = true;
             this.isWebViewOpen = true;
-            FreeSpinBonus.showReminder.emit(curCampaign.campaign_id);
+            FreeSpinBonus.showReminder.emit(curCampaign.campaign_id, curCampaign.event_type);
             //開啟reminder後, 只有可能"關閉"或"開始Spin"
             FreeSpinBonus.clickClose.once(() => {
                 this.hideFreeSpinBonus();

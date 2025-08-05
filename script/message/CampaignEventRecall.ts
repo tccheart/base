@@ -12,6 +12,6 @@ export class CampaignEventRecall implements IReceiveMessage {
 
         console.log("SR活動異動通知: " + JSON.stringify(message));
 
-        PromoManager.getInstance().updateCampaignEvent(message.campaign_id, message.campaign_type, message.campaign_status);
+        PromoManager.getInstance().updateCampaignEvent(message.campaign_id, message.campaign_type, message.campaign_status, message.event_type);
     }
 }

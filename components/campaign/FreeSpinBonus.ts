@@ -3,7 +3,7 @@ import { AudioKey } from 'db://assets/base/script/audio/AudioKey';
 import { AudioManager } from 'db://assets/base/script/audio/AudioManager';
 import { BaseDataManager } from 'db://assets/base/script/main/BaseDataManager';
 import { APIManager } from 'db://assets/base/script/utils/APIManager';
-import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
+import { XEvent, XEvent2 } from 'db://assets/base/script/utils/XEvent';
 import { WebViewEnum } from '../../script/constant/BaseConst';
 import { WindowEventManager } from '../../script/utils/WindowEventManager';
 import { Notice } from '../notice/Notice';
@@ -15,11 +15,11 @@ const { ccclass, property } = _decorator;
 @ccclass('FreeSpinBonus')
 export class FreeSpinBonus extends Component {
     /**顯示提醒訊息(campaignID) */
-    public static showReminder: XEvent1<string> = new XEvent1();
+    public static showReminder: XEvent2<string, number> = new XEvent2();
     /**顯示活動資訊 */
     public static showInfo: XEvent = new XEvent();
     /**更新活動資訊 */
-    public static update: XEvent1<string> = new XEvent1();
+    public static update: XEvent2<string, number> = new XEvent2();
     /**關閉活動資訊 */
     public static hide: XEvent = new XEvent();
 
@@ -36,6 +36,7 @@ export class FreeSpinBonus extends Component {
 
     /**活動ID */
     private campaignID: string;
+    private eventType: number;
 
     /**關閉按鈕 */
     private closeBtnNode: Node;
@@ -101,6 +102,7 @@ export class FreeSpinBonus extends Component {
             operator_id: BaseDataManager.getInstance().operatorID,
             member_id: BaseDataManager.getInstance().memberID,
             game_id: BaseDataManager.getInstance().gameID,
+            campaign_event_type: this.eventType != -1 ? this.eventType : null
         });
     }
 
@@ -142,8 +144,9 @@ export class FreeSpinBonus extends Component {
     /**
      * 開啟
      */
-    private onShowReminder(campaignID: string): void {
+    private onShowReminder(campaignID: string, eventType: number): void {
         this.campaignID = campaignID;
+        this.eventType = eventType != -1 ? eventType : -1;
 
         this.webView.node.getComponent(UITransform).setContentSize(720, 1280);
         this.webView.node.setPosition(0, 0);
@@ -172,12 +175,13 @@ export class FreeSpinBonus extends Component {
     /**
      * 當下為開啟狀態, 直接刷新資訊
      */
-    private onUpdatePromo(campaignID: string): void {
+    private onUpdatePromo(campaignID: string, eventType: number): void {
         let post = {
             type: Game2Web.UPDATE_PROMO,
             timestamp: new Date().getTime(),
             payload: {
-                campaign_id: campaignID
+                campaign_id: campaignID,
+                campaign_event_type: eventType != -1 ? eventType : null
             }
         };
         document.getElementsByTagName("iframe")[WebViewEnum.Promo]['contentWindow'].postMessage(`${JSON.stringify(post)}`, '*');
