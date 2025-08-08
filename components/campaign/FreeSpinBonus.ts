@@ -42,6 +42,8 @@ export class FreeSpinBonus extends Component {
     private closeBtnNode: Node;
 
     private iframe;
+    /**壓黑 */
+    private black: Node;
 
 
     /**
@@ -54,6 +56,7 @@ export class FreeSpinBonus extends Component {
         this.loading.getChildByPath('TxtLoading').active = !useLogo;
         this.loading.getChildByPath('LogoLoading').active = useLogo;
 
+        this.black = this.node.getChildByPath("SpriteSplash");
         //點擊Info關閉按鈕
         this.closeBtnNode = this.node.getChildByPath("Button");
         this.closeBtnNode.on(Button.EventType.CLICK, () => {
@@ -97,6 +100,7 @@ export class FreeSpinBonus extends Component {
      */
     private onGetPromoValue(webViewData): void {
         this.loading.active = false;
+        this.black.active = false;
         this.responsePayload(webViewData.messageId, {
             campaign_id: this.campaignID,
             operator_id: BaseDataManager.getInstance().operatorID,
@@ -155,6 +159,7 @@ export class FreeSpinBonus extends Component {
 
         console.log("開啟活動reminder:" + campaignID);
         this.closeBtnNode.active = false;
+        this.black.active = true;
     }
 
     /**
@@ -170,6 +175,7 @@ export class FreeSpinBonus extends Component {
 
         this.closeBtnNode.active = true;
 
+        this.black.active = true;
     }
 
     /**
