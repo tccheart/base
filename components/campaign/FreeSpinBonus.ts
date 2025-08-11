@@ -52,9 +52,6 @@ export class FreeSpinBonus extends Component {
     onLoad() {
         //決定用哪種S5GLoading
         this.loading = this.node.getChildByName("S5GLoading");
-        let useLogo: boolean = APIManager.getInstance().getLoadingLogoEnabled();
-        this.loading.getChildByPath('TxtLoading').active = !useLogo;
-        this.loading.getChildByPath('LogoLoading').active = useLogo;
 
         this.black = this.node.getChildByPath("SpriteSplash");
         //點擊Info關閉按鈕
@@ -149,6 +146,12 @@ export class FreeSpinBonus extends Component {
      * 開啟
      */
     private onShowReminder(campaignID: string, eventType: number): void {
+
+        //onLoad時psapi可能還沒好, 先等開啟時再判斷logo
+        let useLogo: boolean = APIManager.getInstance().getLoadingLogoEnabled();
+        this.loading.getChildByPath('TxtLoading').active = !useLogo;
+        this.loading.getChildByPath('LogoLoading').active = useLogo;
+
         this.campaignID = campaignID;
         this.eventType = eventType != -1 ? eventType : -1;
 
@@ -166,6 +169,11 @@ export class FreeSpinBonus extends Component {
      * 開啟
      */
     private onShowInfo(): void {
+
+        //onLoad時psapi可能還沒好, 先等開啟時再判斷logo
+        let useLogo: boolean = APIManager.getInstance().getLoadingLogoEnabled();
+        this.loading.getChildByPath('TxtLoading').active = !useLogo;
+        this.loading.getChildByPath('LogoLoading').active = useLogo;
 
         let webViewHeight = 1090;
         this.webView.node.getComponent(UITransform).setContentSize(720, webViewHeight);
