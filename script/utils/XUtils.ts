@@ -1,4 +1,4 @@
-import { Animation, AnimationState, director, Node, Scheduler, sp } from "cc";
+import { Animation, AnimationState, Button, director, Node, Scheduler, sp, SpriteFrame } from "cc";
 import { BaseConst } from "../constant/BaseConst";
 import { Grid, SpreadObject } from "../types/BaseType";
 
@@ -480,6 +480,20 @@ export class XUtils {
      */
     public static circularDistance(a: number, b: number, length: number): number {
         return Math.min(Math.abs(a - b), length - Math.abs(a - b));
+    }
+
+    /**
+     * 設定按鈕圖片(簡潔程式碼)
+     * @param btn 
+     * @param normal 
+     * @param press 
+     */
+    public static setButtonSprite(btn: Button, normal: SpriteFrame, press: SpriteFrame): void {
+        if (!normal || !press) {
+            throw new Error("圖片素材不存在!!");
+        }
+        btn.normalSprite = btn.hoverSprite = normal;
+        btn.pressedSprite = btn.disabledSprite = press;
     }
 
 }

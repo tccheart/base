@@ -6,6 +6,7 @@ import { AudioKey } from '../../script/audio/AudioKey';
 import { BaseDataManager } from '../../script/main/BaseDataManager';
 import { BundleLoader } from '../../script/main/BundleLoader';
 import { BaseLangBundleDir } from '../../script/types/BaseType';
+import { AutoOption } from './AutoOption';
 const { ccclass, property } = _decorator;
 
 /**
@@ -18,10 +19,17 @@ export class AutoPage extends Component {
     public static open: XEvent = new XEvent();
     /**關閉自動面板 */
     public static close: XEvent = new XEvent();
+    /**次數設定 */
+    public static setup: XEvent1<number[]> = new XEvent1();
     /**次數選擇 */
     public static choose: XEvent1<number> = new XEvent1();
 
     private container: Node;
+
+    /**自動次數選項 */
+    private options: AutoOption[] = [];
+    private optionValues: number[] = [];
+
     /**
      * 
      */
@@ -59,12 +67,6 @@ export class AutoPage extends Component {
             this.onClose();
         }, this);
 
-        BaseConst.AUTO_OPTIONS.forEach((v, i) => {
-            this.container.getChildByPath("Layout0/Btn_" + v).on(Button.EventType.CLICK, () => {
-                AutoPage.choose.emit(v);
-                this.onClose();
-            }, this);
-        })
         this.container.getChildByPath("Layout1/Btn_Tilebonus").on(Button.EventType.CLICK, () => {
             AutoPage.choose.emit(2);
             this.onClose();
@@ -77,8 +79,32 @@ export class AutoPage extends Component {
 
         AutoPage.open.on(this.onOpen, this);
 
-        this.node.active = false;
+        //預設次數
+        this.optionValues = BaseConst.AUTO_OPTIONS;
+        //次數設定
+        AutoPage.setup.on((options: number[]) => {
+            this.optionValues = options;
+            this.options.forEach((option, idx) => {
+                option.setValue(this.optionValues[idx]);
+            })
+        }, this);
 
+        //設定次數元件
+        let idx = 0;
+        let optionNode = this.container.getChildByPath(`Layout0/Options_${idx}`);
+        while (optionNode) {
+            let option = optionNode.getComponent(AutoOption);
+            option.setValue(this.optionValues[idx]);
+            this.options.push(option);
+            optionNode = this.container.getChildByPath(`Layout0/Options_${++idx}`);
+        }
+
+        AutoOption.select.on((value: number) => {
+            AutoPage.choose.emit(value);
+            this.onClose();
+        }, this);
+
+        this.node.active = false;
     }
 
     private onOpen(): void {
