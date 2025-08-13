@@ -1842,6 +1842,9 @@ export namespace s5g {
 
                 /** SlotResult deadshot_wilds */
                 deadshot_wilds?: (s5g.game.proto.SlotResult.IDeadshotWilds|null);
+
+                /** SlotResult labuby */
+                labuby?: (s5g.game.proto.ILabuby|null);
             }
 
             /** Represents a SlotResult. */
@@ -2101,6 +2104,9 @@ export namespace s5g {
 
                 /** SlotResult deadshot_wilds. */
                 public deadshot_wilds?: (s5g.game.proto.SlotResult.IDeadshotWilds|null);
+
+                /** SlotResult labuby. */
+                public labuby?: (s5g.game.proto.ILabuby|null);
 
                 /**
                  * Creates a new SlotResult instance using the specified properties.
@@ -15861,6 +15867,279 @@ export namespace s5g {
                  * @returns JSON object
                  */
                 public toJSON(): { [k: string]: any };
+            }
+
+            /** Properties of a Labuby. */
+            interface ILabuby {
+
+                /** Labuby game_mode */
+                game_mode?: (number[]|null);
+
+                /** Labuby pattern_size */
+                pattern_size?: (number[]|null);
+
+                /** Labuby is_more_spins */
+                is_more_spins?: (boolean[]|null);
+
+                /** Labuby is_more_rows */
+                is_more_rows?: (boolean[]|null);
+
+                /** Labuby is_more_symbols */
+                is_more_symbols?: (boolean[]|null);
+
+                /** Labuby game_stage_max */
+                game_stage_max?: (number[]|null);
+
+                /** Labuby init_lollipop_count */
+                init_lollipop_count?: (number[]|null);
+
+                /** Labuby init_lollipop_pay */
+                init_lollipop_pay?: (number[]|null);
+
+                /** Labuby init_labuby_stage */
+                init_labuby_stage?: (number[]|null);
+
+                /** Labuby init_labuby_size */
+                init_labuby_size?: (number[]|null);
+
+                /** Labuby lollipop_count */
+                lollipop_count?: (number[]|null);
+
+                /** Labuby coin_count */
+                coin_count?: (number[]|null);
+
+                /** Labuby labuby_stage */
+                labuby_stage?: (number[]|null);
+
+                /** Labuby labuby_size */
+                labuby_size?: (number[]|null);
+
+                /** Labuby labuby_pattern */
+                labuby_pattern?: (s5g.game.proto.Labuby.ILabubyPattern[]|null);
+            }
+
+            /** Represents a Labuby. */
+            class Labuby implements ILabuby {
+
+                /**
+                 * Constructs a new Labuby.
+                 * @param [properties] Properties to set
+                 */
+                constructor(properties?: s5g.game.proto.ILabuby);
+
+                /** Labuby game_mode. */
+                public game_mode: number[];
+
+                /** Labuby pattern_size. */
+                public pattern_size: number[];
+
+                /** Labuby is_more_spins. */
+                public is_more_spins: boolean[];
+
+                /** Labuby is_more_rows. */
+                public is_more_rows: boolean[];
+
+                /** Labuby is_more_symbols. */
+                public is_more_symbols: boolean[];
+
+                /** Labuby game_stage_max. */
+                public game_stage_max: number[];
+
+                /** Labuby init_lollipop_count. */
+                public init_lollipop_count: number[];
+
+                /** Labuby init_lollipop_pay. */
+                public init_lollipop_pay: number[];
+
+                /** Labuby init_labuby_stage. */
+                public init_labuby_stage: number[];
+
+                /** Labuby init_labuby_size. */
+                public init_labuby_size: number[];
+
+                /** Labuby lollipop_count. */
+                public lollipop_count: number[];
+
+                /** Labuby coin_count. */
+                public coin_count: number[];
+
+                /** Labuby labuby_stage. */
+                public labuby_stage: number[];
+
+                /** Labuby labuby_size. */
+                public labuby_size: number[];
+
+                /** Labuby labuby_pattern. */
+                public labuby_pattern: s5g.game.proto.Labuby.ILabubyPattern[];
+
+                /**
+                 * Creates a new Labuby instance using the specified properties.
+                 * @param [properties] Properties to set
+                 * @returns Labuby instance
+                 */
+                public static create(properties?: s5g.game.proto.ILabuby): s5g.game.proto.Labuby;
+
+                /**
+                 * Encodes the specified Labuby message. Does not implicitly {@link s5g.game.proto.Labuby.verify|verify} messages.
+                 * @param message Labuby message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encode(message: s5g.game.proto.ILabuby, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Encodes the specified Labuby message, length delimited. Does not implicitly {@link s5g.game.proto.Labuby.verify|verify} messages.
+                 * @param message Labuby message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encodeDelimited(message: s5g.game.proto.ILabuby, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Decodes a Labuby message from the specified reader or buffer.
+                 * @param reader Reader or buffer to decode from
+                 * @param [length] Message length if known beforehand
+                 * @returns Labuby
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.Labuby;
+
+                /**
+                 * Decodes a Labuby message from the specified reader or buffer, length delimited.
+                 * @param reader Reader or buffer to decode from
+                 * @returns Labuby
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.Labuby;
+
+                /**
+                 * Verifies a Labuby message.
+                 * @param message Plain object to verify
+                 * @returns `null` if valid, otherwise the reason why it is not
+                 */
+                public static verify(message: { [k: string]: any }): (string|null);
+
+                /**
+                 * Creates a Labuby message from a plain object. Also converts values to their respective internal types.
+                 * @param object Plain object
+                 * @returns Labuby
+                 */
+                public static fromObject(object: { [k: string]: any }): s5g.game.proto.Labuby;
+
+                /**
+                 * Creates a plain object from a Labuby message. Also converts values to other types if specified.
+                 * @param message Labuby
+                 * @param [options] Conversion options
+                 * @returns Plain object
+                 */
+                public static toObject(message: s5g.game.proto.Labuby, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                /**
+                 * Converts this Labuby to JSON.
+                 * @returns JSON object
+                 */
+                public toJSON(): { [k: string]: any };
+            }
+
+            namespace Labuby {
+
+                /** Properties of a LabubyPattern. */
+                interface ILabubyPattern {
+
+                    /** LabubyPattern seq */
+                    seq: number;
+
+                    /** LabubyPattern pattern */
+                    pattern?: (number[]|null);
+                }
+
+                /** Represents a LabubyPattern. */
+                class LabubyPattern implements ILabubyPattern {
+
+                    /**
+                     * Constructs a new LabubyPattern.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: s5g.game.proto.Labuby.ILabubyPattern);
+
+                    /** LabubyPattern seq. */
+                    public seq: number;
+
+                    /** LabubyPattern pattern. */
+                    public pattern: number[];
+
+                    /**
+                     * Creates a new LabubyPattern instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns LabubyPattern instance
+                     */
+                    public static create(properties?: s5g.game.proto.Labuby.ILabubyPattern): s5g.game.proto.Labuby.LabubyPattern;
+
+                    /**
+                     * Encodes the specified LabubyPattern message. Does not implicitly {@link s5g.game.proto.Labuby.LabubyPattern.verify|verify} messages.
+                     * @param message LabubyPattern message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: s5g.game.proto.Labuby.ILabubyPattern, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified LabubyPattern message, length delimited. Does not implicitly {@link s5g.game.proto.Labuby.LabubyPattern.verify|verify} messages.
+                     * @param message LabubyPattern message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: s5g.game.proto.Labuby.ILabubyPattern, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a LabubyPattern message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns LabubyPattern
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.Labuby.LabubyPattern;
+
+                    /**
+                     * Decodes a LabubyPattern message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns LabubyPattern
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.Labuby.LabubyPattern;
+
+                    /**
+                     * Verifies a LabubyPattern message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a LabubyPattern message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns LabubyPattern
+                     */
+                    public static fromObject(object: { [k: string]: any }): s5g.game.proto.Labuby.LabubyPattern;
+
+                    /**
+                     * Creates a plain object from a LabubyPattern message. Also converts values to other types if specified.
+                     * @param message LabubyPattern
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: s5g.game.proto.Labuby.LabubyPattern, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this LabubyPattern to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
             }
 
             /** Properties of a CampaignCall. */
