@@ -15872,47 +15872,35 @@ export namespace s5g {
             /** Properties of a Labuby. */
             interface ILabuby {
 
-                /** Labuby game_mode */
-                game_mode?: (number[]|null);
-
                 /** Labuby pattern_size */
-                pattern_size?: (number[]|null);
+                pattern_size: number;
 
                 /** Labuby is_more_spins */
-                is_more_spins?: (boolean[]|null);
+                is_more_spins: boolean;
 
                 /** Labuby is_more_rows */
-                is_more_rows?: (boolean[]|null);
+                is_more_rows: boolean;
 
                 /** Labuby is_more_symbols */
-                is_more_symbols?: (boolean[]|null);
-
-                /** Labuby game_stage_max */
-                game_stage_max?: (number[]|null);
+                is_more_symbols: boolean;
 
                 /** Labuby init_lollipop_count */
-                init_lollipop_count?: (number[]|null);
+                init_lollipop_count: number;
 
                 /** Labuby init_lollipop_pay */
-                init_lollipop_pay?: (number[]|null);
-
-                /** Labuby init_labuby_stage */
-                init_labuby_stage?: (number[]|null);
-
-                /** Labuby init_labuby_size */
-                init_labuby_size?: (number[]|null);
+                init_lollipop_pay: number;
 
                 /** Labuby lollipop_count */
-                lollipop_count?: (number[]|null);
+                lollipop_count: number;
 
                 /** Labuby coin_count */
-                coin_count?: (number[]|null);
+                coin_count: number;
 
                 /** Labuby labuby_stage */
-                labuby_stage?: (number[]|null);
+                labuby_stage: number;
 
                 /** Labuby labuby_size */
-                labuby_size?: (number[]|null);
+                labuby_size: number;
 
                 /** Labuby labuby_pattern */
                 labuby_pattern?: (s5g.game.proto.Labuby.ILabubyPattern[]|null);
@@ -15927,47 +15915,35 @@ export namespace s5g {
                  */
                 constructor(properties?: s5g.game.proto.ILabuby);
 
-                /** Labuby game_mode. */
-                public game_mode: number[];
-
                 /** Labuby pattern_size. */
-                public pattern_size: number[];
+                public pattern_size: number;
 
                 /** Labuby is_more_spins. */
-                public is_more_spins: boolean[];
+                public is_more_spins: boolean;
 
                 /** Labuby is_more_rows. */
-                public is_more_rows: boolean[];
+                public is_more_rows: boolean;
 
                 /** Labuby is_more_symbols. */
-                public is_more_symbols: boolean[];
-
-                /** Labuby game_stage_max. */
-                public game_stage_max: number[];
+                public is_more_symbols: boolean;
 
                 /** Labuby init_lollipop_count. */
-                public init_lollipop_count: number[];
+                public init_lollipop_count: number;
 
                 /** Labuby init_lollipop_pay. */
-                public init_lollipop_pay: number[];
-
-                /** Labuby init_labuby_stage. */
-                public init_labuby_stage: number[];
-
-                /** Labuby init_labuby_size. */
-                public init_labuby_size: number[];
+                public init_lollipop_pay: number;
 
                 /** Labuby lollipop_count. */
-                public lollipop_count: number[];
+                public lollipop_count: number;
 
                 /** Labuby coin_count. */
-                public coin_count: number[];
+                public coin_count: number;
 
                 /** Labuby labuby_stage. */
-                public labuby_stage: number[];
+                public labuby_stage: number;
 
                 /** Labuby labuby_size. */
-                public labuby_size: number[];
+                public labuby_size: number;
 
                 /** Labuby labuby_pattern. */
                 public labuby_pattern: s5g.game.proto.Labuby.ILabubyPattern[];

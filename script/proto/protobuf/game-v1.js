@@ -48096,20 +48096,16 @@
                      * Properties of a Labuby.
                      * @memberof s5g.game.proto
                      * @interface ILabuby
-                     * @property {Array.<number>|null} [game_mode] Labuby game_mode
-                     * @property {Array.<number>|null} [pattern_size] Labuby pattern_size
-                     * @property {Array.<boolean>|null} [is_more_spins] Labuby is_more_spins
-                     * @property {Array.<boolean>|null} [is_more_rows] Labuby is_more_rows
-                     * @property {Array.<boolean>|null} [is_more_symbols] Labuby is_more_symbols
-                     * @property {Array.<number>|null} [game_stage_max] Labuby game_stage_max
-                     * @property {Array.<number>|null} [init_lollipop_count] Labuby init_lollipop_count
-                     * @property {Array.<number>|null} [init_lollipop_pay] Labuby init_lollipop_pay
-                     * @property {Array.<number>|null} [init_labuby_stage] Labuby init_labuby_stage
-                     * @property {Array.<number>|null} [init_labuby_size] Labuby init_labuby_size
-                     * @property {Array.<number>|null} [lollipop_count] Labuby lollipop_count
-                     * @property {Array.<number>|null} [coin_count] Labuby coin_count
-                     * @property {Array.<number>|null} [labuby_stage] Labuby labuby_stage
-                     * @property {Array.<number>|null} [labuby_size] Labuby labuby_size
+                     * @property {number} pattern_size Labuby pattern_size
+                     * @property {boolean} is_more_spins Labuby is_more_spins
+                     * @property {boolean} is_more_rows Labuby is_more_rows
+                     * @property {boolean} is_more_symbols Labuby is_more_symbols
+                     * @property {number} init_lollipop_count Labuby init_lollipop_count
+                     * @property {number} init_lollipop_pay Labuby init_lollipop_pay
+                     * @property {number} lollipop_count Labuby lollipop_count
+                     * @property {number} coin_count Labuby coin_count
+                     * @property {number} labuby_stage Labuby labuby_stage
+                     * @property {number} labuby_size Labuby labuby_size
                      * @property {Array.<s5g.game.proto.Labuby.ILabubyPattern>|null} [labuby_pattern] Labuby labuby_pattern
                      */
     
@@ -48122,20 +48118,6 @@
                      * @param {s5g.game.proto.ILabuby=} [properties] Properties to set
                      */
                     function Labuby(properties) {
-                        this.game_mode = [];
-                        this.pattern_size = [];
-                        this.is_more_spins = [];
-                        this.is_more_rows = [];
-                        this.is_more_symbols = [];
-                        this.game_stage_max = [];
-                        this.init_lollipop_count = [];
-                        this.init_lollipop_pay = [];
-                        this.init_labuby_stage = [];
-                        this.init_labuby_size = [];
-                        this.lollipop_count = [];
-                        this.coin_count = [];
-                        this.labuby_stage = [];
-                        this.labuby_size = [];
                         this.labuby_pattern = [];
                         if (properties)
                             for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
@@ -48144,116 +48126,84 @@
                     }
     
                     /**
-                     * Labuby game_mode.
-                     * @member {Array.<number>} game_mode
-                     * @memberof s5g.game.proto.Labuby
-                     * @instance
-                     */
-                    Labuby.prototype.game_mode = $util.emptyArray;
-    
-                    /**
                      * Labuby pattern_size.
-                     * @member {Array.<number>} pattern_size
+                     * @member {number} pattern_size
                      * @memberof s5g.game.proto.Labuby
                      * @instance
                      */
-                    Labuby.prototype.pattern_size = $util.emptyArray;
+                    Labuby.prototype.pattern_size = 0;
     
                     /**
                      * Labuby is_more_spins.
-                     * @member {Array.<boolean>} is_more_spins
+                     * @member {boolean} is_more_spins
                      * @memberof s5g.game.proto.Labuby
                      * @instance
                      */
-                    Labuby.prototype.is_more_spins = $util.emptyArray;
+                    Labuby.prototype.is_more_spins = false;
     
                     /**
                      * Labuby is_more_rows.
-                     * @member {Array.<boolean>} is_more_rows
+                     * @member {boolean} is_more_rows
                      * @memberof s5g.game.proto.Labuby
                      * @instance
                      */
-                    Labuby.prototype.is_more_rows = $util.emptyArray;
+                    Labuby.prototype.is_more_rows = false;
     
                     /**
                      * Labuby is_more_symbols.
-                     * @member {Array.<boolean>} is_more_symbols
+                     * @member {boolean} is_more_symbols
                      * @memberof s5g.game.proto.Labuby
                      * @instance
                      */
-                    Labuby.prototype.is_more_symbols = $util.emptyArray;
-    
-                    /**
-                     * Labuby game_stage_max.
-                     * @member {Array.<number>} game_stage_max
-                     * @memberof s5g.game.proto.Labuby
-                     * @instance
-                     */
-                    Labuby.prototype.game_stage_max = $util.emptyArray;
+                    Labuby.prototype.is_more_symbols = false;
     
                     /**
                      * Labuby init_lollipop_count.
-                     * @member {Array.<number>} init_lollipop_count
+                     * @member {number} init_lollipop_count
                      * @memberof s5g.game.proto.Labuby
                      * @instance
                      */
-                    Labuby.prototype.init_lollipop_count = $util.emptyArray;
+                    Labuby.prototype.init_lollipop_count = 0;
     
                     /**
                      * Labuby init_lollipop_pay.
-                     * @member {Array.<number>} init_lollipop_pay
+                     * @member {number} init_lollipop_pay
                      * @memberof s5g.game.proto.Labuby
                      * @instance
                      */
-                    Labuby.prototype.init_lollipop_pay = $util.emptyArray;
-    
-                    /**
-                     * Labuby init_labuby_stage.
-                     * @member {Array.<number>} init_labuby_stage
-                     * @memberof s5g.game.proto.Labuby
-                     * @instance
-                     */
-                    Labuby.prototype.init_labuby_stage = $util.emptyArray;
-    
-                    /**
-                     * Labuby init_labuby_size.
-                     * @member {Array.<number>} init_labuby_size
-                     * @memberof s5g.game.proto.Labuby
-                     * @instance
-                     */
-                    Labuby.prototype.init_labuby_size = $util.emptyArray;
+                    Labuby.prototype.init_lollipop_pay = 0;
     
                     /**
                      * Labuby lollipop_count.
-                     * @member {Array.<number>} lollipop_count
+                     * @member {number} lollipop_count
                      * @memberof s5g.game.proto.Labuby
                      * @instance
                      */
-                    Labuby.prototype.lollipop_count = $util.emptyArray;
+                    Labuby.prototype.lollipop_count = 0;
     
                     /**
                      * Labuby coin_count.
-                     * @member {Array.<number>} coin_count
+                     * @member {number} coin_count
                      * @memberof s5g.game.proto.Labuby
                      * @instance
                      */
-                    Labuby.prototype.coin_count = $util.emptyArray;
+                    Labuby.prototype.coin_count = 0;
     
                     /**
                      * Labuby labuby_stage.
-                     * @member {Array.<number>} labuby_stage
+                     * @member {number} labuby_stage
                      * @memberof s5g.game.proto.Labuby
                      * @instance
                      */
-                    Labuby.prototype.labuby_stage = $util.emptyArray;
+                    Labuby.prototype.labuby_stage = 0;
     
                     /**
                      * Labuby labuby_size.
-                     * @member {Array.<number>} labuby_size
+                     * @member {number} labuby_size
                      * @memberof s5g.game.proto.Labuby
                      * @instance
                      */
-                    Labuby.prototype.labuby_size = $util.emptyArray;
+                    Labuby.prototype.labuby_size = 0;
     
                     /**
                      * Labuby labuby_pattern.
@@ -48287,51 +48237,19 @@
                     Labuby.encode = function encode(message, writer) {
                         if (!writer)
                             writer = $Writer.create();
-                        if (message.game_mode != null && message.game_mode.length)
-                            for (var i = 0; i < message.game_mode.length; ++i)
-                                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.game_mode[i]);
-                        if (message.pattern_size != null && message.pattern_size.length)
-                            for (var i = 0; i < message.pattern_size.length; ++i)
-                                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.pattern_size[i]);
-                        if (message.is_more_spins != null && message.is_more_spins.length)
-                            for (var i = 0; i < message.is_more_spins.length; ++i)
-                                writer.uint32(/* id 3, wireType 0 =*/24).bool(message.is_more_spins[i]);
-                        if (message.is_more_rows != null && message.is_more_rows.length)
-                            for (var i = 0; i < message.is_more_rows.length; ++i)
-                                writer.uint32(/* id 4, wireType 0 =*/32).bool(message.is_more_rows[i]);
-                        if (message.is_more_symbols != null && message.is_more_symbols.length)
-                            for (var i = 0; i < message.is_more_symbols.length; ++i)
-                                writer.uint32(/* id 5, wireType 0 =*/40).bool(message.is_more_symbols[i]);
-                        if (message.game_stage_max != null && message.game_stage_max.length)
-                            for (var i = 0; i < message.game_stage_max.length; ++i)
-                                writer.uint32(/* id 6, wireType 0 =*/48).int32(message.game_stage_max[i]);
-                        if (message.init_lollipop_count != null && message.init_lollipop_count.length)
-                            for (var i = 0; i < message.init_lollipop_count.length; ++i)
-                                writer.uint32(/* id 7, wireType 0 =*/56).int32(message.init_lollipop_count[i]);
-                        if (message.init_lollipop_pay != null && message.init_lollipop_pay.length)
-                            for (var i = 0; i < message.init_lollipop_pay.length; ++i)
-                                writer.uint32(/* id 8, wireType 0 =*/64).uint32(message.init_lollipop_pay[i]);
-                        if (message.init_labuby_stage != null && message.init_labuby_stage.length)
-                            for (var i = 0; i < message.init_labuby_stage.length; ++i)
-                                writer.uint32(/* id 9, wireType 0 =*/72).uint32(message.init_labuby_stage[i]);
-                        if (message.init_labuby_size != null && message.init_labuby_size.length)
-                            for (var i = 0; i < message.init_labuby_size.length; ++i)
-                                writer.uint32(/* id 10, wireType 0 =*/80).uint32(message.init_labuby_size[i]);
-                        if (message.lollipop_count != null && message.lollipop_count.length)
-                            for (var i = 0; i < message.lollipop_count.length; ++i)
-                                writer.uint32(/* id 11, wireType 0 =*/88).int32(message.lollipop_count[i]);
-                        if (message.coin_count != null && message.coin_count.length)
-                            for (var i = 0; i < message.coin_count.length; ++i)
-                                writer.uint32(/* id 12, wireType 0 =*/96).uint32(message.coin_count[i]);
-                        if (message.labuby_stage != null && message.labuby_stage.length)
-                            for (var i = 0; i < message.labuby_stage.length; ++i)
-                                writer.uint32(/* id 13, wireType 0 =*/104).uint32(message.labuby_stage[i]);
-                        if (message.labuby_size != null && message.labuby_size.length)
-                            for (var i = 0; i < message.labuby_size.length; ++i)
-                                writer.uint32(/* id 14, wireType 0 =*/112).uint32(message.labuby_size[i]);
+                        writer.uint32(/* id 1, wireType 0 =*/8).int32(message.pattern_size);
+                        writer.uint32(/* id 2, wireType 0 =*/16).bool(message.is_more_spins);
+                        writer.uint32(/* id 3, wireType 0 =*/24).bool(message.is_more_rows);
+                        writer.uint32(/* id 4, wireType 0 =*/32).bool(message.is_more_symbols);
+                        writer.uint32(/* id 5, wireType 0 =*/40).int32(message.init_lollipop_count);
+                        writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.init_lollipop_pay);
+                        writer.uint32(/* id 7, wireType 0 =*/56).int32(message.lollipop_count);
+                        writer.uint32(/* id 8, wireType 0 =*/64).uint32(message.coin_count);
+                        writer.uint32(/* id 9, wireType 0 =*/72).uint32(message.labuby_stage);
+                        writer.uint32(/* id 10, wireType 0 =*/80).uint32(message.labuby_size);
                         if (message.labuby_pattern != null && message.labuby_pattern.length)
                             for (var i = 0; i < message.labuby_pattern.length; ++i)
-                                $root.s5g.game.proto.Labuby.LabubyPattern.encode(message.labuby_pattern[i], writer.uint32(/* id 15, wireType 2 =*/122).fork()).ldelim();
+                                $root.s5g.game.proto.Labuby.LabubyPattern.encode(message.labuby_pattern[i], writer.uint32(/* id 11, wireType 2 =*/90).fork()).ldelim();
                         return writer;
                     };
     
@@ -48367,146 +48285,36 @@
                             var tag = reader.uint32();
                             switch (tag >>> 3) {
                             case 1:
-                                if (!(message.game_mode && message.game_mode.length))
-                                    message.game_mode = [];
-                                if ((tag & 7) === 2) {
-                                    var end2 = reader.uint32() + reader.pos;
-                                    while (reader.pos < end2)
-                                        message.game_mode.push(reader.int32());
-                                } else
-                                    message.game_mode.push(reader.int32());
+                                message.pattern_size = reader.int32();
                                 break;
                             case 2:
-                                if (!(message.pattern_size && message.pattern_size.length))
-                                    message.pattern_size = [];
-                                if ((tag & 7) === 2) {
-                                    var end2 = reader.uint32() + reader.pos;
-                                    while (reader.pos < end2)
-                                        message.pattern_size.push(reader.int32());
-                                } else
-                                    message.pattern_size.push(reader.int32());
+                                message.is_more_spins = reader.bool();
                                 break;
                             case 3:
-                                if (!(message.is_more_spins && message.is_more_spins.length))
-                                    message.is_more_spins = [];
-                                if ((tag & 7) === 2) {
-                                    var end2 = reader.uint32() + reader.pos;
-                                    while (reader.pos < end2)
-                                        message.is_more_spins.push(reader.bool());
-                                } else
-                                    message.is_more_spins.push(reader.bool());
+                                message.is_more_rows = reader.bool();
                                 break;
                             case 4:
-                                if (!(message.is_more_rows && message.is_more_rows.length))
-                                    message.is_more_rows = [];
-                                if ((tag & 7) === 2) {
-                                    var end2 = reader.uint32() + reader.pos;
-                                    while (reader.pos < end2)
-                                        message.is_more_rows.push(reader.bool());
-                                } else
-                                    message.is_more_rows.push(reader.bool());
+                                message.is_more_symbols = reader.bool();
                                 break;
                             case 5:
-                                if (!(message.is_more_symbols && message.is_more_symbols.length))
-                                    message.is_more_symbols = [];
-                                if ((tag & 7) === 2) {
-                                    var end2 = reader.uint32() + reader.pos;
-                                    while (reader.pos < end2)
-                                        message.is_more_symbols.push(reader.bool());
-                                } else
-                                    message.is_more_symbols.push(reader.bool());
+                                message.init_lollipop_count = reader.int32();
                                 break;
                             case 6:
-                                if (!(message.game_stage_max && message.game_stage_max.length))
-                                    message.game_stage_max = [];
-                                if ((tag & 7) === 2) {
-                                    var end2 = reader.uint32() + reader.pos;
-                                    while (reader.pos < end2)
-                                        message.game_stage_max.push(reader.int32());
-                                } else
-                                    message.game_stage_max.push(reader.int32());
+                                message.init_lollipop_pay = reader.uint32();
                                 break;
                             case 7:
-                                if (!(message.init_lollipop_count && message.init_lollipop_count.length))
-                                    message.init_lollipop_count = [];
-                                if ((tag & 7) === 2) {
-                                    var end2 = reader.uint32() + reader.pos;
-                                    while (reader.pos < end2)
-                                        message.init_lollipop_count.push(reader.int32());
-                                } else
-                                    message.init_lollipop_count.push(reader.int32());
+                                message.lollipop_count = reader.int32();
                                 break;
                             case 8:
-                                if (!(message.init_lollipop_pay && message.init_lollipop_pay.length))
-                                    message.init_lollipop_pay = [];
-                                if ((tag & 7) === 2) {
-                                    var end2 = reader.uint32() + reader.pos;
-                                    while (reader.pos < end2)
-                                        message.init_lollipop_pay.push(reader.uint32());
-                                } else
-                                    message.init_lollipop_pay.push(reader.uint32());
+                                message.coin_count = reader.uint32();
                                 break;
                             case 9:
-                                if (!(message.init_labuby_stage && message.init_labuby_stage.length))
-                                    message.init_labuby_stage = [];
-                                if ((tag & 7) === 2) {
-                                    var end2 = reader.uint32() + reader.pos;
-                                    while (reader.pos < end2)
-                                        message.init_labuby_stage.push(reader.uint32());
-                                } else
-                                    message.init_labuby_stage.push(reader.uint32());
+                                message.labuby_stage = reader.uint32();
                                 break;
                             case 10:
-                                if (!(message.init_labuby_size && message.init_labuby_size.length))
-                                    message.init_labuby_size = [];
-                                if ((tag & 7) === 2) {
-                                    var end2 = reader.uint32() + reader.pos;
-                                    while (reader.pos < end2)
-                                        message.init_labuby_size.push(reader.uint32());
-                                } else
-                                    message.init_labuby_size.push(reader.uint32());
+                                message.labuby_size = reader.uint32();
                                 break;
                             case 11:
-                                if (!(message.lollipop_count && message.lollipop_count.length))
-                                    message.lollipop_count = [];
-                                if ((tag & 7) === 2) {
-                                    var end2 = reader.uint32() + reader.pos;
-                                    while (reader.pos < end2)
-                                        message.lollipop_count.push(reader.int32());
-                                } else
-                                    message.lollipop_count.push(reader.int32());
-                                break;
-                            case 12:
-                                if (!(message.coin_count && message.coin_count.length))
-                                    message.coin_count = [];
-                                if ((tag & 7) === 2) {
-                                    var end2 = reader.uint32() + reader.pos;
-                                    while (reader.pos < end2)
-                                        message.coin_count.push(reader.uint32());
-                                } else
-                                    message.coin_count.push(reader.uint32());
-                                break;
-                            case 13:
-                                if (!(message.labuby_stage && message.labuby_stage.length))
-                                    message.labuby_stage = [];
-                                if ((tag & 7) === 2) {
-                                    var end2 = reader.uint32() + reader.pos;
-                                    while (reader.pos < end2)
-                                        message.labuby_stage.push(reader.uint32());
-                                } else
-                                    message.labuby_stage.push(reader.uint32());
-                                break;
-                            case 14:
-                                if (!(message.labuby_size && message.labuby_size.length))
-                                    message.labuby_size = [];
-                                if ((tag & 7) === 2) {
-                                    var end2 = reader.uint32() + reader.pos;
-                                    while (reader.pos < end2)
-                                        message.labuby_size.push(reader.uint32());
-                                } else
-                                    message.labuby_size.push(reader.uint32());
-                                break;
-                            case 15:
                                 if (!(message.labuby_pattern && message.labuby_pattern.length))
                                     message.labuby_pattern = [];
                                 message.labuby_pattern.push($root.s5g.game.proto.Labuby.LabubyPattern.decode(reader, reader.uint32()));
@@ -48516,6 +48324,26 @@
                                 break;
                             }
                         }
+                        if (!message.hasOwnProperty("pattern_size"))
+                            throw $util.ProtocolError("missing required 'pattern_size'", { instance: message });
+                        if (!message.hasOwnProperty("is_more_spins"))
+                            throw $util.ProtocolError("missing required 'is_more_spins'", { instance: message });
+                        if (!message.hasOwnProperty("is_more_rows"))
+                            throw $util.ProtocolError("missing required 'is_more_rows'", { instance: message });
+                        if (!message.hasOwnProperty("is_more_symbols"))
+                            throw $util.ProtocolError("missing required 'is_more_symbols'", { instance: message });
+                        if (!message.hasOwnProperty("init_lollipop_count"))
+                            throw $util.ProtocolError("missing required 'init_lollipop_count'", { instance: message });
+                        if (!message.hasOwnProperty("init_lollipop_pay"))
+                            throw $util.ProtocolError("missing required 'init_lollipop_pay'", { instance: message });
+                        if (!message.hasOwnProperty("lollipop_count"))
+                            throw $util.ProtocolError("missing required 'lollipop_count'", { instance: message });
+                        if (!message.hasOwnProperty("coin_count"))
+                            throw $util.ProtocolError("missing required 'coin_count'", { instance: message });
+                        if (!message.hasOwnProperty("labuby_stage"))
+                            throw $util.ProtocolError("missing required 'labuby_stage'", { instance: message });
+                        if (!message.hasOwnProperty("labuby_size"))
+                            throw $util.ProtocolError("missing required 'labuby_size'", { instance: message });
                         return message;
                     };
     
@@ -48546,104 +48374,26 @@
                     Labuby.verify = function verify(message) {
                         if (typeof message !== "object" || message === null)
                             return "object expected";
-                        if (message.game_mode != null && message.hasOwnProperty("game_mode")) {
-                            if (!Array.isArray(message.game_mode))
-                                return "game_mode: array expected";
-                            for (var i = 0; i < message.game_mode.length; ++i)
-                                if (!$util.isInteger(message.game_mode[i]))
-                                    return "game_mode: integer[] expected";
-                        }
-                        if (message.pattern_size != null && message.hasOwnProperty("pattern_size")) {
-                            if (!Array.isArray(message.pattern_size))
-                                return "pattern_size: array expected";
-                            for (var i = 0; i < message.pattern_size.length; ++i)
-                                if (!$util.isInteger(message.pattern_size[i]))
-                                    return "pattern_size: integer[] expected";
-                        }
-                        if (message.is_more_spins != null && message.hasOwnProperty("is_more_spins")) {
-                            if (!Array.isArray(message.is_more_spins))
-                                return "is_more_spins: array expected";
-                            for (var i = 0; i < message.is_more_spins.length; ++i)
-                                if (typeof message.is_more_spins[i] !== "boolean")
-                                    return "is_more_spins: boolean[] expected";
-                        }
-                        if (message.is_more_rows != null && message.hasOwnProperty("is_more_rows")) {
-                            if (!Array.isArray(message.is_more_rows))
-                                return "is_more_rows: array expected";
-                            for (var i = 0; i < message.is_more_rows.length; ++i)
-                                if (typeof message.is_more_rows[i] !== "boolean")
-                                    return "is_more_rows: boolean[] expected";
-                        }
-                        if (message.is_more_symbols != null && message.hasOwnProperty("is_more_symbols")) {
-                            if (!Array.isArray(message.is_more_symbols))
-                                return "is_more_symbols: array expected";
-                            for (var i = 0; i < message.is_more_symbols.length; ++i)
-                                if (typeof message.is_more_symbols[i] !== "boolean")
-                                    return "is_more_symbols: boolean[] expected";
-                        }
-                        if (message.game_stage_max != null && message.hasOwnProperty("game_stage_max")) {
-                            if (!Array.isArray(message.game_stage_max))
-                                return "game_stage_max: array expected";
-                            for (var i = 0; i < message.game_stage_max.length; ++i)
-                                if (!$util.isInteger(message.game_stage_max[i]))
-                                    return "game_stage_max: integer[] expected";
-                        }
-                        if (message.init_lollipop_count != null && message.hasOwnProperty("init_lollipop_count")) {
-                            if (!Array.isArray(message.init_lollipop_count))
-                                return "init_lollipop_count: array expected";
-                            for (var i = 0; i < message.init_lollipop_count.length; ++i)
-                                if (!$util.isInteger(message.init_lollipop_count[i]))
-                                    return "init_lollipop_count: integer[] expected";
-                        }
-                        if (message.init_lollipop_pay != null && message.hasOwnProperty("init_lollipop_pay")) {
-                            if (!Array.isArray(message.init_lollipop_pay))
-                                return "init_lollipop_pay: array expected";
-                            for (var i = 0; i < message.init_lollipop_pay.length; ++i)
-                                if (!$util.isInteger(message.init_lollipop_pay[i]))
-                                    return "init_lollipop_pay: integer[] expected";
-                        }
-                        if (message.init_labuby_stage != null && message.hasOwnProperty("init_labuby_stage")) {
-                            if (!Array.isArray(message.init_labuby_stage))
-                                return "init_labuby_stage: array expected";
-                            for (var i = 0; i < message.init_labuby_stage.length; ++i)
-                                if (!$util.isInteger(message.init_labuby_stage[i]))
-                                    return "init_labuby_stage: integer[] expected";
-                        }
-                        if (message.init_labuby_size != null && message.hasOwnProperty("init_labuby_size")) {
-                            if (!Array.isArray(message.init_labuby_size))
-                                return "init_labuby_size: array expected";
-                            for (var i = 0; i < message.init_labuby_size.length; ++i)
-                                if (!$util.isInteger(message.init_labuby_size[i]))
-                                    return "init_labuby_size: integer[] expected";
-                        }
-                        if (message.lollipop_count != null && message.hasOwnProperty("lollipop_count")) {
-                            if (!Array.isArray(message.lollipop_count))
-                                return "lollipop_count: array expected";
-                            for (var i = 0; i < message.lollipop_count.length; ++i)
-                                if (!$util.isInteger(message.lollipop_count[i]))
-                                    return "lollipop_count: integer[] expected";
-                        }
-                        if (message.coin_count != null && message.hasOwnProperty("coin_count")) {
-                            if (!Array.isArray(message.coin_count))
-                                return "coin_count: array expected";
-                            for (var i = 0; i < message.coin_count.length; ++i)
-                                if (!$util.isInteger(message.coin_count[i]))
-                                    return "coin_count: integer[] expected";
-                        }
-                        if (message.labuby_stage != null && message.hasOwnProperty("labuby_stage")) {
-                            if (!Array.isArray(message.labuby_stage))
-                                return "labuby_stage: array expected";
-                            for (var i = 0; i < message.labuby_stage.length; ++i)
-                                if (!$util.isInteger(message.labuby_stage[i]))
-                                    return "labuby_stage: integer[] expected";
-                        }
-                        if (message.labuby_size != null && message.hasOwnProperty("labuby_size")) {
-                            if (!Array.isArray(message.labuby_size))
-                                return "labuby_size: array expected";
-                            for (var i = 0; i < message.labuby_size.length; ++i)
-                                if (!$util.isInteger(message.labuby_size[i]))
-                                    return "labuby_size: integer[] expected";
-                        }
+                        if (!$util.isInteger(message.pattern_size))
+                            return "pattern_size: integer expected";
+                        if (typeof message.is_more_spins !== "boolean")
+                            return "is_more_spins: boolean expected";
+                        if (typeof message.is_more_rows !== "boolean")
+                            return "is_more_rows: boolean expected";
+                        if (typeof message.is_more_symbols !== "boolean")
+                            return "is_more_symbols: boolean expected";
+                        if (!$util.isInteger(message.init_lollipop_count))
+                            return "init_lollipop_count: integer expected";
+                        if (!$util.isInteger(message.init_lollipop_pay))
+                            return "init_lollipop_pay: integer expected";
+                        if (!$util.isInteger(message.lollipop_count))
+                            return "lollipop_count: integer expected";
+                        if (!$util.isInteger(message.coin_count))
+                            return "coin_count: integer expected";
+                        if (!$util.isInteger(message.labuby_stage))
+                            return "labuby_stage: integer expected";
+                        if (!$util.isInteger(message.labuby_size))
+                            return "labuby_size: integer expected";
                         if (message.labuby_pattern != null && message.hasOwnProperty("labuby_pattern")) {
                             if (!Array.isArray(message.labuby_pattern))
                                 return "labuby_pattern: array expected";
@@ -48668,104 +48418,26 @@
                         if (object instanceof $root.s5g.game.proto.Labuby)
                             return object;
                         var message = new $root.s5g.game.proto.Labuby();
-                        if (object.game_mode) {
-                            if (!Array.isArray(object.game_mode))
-                                throw TypeError(".s5g.game.proto.Labuby.game_mode: array expected");
-                            message.game_mode = [];
-                            for (var i = 0; i < object.game_mode.length; ++i)
-                                message.game_mode[i] = object.game_mode[i] | 0;
-                        }
-                        if (object.pattern_size) {
-                            if (!Array.isArray(object.pattern_size))
-                                throw TypeError(".s5g.game.proto.Labuby.pattern_size: array expected");
-                            message.pattern_size = [];
-                            for (var i = 0; i < object.pattern_size.length; ++i)
-                                message.pattern_size[i] = object.pattern_size[i] | 0;
-                        }
-                        if (object.is_more_spins) {
-                            if (!Array.isArray(object.is_more_spins))
-                                throw TypeError(".s5g.game.proto.Labuby.is_more_spins: array expected");
-                            message.is_more_spins = [];
-                            for (var i = 0; i < object.is_more_spins.length; ++i)
-                                message.is_more_spins[i] = Boolean(object.is_more_spins[i]);
-                        }
-                        if (object.is_more_rows) {
-                            if (!Array.isArray(object.is_more_rows))
-                                throw TypeError(".s5g.game.proto.Labuby.is_more_rows: array expected");
-                            message.is_more_rows = [];
-                            for (var i = 0; i < object.is_more_rows.length; ++i)
-                                message.is_more_rows[i] = Boolean(object.is_more_rows[i]);
-                        }
-                        if (object.is_more_symbols) {
-                            if (!Array.isArray(object.is_more_symbols))
-                                throw TypeError(".s5g.game.proto.Labuby.is_more_symbols: array expected");
-                            message.is_more_symbols = [];
-                            for (var i = 0; i < object.is_more_symbols.length; ++i)
-                                message.is_more_symbols[i] = Boolean(object.is_more_symbols[i]);
-                        }
-                        if (object.game_stage_max) {
-                            if (!Array.isArray(object.game_stage_max))
-                                throw TypeError(".s5g.game.proto.Labuby.game_stage_max: array expected");
-                            message.game_stage_max = [];
-                            for (var i = 0; i < object.game_stage_max.length; ++i)
-                                message.game_stage_max[i] = object.game_stage_max[i] | 0;
-                        }
-                        if (object.init_lollipop_count) {
-                            if (!Array.isArray(object.init_lollipop_count))
-                                throw TypeError(".s5g.game.proto.Labuby.init_lollipop_count: array expected");
-                            message.init_lollipop_count = [];
-                            for (var i = 0; i < object.init_lollipop_count.length; ++i)
-                                message.init_lollipop_count[i] = object.init_lollipop_count[i] | 0;
-                        }
-                        if (object.init_lollipop_pay) {
-                            if (!Array.isArray(object.init_lollipop_pay))
-                                throw TypeError(".s5g.game.proto.Labuby.init_lollipop_pay: array expected");
-                            message.init_lollipop_pay = [];
-                            for (var i = 0; i < object.init_lollipop_pay.length; ++i)
-                                message.init_lollipop_pay[i] = object.init_lollipop_pay[i] >>> 0;
-                        }
-                        if (object.init_labuby_stage) {
-                            if (!Array.isArray(object.init_labuby_stage))
-                                throw TypeError(".s5g.game.proto.Labuby.init_labuby_stage: array expected");
-                            message.init_labuby_stage = [];
-                            for (var i = 0; i < object.init_labuby_stage.length; ++i)
-                                message.init_labuby_stage[i] = object.init_labuby_stage[i] >>> 0;
-                        }
-                        if (object.init_labuby_size) {
-                            if (!Array.isArray(object.init_labuby_size))
-                                throw TypeError(".s5g.game.proto.Labuby.init_labuby_size: array expected");
-                            message.init_labuby_size = [];
-                            for (var i = 0; i < object.init_labuby_size.length; ++i)
-                                message.init_labuby_size[i] = object.init_labuby_size[i] >>> 0;
-                        }
-                        if (object.lollipop_count) {
-                            if (!Array.isArray(object.lollipop_count))
-                                throw TypeError(".s5g.game.proto.Labuby.lollipop_count: array expected");
-                            message.lollipop_count = [];
-                            for (var i = 0; i < object.lollipop_count.length; ++i)
-                                message.lollipop_count[i] = object.lollipop_count[i] | 0;
-                        }
-                        if (object.coin_count) {
-                            if (!Array.isArray(object.coin_count))
-                                throw TypeError(".s5g.game.proto.Labuby.coin_count: array expected");
-                            message.coin_count = [];
-                            for (var i = 0; i < object.coin_count.length; ++i)
-                                message.coin_count[i] = object.coin_count[i] >>> 0;
-                        }
-                        if (object.labuby_stage) {
-                            if (!Array.isArray(object.labuby_stage))
-                                throw TypeError(".s5g.game.proto.Labuby.labuby_stage: array expected");
-                            message.labuby_stage = [];
-                            for (var i = 0; i < object.labuby_stage.length; ++i)
-                                message.labuby_stage[i] = object.labuby_stage[i] >>> 0;
-                        }
-                        if (object.labuby_size) {
-                            if (!Array.isArray(object.labuby_size))
-                                throw TypeError(".s5g.game.proto.Labuby.labuby_size: array expected");
-                            message.labuby_size = [];
-                            for (var i = 0; i < object.labuby_size.length; ++i)
-                                message.labuby_size[i] = object.labuby_size[i] >>> 0;
-                        }
+                        if (object.pattern_size != null)
+                            message.pattern_size = object.pattern_size | 0;
+                        if (object.is_more_spins != null)
+                            message.is_more_spins = Boolean(object.is_more_spins);
+                        if (object.is_more_rows != null)
+                            message.is_more_rows = Boolean(object.is_more_rows);
+                        if (object.is_more_symbols != null)
+                            message.is_more_symbols = Boolean(object.is_more_symbols);
+                        if (object.init_lollipop_count != null)
+                            message.init_lollipop_count = object.init_lollipop_count | 0;
+                        if (object.init_lollipop_pay != null)
+                            message.init_lollipop_pay = object.init_lollipop_pay >>> 0;
+                        if (object.lollipop_count != null)
+                            message.lollipop_count = object.lollipop_count | 0;
+                        if (object.coin_count != null)
+                            message.coin_count = object.coin_count >>> 0;
+                        if (object.labuby_stage != null)
+                            message.labuby_stage = object.labuby_stage >>> 0;
+                        if (object.labuby_size != null)
+                            message.labuby_size = object.labuby_size >>> 0;
                         if (object.labuby_pattern) {
                             if (!Array.isArray(object.labuby_pattern))
                                 throw TypeError(".s5g.game.proto.Labuby.labuby_pattern: array expected");
@@ -48792,93 +48464,40 @@
                         if (!options)
                             options = {};
                         var object = {};
-                        if (options.arrays || options.defaults) {
-                            object.game_mode = [];
-                            object.pattern_size = [];
-                            object.is_more_spins = [];
-                            object.is_more_rows = [];
-                            object.is_more_symbols = [];
-                            object.game_stage_max = [];
-                            object.init_lollipop_count = [];
-                            object.init_lollipop_pay = [];
-                            object.init_labuby_stage = [];
-                            object.init_labuby_size = [];
-                            object.lollipop_count = [];
-                            object.coin_count = [];
-                            object.labuby_stage = [];
-                            object.labuby_size = [];
+                        if (options.arrays || options.defaults)
                             object.labuby_pattern = [];
+                        if (options.defaults) {
+                            object.pattern_size = 0;
+                            object.is_more_spins = false;
+                            object.is_more_rows = false;
+                            object.is_more_symbols = false;
+                            object.init_lollipop_count = 0;
+                            object.init_lollipop_pay = 0;
+                            object.lollipop_count = 0;
+                            object.coin_count = 0;
+                            object.labuby_stage = 0;
+                            object.labuby_size = 0;
                         }
-                        if (message.game_mode && message.game_mode.length) {
-                            object.game_mode = [];
-                            for (var j = 0; j < message.game_mode.length; ++j)
-                                object.game_mode[j] = message.game_mode[j];
-                        }
-                        if (message.pattern_size && message.pattern_size.length) {
-                            object.pattern_size = [];
-                            for (var j = 0; j < message.pattern_size.length; ++j)
-                                object.pattern_size[j] = message.pattern_size[j];
-                        }
-                        if (message.is_more_spins && message.is_more_spins.length) {
-                            object.is_more_spins = [];
-                            for (var j = 0; j < message.is_more_spins.length; ++j)
-                                object.is_more_spins[j] = message.is_more_spins[j];
-                        }
-                        if (message.is_more_rows && message.is_more_rows.length) {
-                            object.is_more_rows = [];
-                            for (var j = 0; j < message.is_more_rows.length; ++j)
-                                object.is_more_rows[j] = message.is_more_rows[j];
-                        }
-                        if (message.is_more_symbols && message.is_more_symbols.length) {
-                            object.is_more_symbols = [];
-                            for (var j = 0; j < message.is_more_symbols.length; ++j)
-                                object.is_more_symbols[j] = message.is_more_symbols[j];
-                        }
-                        if (message.game_stage_max && message.game_stage_max.length) {
-                            object.game_stage_max = [];
-                            for (var j = 0; j < message.game_stage_max.length; ++j)
-                                object.game_stage_max[j] = message.game_stage_max[j];
-                        }
-                        if (message.init_lollipop_count && message.init_lollipop_count.length) {
-                            object.init_lollipop_count = [];
-                            for (var j = 0; j < message.init_lollipop_count.length; ++j)
-                                object.init_lollipop_count[j] = message.init_lollipop_count[j];
-                        }
-                        if (message.init_lollipop_pay && message.init_lollipop_pay.length) {
-                            object.init_lollipop_pay = [];
-                            for (var j = 0; j < message.init_lollipop_pay.length; ++j)
-                                object.init_lollipop_pay[j] = message.init_lollipop_pay[j];
-                        }
-                        if (message.init_labuby_stage && message.init_labuby_stage.length) {
-                            object.init_labuby_stage = [];
-                            for (var j = 0; j < message.init_labuby_stage.length; ++j)
-                                object.init_labuby_stage[j] = message.init_labuby_stage[j];
-                        }
-                        if (message.init_labuby_size && message.init_labuby_size.length) {
-                            object.init_labuby_size = [];
-                            for (var j = 0; j < message.init_labuby_size.length; ++j)
-                                object.init_labuby_size[j] = message.init_labuby_size[j];
-                        }
-                        if (message.lollipop_count && message.lollipop_count.length) {
-                            object.lollipop_count = [];
-                            for (var j = 0; j < message.lollipop_count.length; ++j)
-                                object.lollipop_count[j] = message.lollipop_count[j];
-                        }
-                        if (message.coin_count && message.coin_count.length) {
-                            object.coin_count = [];
-                            for (var j = 0; j < message.coin_count.length; ++j)
-                                object.coin_count[j] = message.coin_count[j];
-                        }
-                        if (message.labuby_stage && message.labuby_stage.length) {
-                            object.labuby_stage = [];
-                            for (var j = 0; j < message.labuby_stage.length; ++j)
-                                object.labuby_stage[j] = message.labuby_stage[j];
-                        }
-                        if (message.labuby_size && message.labuby_size.length) {
-                            object.labuby_size = [];
-                            for (var j = 0; j < message.labuby_size.length; ++j)
-                                object.labuby_size[j] = message.labuby_size[j];
-                        }
+                        if (message.pattern_size != null && message.hasOwnProperty("pattern_size"))
+                            object.pattern_size = message.pattern_size;
+                        if (message.is_more_spins != null && message.hasOwnProperty("is_more_spins"))
+                            object.is_more_spins = message.is_more_spins;
+                        if (message.is_more_rows != null && message.hasOwnProperty("is_more_rows"))
+                            object.is_more_rows = message.is_more_rows;
+                        if (message.is_more_symbols != null && message.hasOwnProperty("is_more_symbols"))
+                            object.is_more_symbols = message.is_more_symbols;
+                        if (message.init_lollipop_count != null && message.hasOwnProperty("init_lollipop_count"))
+                            object.init_lollipop_count = message.init_lollipop_count;
+                        if (message.init_lollipop_pay != null && message.hasOwnProperty("init_lollipop_pay"))
+                            object.init_lollipop_pay = message.init_lollipop_pay;
+                        if (message.lollipop_count != null && message.hasOwnProperty("lollipop_count"))
+                            object.lollipop_count = message.lollipop_count;
+                        if (message.coin_count != null && message.hasOwnProperty("coin_count"))
+                            object.coin_count = message.coin_count;
+                        if (message.labuby_stage != null && message.hasOwnProperty("labuby_stage"))
+                            object.labuby_stage = message.labuby_stage;
+                        if (message.labuby_size != null && message.hasOwnProperty("labuby_size"))
+                            object.labuby_size = message.labuby_size;
                         if (message.labuby_pattern && message.labuby_pattern.length) {
                             object.labuby_pattern = [];
                             for (var j = 0; j < message.labuby_pattern.length; ++j)
