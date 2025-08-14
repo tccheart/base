@@ -85,8 +85,13 @@ export class AudioManager {
      */
     public playOneShot(key: string, volume: number = 1): void {
         let target = this.getAudioSource(key);
-        let source = new AudioSource();
-        source.playOneShot(target.clip, volume * this.systemVolume);
+        if (target) {
+            let source = new AudioSource();
+            source.playOneShot(target.clip, volume * this.systemVolume);
+        }
+        else {
+            logger(`AudioManager找不到對應的key = ${key}`);
+        }
     }
 
     /**
