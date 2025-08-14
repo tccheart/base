@@ -452,6 +452,10 @@ export class BaseDataManager {
         }
     }
 
+    public getFeatureBuyMultipleByType(type: number): number {
+        return this.featureBuyMultipleList[type] / this.bet.getLineAt(0);
+    }
+
     public isDemoMode(): boolean {
         return this.urlParam.playMode == '1';
     }
