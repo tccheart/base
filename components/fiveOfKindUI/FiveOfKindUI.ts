@@ -1,10 +1,9 @@
-import { _decorator, Component, sp, UIOpacity } from 'cc';
+import { _decorator, Component, sp, tween, Tween, UIOpacity } from 'cc';
 import { BaseAnimationName } from 'db://assets/base/script/types/BaseType';
-import { XEvent1 } from 'db://assets/base/script/utils/XEvent';
+import { XEvent, XEvent1 } from 'db://assets/base/script/utils/XEvent';
 import { XUtils } from 'db://assets/base/script/utils/XUtils';
-import { GameAudioKey } from 'db://assets/game/script/constant/GameConst';
-import { AudioManager } from '../../script/audio/AudioManager';
 import { AudioKey } from '../../script/audio/AudioKey';
+import { AudioManager } from '../../script/audio/AudioManager';
 const { ccclass, property } = _decorator;
 
 /**
@@ -15,6 +14,7 @@ export class FiveOfKindUI extends Component {
 
     /**顯示 */
     public static show: XEvent1<() => void> = new XEvent1();
+    public static hide: XEvent = new XEvent();
 
     private spine: sp.Skeleton;
 
@@ -28,13 +28,24 @@ export class FiveOfKindUI extends Component {
             this.node.getComponent(UIOpacity).opacity = 255;
             XUtils.ClearSpine(this.spine);
             this.spine.setAnimation(0, "begin", false);
-            this.scheduleOnce(() => {
-                XUtils.playAnimation(this.node, BaseAnimationName.fadeOutOpacity, 0.1);
-            }, 1.4);
-            this.scheduleOnce(() => {
-                this.node.active = false;
-                onComplete();
-            }, 1.5);
+
+            tween(this.node)
+                .delay(1.4)
+                .call(() => {
+                    XUtils.playAnimation(this.node, BaseAnimationName.fadeOutOpacity, 0.1);
+                })
+                .delay(0.1)
+                .call(() => {
+                    this.node.active = false;
+                    onComplete();
+                })
+                .start();
+        }, this);
+
+        FiveOfKindUI.hide.on(() => {
+            Tween.stopAllByTarget(this.node);
+            AudioManager.getInstance().stop(AudioKey.FiveLine);
+            this.node.active = false;
         }, this);
 
         this.node.active = false;
