@@ -496,6 +496,10 @@ export class XUtils {
         btn.pressedSprite = btn.disabledSprite = press;
     }
 
+    public static fillArray<T>(value: T, length: number): T[] {
+        return Array(length).fill(value);
+    }
+
 }
 
 export function logger(str: string) {
