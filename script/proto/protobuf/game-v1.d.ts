@@ -15904,6 +15904,9 @@ export namespace s5g {
 
                 /** Labuby labuby_pattern */
                 labuby_pattern?: (s5g.game.proto.Labuby.ILabubyPattern[]|null);
+
+                /** Labuby is_super */
+                is_super: boolean;
             }
 
             /** Represents a Labuby. */
@@ -15947,6 +15950,9 @@ export namespace s5g {
 
                 /** Labuby labuby_pattern. */
                 public labuby_pattern: s5g.game.proto.Labuby.ILabubyPattern[];
+
+                /** Labuby is_super. */
+                public is_super: boolean;
 
                 /**
                  * Creates a new Labuby instance using the specified properties.

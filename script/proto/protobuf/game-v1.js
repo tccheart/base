@@ -48107,6 +48107,7 @@
                      * @property {number} labuby_stage Labuby labuby_stage
                      * @property {number} labuby_size Labuby labuby_size
                      * @property {Array.<s5g.game.proto.Labuby.ILabubyPattern>|null} [labuby_pattern] Labuby labuby_pattern
+                     * @property {boolean} is_super Labuby is_super
                      */
     
                     /**
@@ -48214,6 +48215,14 @@
                     Labuby.prototype.labuby_pattern = $util.emptyArray;
     
                     /**
+                     * Labuby is_super.
+                     * @member {boolean} is_super
+                     * @memberof s5g.game.proto.Labuby
+                     * @instance
+                     */
+                    Labuby.prototype.is_super = false;
+    
+                    /**
                      * Creates a new Labuby instance using the specified properties.
                      * @function create
                      * @memberof s5g.game.proto.Labuby
@@ -48250,6 +48259,7 @@
                         if (message.labuby_pattern != null && message.labuby_pattern.length)
                             for (var i = 0; i < message.labuby_pattern.length; ++i)
                                 $root.s5g.game.proto.Labuby.LabubyPattern.encode(message.labuby_pattern[i], writer.uint32(/* id 11, wireType 2 =*/90).fork()).ldelim();
+                        writer.uint32(/* id 12, wireType 0 =*/96).bool(message.is_super);
                         return writer;
                     };
     
@@ -48319,6 +48329,9 @@
                                     message.labuby_pattern = [];
                                 message.labuby_pattern.push($root.s5g.game.proto.Labuby.LabubyPattern.decode(reader, reader.uint32()));
                                 break;
+                            case 12:
+                                message.is_super = reader.bool();
+                                break;
                             default:
                                 reader.skipType(tag & 7);
                                 break;
@@ -48344,6 +48357,8 @@
                             throw $util.ProtocolError("missing required 'labuby_stage'", { instance: message });
                         if (!message.hasOwnProperty("labuby_size"))
                             throw $util.ProtocolError("missing required 'labuby_size'", { instance: message });
+                        if (!message.hasOwnProperty("is_super"))
+                            throw $util.ProtocolError("missing required 'is_super'", { instance: message });
                         return message;
                     };
     
@@ -48403,6 +48418,8 @@
                                     return "labuby_pattern." + error;
                             }
                         }
+                        if (typeof message.is_super !== "boolean")
+                            return "is_super: boolean expected";
                         return null;
                     };
     
@@ -48448,6 +48465,8 @@
                                 message.labuby_pattern[i] = $root.s5g.game.proto.Labuby.LabubyPattern.fromObject(object.labuby_pattern[i]);
                             }
                         }
+                        if (object.is_super != null)
+                            message.is_super = Boolean(object.is_super);
                         return message;
                     };
     
@@ -48477,6 +48496,7 @@
                             object.coin_count = 0;
                             object.labuby_stage = 0;
                             object.labuby_size = 0;
+                            object.is_super = false;
                         }
                         if (message.pattern_size != null && message.hasOwnProperty("pattern_size"))
                             object.pattern_size = message.pattern_size;
@@ -48503,6 +48523,8 @@
                             for (var j = 0; j < message.labuby_pattern.length; ++j)
                                 object.labuby_pattern[j] = $root.s5g.game.proto.Labuby.LabubyPattern.toObject(message.labuby_pattern[j], options);
                         }
+                        if (message.is_super != null && message.hasOwnProperty("is_super"))
+                            object.is_super = message.is_super;
                         return object;
                     };
     
