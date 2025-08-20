@@ -500,6 +500,16 @@ export class XUtils {
         return Array(length).fill(value);
     }
 
+    // 把 boolean[] 轉成整數 index
+    public static boolsToIdx(bools: boolean[]): number {
+        return bools.reduce((acc, b, i) => acc | (+b << i), 0);
+    }
+
+    // 把 index 轉回 boolean[]
+    public static idxToBools(idx: number, n: number): boolean[] {
+        return Array.from({ length: n }, (_, i) => Boolean(idx & (1 << i)));
+    }
+
 }
 
 export function logger(str: string) {
