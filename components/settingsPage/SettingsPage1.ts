@@ -86,14 +86,16 @@ export class SettingsPage1 extends BaseSettingsPage {
     private onTouchPlus(): void {
         this.buttonDirection = 1;
         AudioManager.getInstance().play(AudioKey.BetClick);
-        SettingsPage1.clickPlus.emit();
         this.scheduleOnce(this.startPress, this.betDelay);
+        //先註冊schedule再發送click事件, 如果bet改變後已經到底才有辦法立刻取消startPress
+        SettingsPage1.clickPlus.emit();
     }
     private onTouchLess(): void {
         this.buttonDirection = -1;
         AudioManager.getInstance().play(AudioKey.BetClick);
-        SettingsPage1.clickLess.emit();
         this.scheduleOnce(this.startPress, this.betDelay);
+        //先註冊schedule再發送click事件, 如果bet改變後已經到底才有辦法立刻取消startPress
+        SettingsPage1.clickLess.emit();
     }
 
     private startPress(): void {
@@ -105,6 +107,7 @@ export class SettingsPage1 extends BaseSettingsPage {
 
     private stopPress(): void {
         this.isButtonPressed = false;
+        this.buttonDirection = 0;
         document.removeEventListener('mouseup', this.stopPress, false);
         this.unschedule(this.startPress);
 
@@ -209,7 +212,7 @@ export class SettingsPage1 extends BaseSettingsPage {
                 plusBtn.off(Input.EventType.TOUCH_END, this.stopPress, this);
                 plusBtn.off(Input.EventType.TOUCH_CANCEL, this.stopPress, this);
 
-                if (this.isButtonPressed && this.buttonDirection === 1) {
+                if (this.buttonDirection !== 0) {
                     this.stopPress();
                 }
             }
@@ -233,7 +236,7 @@ export class SettingsPage1 extends BaseSettingsPage {
                 lessBtn.off(Input.EventType.TOUCH_END, this.stopPress, this);
                 lessBtn.off(Input.EventType.TOUCH_CANCEL, this.stopPress, this);
 
-                if (this.isButtonPressed && this.buttonDirection === -1) {
+                if (this.buttonDirection !== 0) {
                     this.stopPress();
                 }
             }
