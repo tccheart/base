@@ -48547,6 +48547,7 @@
                          * @interface ILabubyPattern
                          * @property {number} seq LabubyPattern seq
                          * @property {Array.<number>|null} [pattern] LabubyPattern pattern
+                         * @property {Array.<number>|null} [pre_pattern] LabubyPattern pre_pattern
                          */
     
                         /**
@@ -48559,6 +48560,7 @@
                          */
                         function LabubyPattern(properties) {
                             this.pattern = [];
+                            this.pre_pattern = [];
                             if (properties)
                                 for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                                     if (properties[keys[i]] != null)
@@ -48580,6 +48582,14 @@
                          * @instance
                          */
                         LabubyPattern.prototype.pattern = $util.emptyArray;
+    
+                        /**
+                         * LabubyPattern pre_pattern.
+                         * @member {Array.<number>} pre_pattern
+                         * @memberof s5g.game.proto.Labuby.LabubyPattern
+                         * @instance
+                         */
+                        LabubyPattern.prototype.pre_pattern = $util.emptyArray;
     
                         /**
                          * Creates a new LabubyPattern instance using the specified properties.
@@ -48609,6 +48619,9 @@
                             if (message.pattern != null && message.pattern.length)
                                 for (var i = 0; i < message.pattern.length; ++i)
                                     writer.uint32(/* id 2, wireType 0 =*/16).int32(message.pattern[i]);
+                            if (message.pre_pattern != null && message.pre_pattern.length)
+                                for (var i = 0; i < message.pre_pattern.length; ++i)
+                                    writer.uint32(/* id 3, wireType 0 =*/24).int32(message.pre_pattern[i]);
                             return writer;
                         };
     
@@ -48656,6 +48669,16 @@
                                     } else
                                         message.pattern.push(reader.int32());
                                     break;
+                                case 3:
+                                    if (!(message.pre_pattern && message.pre_pattern.length))
+                                        message.pre_pattern = [];
+                                    if ((tag & 7) === 2) {
+                                        var end2 = reader.uint32() + reader.pos;
+                                        while (reader.pos < end2)
+                                            message.pre_pattern.push(reader.int32());
+                                    } else
+                                        message.pre_pattern.push(reader.int32());
+                                    break;
                                 default:
                                     reader.skipType(tag & 7);
                                     break;
@@ -48702,6 +48725,13 @@
                                     if (!$util.isInteger(message.pattern[i]))
                                         return "pattern: integer[] expected";
                             }
+                            if (message.pre_pattern != null && message.hasOwnProperty("pre_pattern")) {
+                                if (!Array.isArray(message.pre_pattern))
+                                    return "pre_pattern: array expected";
+                                for (var i = 0; i < message.pre_pattern.length; ++i)
+                                    if (!$util.isInteger(message.pre_pattern[i]))
+                                        return "pre_pattern: integer[] expected";
+                            }
                             return null;
                         };
     
@@ -48726,6 +48756,13 @@
                                 for (var i = 0; i < object.pattern.length; ++i)
                                     message.pattern[i] = object.pattern[i] | 0;
                             }
+                            if (object.pre_pattern) {
+                                if (!Array.isArray(object.pre_pattern))
+                                    throw TypeError(".s5g.game.proto.Labuby.LabubyPattern.pre_pattern: array expected");
+                                message.pre_pattern = [];
+                                for (var i = 0; i < object.pre_pattern.length; ++i)
+                                    message.pre_pattern[i] = object.pre_pattern[i] | 0;
+                            }
                             return message;
                         };
     
@@ -48742,8 +48779,10 @@
                             if (!options)
                                 options = {};
                             var object = {};
-                            if (options.arrays || options.defaults)
+                            if (options.arrays || options.defaults) {
                                 object.pattern = [];
+                                object.pre_pattern = [];
+                            }
                             if (options.defaults)
                                 object.seq = 0;
                             if (message.seq != null && message.hasOwnProperty("seq"))
@@ -48752,6 +48791,11 @@
                                 object.pattern = [];
                                 for (var j = 0; j < message.pattern.length; ++j)
                                     object.pattern[j] = message.pattern[j];
+                            }
+                            if (message.pre_pattern && message.pre_pattern.length) {
+                                object.pre_pattern = [];
+                                for (var j = 0; j < message.pre_pattern.length; ++j)
+                                    object.pre_pattern[j] = message.pre_pattern[j];
                             }
                             return object;
                         };

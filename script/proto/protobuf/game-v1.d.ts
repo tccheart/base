@@ -16035,6 +16035,9 @@ export namespace s5g {
 
                     /** LabubyPattern pattern */
                     pattern?: (number[]|null);
+
+                    /** LabubyPattern pre_pattern */
+                    pre_pattern?: (number[]|null);
                 }
 
                 /** Represents a LabubyPattern. */
@@ -16051,6 +16054,9 @@ export namespace s5g {
 
                     /** LabubyPattern pattern. */
                     public pattern: number[];
+
+                    /** LabubyPattern pre_pattern. */
+                    public pre_pattern: number[];
 
                     /**
                      * Creates a new LabubyPattern instance using the specified properties.
