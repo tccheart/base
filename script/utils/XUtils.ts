@@ -1,4 +1,4 @@
-import { Animation, AnimationState, Button, director, Node, Scheduler, sp, SpriteFrame } from "cc";
+import { Animation, AnimationState, Button, director, Node, Scheduler, sp, SpriteFrame, Vec3 } from "cc";
 import { BaseConst } from "../constant/BaseConst";
 import { Grid, SpreadObject } from "../types/BaseType";
 
@@ -510,9 +510,49 @@ export class XUtils {
         return Array.from({ length: n }, (_, i) => Boolean(idx & (1 << i)));
     }
 
+    /**
+     * 貝茲曲線座標
+     * @param start 
+     * @param end 
+     * @param height 
+     * @param ratio 
+     * @param upAxis 
+     * @returns 
+     */
+    public static getParabolaPosition(
+        start: Vec3,
+        end: Vec3,
+        height: number,
+        ratio: number,
+        upAxis: Axis = Axis.Y
+    ): Vec3 {
+        // 中間控制點
+        const control = new Vec3(
+            (start.x + end.x) / 2,
+            (start.y + end.y) / 2,
+            (start.z + end.z) / 2
+        );
+
+        // 把對應軸加上高度
+        if (upAxis === Axis.X) control.x += height;
+        else if (upAxis === Axis.Y) control.y += height;
+        else if (upAxis === Axis.Z) control.z += height;
+
+        // 二階貝塞爾
+        const x = (1 - ratio) * (1 - ratio) * start.x + 2 * (1 - ratio) * ratio * control.x + ratio * ratio * end.x;
+        const y = (1 - ratio) * (1 - ratio) * start.y + 2 * (1 - ratio) * ratio * control.y + ratio * ratio * end.y;
+        const z = (1 - ratio) * (1 - ratio) * start.z + 2 * (1 - ratio) * ratio * control.z + ratio * ratio * end.z;
+
+        return new Vec3(x, y, z);
+    }
 }
 
 export function logger(str: string) {
     console.warn(`logger:${str}`);
 }
 
+export enum Axis {
+    X = 'x',
+    Y = 'y',
+    Z = 'z',
+}
