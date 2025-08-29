@@ -551,6 +551,9 @@ export function logger(str: string) {
     console.warn(`logger:${str}`);
 }
 
+/**
+ * 軸
+ */
 export enum Axis {
     X = 'x',
     Y = 'y',
