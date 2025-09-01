@@ -545,6 +545,24 @@ export class XUtils {
 
         return new Vec3(x, y, z);
     }
+
+    /**
+     * 遊戲內統一KMB規則
+     * @param ratePay 
+     * @returns 
+     */
+    public static getCoinKMB(ratePay: number): string {
+        let floorRatePay = XUtils.numberToFloor(ratePay);
+        let result;
+        if (floorRatePay >= 1000) {
+            result = XUtils.convertToKMB2(XUtils.numberToFloor(ratePay), 0, 2);
+        }
+        else {
+            result = XUtils.format(floorRatePay, false);
+        }
+        result = result.replace(/,/g, "");
+        return result;
+    }
 }
 
 export function logger(str: string) {
