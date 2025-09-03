@@ -1845,6 +1845,9 @@ export namespace s5g {
 
                 /** SlotResult labuby */
                 labuby?: (s5g.game.proto.ILabuby|null);
+
+                /** SlotResult expending_wild */
+                expending_wild?: (number|null);
             }
 
             /** Represents a SlotResult. */
@@ -2107,6 +2110,9 @@ export namespace s5g {
 
                 /** SlotResult labuby. */
                 public labuby?: (s5g.game.proto.ILabuby|null);
+
+                /** SlotResult expending_wild. */
+                public expending_wild: number;
 
                 /**
                  * Creates a new SlotResult instance using the specified properties.
