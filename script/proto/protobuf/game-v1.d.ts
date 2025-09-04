@@ -1848,6 +1848,9 @@ export namespace s5g {
 
                 /** SlotResult expending_wild */
                 expending_wild?: (number|null);
+
+                /** SlotResult mahjong_win_5dragons */
+                mahjong_win_5dragons?: (s5g.game.proto.IMahjongWin5Dragons|null);
             }
 
             /** Represents a SlotResult. */
@@ -2113,6 +2116,9 @@ export namespace s5g {
 
                 /** SlotResult expending_wild. */
                 public expending_wild: number;
+
+                /** SlotResult mahjong_win_5dragons. */
+                public mahjong_win_5dragons?: (s5g.game.proto.IMahjongWin5Dragons|null);
 
                 /**
                  * Creates a new SlotResult instance using the specified properties.
@@ -16130,6 +16136,201 @@ export namespace s5g {
 
                     /**
                      * Converts this LabubyPattern to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+            }
+
+            /** Properties of a MahjongWin5Dragons. */
+            interface IMahjongWin5Dragons {
+
+                /** MahjongWin5Dragons golden_pattern */
+                golden_pattern?: (s5g.game.proto.MahjongWin5Dragons.IGoldenPattern[]|null);
+
+                /** MahjongWin5Dragons free_spin_count */
+                free_spin_count: number;
+
+                /** MahjongWin5Dragons respin_multipliers */
+                respin_multipliers?: (number[]|null);
+            }
+
+            /** Represents a MahjongWin5Dragons. */
+            class MahjongWin5Dragons implements IMahjongWin5Dragons {
+
+                /**
+                 * Constructs a new MahjongWin5Dragons.
+                 * @param [properties] Properties to set
+                 */
+                constructor(properties?: s5g.game.proto.IMahjongWin5Dragons);
+
+                /** MahjongWin5Dragons golden_pattern. */
+                public golden_pattern: s5g.game.proto.MahjongWin5Dragons.IGoldenPattern[];
+
+                /** MahjongWin5Dragons free_spin_count. */
+                public free_spin_count: number;
+
+                /** MahjongWin5Dragons respin_multipliers. */
+                public respin_multipliers: number[];
+
+                /**
+                 * Creates a new MahjongWin5Dragons instance using the specified properties.
+                 * @param [properties] Properties to set
+                 * @returns MahjongWin5Dragons instance
+                 */
+                public static create(properties?: s5g.game.proto.IMahjongWin5Dragons): s5g.game.proto.MahjongWin5Dragons;
+
+                /**
+                 * Encodes the specified MahjongWin5Dragons message. Does not implicitly {@link s5g.game.proto.MahjongWin5Dragons.verify|verify} messages.
+                 * @param message MahjongWin5Dragons message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encode(message: s5g.game.proto.IMahjongWin5Dragons, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Encodes the specified MahjongWin5Dragons message, length delimited. Does not implicitly {@link s5g.game.proto.MahjongWin5Dragons.verify|verify} messages.
+                 * @param message MahjongWin5Dragons message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encodeDelimited(message: s5g.game.proto.IMahjongWin5Dragons, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Decodes a MahjongWin5Dragons message from the specified reader or buffer.
+                 * @param reader Reader or buffer to decode from
+                 * @param [length] Message length if known beforehand
+                 * @returns MahjongWin5Dragons
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.MahjongWin5Dragons;
+
+                /**
+                 * Decodes a MahjongWin5Dragons message from the specified reader or buffer, length delimited.
+                 * @param reader Reader or buffer to decode from
+                 * @returns MahjongWin5Dragons
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.MahjongWin5Dragons;
+
+                /**
+                 * Verifies a MahjongWin5Dragons message.
+                 * @param message Plain object to verify
+                 * @returns `null` if valid, otherwise the reason why it is not
+                 */
+                public static verify(message: { [k: string]: any }): (string|null);
+
+                /**
+                 * Creates a MahjongWin5Dragons message from a plain object. Also converts values to their respective internal types.
+                 * @param object Plain object
+                 * @returns MahjongWin5Dragons
+                 */
+                public static fromObject(object: { [k: string]: any }): s5g.game.proto.MahjongWin5Dragons;
+
+                /**
+                 * Creates a plain object from a MahjongWin5Dragons message. Also converts values to other types if specified.
+                 * @param message MahjongWin5Dragons
+                 * @param [options] Conversion options
+                 * @returns Plain object
+                 */
+                public static toObject(message: s5g.game.proto.MahjongWin5Dragons, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                /**
+                 * Converts this MahjongWin5Dragons to JSON.
+                 * @returns JSON object
+                 */
+                public toJSON(): { [k: string]: any };
+            }
+
+            namespace MahjongWin5Dragons {
+
+                /** Properties of a GoldenPattern. */
+                interface IGoldenPattern {
+
+                    /** GoldenPattern is_golden */
+                    is_golden?: (number[]|null);
+                }
+
+                /** Represents a GoldenPattern. */
+                class GoldenPattern implements IGoldenPattern {
+
+                    /**
+                     * Constructs a new GoldenPattern.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: s5g.game.proto.MahjongWin5Dragons.IGoldenPattern);
+
+                    /** GoldenPattern is_golden. */
+                    public is_golden: number[];
+
+                    /**
+                     * Creates a new GoldenPattern instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns GoldenPattern instance
+                     */
+                    public static create(properties?: s5g.game.proto.MahjongWin5Dragons.IGoldenPattern): s5g.game.proto.MahjongWin5Dragons.GoldenPattern;
+
+                    /**
+                     * Encodes the specified GoldenPattern message. Does not implicitly {@link s5g.game.proto.MahjongWin5Dragons.GoldenPattern.verify|verify} messages.
+                     * @param message GoldenPattern message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: s5g.game.proto.MahjongWin5Dragons.IGoldenPattern, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified GoldenPattern message, length delimited. Does not implicitly {@link s5g.game.proto.MahjongWin5Dragons.GoldenPattern.verify|verify} messages.
+                     * @param message GoldenPattern message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: s5g.game.proto.MahjongWin5Dragons.IGoldenPattern, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a GoldenPattern message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns GoldenPattern
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.MahjongWin5Dragons.GoldenPattern;
+
+                    /**
+                     * Decodes a GoldenPattern message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns GoldenPattern
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.MahjongWin5Dragons.GoldenPattern;
+
+                    /**
+                     * Verifies a GoldenPattern message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a GoldenPattern message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns GoldenPattern
+                     */
+                    public static fromObject(object: { [k: string]: any }): s5g.game.proto.MahjongWin5Dragons.GoldenPattern;
+
+                    /**
+                     * Creates a plain object from a GoldenPattern message. Also converts values to other types if specified.
+                     * @param message GoldenPattern
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: s5g.game.proto.MahjongWin5Dragons.GoldenPattern, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this GoldenPattern to JSON.
                      * @returns JSON object
                      */
                     public toJSON(): { [k: string]: any };
