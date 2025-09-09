@@ -16990,6 +16990,108 @@ export namespace s5g {
                  */
                 public toJSON(): { [k: string]: any };
             }
+
+            /** Properties of a BalanceRecall. */
+            interface IBalanceRecall {
+
+                /** BalanceRecall msgid */
+                msgid: s5g.game.proto.EMSGID;
+
+                /** BalanceRecall status_code */
+                status_code: s5g.game.proto.Status.Code;
+
+                /** BalanceRecall player_cent */
+                player_cent: (number|Long);
+            }
+
+            /** Represents a BalanceRecall. */
+            class BalanceRecall implements IBalanceRecall {
+
+                /**
+                 * Constructs a new BalanceRecall.
+                 * @param [properties] Properties to set
+                 */
+                constructor(properties?: s5g.game.proto.IBalanceRecall);
+
+                /** BalanceRecall msgid. */
+                public msgid: s5g.game.proto.EMSGID;
+
+                /** BalanceRecall status_code. */
+                public status_code: s5g.game.proto.Status.Code;
+
+                /** BalanceRecall player_cent. */
+                public player_cent: (number|Long);
+
+                /**
+                 * Creates a new BalanceRecall instance using the specified properties.
+                 * @param [properties] Properties to set
+                 * @returns BalanceRecall instance
+                 */
+                public static create(properties?: s5g.game.proto.IBalanceRecall): s5g.game.proto.BalanceRecall;
+
+                /**
+                 * Encodes the specified BalanceRecall message. Does not implicitly {@link s5g.game.proto.BalanceRecall.verify|verify} messages.
+                 * @param message BalanceRecall message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encode(message: s5g.game.proto.IBalanceRecall, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Encodes the specified BalanceRecall message, length delimited. Does not implicitly {@link s5g.game.proto.BalanceRecall.verify|verify} messages.
+                 * @param message BalanceRecall message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encodeDelimited(message: s5g.game.proto.IBalanceRecall, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Decodes a BalanceRecall message from the specified reader or buffer.
+                 * @param reader Reader or buffer to decode from
+                 * @param [length] Message length if known beforehand
+                 * @returns BalanceRecall
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): s5g.game.proto.BalanceRecall;
+
+                /**
+                 * Decodes a BalanceRecall message from the specified reader or buffer, length delimited.
+                 * @param reader Reader or buffer to decode from
+                 * @returns BalanceRecall
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): s5g.game.proto.BalanceRecall;
+
+                /**
+                 * Verifies a BalanceRecall message.
+                 * @param message Plain object to verify
+                 * @returns `null` if valid, otherwise the reason why it is not
+                 */
+                public static verify(message: { [k: string]: any }): (string|null);
+
+                /**
+                 * Creates a BalanceRecall message from a plain object. Also converts values to their respective internal types.
+                 * @param object Plain object
+                 * @returns BalanceRecall
+                 */
+                public static fromObject(object: { [k: string]: any }): s5g.game.proto.BalanceRecall;
+
+                /**
+                 * Creates a plain object from a BalanceRecall message. Also converts values to other types if specified.
+                 * @param message BalanceRecall
+                 * @param [options] Conversion options
+                 * @returns Plain object
+                 */
+                public static toObject(message: s5g.game.proto.BalanceRecall, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                /**
+                 * Converts this BalanceRecall to JSON.
+                 * @returns JSON object
+                 */
+                public toJSON(): { [k: string]: any };
+            }
         }
     }
 }
